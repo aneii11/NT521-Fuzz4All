@@ -1,0 +1,6 @@
+"use strict";
+const byteArr = new Uint8Array([245, 131, 196, 43]);
+const b64 = byteArr.toBase64("URL-SAFE", { pad: false });
+console.log(b64);
+ 
+ 

@@ -1,0 +1,87 @@
+
+
+module.exports = {
+    sumOfDigits,
+    printSumOfDigits,
+    validateCpf,
+    reverseRange,
+    evenNumbersFromRange,
+    getSum,
+    isSymmetricArray,
+};
+
+let numberWithDecimals = 6.123;
+
+// Sum of digits without using any built-in string method
+function sumOfDigits(number) {
+    let sum = 0;
+    while (number) {
+        sum += Math.trunc(number % 10);
+        number = Math.floor(number / 10);
+    }
+    return sum;
+}
+
+function printSumOfDigits(number) {
+    console.log(sumOfDigits(number));
+}
+
+// Validation CPF without using any built-in string method
+function validateCpf(cpf) {
+    const cpfWithoutMask = cpf.replace(/[^\d]/g, '');
+
+    if (cpfWithoutMask.length!== 11) {
+        return console.log('CPF is not valid');
+    }
+
+    const cpfWithValidCheckDigit = cpfWithoutMask.slice(0, -2) + sumDigits(cpfWithoutMask).toString() + cpfWithoutMask.slice(-2);
+
+    if (sumOfDigits(cpfWithValidCheckDigit) % 10!== 0) {
+        return console.log('CPF is not valid');
+    }
+
+    return console.log(`CPF is valid => ${cpfWithValidCheckDigit}`);
+}
+
+// Reverse digit range from given numbers (numbers as strings)
+function reverseRange(start, end) {
+    const array = [];
+    for (let i = start; i <= end; i += 1) {
+        array.push(Number(i.toString().split('').reverse().join('')));
+    }
+    return array;
+}
+// Even numbers from given range with using built-in filter method
+function evenNumbersFromRange(start, end) {
+    const array = [];
+    for (let i = start; i <= end; i += 1) {
+        if (i % 2 === 0) {
+            array.push(i);
+        }
+    }
+    return array;
+}
+// Sum of all numbers in an array
+function getSum(items) {
+    let sum = 0;
+    items.forEach((item) => {
+        sum += item;
+    });
+    return sum;
+}
+function sumDigits(number) {
+    const array = number.toString().split('');
+    return sumOfDigits(array);
+}
+
+// Check if an array is symmetric
+function isSymmetricArray(array) {
+    array.reverse();
+    const reversedArray = array;
+    reversedArray.forEach((value, index) => {
+        if (array[index]!== reversedArray[index]) {
+            throw new Error('Array is not symmetric');
+        }
+    });
+    return true;
+}

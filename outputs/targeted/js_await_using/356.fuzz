@@ -1,0 +1,2 @@
+"use strict";
+"async function foo() { let k = yield k; k++; await using (await (k)) k += 1} return k;";

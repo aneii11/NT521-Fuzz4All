@@ -1,0 +1,72 @@
+
+
+/**
+ * @desc   create a new instance of Car
+ * @param  {object}  config
+ * @param  {string}  config.name
+ * @param  {number}  config.model.year
+ * @param  {string}  config.model.manufacturer
+ * @return {object} car
+ */
+// function createCar(config){
+//     return {
+//         name: config.name,
+//         model: {
+//             year: config.model.year,
+//             manufacturer: config.model.manufacturer,
+//         },
+//         start(){
+//             console.log('Engine Started!!!');
+//         },
+//         stop(){
+//             console.log('Car Stopped...');
+//         }
+//     };
+// }
+
+/**
+ *  @desc  create a new instance of Car
+ *  @param {object} config
+ *  @param {string} config.name
+ *  @param {string} config.model
+ *  @param {number} config.model.year
+ *  @param {string} config.model.manufacturer
+ *  @return {object}
+ */
+function createCar(config){
+    const { name, model } = config;
+
+    let { year, manufacturer } = model;
+
+    return {
+        engine: {
+            start(){
+                console.log('Engine Started!!!');
+            },
+            stop(){
+                console.log('Car Stopped...');
+            }
+        },
+        name,
+        model: {
+            year,
+            manufacturer,
+        }
+    };
+}
+
+// const car = createCar({
+//     name: 'BMW',
+//     model: {
+//         year: 2020,
+//         manufacturer: 'Bavaria',
+//     }
+// });
+
+const car = createCar({
+    name: 'BMW',
+    model: {
+        year: 2020,
+        manufacturer: 'Bavaria'
+    }
+});

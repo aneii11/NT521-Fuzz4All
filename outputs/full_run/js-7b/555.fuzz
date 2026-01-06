@@ -1,0 +1,20 @@
+
+
+ 
+let message, score;
+[message, score] = ["Hi", 242323];
+debugger;
+
+(new Proxy(message, {}))["message"] += " World";
+console.log(message, score);
+
+function checkForUpdate()
+{
+    // if (true)
+    // {
+    //     // for (let i = 0; i < 100000; i++) {
+
+    //     // }
+    //     setTimeout(checkForUpdate, 1000);
+    // }
+}

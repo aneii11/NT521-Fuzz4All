@@ -1,0 +1,10 @@
+"use strict";
+var _id2 = undefined;
+let _id3 = '';
+let num = 0;  
+let bool = true;
+let str = 'hello';  
+let obj = { '1': 'a', '13': 'b' };  
+obj['1'] ='replace this';  
+console.log(num + bool + str + obj + fooFunction);
+

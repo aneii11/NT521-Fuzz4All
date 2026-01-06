@@ -1,0 +1,7 @@
+'use strict';
+
+var a = [];
+function f() {
+    a.push(a.length);
+    return a[a.length - 1];
+}

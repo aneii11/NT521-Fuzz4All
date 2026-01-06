@@ -1,0 +1,131 @@
+
+
+// let, const
+
+let n = 1; // no var
+console.log(name);
+name = "Joe";
+console.log(name);
+(function () {
+    name = "Mara";
+})();
+(function () {
+  var name = "Bobby";  
+  console.log(name);
+})();
+/* 
+const n = 1;
+name = "Joe";
+name = "Mara"; */
+// nullish coalescing
+const s = name?? "John";
+const age = 1 || 2;
+const a = {}?? { name: "John" };
+// const p = name? new Promise((resolve, reject) => {
+// const p = name? new Promise((resolve, reject) => {
+name?.()?.then((e) => console.log("e", e))?.catch((e) => console.log("e", e)); 
+//? is optional chaining
+
+// conditional chaining, if (name) { then return name }; else { return other }
+const x = name? name.toUpperCase() : "default value";
+
+// ternary operator
+
+//* 
+const t = name? n : 1;
+let b;
+((b = x)? b : 2) = 5;
+//? is optional chaining
+/*
+*Logical assignment operators
+*
+*= a ||= b //if "a" is false set it to "b" otherwise leave "a"
+*
+**= a &&= b //if "a" is true set it to "b" otherwise leave "a"
+*
+**= a??= b //if "a" is falsy set it to "b" otherwise leave "a"
+** 
+A =?? B: // if A is undefined,then it converts into B else it stays the same as A(boolean value)
+//let a = 1;
+let a; //undefined
+a ||= 2; //2
+console.log(a); //undefined
+a &&= 2; //2
+console.log("a" && "b"); //b
+const b = 1;
+const obj1 = "s";
+console.log("B"?? obj1); //s
+**
+const nameOne = name?? nameOne; // ternary for nameOne variable, if nameOne undefined then nameOne 
+console.log("name"?? "nameOne"); // nameOne
+
+// function
+
+// arrow function
+
+// let greet = (name) => name + " is greeting";
+let greet = name => name + " is greeting";
+
+// parameters
+let add = function (a, b) {
+  let c = a + b;
+
+  return c;
+};
+console.log(add(2, 6)); //8
+/*
+// default parameters
+
+let add = (a, b = 4) => a + b; 
+console.log(add(2)); // 6*/
+/* 
+add(1, 2);
+add(2); */
+/*
+const obj = {
+  name: undefined,
+};
+console.log(obj?.name?? "default value");*/
+
+// destructuring
+const person = {
+  name: "Mara",
+  age: 16,
+  isAdmin: true,
+};
+
+let { name, isAdmin: admin, age } = person;
+console.log({ name, admin, age });
+const { name: nameTwo } = person;
+
+// array
+let array = [1, 2, 3, 4];
+//let [age,...ages]  = array;
+
+// let [first,...rest] = array;
+/* const [first,...rest] = array;
+console.log({ name: first, rest: rest }); */
+
+// spread operator
+const names = ["Washington", "Adams", "Jackson"];
+const moreNames = ["Harrison", "Jefferson"];
+let totalNames = names.concat(moreNames);
+/* console.log({ totalNames });
+console.log({ names: (names += moreNames) }); */
+
+// object
+let personOne = {
+  name: "Mara",
+  age: 16,
+  isAdmin: true,
+};
+/* let { name, age,...others } = personOne;
+others.isAdmin =!others.isAdmin;
+console.log({ name, age, others }); */
+
+// iterators
+const names = ["Washington", "Adams", "Jackson"];
+for (name of names) {
+  console.log(name);
+  console.log("Name is");
+}

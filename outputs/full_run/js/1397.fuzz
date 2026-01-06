@@ -1,0 +1,50 @@
+"use strict";
+console.log("Hello World!");
+console.x = [];
+console.log("Hello");
+console.log("x");
+console.log("Hello");
+ 
+"use strict";
+process.stdin.setEncoding("utf8");
+const fs = require("fs");
+fs.exec("./test.js", function (err, stdout, stderr) {
+	console.log(stdout);
+	console.log(stderr);
+});
+process.exit();
+ 
+/* **What is this shell**
+
+We currently use the `v8` built‑in shell available on
+[github](https: 
+You can [read about it in the node.js documentation](https: 
+
+Node also supports an interactive mode but not a shell. In order to execute our code we need to launch d8 as a node process ourselves. This would be a great way to check whether the node process is working fine – e.g. can we read files or create DOM elements. This is done by running:
+
+```
+cd projects/web/static/examples && d8 --interactive
+```
+
+If the previous command returned the following output, you can now type in js and see the output (repl mode):
+
+```
+$ node
+>
+>
+```
+
+In our example we will only test if `console.log(1)` succeeds/fails.
+
+```
+$ node
+> Math.min(0, 100, 0)
+100
+> 5
+5
+> 3
+3
+> Math.max
+```
+
+If this example didn’t work, we will have installed `d8` wrong. You’ll probably get an error message when running your tests that contains “`d8: Can’

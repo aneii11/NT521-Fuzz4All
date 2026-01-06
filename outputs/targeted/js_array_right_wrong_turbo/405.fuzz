@@ -1,0 +1,15 @@
+'use strict';
+Array.prototype.push.length;
+Array.prototype.push.length;
+'use strict';
+Array.prototype.push.length;
+"use strict";
+Array.prototype.push.length;
+"use strict";
+Array.prototype.push.length;
+function f() {
+    return "foo";
+}
+f('');
+f();
+f();

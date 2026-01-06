@@ -1,0 +1,8 @@
+"use strict";
+
+const encoder     = new TextEncoder();  
+textString    = "ØÅ æ ø æ ø æ æ æ ø ø æ æ æ æ æ æ æ ".split("");
+const data = encoder.encode(textString.join(""));
+
+for (let i = 0; i < data.length; i++)
+  console.log(i, data.getUint8(i));

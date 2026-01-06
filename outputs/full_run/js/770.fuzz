@@ -1,0 +1,22 @@
+"use strict";
+let x = true;
+switch(x) {  
+  case true:case 1:case 0:case "":case undefined:
+    console.log("Switch cases of simple boolean condition");
+    break;
+  case "":
+    console.log("Switch cases of simple object condition");
+    x = { "bar": "baz" };
+    break;
+  case undefined:
+    console.log("Switch cases of simple undefined condition");
+    break;
+  default:
+    console.log("Swich cases of simple other condition");
+    x = -1;
+    x = NaN;
+    x = null;
+    x = () => { };
+    x = new Promise(() => {});
+    x = Object();
+}

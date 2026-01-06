@@ -1,0 +1,11 @@
+'use strict';
+(function (global) {
+  global.addGen = function (n1, n2) {
+    return n1+n2;
+  };
+})(this);
+var d8 = {
+  addGen: 10
+}
+this.addGen(10, 999999);  
+ 

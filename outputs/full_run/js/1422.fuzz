@@ -1,0 +1,32 @@
+"use strict";
+console.log("Hello");
+console.x = [];
+console["x"][0] = 1;
+console["x"];
+console["x][0] = 69;
+console["x"];
+console["x"][0] = "";
+console["x"];//
+console["x"][0] = 123456789;
+console["x"];//
+console["x"][0] = 67;
+console["x"];//
+console["x"][0] = "";
+console["x"];//
+console["x"][0] = "abc";
+console["x"];//
+console["x"][0] = [];
+console["x"][0].push(1);
+console["x"];//
+/* Please be specific how you intend to use your JavaScript program. */
+/* What is wrong or what you want to make better? What would be nice and useful?
+In short: show where your Javascript program fails?
+In the future: show a program that breaks after this one fails. */
+'use strict';
+console.log('Hello');
+console.x = {};
+(new Proxy(console, {})).x = 1; // Error
+console["x"] = "abc";  
+new Proxy(console, {}).x = 1;  
+console.x = 'abc';
+[...(new Set(new Proxy([[].slice.call(Array.prototype, 0), []])))]  

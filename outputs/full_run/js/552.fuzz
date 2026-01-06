@@ -1,0 +1,33 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+let d = 4;
+let e = 6;
+const addNumbers = (x) => parseInt(a.toFixed() * x.toFixed()) + parseInt(a.toFixed() * c.toFixed());
+print(addNumbers(0));
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+let d = 4;
+let e = 6;
+const addNumbers = (x) => parseInt(a.toFixed() * x.toFixed()) + parseInt(a.toFixed() * c.toFixed());
+const print = console.log;
+const checkResult = true;
+if (checkResult)
+  print("All the things you want.");  
+print(a);
+print(b);
+print(c);
+print(d);
+print(e);
+let a = [1,2,3];
+let b = [1,2,3];
+let c = [1,2,3];
+let d = [1,2,3];
+let e = [1,2,3];
+let addTwoNumbers = (value1, value2) => value1 + value2;
+let addThreeNumbers = (value1, value2, value3) => addTwoNumbers(addTwoNumbers(value1, value2), value3);
+print(addThreeNumbers(a))
+print(a)

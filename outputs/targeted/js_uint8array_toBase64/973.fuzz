@@ -1,0 +1,4 @@
+"use strict";
+const original = new Uint8Array([178, 198, 10, 28, 218, 121]);
+original.set([127, 127, 178, 198, 10, 28, 218, 121]);
+console.log(original);

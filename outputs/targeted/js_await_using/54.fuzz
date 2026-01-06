@@ -1,0 +1,20 @@
+"use strict";
+
+(function () {
+    var MyModule = (function () {
+        function MyGlobal() {
+        }
+        return MyGlobal;
+    }());
+
+    var myGlobalObject = new MyGlobal();
+
+     
+    var result = await using(myAsyncIIFE, myAsyncModuleMethod, myAsyncClassMethod);
+
+     
+    result = myGlobalObject[await aMethodThatUsesJavaScript];
+
+     
+    var result2 = await using(new Object());
+})();

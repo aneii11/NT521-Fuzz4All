@@ -1,0 +1,11 @@
+"use strict";
+try {
+    for (let i = 0; i < 10; i++) {
+        y += toBase64();
+    }
+} finally {
+    console.log(y);
+}
+
+ 
+ 

@@ -1,0 +1,13 @@
+"use strict";
+const data300 = new Uint8Array([245, 131, 196, 43]);
+const copy = data300.clone();
+copy.fill(0);
+copy.slice(1, 4));
+ 
+"use strict";
+const base64 = "aHR0cDovL3dpdGsuYmI4LmIuMS4zL3N0cy9pYXRoaXNzL2Nsb3VkL3N0cy5odG1s";
+const encoded = new TextEncoder().encode(base64);
+const decoded = Uint8Array.from(encoded);
+console.log(base64);              
+console.log(decoded);            
+console.log(new Uint8Array(decoded).toString());  

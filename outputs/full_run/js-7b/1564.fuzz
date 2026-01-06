@@ -1,0 +1,64 @@
+
+
+/*
+let a,b
+if (a = true){
+    {x = 3;
+    let x
+    y = 4}
+    let x = 5;
+    var z = 6;
+}
+console.log(x, z);
+*/
+
+/*
+let x = 3;
+(function() {return x+5})();
+console.log(x);
+
+function f() { if (!false) { return 3; } else { return -3; } }
+console.log(f());
+
+if (true) { var x = 3; if (!false) { for(var x of [3]) { console.log(x); } } }
+console.log(x);
+*/
+
+/*const a = {a : true};
+const {a} = {a : true};
+const {b = true} = {a : true};
+console.log(a, b);
+*/
+
+const x = [2];
+var [a,b] = x;
+const obj = {a, b};
+a = 3;
+console.log(obj);
+console.log(a);
+
+// let result = (true && 3) || true;
+// console.log(result);
+
+(() => {
+    var d;
+    let c = d = 4;
+    console.log(c);
+})();
+
+{
+    var d ;
+    let c = d = 4;
+    console.log(c);
+}
+
+/*
+(async () => {
+    try {
+        var d ;
+        async await c = await d = 4;
+        console.log(c);
+    } catch (e) { console.log(e); }
+})();
+*/
+

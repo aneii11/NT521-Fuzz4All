@@ -1,0 +1,12 @@
+
+
+
+    /**
+     * Return the average of some numbers
+     * @param {...number} num - Numbers for calculation
+     * @return {number} - Arithmetic average
+     */
+    sum(...num) {
+        return num.reduce((acc, value) => acc + value, 0);
+    }
+}

@@ -1,0 +1,4 @@
+"use strict";
+for (const v in v)
+	v++;
+await for (const v in v);

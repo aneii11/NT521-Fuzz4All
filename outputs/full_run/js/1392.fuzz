@@ -1,0 +1,27 @@
+"use strict";
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+ 
+"use strict";
+console.log(1 + "");
+console.log("%o");
+console.log("%d");
+console.log("%c");
+console.debug("my debug message");
+console.time("time test");
+console.time("time test - second message");
+console.t = console.timeEnd("time test");
+console.timing("time test", "testing 2");
+console.profile();

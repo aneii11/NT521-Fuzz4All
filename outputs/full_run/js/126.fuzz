@@ -1,0 +1,4 @@
+"use strict";
+let result3 = {};
+[1, 2, 3, result3.a = undefined].forEach((i) => (result3.a = i));
+console.log(result3.a);

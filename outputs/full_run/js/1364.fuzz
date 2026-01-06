@@ -1,0 +1,15 @@
+"use strict";
+console.log("World");
+console.x = [];
+console.log(console.x[1][2][3]);
+ 
+"use strict";
+console.log("World");
+console.log("Hello");
+console.log(new Proxy({ hello: true }, {
+  get: function get(target, p) {
+    console.log(p);
+  }
+}));
+ 
+ 

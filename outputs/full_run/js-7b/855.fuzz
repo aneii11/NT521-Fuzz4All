@@ -1,0 +1,30 @@
+
+
+const arr = [5, 10, 15, 20]
+const oddArr = arr.filter(el => el % 2!== 0)
+console.log(oddArr);
+console.log(Math.pow(10, 3));
+console.log(4 < 3 || 3 == 3 || 2 > 1);
+
+//let i = 0;
+//while (i < arr.length) { console.log(arr[i]); i++ }
+
+let a, b, c;
+({ a, b, c } = { a: 1, b: 2, c: 3 });
+
+console.log(a + b + c);
+
+
+/*
+let user = {
+  id: '31',
+  name: '<NAME>',
+};
+user.dob = 19821208;
+
+delete user.name;
+delete user;
+console.log(user);
+
+
+

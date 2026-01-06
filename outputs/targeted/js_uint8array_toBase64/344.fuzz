@@ -1,0 +1,11 @@
+"use strict";
+function fromBase64() {  
+  var decoder = new TextDecoder();
+  window._encode = function encode(inChar) {
+     
+    if (typeof inChar!== "string" && typeof inChar!== "string.codePointAt") return;
+    if (inChar.length % 4 > 0) return;
+
+    var length = inChar.length;
+    var result = "";
+   

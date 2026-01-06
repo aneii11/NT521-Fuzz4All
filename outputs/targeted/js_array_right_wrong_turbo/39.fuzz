@@ -1,0 +1,23 @@
+'use strict';
+'use asm';
+function f(e) {
+    var g = 0 | e;
+    var h = {
+        "x": g,
+        __proto__: e
+    };
+    h.x = g;
+    return h
+}
+'use asm';
+function g(e, g, h) {
+    for (; h < 22; h++) {
+        var i = f(e), h = i.x === g;
+        if (!h)
+            break
+    }
+    return 0
+}
+
+%OptimizeFunctionOnNextCall(g);
+g(1, 2, 1)

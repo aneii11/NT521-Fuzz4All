@@ -1,0 +1,10 @@
+"use strict";
+console.log("World");
+console.x = 1;
+console.x;
+console.x = "abc";
+console.x;
+console.x = [];
+console.x;
+console.x = 641501;
+console.x;

@@ -1,0 +1,68 @@
+'use strict';
+function _createSet(array, method) {
+  var descriptor = Object.getOwnPropertyDescriptor(array, method) || getDescriptor({}, method);
+  Object.defineProperty(array, method, descriptor);
+  array[method + 'Set'] = array[method];
+  array[method] = createSet(array);
+  array[method + 'Iterator'] = createIterator(array);
+}
+module.exports = _createSet;
+'use strict';
+
+
+  })
+
+},[
+ 
+  function(module, exports, __webpack_require__) {
+
+"use strict";
+ (function(global) { 
+
+
+ 
+var FunctionPrototype = global.Function.prototype;
+ 
+var bind = function bind() {
+  var args = arguments,
+      thisArg = args[0],
+      partialArgs = Array.prototype.slice.call(args, 1),
+      bound = function bound () {
+        if (this instanceof bound) {
+          switch (args.length) {
+            case 0: return partialArgs[0];
+            case 1: return partialArgs[0];
+            case 2: return function (a) {
+              return bound.call(thisArg, a);
+            };
+          }
+
+          var callback = Function.prototype.bind.call(partialArgs[0], thisArg);
+          return function () {
+            return callback.apply(thisArg, arguments);
+          };
+        } else {
+          return Function.prototype.apply.call(partialArgs[0], thisArg, partialArgs);
+        }
+      };
+
+  if (thisArg === void 0) {
+    var result = bound.bind.apply(bound, args);
+    if (typeof result === 'function') {
+      return result;
+    }
+
+    return bound;
+  }
+
+  return bound;
+};
+
+/**
+ * Creates a `lodash` object that wraps `value` to enable intuitive method chaining.
+ * Methods that iterate over and inspect `value` are chaining friendly. The chain
+ *able wrapper holds `value` and returns a reference to `value`.
+ *
+ * Examples
+ *
+ *      var

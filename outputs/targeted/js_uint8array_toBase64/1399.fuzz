@@ -1,0 +1,18 @@
+"use strict";
+try {
+  const bytes = new Uint8Array(10, 5);
+  bytes.set(0xFF, 50);
+  bytes.toBase64();  
+  console.log(bytes.length);
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+"use strict";
+try {
+  const b64 = "R29vZ2xlLmNvbS5sZWFzc2lmaWMtdG9rZW4=";
+  const rest = Uint8Array.fromBase64(b64);  
+  console.log(rest[0], rest[1], rest[2]);
+} catch (err) {
+  console.log("Error", err);
+}

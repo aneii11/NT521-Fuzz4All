@@ -1,0 +1,4 @@
+"use strict";
+const toCodeMap = "-_.~";
+function fromBase64(b64, options = { padded: true }) {
+  options

@@ -1,0 +1,13 @@
+"use strict";
+const orig = new Uint8Array([1, 2, 3]); 
+const bytes2 = new Uint8Array(orig.buffer, 0, 2);
+orig.set(bytes2);           
+const b642 = bytes2.toBase64();   
+const back2 = Uint8Array.from(Uint8Array.of(b642));
+ 
+const b643 = orig.toBase64();    
+const back3 = Uint8Array.from(Uint8Array.of(b643));
+"use strict";
+const u32 = new Uint32Array([0x1234a34, 0x24f34a]);
+const b644 = u32.toBase64();       
+const back4 = Uint8Array.from(Uint8Array.of(b644));

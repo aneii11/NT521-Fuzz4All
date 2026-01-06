@@ -1,0 +1,2 @@
+"use strict";
+"let v1 = 1234; await using (v1++) let v2 = 1234; await using (v2++) throw v2;";

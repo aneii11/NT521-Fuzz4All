@@ -1,0 +1,24 @@
+
+
+
+
+// JS has to parse it first before the interpreter begins interpretation
+// JavaScript is a scripting or a programming language built to web client.
+// JS is object-oriented, interpreted, and type-inferred language.
+// It incorporates support for modules and dynamic loading of libraries.
+// It is used in the client but can be used in the server as well.
+/**
+* All of JS's data types:
+* string
+* number
+* boolean
+* bigint
+* symbol
+* undefined
+* null
+* object (array, function, and date)
+**/
+// JS is single-threaded, event-driven, and asynchronus.
+
+// JS ES6+ has static types, variables and data, functions, classes, iterators, async/await, promises, modules, JSON & many more.
+

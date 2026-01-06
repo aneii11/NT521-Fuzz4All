@@ -1,0 +1,13 @@
+"use strict";
+console.log("Hello");console.log("World");console.log("Hello");console.log("World");console.log("Hello");console.log("World");console.log("Hello");console.x = [];console.x = [];console.log("Hello");console.x = [];console.x = [];console.x = [];
+ 
+var str = "World";
+console.log("Hello World");console.x = [];console.log("Hello");console.x = [];console.x = [];
+ 
+var input = process.argv[2] || "";
+var result = input.replace(/x/g, function () {
+    return "*" + input;
+});
+console.log(result);console.x = [];console.x = [];console.x = [];
+ 
+console.log("V8 VMs available: " + require('v8').getHeapStatistics());console.x = [];

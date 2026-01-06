@@ -1,0 +1,27 @@
+"use strict";
+let oldGeneration;
+let newGeneration;
+newGeneration = oldGeneration;
+console.log(oldGeneration, newGeneration);
+ 
+"use strict";
+let a = 3;
+let b = new Map();
+let m = {a};
+let p = {s: m};
+let l = Symbol();
+let s = {t: "foo", p};
+let arr = [4, 5, 6, [0, 1, 2], [3, 4, 5]];
+arr[Symbol().a] = 42;
+a = 4;
+c = 5;
+for (let i = 0; i < 16; ++i) {
+  for (let j = 0; j < 16; ++j)
+    ++i + ++j;
+  c = a;
+  oldGeneration = null;
+  newGeneration = [...a ++,...b ++];
+  console.log(oldGeneration, newGeneration);
+}
+a = 42;
+console.log(a, b.size, m.size, p.size, l, s, arr, Object.keys(arr) );

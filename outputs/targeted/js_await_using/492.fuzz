@@ -1,0 +1,2 @@
+"use strict";
+"function* gen(d) { while (true) yield d++ + 1; try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { d++; } }";

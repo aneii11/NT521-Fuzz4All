@@ -1,0 +1,11 @@
+"use strict";
+const d = document.body;
+const b64 = d.textContent;
+const b32 = d.innerText;
+d.textContent = "hello world!";  
+d.appendChild(
+document.createElement("pre")
+.innerText =
+`base-64: ${b64}
+base-32: ${b32}`
+);

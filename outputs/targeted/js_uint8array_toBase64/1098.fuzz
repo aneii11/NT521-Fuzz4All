@@ -1,0 +1,7 @@
+"use strict";
+let orig = Uint8Array.from([0xff, 0x01, 0x01]);
+const newBase64 = toBase64(orig, { alphabet: "base64", pad: false });
+const origBase64 = toBase64(orig, { alphabet: "base64", loose: true });
+const notBase64 = toBase64(orig, { alphabet: "not-base64", pad: false });
+console.log(newBase64);  
+console.log(origBase64);  

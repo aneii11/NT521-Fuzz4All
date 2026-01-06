@@ -1,0 +1,13 @@
+"use strict";
+console.log("Hello");
+console.log("X");
+console.x.push("World");
+console.log("Hello");
+console.x.push("World");
+console.log("Hello");
+console.x.push("World");
+console.log("Hello");
+console.x = [];
+console.log("World");
+/* *** V8: JS engine is the engine of choice (and the most important V8 feature in general) ***
+

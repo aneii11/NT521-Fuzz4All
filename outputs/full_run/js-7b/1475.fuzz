@@ -1,0 +1,22 @@
+
+
+const myObj = {
+    greeting: "Hello",
+    welcome: [
+        "Mr.",
+        "Ms.",
+        "Mrs.",
+        "Miss",
+        "Dr.",
+        "DVM"
+    ]
+};
+
+let output = [
+    myObj?.welcome?..map(el=> (el.includes('Mr.')? `${el} ${ myObj.greeting},` : el)),
+    myObj?.welcome?..flatMap((el, index)=> el.charAt(0) === 'M'? `${el} ${[...myObj.welcome][index + 3]} ${myObj.greeting}` : el),
+]
+let result = [].concat(...output);
+console.log(result);
+
+console.log(Object.fromEntries({ a: 1, b: 2, c: 3}));

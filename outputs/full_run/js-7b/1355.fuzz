@@ -1,0 +1,61 @@
+
+
+    document.querySelector('#run').onclick = () => {
+      try {
+        this.tryParse();
+
+      } catch (e) {
+        app.error(e);
+      }
+    };
+  }
+
+  tryParse() {
+    var a = {
+      '1': '1',
+      '2': '2',
+      '3': '3'
+    };
+
+    let k = {
+      'key': ['value1', 'value2']
+    }
+
+    var b = {
+      '4': '4',
+      '5': '5',
+      '6': '6',
+     ...a,
+     ...k,
+      '1': 'value from a',
+    };
+
+    let o = {
+      name: 'user',
+      age: 26,
+      // user: new User({ age: 27, name: 'otheruser' }),
+    };
+
+    delete o.age;
+    o.lastName = 'Tolstoy';
+    console.log(o);
+
+    var [w, x, y, z] = [-1, 'a', { "b": 2, "c": 3 }, [1, 2, 3]].reverse();
+
+    console.log(w, x, y, z);
+
+    var [first,,, last] = ["The", "quick", "brown", "fox"];
+
+    var [{ first, last }] = [{ first: "The", last: "Brown" }, ];
+
+    let str = "    Hello World ";
+
+    str = str.trimStart();
+    console.log(str);
+
+
+  }
+
+}
+
+new Jsfiddle().bootstrap();

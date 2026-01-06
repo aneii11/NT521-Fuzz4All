@@ -1,0 +1,30 @@
+"use strict";
+try {
+  const dataView = new DataView(new ArrayBuffer(5));
+  new TextEncoder().encode("Hello");
+  console.log(dataView.byteLength);  
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+"use strict";
+try {
+  const bytes = new Uint8Array(10, 5);
+  bytes.set(0xFF, 100);
+  const b64 = bytes.toBase64();  
+  console.log(b64, bytes.length);  
+  const rest = Uint8Array.fromBase64(b64);  
+  console.log(rest[0], rest[1], rest[2], rest[3]);  
+} catch (err) {
+  console.log("Error", err);
+}
+/*
+**Uint8Array Extended Example**
+**This is an extended example that demonstrates how to:
+
+- Access raw bytes
+- Manipulate bytes using the prototype's methods
+- Access bytes, starting and ending positions
+- Access bytes within ranges
+- Encode a typed array
+- Encode bytes into a

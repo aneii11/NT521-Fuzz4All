@@ -1,0 +1,2 @@
+"use strict";
+"function foo() { let num = 0; with (0) {}; for (0; let c; c++) {} num = 0; with (0) {}; for (0; let c; c++) {} (yield; yield) = 0; }";

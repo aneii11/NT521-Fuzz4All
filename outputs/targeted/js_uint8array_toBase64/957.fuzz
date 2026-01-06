@@ -1,0 +1,14 @@
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43]);
+console.log(new TextEncoder().encode(new TextEncoder({ encoding: "URL-SAFE" })
+   .encode(data.view.toString()))
+     
+   .toString());
+ 
+"use strict";
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+const data = enc.encode("hello, world");
+const encoded = data.toBase64();
+const decoded = Uint8Array.fromBase64(encoded);
+console.log(dec.decode(decoded));  

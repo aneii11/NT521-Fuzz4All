@@ -1,0 +1,9 @@
+"use strict";
+
+try {
+    alert(String.fromCharCode.apply(null, Uint8Array.from("Hello, world", "utf-8"))); 
+    alert(String.fromCharCode.apply(null, Uint8Array.from("Hello, world", "latin1"), {ignoreSurrogate: true})); 
+    alert(String.fromCharCode.apply(null, Uint8Array.from("Hello, world", "ascii"), {ignoreNonASCII: true})); 
+} catch (ex) {
+    console.log("Error:", ex);
+}

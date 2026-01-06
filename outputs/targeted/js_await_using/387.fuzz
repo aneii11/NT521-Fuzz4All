@@ -1,0 +1,11 @@
+"use strict";
+var y;
+async function foo() { y = 0; await using (y--) y --; }
+foo();
+console.log(y);    
+```
+
+## Unrelated Code
+* Try to reduce the generated code.
+* Be very careful changing the generated code (e.g., `yield 0;`).
+* Try to reduce the generated code to avoid bugs (e.g., `yield 0` is wrong).

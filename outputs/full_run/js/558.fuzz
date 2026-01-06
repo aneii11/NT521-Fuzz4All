@@ -1,0 +1,12 @@
+"use strict";
+let a = 7;
+let b = 8;
+let c = 9;
+let d = 10;
+let e = 4;
+console.log("addNumbers", addNumbers);
+print(a);
+print(b);
+print(c);
+print(d);
+print(e);

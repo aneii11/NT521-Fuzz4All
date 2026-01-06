@@ -1,0 +1,11 @@
+'use strict';
+var foo = function() {
+    var y = this;
+}
+var bar = function(s) {
+    var y = this;
+}
+ 
+function* gen() {}
+function* gen2() {}
+function* gen3() {}

@@ -1,0 +1,58 @@
+"use strict";
+console.log("Hello");
+console.log("World");
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+ 
+"use strict";
+eval("console.log(\"Hello\");");
+eval("console.log(\"World\");");
+eval("console.x = [];");
+eval("console.log(\"Hello\");");
+eval("console.x = [];");
+eval("console.log(\"Hello\");");
+eval("console.x = [];");
+[
+    {name: "World"},
+    {name: "Hello"}
+].forEach(o => {
+    console.log(`-- ${o.name}`);
+});
+[
+    {name: "World"},
+    {name: "Hello"}
+].forEach(o => {
+    console.log(`-- ${o.name}`);
+});
+[
+    {name: "World"},
+    {name: "Hello"}
+].forEach(o => {
+    console.log(`-- ${o.name}`);
+});
+[
+    {name: "World"},
+    {name: "Hello"}
+].forEach(o => {
+    console.log(`-- ${o.name}`);
+});
+[
+    {name: "World"},
+    {name: "Hello"}
+].forEach(o => {
+    console.log(`-- ${o.name}`);
+});
+[
+    {name: "World"},
+    {name: "Hello"}
+].forEach(o => {
+    console.log(`-- ${o.name}`);
+});

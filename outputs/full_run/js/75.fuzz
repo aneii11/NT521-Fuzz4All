@@ -1,0 +1,6 @@
+"use strict";
+let myObject = { };
+let myArray = [ ];
+let result = Math.random();
+myObject.constructor = result;
+console.log(myObject);  

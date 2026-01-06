@@ -1,0 +1,7 @@
+
+ // ES6 - 2024
+ import MyModule from "./src/module1.js";
+ MyModule.myLog();
+ 
+ import module2 from "./src/module2.js";
+ module2.myLog();

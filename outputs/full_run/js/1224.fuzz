@@ -1,0 +1,47 @@
+"use strict";
+console.log(console.x);
+console.log(console.x[0]);
+console[Object.getOwnPropertySymbols(console)["x"][0]] = [];
+console.log(console.x);
+console.log(console.x[0]);
+console[Object.getOwnPropertySymbols(console)["x"][0]] = [];
+console.log(console.x);
+console.log(console.x[0]);
+console[Object.getOwnPropertySymbols(console)["x"][0]] = [];
+console.log(console.x);
+console.log(console.x[0]);
+console[Object.getOwnPropertySymbols(console)["x"][0]] = [];
+console.log(console.x);
+console.log(console.x[0]);
+console[Object.getOwnPropertySymbols(console)["x"][0]] = [];
+console.log(console.x);
+console.log(console.x[0]);
+console[Object.getOwnPropertySymbols(console)["x"][0]] = [];
+console.log(console.x);
+console.log(console.x[0]);
+
+
+ 
+ 
+console.log "Hello"
+console.log "x"
+console["x"] = []
+console.log "World"
+ 
+console.log console.x
+console.log console.x[0]
+console[Object.getOwnPropertySymbols(console)["x"][0]] = []
+console.log console.x
+console.log console.x[0]
+console[Object.getOwnPropertySymbols(console)["x"][0]] = []
+console.log console.x
+console.log console.x[0]
+console[Object.getOwnPropertySymbols(console)["x"][0]] = []
+console.log console.x
+console.log console.x[0]
+console[Object.getOwnPropertySymbols(console)["x"][0]] = []
+console.log console.x
+console.log console.x[0]
+console[Object.getOwnPropertySymbols(console)["x"][0]] = []
+console.log console.x
+console.log console

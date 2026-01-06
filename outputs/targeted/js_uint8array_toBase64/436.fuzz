@@ -1,0 +1,7 @@
+"use strict";
+
+
+require("../modules/es6.text.encoding");
+require("../modules/es6.array.base.js");
+require("../modules/es6.typed.array.prototype.js");
+require("../modules/es6.integer");

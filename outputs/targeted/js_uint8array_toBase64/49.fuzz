@@ -1,0 +1,11 @@
+"use strict";
+
+
+const uint8Array = new Uint8Array([129, 187, 191, 35, 97, 4, 154]);
+ 
+const decodedText = new TextDecoder().decode(uint8Array.toBase64(
+    { alphabet: 'base64', pad: true, length: 3 }));
+```
+
+*/
+"

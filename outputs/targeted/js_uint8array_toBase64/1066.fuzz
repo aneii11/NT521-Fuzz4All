@@ -1,0 +1,26 @@
+"use strict";
+function toBase64(uint8Array, options) {
+	const alphabet = options === undefined? undefined : options.alphabet;
+	const pad = options === undefined? undefined : options.pad;
+	const loose = options === undefined? undefined : options.loose;
+	let buffer;
+	if (alphabet) {
+		if (typeof alphabet!== "string") {
+			throw new TypeError(`alphabet must be a string`);
+		}
+		buffer = Buffer.alloc(uint8Array.byteLength);
+		uint8Array.copy(buffer, pad? 0 : alphabet.length - uint8Array.byteLength % alphabet.length);
+	} else {
+		buffer = Buffer.alloc(uint8Array.byteLength);
+		uint8Array.copy(buffer, pad? 0 : alphabet.length - uint8Array.byteLength % alphabet.length);
+	}
+	if (alphabet === "base64url" && loose) {
+		buffer = buffer.toString("base64url");
+		while (buffer.length % 4 === 0) buffer = buffer.substring(0, buffer.length -= 4);
+	} else if (alphabet === "base64") {
+		buffer = buffer.toString("base64");
+	} else {
+		buffer = buffer.toString("utf8");
+	}
+	return buffer;
+}

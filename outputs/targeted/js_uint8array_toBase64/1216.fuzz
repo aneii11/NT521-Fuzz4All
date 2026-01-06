@@ -1,0 +1,16 @@
+"use strict";
+try {
+  const encoder = new TextEncoder();
+  const data = encoder.encode("This is a test");
+  const b64 = data.toBase64();
+  const burl = b64.toBase64({ base64: false, base64url: true, pad: false });
+  const data2 = Uint8Array.from(burl, { alphabet: "utf-8", pad: true });
+  const data3 = Uint8Array.from(data2);
+  console.log(
+    data.length === data2.length &&
+      data2.equals(data3) &&
+      data3.length!== data.length
+  );
+} catch (err) {
+  console.error("Error: ", err);
+}

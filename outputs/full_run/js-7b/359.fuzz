@@ -1,0 +1,39 @@
+
+function foo(value) {
+  // let's imagine this line of code takes time (async or not, real-world scenario)
+  let a = Math.random() * value;
+
+  // async
+  let b;
+
+  // b = value * Math.random();
+
+  let c = value;
+
+  if (a) {
+    throw new Error('An error');
+  }
+
+  return;
+}
+
+async function baz(value) {
+  const a = await foo(value);
+  return a;
+}
+
+
+
+
+try {
+  const result = await baz(7);
+  console.log('result: ', result);
+} catch (err) {
+  console.error(err.stack);
+}
+
+
+
+
+
+

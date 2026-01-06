@@ -1,0 +1,2 @@
+"use strict";
+"let d = 0; class a { get [Symbol.asyncIterator]() { for (let i = 1; i <= d; ++d) yield i; } get length() { return d; } } new a(); a.prototype[Symbol.asyncIterator] = gen();";

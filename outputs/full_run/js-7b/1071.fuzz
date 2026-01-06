@@ -1,0 +1,92 @@
+
+
+let x = 'abc';
+const y = x.concat('def'); // abcdef
+print(x, y); // abcdef
+
+// Array
+const a = [1, 2, 3, 2, 1, 2, 3]; // [1, 2, 3]
+const b = a.lastIndexOf(2); // 4
+print(b);
+
+
+
+// let x = [1, 2, 3, 4];
+// let [a, b,...c] = x;
+// print(a, b, c); // 1 2 [3, 4]
+
+// let x = [1, 2, 3, 4];
+// let [a,, b,...c] = x;
+// print(a, b, c); // 1 undefined [3, 4]
+
+// let x = [5, 4, 3, 2, 1];
+// let [
+// b,,
+// a,
+// ] = x;
+// print(a, b); // 5 4
+
+// let [
+// b,
+//...a,
+// ] = x;
+// print(b, a); // 5 [ 4, 3, 2, 1 ]
+
+/* let [a = 0, b = 0,...rest] = [0, 1, 2];
+print(a, b, rest); // 0 1 [2]
+const [a = 0, b = 0, c = 0 = rest] = [0, 1, 2];
+print(a, b, c); // 0 1 2
+const [a, b, rest = 3, c] = [1, 2, 3, 4];
+print(a, b, rest, c); // 1 2 3 4
+const [a, b, rest, c = 5] = [1, 2];
+print(a, b, rest, c); // 1 2 3  5 */
+
+let x = [55, 44, 33, 22, 11];
+// let [a,...y] = x;
+// print(a, y); // 55 [44, 33, 22, 11]
+const [
+a,
+b,
+c,
+d,
+] = x;
+print(a, b, c, d); // 55 44 33 22
+
+let y = [1, 2];
+let x = [6657, -3, 7, -4,...y];
+print(x); // [6657, -3, 7, -4, 1, 2]
+
+print(6657,...x); // 6657 -3 7 -4 1 2
+
+
+let a = [[1, 2], [3, 4], [5, 6]];
+let [b] = a;
+print(b); // [1, 2]
+let [b1,, b3] = a;
+print(b1, b3); // [1, 4, 6]
+[a, [a, b], c] = [1, [2, 3], 4];
+print(a, b, c); // 1 [2, 3] 4
+
+// let a = [[1, 2], [3, 4], [5, 6]];
+// let [b,, [,, d]] = a;
+// print(b, d); // [1, 4] 6
+
+// let [...b] = ["a", ["b", "c"], "d", ["e", "f"]];
+// print(b); // ["a", "b", "c", "d", "e", "f"]
+
+/* let a = [[1, 2], [3, 4], [5, 6]];
+let [b] = a;
+print(b); // [1, 2]
+let [b,...d] = a;
+print(b, d); // [1, 2] [[3, 4], [5, 6]] */
+
+// Objects
+
+const a = { a: 1 };
+print(a.a); // 1
+
+let x = { k: 1 };
+let { k } = x;
+print(k); // 1
+
+var obj = { a

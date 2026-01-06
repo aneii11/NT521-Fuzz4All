@@ -1,0 +1,36 @@
+
+var list = [1, 2, 3, 4, 5];
+
+function double(number) {
+    return number * number;
+}
+
+// function doubleAll(list) {
+//     for (let number of list) {
+//         list.push(number * 2);
+//     }
+// }
+
+var doubleAll = map(double, list);
+
+// console.log(doubleAll);
+// console.log(double(3));
+return doubleAll;
+
+/* 1. Rewrite doubleAll function using new for loop
+console.clear();
+
+var list = [1, 2, 3, 4, 5];
+
+function double(number) {
+    return number * number;
+}
+
+function doubleAll(list) {
+    let doubleAllList = [];
+    for (let number of list) {
+        doubleAllList.push(number * 2);
+    }
+    return doubleAllList;
+}
+console.log(doubleAll(list)); */

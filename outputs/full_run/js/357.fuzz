@@ -1,0 +1,6 @@
+"use strict";
+console.log("Original string:", greetV8());
+const result = greetV8(2);
+console.log(`Modified string: '${result}'`);
+result.toUpperCase();
+console.log(`Modified string: '${result}'`);

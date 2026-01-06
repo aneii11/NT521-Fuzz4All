@@ -1,0 +1,7 @@
+"use strict";
+const data1 = new Map([["hello", "world"]]);
+const result = new Uint8Array(data1).toBase64();
+ 
+ 
+console.log(result);
+console.log(new Uint8Array(result).buffer);

@@ -1,0 +1,7 @@
+'use strict';
+((function () {
+    var x = 'foo';
+    x += 'bar';
+     
+}).call(this));
+ 

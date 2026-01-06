@@ -1,0 +1,8 @@
+"use strict";
+console.log("Hello");
+console.log("X");
+console.log("World");
+ 
+"use strict";
+function foo() { console.log("Should not reach here"); }
+foo();

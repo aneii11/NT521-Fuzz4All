@@ -1,0 +1,12 @@
+
+//ES6 Arrow function
+/*
+function add() {
+ let sum = 0;
+ for(let num of arguments){
+  sum += num;
+ }
+ return'sum ='+ sum;
+}
+console.log(add(10,20,30,40));
+*/

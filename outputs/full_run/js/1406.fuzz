@@ -1,0 +1,51 @@
+"use strict";
+console.log("Hello");
+console.x = 123456789;
+Object.defineProperty(console, "x", {
+    value: 987654321,
+    enumerable: true,
+});
+console.log("Updated");
+console.log("Updated");
+console.log("Updated");
+console.log("Updated");
+console.log("Updated");
+console.x;
+console.x = 123456789;
+console.x = 321;
+console.x = 1234;
+console.x = 67;
+console.x = "abc";
+console.x = 56;
+console.x = 0;
+console.x = [];
+console.x[0] = 1;
+console.x = [];
+console.x = [...[...[...[...[1, 2, 3, "a", "b", "c"]]]]]];
+console.x = [];
+console.x.push(...["a", "b", "c", "d"]);
+console.x;
+console.x;
+console.x.sort();
+console.x = [];
+console.x = { a: 2 };
+console.x.a;
+console.x.b = 3;
+console.x;
+console.x.z;
+console.x.a = 1;
+console.x.a = 21;
+console.x.a;
+console.x.a = "a";
+console.x.a;
+console.x.a = { 1: 2 };
+console.x.a;
+console.x.a = { true: false, false: 1 };
+console.x;
+console.x.a = { false: 1 };
+console.x;
+console.x.a = { 1: 2 };
+console.x;
+console.x.z;
+console.x = { 1: 2 };
+console.x = {

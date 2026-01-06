@@ -1,0 +1,29 @@
+"use strict";
+let arr = [ 1, 2, 3, 4, 5 ];  
+let moddifiedArr = [ 3, 4, 6 ];
+let start = true;
+const log = console.log;
+log(arr);
+if (start)
+  start = false;
+let newArr = arr.map((v) => v + 10);
+log(newArr);
+let arr2 = [ 1, 2, 3, 4, 5 ];
+let start = true;
+ 
+"use strict";
+let arr3 = [1, 2, 3, 5];
+let arr4 = [[2, 2], [2, 4]];
+{  
+let arr = [1, 2, 4];
+let moddifiedArr = arr3.concat(arr4[1][0]);  
+log(arr, moddifiedArr);  
+if (start) start = false;  
+}
+const moddifiedArr = arr.concat(arr4[1][0]);  
+log(moddifiedArr);
+ 
+"use strict";
+function main() {
+}
+main();

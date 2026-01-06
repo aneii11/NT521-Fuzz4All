@@ -1,0 +1,7 @@
+"use strict";
+"strict mode";
+let z = 7;
+z = 11;
+if (y == z) {
+    throw "Values differ on next line.";
+}

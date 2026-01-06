@@ -1,0 +1,26 @@
+'use strict';
+
+var a;
+var b;
+function funWithoutSideEffects() {
+    var lengthArr = [];
+    var size = 100;
+    for (b = 0; b < 10000; b++) {
+        lengthArr.push(b);
+    }
+    console.log("lengthArr: ", lengthArr);
+    console.log("lengthArr[1]: ");
+    lengthArr[1];
+}
+funWithoutSideEffects();
+if(!isNaN(arguments){
+    for (a = 0; a < 200; a++) {
+        (function (a) {
+            %PrepareFunctionForOptimization(funWithoutSideEffects);
+            funWithoutSideEffects();
+            %OptimizeFunctionOnNextCall(funWithoutSideEffects);
+            a = 3;
+        })(a);
+    }
+}
+ 

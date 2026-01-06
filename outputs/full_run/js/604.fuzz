@@ -1,0 +1,7 @@
+"use strict";
+let a = "0.1";
+b = "2";
+let y = -a;
+print(y - 4);
+e = "1, 2, 4, 5";
+print(2 + (...e));

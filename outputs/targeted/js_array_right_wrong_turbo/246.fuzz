@@ -1,0 +1,26 @@
+'use strict';
+var mutatedPush = function (el, array) {
+    array.push(el);  
+    console.log({
+        'length': (function () {
+            console.log('length:'+ Array.prototype.push.length);
+            return array.length;
+        }).call(this),
+        'length': object.constructor.prototype.instanceOf.length
+    });  
+};
+'use strict';
+var object = {
+    x: []
+};
+var mutationCount = 0,
+    constructorCount = 0;
+function instanceOf(type) {
+    return 'constructor' in object && object.constructor.prototype.instanceOf.length;
+}  
+object.x.push('foo');  
+console.log(typeof (object));
+console.log(typeof (constructorCount));
+console.log(typeof (mutationCount));
+console.log(typeof (constructorCount));
+console.log(typeof (instanceOf));

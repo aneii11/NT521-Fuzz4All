@@ -1,0 +1,7 @@
+"use strict";
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+const bytes = "48656C6C6F2C20776F726C64".split("").filter(a => a!= "=");
+for (let c of bytes) c = c.charCodeAt(0);
+const encode = btoa(String.fromCharCode(...bytes.map(b => alphabet.indexOf(b))));
+console.log(encode);
+console.log(`${decodeURIComponent(encode) === "hello, world"}`);

@@ -1,0 +1,15 @@
+"use strict";
+"await using (let v = 1234) /* Do not modify this */";
+ 
+'use strict';
+ 
+var foo = 'bar';
+ 
+ 
+class MyClass {
+    get bar() {
+        return 'bar';
+    }
+}
+var myClass = new MyClass();
+console.log(myClass.bar);

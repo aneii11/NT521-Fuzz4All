@@ -1,0 +1,30 @@
+"use strict";
+function toBase64() {  
+  var encoder = new TextEncoder();
+  var bufferView = encoder.encode("Hello, world!!!");  
+  var byteString   = Uint8Array.from(bufferView);  
+  var startOffset  =  0;
+  var endOffset    =  3;  
+  var base64String = "";
+  for (var i=startOffset ; i< endOffset; i++) {  
+    var byte  = byteString[i];  
+    var char1 = (byte >> 2) & 0x3F;  
+    var char2 = ((byte & 3) << 4) | (bufferView[i+1] >> 4);  
+    var char3 = ((bufferView[i+1] & 15) << 2) | (bufferView[i+2] >> 6);  
+    var char4 = (bufferView[i+2] & 63);  
+    if (i === startOffset) {  
+      base64String = char1 + char2;  
+    } else {  
+      base64String += "-" + char1 + char2;  
+    } 
+    if (i === endOffset - 1) {  
+      base64String += "-" + char3;  
+    } else {  
+      base64String += "-" + char1 + char2 + char3;  
+    } 
+    if ((i+3) % 3 === 0) {  
+      base64String += "\n";  
+    }  
+  }
+  return base64String;  
+}

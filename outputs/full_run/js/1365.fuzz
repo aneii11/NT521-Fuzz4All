@@ -1,0 +1,39 @@
+"use strict";
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.log("World");
+ 
+
+const num = 3;
+console.log(num = 2);
+console.log(++num);
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+const obj = {
+  a: 1,
+  b: obj
+};
+ 
+ 
+ 
+ 
+ 
+ 

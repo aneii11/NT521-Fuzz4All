@@ -1,0 +1,18 @@
+"use strict";
+```
+
+## Running `node v8-friendly.js`
+
+- Make sure your machine has npm (`npm install -g npm`).
+
+```bash
+$ npm install -g node-v8-friendly
+$ node v8-friendly.js
+```
+
+- The `node` binary is located in your `PATH` (`/usr/local/bin` on Mac). If you are using a different node installation or you just want to use `node`, make sure you are in `node`’s shell.
+
+## References
+
+- http: 
+

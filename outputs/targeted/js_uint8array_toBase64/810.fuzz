@@ -1,0 +1,22 @@
+"use strict";
+const orig2 = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]);
+const mutated2 = orig2.slice(0, -1);
+mutated2[0] = 0;
+mutated2[mutated2] = 10;
+console.log(orig2.toBase64());    
+console.log(orig2.toBase64({ pad: false }));    
+console.log(`done`);
+ 
+"use strict";
+const data = new Uint8Array([0xc2, 0xfc]);
+const base64 = [... data].map((ch) => ch.toString(16).padStart(2, '0')).join("");
+console.log(base64);
+console.log(Uint8Array.from("8j", "base64url").toBase64());    
+console.log(Uint8Array.from("Mh", "base64url").toBase64());    
+console.log("done");
+/* **Uint8Array DataView helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint8Array.prototype.copyWithin(src, dst, srcStart, srcEnd)` | Copy bytes from `src` inclusive to `dst` exclusive. |
+| `

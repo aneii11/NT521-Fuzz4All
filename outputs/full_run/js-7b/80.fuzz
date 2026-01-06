@@ -1,0 +1,23 @@
+ 
+/**
+ * Created by Anika on 12-Apr-17.
+ */
+const arr1 = ["One", "Zero", "Two", "Three"];
+const arr2 = ["One", "Zero", "Two", "Three"];
+
+// Using Array.isArray()
+// This can be an issue when one is in a module system.
+console.log("isArray is", Array.isArray(arr1));
+
+// Using spread
+const allArrs = [...arr1, "Four", "Five",...arr2];
+console.log(allArrs);
+
+// Using Object.values()
+const allValues = Object.values(allArrs);
+console.log(allValues);
+
+// Using destructuring
+const [first,...remaining] = allValues;
+console.log(first);
+console.log(remaining);

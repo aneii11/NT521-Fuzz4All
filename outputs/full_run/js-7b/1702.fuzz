@@ -1,0 +1,17 @@
+
+
+let name = prompt("What is your name?")
+alert('May' + (' your name be' + name + '?'))
+// or
+// alert('May' + name[4] +'your name be' + name + '?')
+
+var name = 'Bob';
+console.log('May' + (' your name be' + name + '?'));
+console.log(`May your name be ${name}?`);
+
+
+var name = prompt("What is your name?")
+let mayWhat = 'May' + (' your name be' + name + '?')
+let mayYourName = 'May your name be'+ name + '?'
+alert( mayWhat )
+alert( mayYourName )

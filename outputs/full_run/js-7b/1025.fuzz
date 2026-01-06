@@ -1,0 +1,45 @@
+
+{
+  const person = {
+    name: 'John',
+    age: 30,
+  };
+  //   //////////////
+  // for await   //
+  //   //////////////
+  // async function makeGreetings() {
+  //   const greetings = [];
+
+  //   for (let i = 0; i < 10; i++) {
+  //     const person = {
+  //       name: greetings.length.toString(),
+  //       age: i * 10,
+  //     };
+  //     const greeting = await new Promise((resolve) => {
+  //       setTimeout(() => {
+  //         greetings.push(`Hello, my name is ${person.name} (${person.age})!`);
+  //         resolve();
+  //       }, 1000);
+  //     });
+  //   }
+  //   return greetings;
+  // }
+  // makeGreetings().then((words) => {
+  //   return words.forEach((item) => {
+  //     console.log(item);
+  //   });
+  // });
+}
+
+{
+  const person = { name: 'John', age: 30 };
+
+  if (person.age >= 3) console.log(person.name +'is old enough.');
+  else console.log(person.name +'is not old enough.');
+
+  if (person.age >= 3) console.log(person.name +'is old enough.');
+  else console.log(person.name +'is not old enough.');
+
+  if (person.age >= 3) console.log(person.name +'is old enough.');
+  else console.log(person.name +'is not old enough.');
+}

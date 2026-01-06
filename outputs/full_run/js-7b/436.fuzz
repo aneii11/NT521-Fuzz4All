@@ -1,0 +1,65 @@
+
+
+/*
+1. Declare your variable and store values in it
+2. Initialize an array and use it 
+3. Get the first element from the array 
+4. Create an object and use it 
+5. Get the "name" property from the object 
+6. Create a function and print on the console the function result
+*/
+
+
+// Exercise 1
+
+let num = 5;
+let string = 'hello';
+let myNum = number => number * number;
+let obj = { name: 'Maximilian', surname: 'Waecker', num: 10};
+let result = (num + string);
+
+// Exercise 2
+
+let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+let firstElem = arr[0];
+
+// Exercise 3
+let myNumber = 5;
+const myFunc = (a) => a * a;
+let myFuncResult = myFunc(myNumber);
+
+// Exercise 4.1
+let { name, surname } = obj;
+console.log(`${name} ${surname}`);
+
+const obj2 = { firstName: 'Lizzy', secondName: 'Miaow' };
+let { firstName, secondName } = obj2;
+
+// Exercise 4.2
+let { age } = obj;
+console.log(age);
+
+let { prop: objProp } = obj;
+
+// Exercise 4.3
+
+function printData(name, surname, age) {
+    return `${name} ${surname}\nage: ${age}`;
+}
+console.log(printData(obj.name, obj.surname, obj.age));
+
+// Exercise 4.4
+
+const numbers = [...arr];
+const objNumbers = {...obj};
+
+// Exercise 5
+
+let get = (string) => string.split("");
+
+// Exercise 6
+
+(function () {
+    const a = 20;
+    const b = "30";
+})();

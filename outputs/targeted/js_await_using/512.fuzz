@@ -1,0 +1,2 @@
+"use strict";
+"let s = [1, 2, 3]; function* gen() { yield; s.pop(); s.push(4); yield 6; } " function f() { return g; } const g = f(); (function(){ for(let _ of g){}}}());";

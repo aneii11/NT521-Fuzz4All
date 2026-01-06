@@ -1,0 +1,13 @@
+"use strict";
+
+
+(function() {
+  const arr = new Uint8Array(new Uint8Array([0x61]).buffer);
+  console.log(arr.toBase64());   
+
+  const long = new BigInt64Array([0x61, 0x62, 0x63]);
+  console.log(long.toBase64());   
+
+  const b64 = Uint8Array.fromBase64("AAEc", { pad: false, alphabet: "url" });
+  console.log(b64.toBase64());   
+})();

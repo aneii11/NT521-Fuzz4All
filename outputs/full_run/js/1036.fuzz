@@ -1,0 +1,17 @@
+"use strict";
+"async function* a(" +
+    "b) {\n" +
+    "console.log(0)\n" +
+    "}" +
+    "b";
+console.log(0);
+`async function* a(" +
+    "b) {\n" +
+    "console.log(0)\n" +
+    "}" +
+    "b`;
+console.log(0);
+
+console.log(0);
+
+console.log(0);

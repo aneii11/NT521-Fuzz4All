@@ -1,0 +1,4 @@
+'use strict';
+((function (x) {
+    return x.call.length > x.length;
+}).bind(undefined, Array))(1);

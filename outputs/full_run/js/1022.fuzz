@@ -1,0 +1,12 @@
+"use strict";
+"a";
+console.log(...Object.keys(Object.prototype));
+console.log(..."a".split(""));
+console.log(..."a".match(/.{1}/g));
+console.log(..."".match(/./g));
+console.log(..."abba".split(""));
+
+"use strict";
+"a" + "foo" + true;
+
+ 

@@ -1,0 +1,32 @@
+"use strict";
+const y = Symbol("foo");
+console.log("Hello");
+console[y] = 123;
+console.log("Hello");
+ 
+"use strict";
+const x = Symbol("x");
+function foo({ a = 1, [x] = 0 }) {
+    const y = Symbol();
+    return x + y;
+}
+ 
+"use strict";
+const x = Symbol("x");
+let y = 2;
+function foo({ a = 1, [x] = 0,...b }) {
+    const t = Symbol();
+    y = x + t;
+    const [, x1,, x2,, x3,, x4,, x5,,] = y;
+    return "Hello";
+}
+ 
+ 
+"use strict";
+const array = [];
+let calledAfter = false;
+let functionCalled = false;
+let functionCalledBy = undefined;
+function mutateArray(array) {
+    console.log(1);
+    console.log("The state before call is

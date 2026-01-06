@@ -1,0 +1,8 @@
+"use strict";
+
+
+function b64Encode(input) {
+    return btoa(String.fromCharCode.apply(null, new Uint8Array(input)));
+}
+const input = new Uint8Array("Hello, world!");
+console.log(b64Encode(input));  

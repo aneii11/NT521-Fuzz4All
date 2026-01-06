@@ -1,0 +1,17 @@
+"use strict";
+function changeValues() {
+  a = 78;
+  b = 68;
+}
+console.log(a, b);
+changeValues();
+   
+function testMutation(b) {
+  a = 17;
+  if (b) {
+    changeValues();
+  } else {
+    console.log(a, b);
+  }
+}
+testMutation(true);

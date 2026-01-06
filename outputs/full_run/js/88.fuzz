@@ -1,0 +1,7 @@
+"use strict";
+let myObject = {};
+myObject.__proto__ = Symbol();  
+const result = Math.random();  
+myObject.__proto__ = result.a;
+console.log(myObject.__proto__);
+console.log(myObject === result.a);

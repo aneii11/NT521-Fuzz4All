@@ -1,0 +1,1 @@
+function test(){function sum(array){let num;let sum=0;for(const element of array){num=Number(element);sum+=num}return(sum)}let array=[1,2,3,4,5];return(sum(array))}console.log(test())

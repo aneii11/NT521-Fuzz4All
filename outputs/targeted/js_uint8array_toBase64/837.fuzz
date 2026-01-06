@@ -1,0 +1,10 @@
+"use strict";
+
+ 
+orig.toBase64({ pad: true });      
+orig.toBase64({ pad: true, alphabet: "iso-8859-1" });   
+orig.toBase64({ pad: "no-pad" });  
+orig.toBase64({ pad: true, alphabet: "ucs-2", pad: false });       
+orig.toBase64({ alphabet: "ucs-2", pad: false });  
+orig.toBase64({ alphabet: "ucs-2", pad: "no-pad" });   
+ 

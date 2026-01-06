@@ -1,0 +1,23 @@
+"use strict";
+function toBase64() {
+    var encoder = new TextEncoder();
+    var string = encoder.encode("<NAME>!");
+    var charCode = string.getUint8(8);
+    if (charCode >= 0xd800 && charCode <= 0xdbff) {
+        throw new Error();
+    }
+    return charCode.toString(36);
+}
+ 
+"use strict";
+function encode(string, error) {
+    throw new Error(error);
+}
+/** Creates an encoder that takes a `string` to encode and encodes the characters by appending new lines, spaces, tabs, etc., that make up that string.
+
+The resulting `EncodedArrayBuffer` is an array of all characters of the `string` that are not ASCII (or the characters whose ASCII code falls between `\u0080` and `\uD7FF`).  For a character to be ASCII, it must be an I.
+
+All characters of the `string` beyond the ASCII `space (0x20)`, `HTAB`, or `LF (0x0A)`, are replaced with `space (0x20)` on output.
+
+*If the first argument is non‑ASCII, creates a `TextEncoder` that ignores ASCII characters.
+See https: 

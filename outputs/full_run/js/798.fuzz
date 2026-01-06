@@ -1,0 +1,21 @@
+"use strict";
+let x = "";
+switch(typeof x) {
+  case "boolean":
+    console.log("Boolean");
+    x = true;
+    break;
+  case "number":
+    console.log("Number");
+    x = 1;
+    break;
+  case "string":
+    console.log("String");
+    x = "bimble";
+    break;
+  case "symbol":
+    console.log("Symbol");
+    x = Symbol("foo");
+    break;
+}
+ 

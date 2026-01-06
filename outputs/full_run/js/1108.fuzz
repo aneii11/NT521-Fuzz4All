@@ -1,0 +1,3 @@
+"use strict";
+console.logger.log("Hello World");
+console[Symbol.for("named_export")] = "hello";

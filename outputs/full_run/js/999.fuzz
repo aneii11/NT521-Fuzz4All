@@ -1,0 +1,10 @@
+"use strict";
+var o = {};
+let b = null;
+class A {
+   #foo = 1;
+}
+A.bar = 2;
+o.B = A;
+console.log(o.B.bar);  
+console.log(b.foo());  

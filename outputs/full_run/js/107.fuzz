@@ -1,0 +1,24 @@
+"use strict";
+let myObject = {};
+myObject.a = 1;
+let myArray = [];
+myArray[myArray.__proto__] = 2;
+let result = /1/[2] || /2/;
+myObject[result.a] = 0;
+console.log(myObject[result.a]);
+console.log(myArray.__proto__);
+ 
+ 
+"use strict";
+const person = {
+  givenName: "Scott",
+  familyName: "Townsend",
+  fullName() {
+     
+  }
+};
+ 
+ 
+ 
+ 
+/* **Example Usage: Custom Constructor**

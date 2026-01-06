@@ -1,0 +1,18 @@
+"use strict";
+"use future syntax";
+const myNumbers = 1 + 2 + 3 + 4 + 5 + 6;
+console.log(myNumbers);
+ 
+"use strict";
+"use future syntax";
+const myNumbers = 1 + 2 + 3 + 4 + 5 + 6;
+console.log((function (values, total) {
+    if (total == null) { total = 0; }  
+
+    for (const item of values) {
+        total += item;
+    }
+
+    return total;
+})([myNumbers], 0));
+ 

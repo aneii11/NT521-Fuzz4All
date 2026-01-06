@@ -1,0 +1,59 @@
+"use strict";
+console.log("Before mutation:", a);
+addNumbers(a, a);
+console.log(a);
+ 
+"use strict";
+const result = a + addNumbers(a, a);
+console.log("Before mutation:", result);
+a = 1;
+console.log(result);
+ 
+ 
+ 
+ 
+"use strict";
+const n = 5;
+if (n === 5)
+  return
+ 
+  console.log("This is evaluated before running the body");
+console.log("This is evaluated after running the body");
+ 
+"use strict";
+ 
+function foo() {
+  const thisArg = "string";
+  return function() {
+    console.log(thisArg);
+  };
+}
+let f = foo();
+console.log(f());
+ 
+"use strict";
+window.foo = function() {
+  return 5;
+}
+console.log(foo.prototype);
+console.log(foo === window.foo);
+ 
+"use strict";
+function foo() { }
+function func1() { }
+function func2() { }
+console.log(func2 === foo);
+ 
+"use strict";
+const func1 = f1();
+const func2 = f2( );
+const func3 = function() {
+  console.log(this);
+}
+ 
+"use strict";
+const func1 = f1();
+console.log(f1);
+const func2 = f2( );
+const func3 = function(param) {
+  console.

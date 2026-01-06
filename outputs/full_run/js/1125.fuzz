@@ -1,0 +1,5 @@
+"use strict";
+console.log(Math.PI);
+ 
+"use strict";
+console.log(typeof Math.PI);

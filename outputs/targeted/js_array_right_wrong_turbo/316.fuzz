@@ -1,0 +1,12 @@
+'use strict';
+function getUniq() {
+    function getUniq() {
+        var a = [];
+        a.push(1);
+        a.push(1);
+        a.push(1);
+        a.push(1);
+        return Object.fromEntries(new Map(a.map(i => [i, i])));
+    }
+}
+Array.prototype.push.length;

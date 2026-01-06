@@ -1,0 +1,11 @@
+"use strict";
+
+console.info(42);
+var g = (function () {
+
+  var g = {
+    name : "g",
+    length : 1 / 0
+  };
+  return g;
+})();

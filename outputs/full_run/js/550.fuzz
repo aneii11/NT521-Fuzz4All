@@ -1,0 +1,15 @@
+"use strict";
+let a = Promise.resolve();
+let b = Promise.resolve();
+let c = Promise.resolve();
+let d = Promise.resolve();
+let e = Promise.resolve();
+let f = a.then((a) => a * a).then((b) => b * b).then((c) => c * c).then((d) => d * d)
+ .then((e) => e * e); 
+if (addNumbers(f.then((f) => f == 240)) == 9)
+  console.log("All the things you want.");
+console.log(a);
+console.log(b);
+console.log(c);
+console.log(d);
+console.log(e);

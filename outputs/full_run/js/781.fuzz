@@ -1,0 +1,22 @@
+"use strict";
+let x;
+switch(typeof x) {
+  case "boolean":
+    console.log("boolean");
+    x = 1;
+    break;
+  case "number":
+    console.log("number");
+    x = 1;
+    break;
+  case "string":
+    console.log("string");
+    x = "";
+    break;
+  case "symbol":
+    console.log("symbol");
+    x = Symbol("bar");
+    break;
+  default:
+    console.log("undefined");
+}

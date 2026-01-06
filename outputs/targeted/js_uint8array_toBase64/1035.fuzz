@@ -1,0 +1,3 @@
+"use strict";
+const base64ToUint8Array = (base64, alphabet) => fromString(decodeURIComponent(atob(alphabet === undefined || alphabet === "base64"? base64 : base64.replace(/-/g, "+").replace(/_/g, "/"))));
+const uint8ArrayToBase64 = (uint8Array, alphabet) => btoa(alphabet === undefined || alphabet

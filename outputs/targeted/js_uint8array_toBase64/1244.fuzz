@@ -1,0 +1,10 @@
+"use strict";
+<fim_middle>try {
+  [...Array(4).keys()].forEach((x) => {
+    console.log([...Array(4).keys()].flat(x).reduce((v, x) => `${v}1${x == 0? "1" : ""}`, ""));
+  });  
+} catch (err) {
+  console.error("Error: ", err);
+}
+"use strict";
+ 

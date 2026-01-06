@@ -1,0 +1,47 @@
+"use strict";
+print(Math.random());
+print(result);
+/*
+Expected result:
+
+1
+0
+
+V8
+[360113323220542525730249199597368873967855136]
+
+`print(Math.random())` is treated as a regular function, but this code is still portable.
+The program is semantically equivalent, but V8 executes both in the same scope.
+
+`result` is a temporary, but V8's `result` refers to an argument created before.
+In the following example, `result` is a non‑deterministic value created during execution.
+
+To demonstrate this, consider the following snippet:
+
+```javascript
+"use strict";
+let x = new Map();
+for (let i = 0; i < 10000; i++) {
+  x.set(i, i);
+}
+document.getElementById("summary").innerText = x.get(5);
+```
+
+A V8 bytecode (as created by `v82js`) generated for this snippet would execute a conditional branch (instead of a conditional `print()` call) followed by a function call.
+Because the function’s result is `5`, the conditional branch doesn’t take `5/10000`, which is `0.875`, and the function is then called with `5/10000 = 5/5`, which is `5/127`, which is the `5`'th value in the map.
+As the result, the `println()` call that prints the value of `x.get(5)` is skipped (and therefore omitted) while executing that code.
+
+In the following snippet there’s no functional bug here; the temporary `result` is just ignored by the `print()` call with `document.write()`.
+Because the result of `5` is a `Number`, that result is printed to screen as a string literal; `5/10000 = "5/5"`.
+Because it’s a string literal, the `x.set()` call below can’t fail.
+
+```javascript
+"use strict";
+let x = new Map();
+for (let i = 0; i < 10000; i++) {
+  x.set(i, i);
+}
+document.getElementById("summary").innerText = x.get(5);
+```
+
+If you want more control

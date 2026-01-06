@@ -1,0 +1,18 @@
+"use strict";
+try {
+	const buf = Buffer.alloc(2);
+	toBase64(toBase64(buf));
+} catch (e) {
+	console.log(e.message);
+	console.log(e instanceof TypeError);
+	console.log(e instanceof RangeError);
+}
+ 
+ 
+"use strict";
+"use strict";
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const dataURL = "data:text/json;base64,SGVsbG8sIFdvb2QgZXhwb3J0IHByb3NlY3QgQ29ub3IgJ3JlZGlyYXRpb24=.";
+const json = fromBase64(toBase64(decoder.decode(atob(dataURL.split(',')[1]))));
+console.log(json);  

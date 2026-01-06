@@ -1,0 +1,20 @@
+"use strict";
+const encoder = new TextEncoder();
+const bytes = encoder.encode("hello, world");
+const base64 = bytes.toString("base64");
+console.log(base64);
+const encoded = window.atob(base64);
+console.log("Encoded: \"" + encoded + "\"");
+console.log("Decoded: " + decoder.decode(base64));
+console.log("Decoded: " + decoder.decode(encoded));
+ 
+ 
+"use strict";
+const bytes = [48, 49, 50];
+const base64 = bytes.toBase64();         
+"use strict";
+const encoder = new TextEncoder();
+const bytes = encoder.encode("Hello, world");
+const base64 = Uint8Array.from(bytes).toBase64();  
+"use strict";
+ 

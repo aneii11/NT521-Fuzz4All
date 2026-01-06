@@ -1,0 +1,11 @@
+"use strict";
+let a = Math.random();
+let b = 0;
+result = a + a;
+console.log(2, a + b);
+ 
+ 
+ 
+"use strict";
+result = Math.random();
+console.log(3, result);

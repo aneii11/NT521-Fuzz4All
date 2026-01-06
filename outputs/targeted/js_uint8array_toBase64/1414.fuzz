@@ -1,0 +1,24 @@
+"use strict";
+try {
+  const bytes = new Uint8Array(2);
+  bytes.set(0xFF, 0);
+  bytes.set(0xFF, 1);
+  bytes.toBase64({ alphabet: "base64" });  
+} catch (err) {
+  console.log("Error", err);
+}
+try {
+  const text = "R29vZ2xlLmNvbS5sZWFzc2lmaWMtdG9rZW4=";
+  const rest = Uint8Array.fromBase64(text, { alphabet: "base64" });  
+  console.log(rest);
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+"use strict";
+try {
+  const obj = { bytes, b64 };
+} catch (err) {
+  console.error("Error", err);
+}
+ 

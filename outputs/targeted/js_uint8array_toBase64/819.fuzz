@@ -1,0 +1,8 @@
+"use strict";
+const orig2 = [1, 1];
+for (let i = 0; i < orig2.length; ++i) {
+    orig2[i] = 0;
+}
+orig2[orig2.length - 1] = 0;
+console.log(orig2.toBase64());
+console.log(orig2.toBase64({ alphabet: "base64", loose: true }));

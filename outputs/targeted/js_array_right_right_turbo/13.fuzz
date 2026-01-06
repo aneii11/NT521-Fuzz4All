@@ -1,0 +1,7 @@
+'use strict';
+
+function f() {
+  this[2] = 0;
+}
+f();
+f.length = (40);

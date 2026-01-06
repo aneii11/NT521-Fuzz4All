@@ -1,0 +1,29 @@
+"use strict";
+var b = new Map();
+b.set("a", BigInt("1"));
+b.set("b", BigInt("2"));
+print(b);
+"use strict";
+var c = new Map();
+c[BigInt("hello")] = BigInt("world");
+print(c);
+"use strict";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+var d = BigInt("10");
+var e = BigInt("20");
+print((a - b) + (b - e));
+ 
+ 
+ 
+print(a + b + c);
+ 
+ 
+ 
+print("a" in a);

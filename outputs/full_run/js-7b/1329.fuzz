@@ -1,0 +1,25 @@
+
+
+// const squareNum = (nums) => {
+//   nums = nums.map((n) => n**2)
+//   return nums;
+// };
+
+// let squaredNums = squareNum([1,2,3,4,5]);
+// squaredNums.map((n) => n ** 2);
+
+// const squareNum2 = nums => nums.map(n => n**2)
+
+// let squaredNums = squareNum2([1,2,3,4,5]);
+
+// console.log(squaredNums);
+
+/*
+console.error('There was an error.')
+console.warn('This is bad and you should feel bad.')
+*/
+
+import { default as _ } from './src/modules/_';
+
+console.log('Hello world!');
+

@@ -1,0 +1,7 @@
+'use strict';
+(function () {
+    console.log({ 'length': Array.prototype.push.length });
+}).call(this);
+(function () {
+    if (Array.prototype.push.length === Function.prototype.length) throw new Error('Bug (D8): Array object with "length" property should have Function prototype.');
+}).call(this);

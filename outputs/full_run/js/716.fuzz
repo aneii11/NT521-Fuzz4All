@@ -1,0 +1,6 @@
+"use strict";
+let y = "foo";
+y += "bar";
+console.log(y);
+y++;
+console.log(y);

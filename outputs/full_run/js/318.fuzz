@@ -1,0 +1,11 @@
+"use strict";
+
+import { print } from '../utils/output_print.js'
+
+ 
+ 
+ 
+
+for (var i=10; i>0; i--) {
+	print(`${i}x${i} = ${i*i}`);
+}

@@ -1,0 +1,8 @@
+"use strict";
+const arrayBuffer = Uint8Array.of(0xde, 0xad, 0xbe, 0xef);
+toBase64(arrayBuffer);  
+"hello, world".toBase64();  
+"hello, world".toBase64({ alphabet: "base64" });  
+"hello, world".toBase64({ alphabet: "base64url" });
+"hello, world".toBase64({ alphabet: "base64url", pad: false });
+"hello

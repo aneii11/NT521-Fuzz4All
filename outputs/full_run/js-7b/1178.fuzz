@@ -1,0 +1,5 @@
+
+
+const n = Number.parseFloat('1_000_000_000_000_000.000_000_000_000_000_000') / 999999999999;
+
+assert.equal(n, 1n);//.02 microseconds per op

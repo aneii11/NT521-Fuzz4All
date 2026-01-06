@@ -1,0 +1,10 @@
+'use strict';
+(function () {
+    var x = 1;
+    x++;
+    function myFn() {
+        console.log(128 - x);
+        x++;
+    }
+    myFn();
+}).call(this);

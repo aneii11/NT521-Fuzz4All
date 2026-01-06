@@ -1,0 +1,23 @@
+"use strict";
+
+
+var v8 = {};
+v8.a = 12;
+v8.b = 10;
+v8.o = Object({ a: v8.a, b: v8.b });  
+
+v8.d = function () {   };
+
+(function () {
+  v8["c"] = 36;  
+})();
+
+Object.defineProperty(v8, "p1", {
+  get: function () {},
+  set: function () {}
+});
+
+Object.defineProperty(v8, "prototype", {
+  get: function () {},
+  set: function () {}
+});

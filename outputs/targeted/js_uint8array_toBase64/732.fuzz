@@ -1,0 +1,14 @@
+"use strict";
+let data = new Uint8Array([3, 4, 7, 9, 5, 2, 8, 4, 9, 8, 3, 2, 4, 9, 8, 13, 15, 13, 3, 4, 7, 5, 9, 8]);
+console.log(data.toBase64());
+/* **Uint8Array Base64 URL Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint8Array.prototype.toBase64URL(options?)` | Returns a Base64 URL string representation of the byte array. |
+| `Uint8Array.fromBase64URL(b64url, options?)` | Creates a `Uint8Array` from a Base64 URL string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set.  
+- `pad`: `true` (default) or `false` – include or omit padding (`=`).  
+- `decode`: `true` (default) or `false` – decode (un

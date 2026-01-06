@@ -1,0 +1,17 @@
+"use strict";
+
+
+var a = 10;
+var b = 17;
+var [
+  a1 = a++,
+  b1 = b++,
+  [c] = []
+] = [];
+console.log(a === a1);  
+console.log(b === b1);  
+console.log(c === a1);  
+ 
+console.log(c === b1);  
+console.log(c === a1);  
+console.log(d === a1);  

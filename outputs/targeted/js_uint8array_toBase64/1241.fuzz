@@ -1,0 +1,15 @@
+"use strict";
+try {
+  var decoder = new TextDecoder();
+  var data = new Uint8Array([0x1c, 0x0, 0x44, 0x0, 0x72, 0x61, 0x77, 0x33, 0x74, 0x79]);
+  var rest = decoder.decode(data);
+  console.log(data.every((x) => x === '='));   
+  console.log(rest.every((x) => x === '='));   
+} catch (err) {
+  console.error("Error: ", err);
+}
+try {
+  var encoder = new TextEncoder();
+  var data = new Uint8Array([0x1c, 0x0, 0x44, 0x0, 0x72, 0x61, 0x77, 0x33, 0x74, 0x79]);
+  var encoded = data.toBase64();  
+ 

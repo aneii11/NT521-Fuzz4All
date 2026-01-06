@@ -1,0 +1,24 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+ 
+ 
+const b64 = data.toBase64({ pad: true, base64: true });  
+console.log(b64);
+ 
+ 
+"use strict";
+const buf = new window.BigInt64Array([1, 2, 3, 4]);
+ 
+ 
+ 
+buf[0]++;
+ 
+ 
+ 
+/* * * Uint8Array Native Array Helpers **
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint8Array[Symbol.unscopables].buffer` | Returns a native array of bytes, or a view on the existing buffer data. |
+| `Uint8Array[Symbol.unscopables].byteLength` | `Array.prototype.byteLength` replacement; returns the size of this `Uint8Array` without padding. |
+| `Uint8Array[Symbol.unscopables].byteOffset` |

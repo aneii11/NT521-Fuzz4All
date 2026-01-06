@@ -1,0 +1,15 @@
+"use strict";
+const data5 = new Uint8Array([127, 123, 255, 220]);
+const text = new TextEncoder().encode(data5);
+window.btoa(text);
+const decoded = new TextDecoder().decode(btoa(text));
+console.log(new Uint8Array([127, 123, 255, 220]).toString());  
+console.log(decoded);
+
+ 
+
+/* The second version assumes you have a good knowledge of MD5 (and not the helper)
+const text1 = "Hello, world!";
+const text2 = "Hello";
+
+const md51 = hash.hash(text1).toBase6

@@ -1,0 +1,111 @@
+
+
+// let str  = "I am learning javascript"
+// let str = "I learn"
+// console.log(str.size)
+// let str  = str.toUpperCase().replaceAll("H","h")
+// //  for (let i = 0; i < str.length; i++) {
+// //       console.log(str.includes(str[i].toString()));
+// // }
+// console.log(str.split(" "))
+
+// function isNumeric(str) {
+//   return /^\d+$/.test(str)
+// }
+// let str  = "I 40 love Javascript"
+// console.log(isNumeric(str))
+
+// //let str = new String();
+// let str  = new String("I 40 love Javascript")
+// str.trim();
+// str.trimStart();
+// str.trimEnd();
+// str.padStart(20,"0");
+// str.padEnd(20,"0");
+// str.repeat(2);
+// str += "HackerRank"
+// str.repeat(2);
+//console.log(str.includes(str.charAt()));
+
+// let str = "Welcome to Coding"
+// for (let i = 0; i < str.length; i++) {
+//   str.shift();
+// }
+//console.log(str);
+// let myStr = new String("I have a good hair and I have a good tooth")
+// let myArray = myStr.split(" ");
+// delete myArray["length"]
+// console.log(myArray[myArray.length - 1]);
+// let myBool = myArray.splice(myArray.length - 1,1, 'bad tooth')
+// console.log(myArray);//[ 'I', 'have', 'a', 'good', 'hair', 'and', 'I', 'have', 'bad', 'tooth' ]
+// console.log(myBool);
+// console.log(myArray[myArray.length - 1]); //bad tooth
+
+// function myfunc(x){
+//     console.log(`Value of x is ${x}`)
+// }
+// var user = 'xyz'
+// myfunc(user)
+// let hello = () =>{
+//   if (true){
+//     console.log("hello world")
+//   }
+
+//   if (true){
+//     console.log("hello coder")
+
+//   }
+// }
+// hello()
+// function sum(a1,a2){
+//   let result = a1 + a2
+//   return  result
+// }
+// var a1 = 1
+// var a2 = 2
+// console.log(sum(a1,a2))
+// console.log(sum(a2,a1))
+// console.log(sum('2', '4'))
+// const sum =(a1, a2)=>{
+
+//   console.log(typeof a1)
+//   console.log(`first argument ${a1}`)
+//   console.log(`second argument ${a2}`)
+//   console.log("HackerRank")
+//   let result = a1 + a2
+//   return result
+// }
+// console.log(sum(2,3));
+// console.log(sum('2', "3"))
+// console.log(sum(2,false))
+
+// function sum(...values){
+//   let sum =0
+//   for (var i = 0 ; i <values.length ; i++ ){
+//     sum + values[i]
+//   }
+//   return sum;
+// }
+// console.log(sum(2,3,4));
+// console.log(sum(2,3,4,5,6));
+
+// function myfunc(num){
+//  return num.toString().split("")
+// }
+// var num = 321
+// console.log(myfunc(num))
+
+// function reverseString(str){
+//     let reverseString = str.split("").reverse().join('')
+//     return reverseString
+// }
+// console.log(reverseString("Hello World!"))
+
+// function numberChecker(number){
+//     if (isNaN(number) || typeof(number) === 'undefined'){
+//         return "Not a valid number " + number
+//     }
+//     else return "It's a valid number "+ number
+// }
+// console.log(numberChecker(234))
+// console.log

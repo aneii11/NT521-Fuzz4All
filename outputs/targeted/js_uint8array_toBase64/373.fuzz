@@ -1,0 +1,19 @@
+"use strict";
+
+```
+
+## --solutions--
+
+
+```js
+const uint8 = new Uint8Array([0x01, 0x02, 0x03]);
+
+ 
+console.log(uint8.toString(2));
+
+ 
+console.log(uint8.toString(16));
+
+ 
+console.log(uint8.toString(8));
+```

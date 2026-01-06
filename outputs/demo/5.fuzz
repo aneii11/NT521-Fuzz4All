@@ -1,0 +1,65 @@
+#include <iostream>
+
+#include <vector>
+
+class Box;
+
+class Triangle
+{
+public:
+    Triangle(float a, float b, float c);
+
+public:
+    float GetSide1();
+    float GetSide2();
+    float GetSide3();
+
+private:
+    float a;
+    float b;
+    float c;
+};
+
+ 
+class Box
+{
+public:
+    Box(float width, float height);
+     
+    Box();
+
+public:
+    float GetWidth();
+    float GetHeight();
+    void SetWidth(float width);
+    void SetHeight(float height);
+
+private:
+    float width;
+    float height;
+};
+
+const std::vector<float> side1 = {0, 0, 1};
+const std::vector<float> side2 = {0, 1, 0};
+const std::vector<float> side3 ={0, 1, 1};
+
+int main()
+{
+     
+    Triangle t1(10, 15, 20);
+    Box b(20, 40);
+
+     
+    float sideOne = t1.GetSide1();
+    float sideTwo = t1.GetSide2();
+    float sideThree = t1.GetSide3();
+
+    float width = b.GetWidth();
+    float height = b.GetHeight();
+
+     
+    t1.SetWidth(12);
+    b.SetWidth(12);
+
+    return 0;
+} 

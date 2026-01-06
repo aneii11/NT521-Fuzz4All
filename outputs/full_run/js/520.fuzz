@@ -1,0 +1,8 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+const addNumbers2 = (a, b, c) => a - b + c
+log(2, addNumbers2(a, addNumbers1(b, c, 8), 2));
+start = true;
+log(1, a, addNumbers1(a, addNumbers2(b, c, 8), 8));

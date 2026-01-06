@@ -1,0 +1,18 @@
+"use strict";
+const bytes8 = new Uint8Array([0xdb, 0xFF]);
+console.log(1);
+bytes8[1] = (bytes8[1] ^ 1) | 0;
+console.log(0);
+console.log(new TextEncoder().encode((new TextEncoder()).encode(bytes8.toBase64({ alphabet: "base64url", pad: "++", loose: true })));
+"use strict";
+const bytes8 = new Uint8Array([0xdb, 0xFF]);
+console.log(1);
+bytes8[1] = (bytes8[1] ^ 1) | 0;
+console.log(0);
+console.log(new TextEncoder().encode(bytes8.toBase64({ alphabet: "base64url", pad: "++", loose: true })));
+"use strict";
+const bytes8 = new Uint8Array([0xdb, 0xFF]);
+console.log(1);
+bytes8[1] = (bytes8[1] ^ 1) | 0;
+console.log(0);
+console.log(new TextEncoder().encode(new TextEncoder().encode(bytes8.toBase64({ alphabet: "base64url", pad: "++", loose: true }))))

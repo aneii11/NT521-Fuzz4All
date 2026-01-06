@@ -1,0 +1,27 @@
+
+if(true){
+  let answer = 42;
+  let x = new Map([["a", 1], ["b", 2]]);
+
+  const obj = {name: "Budi", sayHi() { return "Hi, friend!" }};
+  let {name,...friends} = obj;
+  console.log(name, friends.sayHi());
+  if(0) {} // Unreachable code
+  const [first,...last] = ["One", "two", "three"];
+  console.log(first, last);
+
+  console.log("A = " + x.get("a"));
+  x.set("c", 3);
+  const y = Array.from(x);
+
+  const array = [0, 1, 2, 3, 4];
+  const result = [];
+  for(const value of array) {
+        result.push(value * 2);
+  }
+  console.log(result)
+
+  const nums = Array.from(Array(5 ** 8).keys())
+}else{
+  console.log("False")
+}

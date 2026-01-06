@@ -1,0 +1,6 @@
+"use strict";
+try {
+  console.log(Uint8Array.of(1, 2, 4, 8, 16, 32).forEach((b) => console.log(+b)));
+} catch (err) {
+  console.error("Error: ", err);
+}

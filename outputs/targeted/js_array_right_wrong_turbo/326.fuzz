@@ -1,0 +1,14 @@
+'use strict';
+ 
+'use strict';
+Array.prototype.push.length;
+'use strict';
+   
+"use strict";
+function decorate(obj) {
+    obj.foo = 'foo';
+    return obj;
+}
+decorate({ foo: "foo" });
+"use strict";
+ 

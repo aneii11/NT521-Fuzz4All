@@ -1,0 +1,6 @@
+"use strict";
+const arr = new Uint8Array([0xdb, 0xFF]);
+arr[1] = arr[0] & ~1;
+console.log(arr.toBase64({ alphabet: "base64url", pad: true }));
+ 
+ 

@@ -1,0 +1,15 @@
+"use strict";
+const b64b = data.toBase64();
+b64b[0] = 48;
+ 
+"use strict";
+const b642 = Uint8Array.fromBase64(b64b, { alphabet: "url", pad: true });
+console.log(b642.byteLength);  
+const b64 = Uint8Array.fromBase64(b64b);
+b64[0] = 65;
+ 
+const decoded = data.slice(0, b642.byteLength);
+const b64r = decoded.toBase64(); 
+console.log(decoded);  
+console.log(b64r);     
+*/

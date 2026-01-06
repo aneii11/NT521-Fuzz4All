@@ -1,0 +1,2 @@
+"use strict";
+"using (const a = 1234; let b = 5678) /* A comment here. It needs to be there to be inlined.  */";

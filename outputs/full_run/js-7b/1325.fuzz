@@ -1,0 +1,36 @@
+
+
+/*Classes are like:
+  - a blueprint (template) for your objects
+  - they’re a type of object that’s used to instantiate new objects - a class provides new instances through a process known as instantiation*/
+
+/*Class Body:
+  - The body of the class includes two sections: 
+    - Fields
+    - Methods*/
+class Vehicle {
+  constructor(ownerName) {
+    this.ownerName = ownerName;
+    this.speed = 0;
+    this.wheels = 0;
+  }
+
+  speedUp(speed) {
+    this.speed += speed;
+    if(this.speed > 250 || this.speed < -250) {
+    throw new Error ("Invalid speed.");
+  }
+  }
+
+  stop() {
+    this.speed = 0;
+  }
+
+  getOwnerName() {
+    return this.ownerName;
+  }
+}
+
+const van = new Vehicle ("Bob");
+console.log(van.getOwnerName()); // Logs "Bob"
+van.speedUp(30); // Logs "Invalid speed."

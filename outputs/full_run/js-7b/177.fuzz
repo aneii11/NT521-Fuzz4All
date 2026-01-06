@@ -1,0 +1,48 @@
+
+console.log(1 + 30);
+let user = {
+    name: "Petr",
+    age: 21,
+    height: 187,
+    email: "<EMAIL>",
+    showMessage: function () {
+        console.log('Message from showMeesage: ${this.name}');
+    }
+}
+user.showMessage();
+// https://stackoverflow.com/a/384380/12208868
+const array1 = ["peter", "paul", "mary"];
+const array2 = ["jane"];
+console.log(['peter', 'paul','mary'].concat(array2).join(', '));
+console.log(array1.shift() + ',' + array1.shift() + ',' + array1.shift());
+console.log(array1.unshift('jackie'));
+console.log(array1);
+const a = ['foo', 'bar', 'baz', 'qux'];
+console.log(a.splice(1, 2, 'bippo', 'blupo'));
+var arrayObj = ['jane', 'joe', 'johnny', 'jill'];
+arrayObj[100] = 'test';
+console.log(arrayObj[100]);
+var array = ['jane', 'joe', 'johnny', 'johnny', 'jill']
+for (let i of array) {
+    console.log(i);
+}
+console.log(array.keys());
+console.log([...array.keys()] === array);
+var obj = {
+    name: "John",
+    age: 30
+};
+console.log({...obj, age: 29, address: 'New York'});
+let myFavMovie = {
+    name: 'Rocky',
+    rating: 7
+};
+let allMovies = [myFavMovie, {name: 'Nasty', rating: 5}, {name: 'Blazing', rating: 10}];
+allMovies.sort((m1, m2) => m2.rating - m1.rating || m2.name.localeCompare(m1.name));
+console.log([myFavMovie,...allMovies]);
+let allMovies2 = [myFavMovie, {name: 'Nasty', rating: 5}, {name: 'Blazing', rating: 10}];
+console.log(allMovies2.concat(...[allMovies2]));
+let arr = ['a', 'b', 'c'];
+console.log(arr.map(e => e.toLowerCase()));
+
+// 

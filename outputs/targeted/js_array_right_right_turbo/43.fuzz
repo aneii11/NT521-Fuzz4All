@@ -1,0 +1,9 @@
+'use strict';
+<fim_middle>function f() {
+  var arr = new Array(1);
+  arr.push = function() {};
+  arr.push.apply(arr, arguments);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.push.apply');

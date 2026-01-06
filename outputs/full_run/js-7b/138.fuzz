@@ -1,0 +1,8 @@
+
+
+let x = new Map([['a', 3],['b', 4],['c', 5]]);
+//console.log(x)
+//console.log(x.has('a'));
+//console.log(x.get('a'));
+//x.delete('a')
+//console.log(x);

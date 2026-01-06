@@ -1,0 +1,22 @@
+'use strict';
+
+
+function f() {
+    let array = [];
+
+    Object.setPrototypeOf(array, Array.prototype);
+
+     
+    (0, _helpers.forIn)(_ARRAY, (index, value) => {
+        array[index] = value;
+    }, () => {
+        for (let i = 0; i < 10 * 40; i++) {
+            array[array.length] = i;
+        }
+        return true;
+    }, {
+        value: 1
+    });
+}
+
+_helpers.printResults(f);

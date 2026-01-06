@@ -1,0 +1,37 @@
+"use strict";
+let a = 2;
+const addNumbers = (a, b) => a + addNumbersOf(a, b, 0);
+const addNumbersOf = (a, b, i) => {
+  if (a === 0)
+    return b;
+  if (b === 0)
+    return a;
+  return a + addNumbersOf(b - 1, b - 1, i + 1);
+}
+console.log(a, addNumbers(a, a));
+
+ 
+ 
+"use strict";
+let a = 2;
+function Foo() {
+  a = 3;
+}
+function Bar() {
+   
+  this;
+}
+new Bar();  
+const child = new Bar();  
+child;  
+
+ 
+"use strict";
+let a = 2;
+function Foo() {
+  a = 3;
+}
+function Bar() { }
+Bar.prototype = a;
+Bar.prototype.constructor = Bar;
+new Bar(); /* the "this

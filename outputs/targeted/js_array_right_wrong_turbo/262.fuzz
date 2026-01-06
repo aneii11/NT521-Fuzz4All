@@ -1,0 +1,101 @@
+'use strict';
+console.log('Array.prototype.concat.length');
+function mutatedConcat() {
+}
+console.log({
+    'length': (function () {
+        console.log({
+            'length': Array.prototype.push.length
+        });
+        return Array.prototype.concat.length;
+    })(),
+    'call': Array.prototype.concat
+});
+(function () {
+    var a = [0];
+    a.push('foo');
+    console.log({
+        'length': Array.isArray,
+        'call': (function () {
+            return Array.isArray.apply(this, arguments);
+        })
+    });
+    try {
+        Array.isArray.call(a);
+    } catch (e) {
+        console.log({
+            e: e
+        });
+    }
+    const b = ['foo'];
+    console.log({
+        'length': b.concat.length,
+        'call': (function () {
+            return b.concat.apply(this, arguments);
+        })
+    });
+    try {
+        b.concat.call(a);
+    } catch (e) {
+        console.log({
+            e: e
+        });
+    }
+})();
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+console.log(z);
+(function () {
+    console.log([].concat());
+})();
+console.log({
+    'length': Array.isArray
+});
+console.log('Array.isArray.length');
+console.log({
+    'length': Array.isArray.length
+});
+__optimize("Array.isArray", function () {
+    return Array.isArray.length.join(", ") + '!= "number";';
+});
+(function () {
+    console.log('Array.isArray.length');
+})();
+console.log({
+    'length': Array.prototype
+});
+console.log({
+    'length': Array.isArray().length
+});
+__optimize("Array.isArray", function () {
+    return Array.prototype.length.length +'== "number";';
+});
+console.log('Array.isArray.length');
+console.log(typeof Array.isArray());
+console.log('Array.prototype');
+console.log('Array.prototype.length');
+console.log({
+    'length': Array.isArray().length
+});
+console.log({
+    'length': Array.isArray.length
+});
+console.log(Array.isArray.constructor.toString());
+console.log({
+    'length': Array.isArray.constructor.toString().length
+});
+console.log({
+    'length': Array.prototype.constructor.toString().length
+});
+Array.isArray({});
+console.log('Array.isArray().length', Array.isArray().length);

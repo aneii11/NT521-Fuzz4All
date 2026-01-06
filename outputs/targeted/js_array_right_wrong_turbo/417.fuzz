@@ -1,0 +1,109 @@
+'use strict';
+var arr = ['A', 'B']
+arr.push(function() {})
+ 
+ 
+'use strict';
+function f() {
+    var g() {}
+    console.log(123)
+    console.log(f)
+}
+'use strict';
+'use strict';
+ 
+function f() {
+}
+'use strict';
+function f() {
+    var g() {}
+    console.log(123)
+    console.log(f)
+}
+
+ 
+'use strict';
+var f, g;
+var h = 0
+function f() {
+    g();
+    h++;
+}
+var g = function() {
+    try {
+        f();
+    } catch(e){}
+}
+ 
+'use strict';
+var func, h = 0, l;
+var g = 0;
+var f = function(i) {
+    try {
+        g();
+        h++;
+    } catch(err) {
+    } 
+}
+function g() {
+    try {
+        i;
+        if (l < 1, h <= 1)
+            l++, throw Error();
+    } catch(err) {
+    } 
+}
+'use strict';
+function initArr(arr, x) {
+    arr.push(x)
+}
+var arr = [];
+var l = 0
+function f() {
+    initArr(arr, 'a')
+    console.log(123)
+    console.log(g)
+}
+'use strict';
+ 
+'use strict';
+var f;
+var g;
+function g() {
+    f();
+}
+function f() {
+    try {
+        g();
+    } catch(e){}
+}
+f();
+'use strict';
+f = function(value) {
+    return value
+}
+'use strict';
+f = function() {
+    var value = 1
+    return value
+}
+'use strict';
+f = function(v) {
+	try {
+	    console.log(v);
+	} catch(e) {
+	}
+    return
+}
+'use strict';
+function init (l) {
+    l = value
+}
+var value = 0
+var l = init
+'use strict';
+init(1)
+init(-1)
+'use strict';
+ 
+'use strict';

@@ -1,0 +1,32 @@
+'use strict';
+if (typeof Array.prototype.pop == "undefined") {
+    (function() {
+        function f() {
+            var i = -1, j;
+            while ((j = g.next()).done) {
+                while (++i < 16)
+                    Array.prototype.push.call(i, 1);
+                return i
+            }
+            return g.value
+        }
+        var g;
+        if (g = []) {
+            var h;
+            g.next().done;
+            h = 2
+        }
+        var i = f();
+        for (h; h--;) {
+            i = f();
+            if (i > 15)
+                continue;
+            continue;
+        }
+        return i
+    })();
+}
+if (typeof Array.prototype.pop == "undefined")
+    throw new Test262Error('Symbol.iterator not supported test');
+
+require('/js-test.js');

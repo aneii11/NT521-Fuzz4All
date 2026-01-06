@@ -1,0 +1,14 @@
+"use strict";
+for (let i = 0; i < 20; i++)
+  console.log(`Line ${i}: "Hello"`);
+console.log(`Line ${i}: "Hello"`);
+console.log(`Line ${i}: "Hello"`);
+console.log(`Line ${i}: "Hello"`);
+console.log(`Line ${i}: "Hello"`);
+console.log(`Line ${i}: "Hello"`);
+console.log(`Line ${i}: "Hello"`);
+console.log(`Line ${i}: "Hello"`);
+console.log(`Line ${i}: "Hello"`);
+console.log(`Line ${i}: "Hello"`);
+console.log(`Line ${i}: "Hello"`);
+console.log(`Line ${i}: "Hello"`);

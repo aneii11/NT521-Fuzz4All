@@ -1,0 +1,23 @@
+
+
+/*
+
+const num = 23;
+const num2 = 1;
+
+console.log(`The number after increment is a ${ num++ } and it is the same as previous value ${ num }`);
+console.log(`The number after decrement is a ${ num-- } and it is the same as previous value ${ num }`);
+console.log(`The number addition is a ${ num += num } and it is the same as previous value ${ num }`);
+console.log(`The number addition is a ${ num -= num } and it is the same as previous value ${ num }`);
+console.log(`The number multiplication is a ${ num *= num } and it is the same as previous value ${ num }`);
+console.log(`The number division is a ${ num /= num } and it is the same as previous value ${ num }`);
+console.log(`The number bitwise AND is a ${ num &= num2 } and it is the same as previous value ${ num }`);
+console.log(`The number bitwise XOR is a ${ num ^= num } and it is the same as previous value ${ num }`);
+console.log(`The number bitwise OR is a ${ num |= num2 } and it is the same as previous value ${ num }`);
+console.log(`The number left shift is a ${ num <<= num2 } and it is the same as previous value ${ num }`);
+console.log(`The number right shift is a ${ num >>= num2 } and it is the same as previous value ${ num }`);
+*/
+
+
+
+

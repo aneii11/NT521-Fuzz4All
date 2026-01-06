@@ -1,0 +1,29 @@
+"use strict";
+console.log("Hello");
+console.x = [];
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.x = [];
+console.x = [];
+console.log("Hello");
+console.x = [];
+ 
+"use strict";
+console.log("Hello");
+console.x = [];
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.x = [];
+{
+  var str = "Hello";
+  var obj = {};
+  for (var i = 0; i < 100000000; ++i) str.concat(i + 10);
+  console.log(str);
+}
+ 

@@ -1,0 +1,41 @@
+
+    console.log("es6 new features");
+    newSet(10);
+    //ES5 way
+    createArray();
+    //ES6 way
+    arrayES6();
+}
+function newSet(l) {
+    const set = new Set();
+    return fillSet(set,l);
+}
+function createArray() {
+    var arr = [];
+    for(var i=0; i<10; i++) {
+        arr.push(i);
+    }
+}
+function arrayES6() {
+    const arr = new Array(10);
+    for(var i=0; i<10; i++) {
+        arr.push(i);
+        var sum = reduce(arr);
+        console.log(`sum= ${sum}`);
+    }
+}
+function reduce(arr, sum=0) {
+    for(var item of arr) {
+        sum = sum + item;
+    }
+    return sum;
+}
+function fillSet(set,l) {
+    //for (var i=0; i<l; i++) {
+    //    set.add(i);
+    //}
+    for (var i=0; i<l; i++) {
+    //for (var item in l) {
+        set.add(i);
+    }
+}

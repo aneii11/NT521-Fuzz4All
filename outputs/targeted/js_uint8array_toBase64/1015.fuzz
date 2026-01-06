@@ -1,0 +1,18 @@
+"use strict";
+
+function toBase64(uint8Array, options) {
+	options = options || {};
+	const { alphabet = "base64", pad, loose } = options;
+	const base64 = alphabet === "base64"
+		? atob(uint8Array.reduce((a,b) => a + String.fromCharCode(b), "").replace(/=/g, ""))
+		: atob(uint8Array.reduce((a,b) => a + String.fromCharCode(b), "").replace(/=/g, ""));
+	let padding = pad? 4 - (base64.length % 4) : 0;
+	return `${base64}${new Array((padding * 3) + new Uint8Array([+options.pad]).reduce((a,b) => a + String(b), 0)).join("")}`;
+}
+function fromBase64(base64, options) {
+	options = options || {};
+	const { alphabet = "base64", pad, loose } = options;
+	const decoded = new Int8Array(alphabet === "base64"? Buffer.from(base64, "base64").toString("binary") : fromCharCode(base64));
+	let padding = pad? (decoded.length % 4 === 1? 4 - decoded.length % 4 : 0) : 0;
+	return new Uint8Array(alphabet === "base64"? fromString(base64) : decoded.reduce((a,b) => a += b, []).slice(0, decoded.length - padding));
+}

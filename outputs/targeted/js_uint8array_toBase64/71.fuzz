@@ -1,0 +1,44 @@
+"use strict";
+
+const util = require('util');
+
+const base64 = async function(msg, opts={}) {
+  opts = opts || {};
+
+  const alph = opts.alphabet!== undefined? opts.alphabet : "base64";
+  const pad = opts.pad!== false? opts.pad === true? "=" : (opts.pad === undefined? true : false)
+  : true;
+  const loose = opts.loose === undefined? false : opts.loose === true? true : false;
+  const alphabet = alphabetMap[alph.toLowerCase()];
+
+   
+
+  let arr = Buffer.from(msg, 'utf-8');
+  const dec = new TextDecoder().decode(arr);  
+  const len = dec.length;
+
+  const bits = Math.ceil(Math.log2(len + 1));
+  const numBytes = Math.floor(Math.log2(2 ** bits));  
+  const bytes = [];
+
+  while (len >= numBytes + 1) {  
+    const nbits = bits - 6;  
+    const mask = 0x3f << nbits;            
+    const shift = nbits + 6;                
+    bytes.push(bitAnd(numAnd(dec[shift >> 1], mask), 0xff >> (shift & 3)));
+    len -= (numBytes + 1);
+  }
+
+  let result = "";
+  for (let i = 0; i < bytes.length; i++) {  
+    const byte = bytes[i];
+
+     
+    let char = [];
+    for (let t = 0; t <= 8; t++) {
+      char.push(alphabet[byte & 0x3f]);
+      byte >>= 6;
+    }
+
+     
+    if (char.length % 4!== 0) {

@@ -1,0 +1,16 @@
+'use strict';
+<fim_middle>function doSomething() {
+    Array.prototype.push;
+}
+var obj = Object.create(Array.prototype);
+obj.push;
+ 
+'use strict';
+function doSomething() {
+    Array.prototype.push;
+}
+var obj = {
+    [Symbol.iterator]: function*() {
+        yield* this;
+    }
+};

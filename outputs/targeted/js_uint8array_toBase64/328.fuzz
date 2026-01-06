@@ -1,0 +1,28 @@
+"use strict";
+"use es6";  
+
+const encoder = new TextEncoder();
+const string = encoder.encode("Hello, world!!!");
+const code = string.charCodeAt(3);
+
+function base64url() {
+    return String.fromCharCode(63 - (Math.floor(code % 6) * 6));
+}
+ 
+"use strict";
+const string = "Hello, world!!!!";
+
+ 
+"use strict";
+"use es5";  
+
+let encoder = new TextEncoder();
+let string = encoder.encode("Hello world!!!");
+let code = string.charCodeAt(3);
+
+{
+    const encodeBase64 = String.fromCharCode(Math.floor(code / 6));
+    const encodeChar = (code % 6) * 63;
+    return encodeBase64 + encodeChar;
+}
+/* Base64url encoder/decoder code used in the next step. Please create a semantically equivalent program to the previous generation, using ES6's new TextEncoder/TextDecoder features.

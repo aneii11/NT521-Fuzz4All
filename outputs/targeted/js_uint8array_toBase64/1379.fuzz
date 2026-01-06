@@ -1,0 +1,17 @@
+"use strict";
+{
+  const bytes = new Uint8Array(7);
+  bytes[3] = 0xfe;
+  bytes[6] = 0xdf;
+  bytes[5] = 0x0;
+  console.log(bytes);
+  console.log('To Base64:    '+bytes.toBase64({ alphabet: "ascii", pad: true }));
+  console.log('From Base64:  '+Uint8Array.fromBase64('dGVzdA==').toString());
+  console.log('From Base64:  '+Uint8Array.fromBase64('aGVsbG8h').toString());
+   
+}
+ 
+ 
+ 
+ 
+ 

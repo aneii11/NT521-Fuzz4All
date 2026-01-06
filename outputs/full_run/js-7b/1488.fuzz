@@ -1,0 +1,20 @@
+
+
+let a = 5000; // change to 100_000
+let factorialOf = 1
+for(let i = 1; i <= a;i++){
+    factorialOf = factorialOf * i
+}
+document.write(`<br>The factorial of ${a} is ${factorialOf}`)
+console.log(factorialOf)
+
+let d = 0; /* change to Infinity to get an error at runtime */
+for(let i = 0; i < 10000; i++){
+    for(let j = number; j < number; j++)
+        d+=0
+}
+    const startTime = performance.now();
+    console.log(factorialOf)
+    const endTime = performance.now();
+    console.log(`Time taken by js to calculate factorial -: ${endTime - startTime}`);
+

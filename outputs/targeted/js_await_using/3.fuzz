@@ -1,0 +1,10 @@
+"use strict";
+
+
+let asyncUsing;
+
+asyncUsing = async function() {
+  await someMethod();
+  await someOtherMethod();
+}
+

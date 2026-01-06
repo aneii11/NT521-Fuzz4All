@@ -1,0 +1,21 @@
+"use strict";
+const originalCode =
+  'var x;   // <-- first code, without mutation   \
+  x++;       //           \
+  function mutate(){ // <-- second code, with mutation \
+    x--;       //           \
+  } \
+  console.log(x);    ';
+let transformedCode = originalCode;
+while (transformedCode.charAt(0) === "var"){
+  const varPos = transformedCode.indexOf("var");
+  console.log('[Transform] Removing "var"');
+  transformedCode = transformedCode.substring(0, varPos) + transformedCode.substring(varPos + 4);
+}
+while(transformedCode.charAt(transformedCode.length) === ";"){
+  console.log('[Transform] Removing ";'");
+  transformedCode = transformedCode.substring(0, transformedCode.length - 1) + transformedCode.substring(transformedCode.length - 1);
+} 
+const result = eval(transformedCode);
+console.log("Result: " + result);
+console.log(`[end] ${result}`);  

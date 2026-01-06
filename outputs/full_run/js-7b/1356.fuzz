@@ -1,0 +1,9 @@
+;
+
+/*
+(async () => {
+    await wait(3);
+    console.log(test.value);
+})();
+
+*/

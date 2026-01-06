@@ -1,0 +1,5 @@
+"use strict";
+const bytes = new Uint8Array([8, 1, 0, 2, 3]);
+const encoded = toBase64(bytes);  
+let b = bytes.toBase64({ pad: true });  
+let b2 = bytes.toBase64({ pad: false });  

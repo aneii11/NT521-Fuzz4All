@@ -1,0 +1,11 @@
+"use strict";
+"use future syntax";
+let aMessage = "Hello World";
+console.log(aMessage);
+"Hello World" + "!";  
+ 
+aMessage = "Hello ";
+console.log(aMessage);
+"Hello `` World!";  
+console.log();
+ 

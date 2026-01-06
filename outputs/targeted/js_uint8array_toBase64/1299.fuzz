@@ -1,0 +1,16 @@
+"use strict";
+try {
+  console.log(new TextEncoder("utf16le").encode("こんにちは世界!").toBase64());
+
+  console.log(Uint8Array.from(btoa("This is a test.")).toBase64());
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 

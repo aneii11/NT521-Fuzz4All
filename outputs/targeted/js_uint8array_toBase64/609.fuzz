@@ -1,0 +1,4 @@
+"use strict";
+const mutated = Uint8Array.from(data, (x, i) => (i % 3) === 0? 99 : x);
+ 
+ 

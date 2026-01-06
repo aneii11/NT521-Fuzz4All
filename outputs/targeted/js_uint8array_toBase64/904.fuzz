@@ -1,0 +1,12 @@
+"use strict";
+const data250 = new Uint8Array([245, 131, 196, 42]);
+console.log(new TextEncoder().encode(data250.toBase64()).decode());
+ 
+ 
+ 
+ 
+console.log(String.fromCharCode.apply(null, data250.subarray(100, 120)));
+/* The preceding program prints the following:
+a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a
+The ASCII table for the character is:
+"a" (97) "b" (98) "c" (99) "d" (100) "e" (101) "f" (102) "g" (103) "h" (104) "i" (105) "j" (106) "k" (107) "l" (108) "m" (109) "n" (110) "o" (111) "p" (112) "q" (113) "r" (114) "s" (115) "t" (116) "u" (117

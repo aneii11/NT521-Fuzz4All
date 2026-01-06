@@ -1,0 +1,5 @@
+"use strict";
+await (function (y) {
+    let x = y;
+    await x;  
+})(await);  

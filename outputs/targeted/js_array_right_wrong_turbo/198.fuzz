@@ -1,0 +1,4 @@
+'use strict';
+(function (x) {
+    console.log({ 'length': Array.prototype.splice.length });
+})(Array.prototype);

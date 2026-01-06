@@ -1,0 +1,42 @@
+"use strict";
+let c = BigInt(15);
+c = NaN;
+ 
+"use strict";
+const obj = { x : "String" };
+try { obj.x = 10.5; } catch (e) { obj.x = "foo"; }
+ 
+const f = function () { return new Array(2) };
+let x = f();
+console.log(x[0]);
+ 
+var v = 2 / 3;
+v = v + 0;
+if (isNaN(v)) { console.log("ERROR") }
+"use strict";
+const arr = { a, x, y, "string" : "literal" };
+function foo(){};
+foo.x = 2;
+foo.y = 3;
+foo.z = 4;
+ 
+"use strict";
+var array = [1,2,3];
+var x = array[array];
+let y = array[1];
+y = array[2];
+"use strict";
+const test = [ "hello", "world" ];
+const o = { a : { b : "baz" }, c : [ { d : { e : "foo" } } } };
+for (var [ i, v ] of o) {
+  if (i === "a") {
+    o.a = {
+      b : 0,
+      c : [ { d : "foo" } ]
+    };
+  }
+  const a = o.a.c.d.e += o.a.c.d.f = o.a.c.f - 10;
+  while (a < 0) { a += array[0]; }
+  b = (i == x || i == y)? i : o.a["c" + i];
+  ++b[i];
+}

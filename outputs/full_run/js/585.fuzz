@@ -1,0 +1,52 @@
+"use strict";
+function add(a, b) { const total = a + b; console.log(total); return total; }
+const total = add(2, c);
+const otherTotal = 2 + 3;
+print(total - otherTotal);
+print(otherTotal > total);
+print(otherTotal >= total);
+print(otherTotal > otherTotal);
+"use strict";
+console.time("");
+for (let i = 0; i < 10000; i += 1) {
+    let x = add(2, c);
+}
+console.timeEnd("");
+print(2 + c == 2.0 + c);
+"use strict";
+if (true) {
+    new Map();
+    new Promise();
+    new Set();
+}
+"use strict";
+const a = true;
+const b = { b: 5 };
+a instanceof b;    
+for (const [key, value] of Object.entries(a)) {
+    print(object.hasOwnProperty(key));
+}
+Object.values(a);      
+"use strict";
+if (10 < 9) {
+    console.error(2);
+}
+"use strict";
+var obj = {
+    "a": 1,
+    "b": [0, 2, 5]
+}
+print( obj["b"] );    
+"use strict";
+if (10 < 9) {
+    class A {
+        constructor(x)
+        {
+            for (let i = 0; i < x; i++) {
+                console.error(2);
+            }
+        }
+    }
+}
+"use strict";
+new Map();

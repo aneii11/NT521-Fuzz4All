@@ -1,0 +1,20 @@
+"use strict";
+console.log(42);
+ 
+"use strict";
+console.log(x);
+console.log(document.title);
+ 
+"use strict";
+(async () => {
+  console.log("Hello World");
+   
+})();
+ 
+"use strict";
+(async () => {
+  const pageContents = await fetchSomeData();  
+  const JSONContents = await pageContents.json()
+   
+})();
+/* In the absence of any other option, please write just enough code which demonstrates the problem you’re encountering. If you've created an array you can now fetch data from the array, so it doesn't require you to fetch data again. While this snippet would process a given item, it would be very similar to the previous.

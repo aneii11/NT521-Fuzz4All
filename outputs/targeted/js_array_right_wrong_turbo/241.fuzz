@@ -1,0 +1,12 @@
+'use strict';
+console.log('2'.lastIndexOf(2));
+ 
+'use strict';
+console.log('2'.lastIndexOf(2, 1));
+ 
+'use strict';
+console.log('2'.lastIndexOf(2, Math.max(1, -1)));
+'use strict';
+console.log('2'.lastIndexOf(2, Math.min(1, -1)));
+'use strict';
+console.log('2'.lastIndexOf(2, Math.max(1, -1)));

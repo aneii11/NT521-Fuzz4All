@@ -1,0 +1,27 @@
+"use strict";
+try { 
+  const data = new Uint8Array(0xFF);
+  data.set(0xFF, 50);
+  data.toBase64()
+  console.log(data.length);
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+ 
+
+/* **Binary Data Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Array.prototype.binary(options?)` | Returns the hex representation of the input data. |
+| `Array.prototype.bytes(options?)` | Returns the binary string `DataView-like` representation of the input data. |
+| `Uint8Array.prototype.toBinary(options?)` | Returns the binary string `View-like` representation of the byte array. |
+| `Uint8Array.prototype.toBytes(options?)` | Returns the `Uint8Array` representation of the binary data. |
+| `BinaryData.prototype.toBinaryString(options?)` | Returns the `BinaryData` representation as a binary string representation. |
+
+**Options (common)**  
+- `alphabet`: `"hex"`, `"binary"`, `"bytes";` (default) or `"uint8array"` – selects the character set.  
+- `pad`: `true` (default) or `false` – include or omit padding (`=`).  
+- `lowercase`: `false` (default) or `true` – use lowercase for letters `"a" -> "61"` ("0xff", etc.).  
+- `whitespace`: `"strict"` (default), `"loose"`

@@ -1,0 +1,7 @@
+"use strict";
+let myObject = {};
+myObject.__proto__ = Symbol();  
+let myArray = [];
+myArray.__proto__ = Symbol();  
+let result = Symbol("a");
+console.log(myArray.__proto__);

@@ -1,0 +1,6 @@
+"use strict";
+let f = function() { throw new Error("Bad stuff"); };
+let a1 = new Promise(function(c1) { f(); c1(new Error("Fuh")); });
+let b1 = new Promise(function(c1) { f(); f(); c1(a1); });
+"use strict";
+try { throw b1 } catch (Error) { } catch(Error) { b1.catch(function(Error) { }); c1(a1); } catch(Error) { b1.catch((Error) => { }); b1.catch((a) => { }); c1(a); }  

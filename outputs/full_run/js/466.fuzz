@@ -1,0 +1,4 @@
+"use strict";
+let a = 2;
+a += addNumbers(a, a);
+console.log(a);

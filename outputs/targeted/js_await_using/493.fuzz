@@ -1,0 +1,2 @@
+"use strict";
+"function* test() { var d = 0; d += 1; if ( d!== 1 ) return; if ( d = yield g(d) ) d += 1 - d --, d += yield f(d); else { let f = d++; f++; d += 1 - f --; d += yield g(f);  } try { var g = d++; } finally { d++; } } function g(h) { for (let i = 1; i <= h; ++i) yield i; } function f(h) { for (var i = 1; i <= h; ++i) yield i; }";

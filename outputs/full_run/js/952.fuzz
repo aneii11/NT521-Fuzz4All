@@ -1,0 +1,13 @@
+"use strict";
+console.log(a, b);
+
+function f() {}
+f.x;
+ 
+"use strict";
+async function f() {}
+f.prototype.next();
+ 
+"use strict";
+function f() {}
+f.prototype.next();

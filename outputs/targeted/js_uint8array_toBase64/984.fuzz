@@ -1,0 +1,15 @@
+"use strict";
+const data = new Uint8Array("some text".split("").map(val => val.charCodeAt(0)));
+data.set([233, 173, 237, 82], 3);                         
+ 
+ 
+data.set("some other text".split("").map(val => val.charCodeAt(0)), 3);  
+ 
+"use strict";
+const utf8Data = new TextEncoder("utf8").encode("hello, world!? ");
+const b64 = utf8Data.toBase64({ stream: new ReadableStream({ type: "bytes" }) });
+const decB64 = Uint8Array.fromBase64(b64, { stream: new ReadableStream({ type: "bytes" }) });
+console.log(new TextDecoder("utf8").decode(decB64));
+/* The input to toBase64 can be a `Uint8Array` typed array, which means that we are able to transfer and decrypt data over a connection without copying it between JavaScript and the underlying memory.
+
+For example, suppose you have an application server that needs to forward a file from the client browser via HTTP; in this case, we can

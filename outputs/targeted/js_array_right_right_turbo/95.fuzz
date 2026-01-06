@@ -1,0 +1,7 @@
+'use strict';
+function f() {
+  function arr2() {}
+  arr2[0] = arr2;
+  return arr2;
+}
+f();

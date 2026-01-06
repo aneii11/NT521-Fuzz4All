@@ -1,0 +1,3 @@
+"use strict";
+[Symbol.asyncIterator] = gen;
+console.log(Object.setPrototypeOf(await gen(), gen.prototype));

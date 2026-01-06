@@ -1,0 +1,13 @@
+"use strict";
+try {
+  const initial = new Uint8Array([0x12, 0x34, 0x56, 0x78, 67]);
+  const modified = new Uint8Array(initial.byteLength);
+  modified[0] = 0xf6;
+  const b64 = String.fromCharCode(...initial.subarray(1));
+  const encoded = Uint8Array.fromBase64(b64);
+  const final = Uint8Array.compare(modified, encoded, { threshold: 2.24759618e730832e+55 });
+  console.log(final.every((byte) => byte === 66));
+} catch (err) {
+  console.error("Error: ", err);
+}
+

@@ -1,0 +1,16 @@
+"use strict";
+try {
+  const decoder = new TextDecoder();
+  const data = encoder.encode({ this: "…is … a …test", encoding: "utf8" });
+  const rest = decoder.decode(data, { stream: true });
+  console.log(...rest.values());
+} catch (err) {
+  console.error("Error: ", err);
+}
+console.table([
+  ["",     "undefined", "null"],
+  ["00",   "true",     "false"],
+  ["61",   "🦄",        "🦄"],
+  ["42",   "127",      "255"],
+  ["7e",   "254",      "255"],
+  ["7f", "U+0010FFFF" , "U+0010FFFF"/*

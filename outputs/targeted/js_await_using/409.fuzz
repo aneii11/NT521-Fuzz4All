@@ -1,0 +1,25 @@
+"use strict";
+function generator() {
+    const i = 0;
+    const d = yield i;
+    console.log(d);
+    const x = i;
+    const y = i + d;
+    yield x / 2, 1 + x, x;
+    console.log(y);
+    return 0;
+}
+ 
+ 
+"use strict";
+"async function* gen() { }";
+ 
+try {
+    const x = generator();
+    console.log(x);
+}
+catch (e) {
+    console.error(e);
+    console.assert(!e instanceof SyntaxError);  
+}
+console.log("OK");

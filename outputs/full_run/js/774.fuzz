@@ -1,0 +1,19 @@
+"use strict";
+let x = {
+  get x() {
+    console.log("x getter");
+    return x;
+  },
+  set x(y) {
+    console.log("x setter");
+    x = y;
+  }
+};
+x.x = y;
+console.log(x.x);
+/* **Final thoughts**
+
+- JavaScript’s classes and objects are strictly “non‑determinstic” (e.g., mutating an object property is atomic) and “deterministic” (e.g., non‑mutating an object property changes the output of the evaluation in question), except for the `Object.defineProperties` functionality which is mutating some behavior of the host environment (e.g., non‑strict `Object.getPrototypeOf(...)` or even `Object.create(null)`).  
+- Among [traditional](https: 
+- JavaScript has no concept of a **thread**, you may not have such a concept in the virtual machine that you could simulate one by wrapping a function call in a thawed closure, where the thawed function re-evaluates the arguments.
+- [Symbol](https: 

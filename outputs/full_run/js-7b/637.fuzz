@@ -1,0 +1,16 @@
+
+
+        // TODO: Fix code
+        var name = "Chicken";
+        const name$1 = "Chicken";
+        if (name$1?.includes("icken")) {
+            console.log("We have a chicken!");
+        }
+        ;
+        console.log(name.startsWith("Chicken") /*True*/);
+        console.log(name.includes("icken") /*True*/ );
+        console.log(name.endsWith("icken") /*True*/ );
+        var a = 3;
+        var b = new Number(3);
+        console.log(a===b); // False
+    </script>

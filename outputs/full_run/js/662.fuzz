@@ -1,0 +1,3 @@
+"use strict";
+let z = undefined;
+z = 'ABC';

@@ -1,0 +1,21 @@
+"use strict";
+let result1 = new BigInt(0);
+if (result1 === 0n) {
+    return;
+}
+let result2 = Number(result1 + 1n);
+if (0) {
+    console.log(result2);
+}
+ 
+"use strict";
+var iterations = 0;
+for (let i = 0; i < 1000; ++i) {
+    iterations += await recurse();
+    iterations %= 1000;
+}
+if (0) {
+    console.log(iterations);
+}
+ 
+ 

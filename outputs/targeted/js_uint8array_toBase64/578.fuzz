@@ -1,0 +1,11 @@
+"use strict";
+/* **UTF-8 Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `TextEncoder.prototype.encode(data[, options])` | Returns a base64 text string from UTF-8 bytes data. |
+| `TextDecoder.prototype.decode(data)` | Returns a UTF-8 bytes string from base64 text string data. `data` can be a string, an ArrayBuffer, or a DataView. |
+
+**Options**  
+- `encoding`: `"utf-8"` or `"utf-16le"` (default) or `"utf-16be"` (browser-supported) – sets the byte order (see `BOM` below) of the output string.
+- `BOM`: `0xFE` (default) or `0xFF` (browser-

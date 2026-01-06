@@ -1,0 +1,25 @@
+"use strict";
+let myObject = {};
+myObject.a = 1;
+let myArray = [];
+myArray[myObject.__proto__] = 2;
+let result = "random";
+myObject[result.a] = 0;
+console.log(myObject[result.a]);
+console.log(myArray.__proto__);
+ 
+"use strict";
+let myObject = {
+    b: true,
+    c: ["string"],
+    d: {},
+    e: null,
+    f: undefined,
+    a: 1,
+    constructor: function() {},
+    proto: {
+        __proto__: null,
+        get d () { return "d property"; },
+        set e (v) { console.log(`set e=${v}`); }
+    }
+};

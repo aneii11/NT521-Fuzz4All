@@ -1,0 +1,2 @@
+"use strict";
+<T>const f = (async ()=>{ const o = Object.keys(a), e = v;});

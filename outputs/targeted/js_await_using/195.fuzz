@@ -1,0 +1,25 @@
+"use strict";
+const v = 1234;
+ 
+"use strict";
+var v,
+    gvar,
+    f;
+gvar = new Function("var f=0; if (f==0) { gvar=1; return gvar; } else  {gvar=1; return f;}");
+v = gvar();
+const f0 = gvar();
+ 
+ 
+ 
+v = v * 2;
+v = v + f0;
+ 
+"use strict";
+(async () => {
+    for (let v = 0;;) {
+        if (v == 42) {
+            await 123;
+        }
+        v += 1;
+    }
+})();

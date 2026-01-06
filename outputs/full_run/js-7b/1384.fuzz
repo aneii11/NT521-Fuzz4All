@@ -1,0 +1,32 @@
+
+    x++
+    /* Create a function that sums a list of numbers.*/
+    var add=(nums)=>{
+    var total=0
+    try{
+        for(var i=0;i<nums.length;i++){
+            let n=parseInt(nums[i])
+            total+=n
+        }
+    }
+    catch(e){
+        console.log('Invalid argument passed. Try integers only')
+        console.log(e)
+        throw e
+    }
+    
+    finally{
+        if(arguments[1])
+            arguments[1](total)
+        //console.log(total)
+    }
+}
+
+    add([20,18,123])
+    add([1,2],(total)=>console.log(total))
+    /* Create a function that adds two numbers together. If any of the arguments is not numeric (e.g. not a number or a string that could be converted to a number), log an error message to the console. If the two numbers are also not numbers, convert and sum both arguments.*/
+  
+// Write the code below to work with arrays of objects
+// Example object: { id: 1, price: 100, pricePerKg: 1, weight: 200 }
+/*Create a function that takes a price as an argument. All products of an order (a shopping cart) will have this price.*/
+   /* Create a function that takes two lists as arguments and returns a list of all unique values in list1 that are not in list2. */

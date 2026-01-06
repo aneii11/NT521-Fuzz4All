@@ -1,0 +1,5 @@
+'use strict';
+array.push.length;
+function newWorld() {
+}
+Array.prototype.push.length;

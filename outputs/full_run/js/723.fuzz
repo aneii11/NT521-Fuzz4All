@@ -1,0 +1,13 @@
+"use strict";
+let x = false;
+"bar" in x;
+ 
+"use strict";
+let x = true;
+y = false;
+ 
+"use strict";
+y = true;
+"bar" in y;
+ 
+ 

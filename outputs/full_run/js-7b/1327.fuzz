@@ -1,0 +1,29 @@
+
+
+const person ={
+      firstName:"Jennifer",
+      lastName:"Lopez",
+      fullName:{
+        get name(){
+          return this.lastName + " " + this.firstName;
+        },
+        set name(newValue){
+          console.log("Attempted to set a new name");
+          this.firstName = newValue.split(" ")[0];
+          this.lastName = newValue.split(" ")[1];
+        }
+      }
+}
+
+console.log(person.fullName.name); // Lopez Jennifer
+person.fullName.name = "<NAME>";
+console.log(person.fullName.name); // Chandler
+
+/*As we can see in the code we created two properties for the object fullName.
+The first property name is a getter function which returns this.lastName + " " + this.firstName. 
+And the second property is a setter function which prints out "Attempted to set a new name" and changes the value of this.firstName and this.lastName.
+In the example above we set the fullName.name property of person object with "<NAME>". It changes the value of lastName to "Lopez" and the value of firstName to "<NAME>".
+In the next line we print the value of fullName.name which returns "<NAME>"(fullName.firstName + " " + fullName.lastName).
+Because fullName is a property of person and both lastName and firstName are properties of person object, fullName.firstName (which is a property of fullName) and fullName.lastName(which is a property of fullName)
+can change their values without affecting each other.
+*/

@@ -1,0 +1,103 @@
+
+let first_name = 'John';
+let last_name = 'Doe';
+let full_name = first_name +'' + last_name;
+
+const person = { name: '<NAME>', sex: 'Male', age: 30 };
+
+person.name = '<NAME>';
+person['name'] = 'Mary';
+delete person.name;
+console.log(person);
+
+// String
+'hi, my name is'+ full_name;
+`hi, my name is ${full_name}`;
+`this is ${ first_name }`;
+
+"hi, my name is " + full_name;
+"this is ${ first_name }";
+
+// Number
+1e3
+0x0014
+0b0100
+
+// Boolean
+true && false;
+true || false;
+!false;
+true && (false ||!(false == true));
+!(4.2 > 2.7);
+
+// Symbol
+Math.random();
+Math.PI;
+Symbol("symbol");
+Symbol.for("symbol");
+Symbol("symbol") == Symbol("symbol");
+Symbol.for("math.random") == Math.random;
+Symbol('abc').description;
+
+// Objects
+let person = { first_name: 'John', last_name: 'Doe', age: 30 };
+// Object as Map
+let person = new Map(Object.entries({ first_name: 'John', last_name: 'Doe', age: 30 }));
+// or
+person = new Map({ first_name: 'John', last_name: 'Doe', age: 30 });
+person.size;
+person.set('age', 31);
+person = new Map(person);
+person = new Map(Object.entries(person.toJSON()));
+// Object as Set
+let person = new Set(Object.entries({ first_name: 'John', last_name: 'Doe', age: 30 }));
+// or
+person = new Set();
+person.add('John');
+person.add('Doe');
+person = new Set(person);
+person.delete('John');
+console.log([...person]);
+
+// Nullish coalescing
+const data = { name: 'John', age: 30 };
+const user_name = data.name?? '<NAME>';
+console.log(user_name);
+
+// Math
+Math.trunc; // round to int
+Math.min;
+Math.max;
+Math.random;
+Math.floor;
+Math.ceil;
+Math.sign;
+Math.log2;
+Math.asin;
+
+const person = { first_name: 'John', last_name: 'Doe' };
+console.log(person.hasOwnProperty('last_name'));
+console.log('age' in person);
+console.log(person.hasOwnProperty('age'));
+
+// Date & Time
+Date; // new Date();
+let today = new Date();
+let date = new Date(2020, 2, 4, 12, 10, 30, 0);
+
+const dt_str = date.toUTCString();
+const str_date = new Date(dt_str);
+const dt_local = new Date(today);
+
+new Date('2020-04-06 12:30:00 -03'); // UTC -3
+new Date('2020-04-06 12:30:00 GMT -3'); // UTC -3
+new Date('2020-04-06 12:30:00 GMT-03:00'); // Same as GMT-03:00
+new Date('2020-04-06 12:30:00 GMT'); // Same as GMT
+new Date('2020-04-06 12:30:00 UTC'); // Same as GMT
+new Date('2020-04-06 15:30:00'); // Local CST
+new Date('2020-04-06 15:30:00 Pacific/Honolulu'); // Pacific/Honolulu
+let tomorrow = new Date(today.getTime() + 24 * 60 * 60 * 1000);
+
+date.getDate(); // get Date
+date.getMonth(); // get Month as number (0 - 11)
+date.toLocaleDateString

@@ -1,0 +1,11 @@
+"use strict";
+const b64 = new Uint8Array([0x21, 0x23, 0x24, 0x2b, 0x5c, 0x2d]).toBase64({ alphabet: "latin1" });
+console.log(b64);
+"use strict";
+ 
+ 
+"use strict";
+const src = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+const decoded = Uint8Array.fromBase64(Uint8Array.from([10, 20, 30], "u8"  ).map(bit => (bit << 24) >> 24).reduce((a, b) => a + b, 0) + src, { alphabet: "latin1", pad: false, loose: false });
+console.log(new TextDecoder("utf-8").decode(decoded));
+ 

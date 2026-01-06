@@ -1,0 +1,5 @@
+"use strict";
+var res = a;
+a = BigInt("300");
+console.log(res / BigInt("2"));
+ 

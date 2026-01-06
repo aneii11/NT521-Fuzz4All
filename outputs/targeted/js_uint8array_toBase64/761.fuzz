@@ -1,0 +1,22 @@
+"use strict";
+
+let dataLength = data.length;
+
+let newData = new Uint8Array(dataLength * 2);
+
+ 
+for (let i = 0; i < dataLength; i++) {
+    newData[i] = data[i];
+}
+
+ 
+for (let i = dataLength; i < dataLength+1; i++) {
+    newData[i] = i % 256;
+}
+
+ 
+let final = Array.from(data).concat(data);
+
+for (let i = 0; i < final.length; i++) {
+    console.log(final[i]);
+}

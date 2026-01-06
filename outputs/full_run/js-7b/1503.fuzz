@@ -1,0 +1,100 @@
+
+
+const sports_arr = ['soccer', 'tennis', 'golf', 'basketball'];
+const sport = document.getElementById('sport');
+const button = document.getElementById('changeSport');
+const paragraph = document.getElementById('info');
+/* let sports_arr = ['soccer', 'tennis', 'golf', 'basketball']  */
+const random = Math.floor(Math.random() * sports_arr.length);
+
+sport.textContent = sports_arr[random] +'sport is my favorite!';
+
+button.addEventListener('click', () => {
+  sports_arr.push(sport.textContent);
+  sport.textContent = '';
+  sport.textContent = 'Sport sports';
+  random = Math.floor(Math.random() * sports_arr.length);
+
+  paragraph.textContent = 'Let me introduce you to'+ sports_arr[random] + '.';
+});
+
+console.groupEnd('Task 11');
+/*
+
+Please create a simple calculator.
+
+Steps:
+Create input tags.
+Create button tags.
+Create section tags.
+Append the section tags at the start of body tag.
+Create calculation buttons for each of the four arithmetic operations + (add), - (subtract), * (multiply) and / (divide).
+Show result in a paragraph.
+Store result in variable when user clicks at the calculate button.
+*/
+
+console.groupCollapsed('Task 12');
+
+let result = 0;
+const calculator = document.createElement('section');
+
+const number1Input = document.createElement('input');
+const number2Input = document.createElement('input');
+const operationInput = document.createElement('input');
+const calculateButton = document.createElement('button');
+const showResultButton = document.createElement('button');
+const clearButton = document.createElement('button');
+
+number1Input.maxLength = '2';
+number2Input.maxLength = '2';
+
+const calculateResult = (event) => {
+  event.preventDefault();
+  result = 0;
+  const newNumbers = parseFloat(number2Input.value);
+  const number1 = parseFloat(number1Input.value);
+  const operation = operationInput.value;
+
+  if (isNaN(newNumbers) || isNaN(number1)) {
+    paragraph.textContent = 'Incorrect data!';
+  } else {
+    switch (operation) {
+      case '+': result = number1 + newNumbers;
+        break;
+
+      case '-': result = number1 - newNumbers;
+        break;
+
+      case '*': result = number1 * newNumbers;
+        break;
+
+      case '/': result = number1 / newNumbers;
+        break;
+
+      default: paragraph.textContent = 'Incorrect operation!';
+    }
+    paragraph.textContent = result;
+  }
+};
+
+calculateButton.onclick = calculateResult;
+document.body.append(calculator);
+calculator.appendChild(number1Input);
+calculator.appendChild(number2Input);
+calculator.appendChild(operationInput);
+calculator.appendChild(calculateButton);
+calculator.appendChild(showResultButton);
+calculator.appendChild(clearButton);
+
+console.groupEnd('Task 12');
+console.groupCollapsed('Task 13');
+
+const sofia = {
+  name: 'Sofia',
+  //   subregion: "Sofia",
+  population: 12947300,
+  capital: 'Plovdiv',
+};
+
+console.table(sofia);
+console.groupEnd('Task 13');

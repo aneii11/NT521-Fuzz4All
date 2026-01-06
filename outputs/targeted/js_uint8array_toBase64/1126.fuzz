@@ -1,0 +1,11 @@
+"use strict";
+ 
+if (self.ArrayBuffer &&!Uint8Array.prototype.toBase64) {
+	Uint8Array.prototype.toBase64 = (options) => {
+		if (!ArrayBuffer.isView(this))
+			throw new TypeError("parameter 1 must be an ArrayBuffer.");
+		if (options!== undefined && typeof options!== "object")
+			throw new TypeError("optional second parameter must be an object.");
+		let encoding;
+		let pad;
+		if (options ===

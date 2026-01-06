@@ -1,0 +1,2 @@
+"use strict";
+"async function* gen() { (d += 3, function(){ yield d += 1 }, d++; yield d++) }";

@@ -1,0 +1,15 @@
+'use strict';
+function f() {
+  if (1) {
+    var _arr = [];
+    _arr.push(0);
+    _arr.push(1);
+    _arr[undefined]++;
+    return _arr;
+  }
+  var foo = new Date();
+  var bar = new Date();
+  if (foo < bar) return foo;
+  return bar;
+}
+f();

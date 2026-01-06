@@ -1,0 +1,6 @@
+"use strict";
+let x = {
+    [Symbol.toPrimitive](format) {
+        return format === "string"? (typeof Uint8Array) === "function"? "Hello, world!" : "Hello, world" : `Hello, world!`
+    }
+};

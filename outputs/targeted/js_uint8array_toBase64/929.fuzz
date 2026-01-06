@@ -1,0 +1,4 @@
+"use strict";
+const firstHalf = data252.substr(0, data252.length / 2);
+const secondHalf = data252.substr(data252.length / 2, data252.length);
+console.log(`${firstHalf}${secondHalf}`.trim());

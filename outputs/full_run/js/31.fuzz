@@ -1,0 +1,4 @@
+"use strict";
+if (true) {
+  throw new Error("My custom, custom error!");
+};

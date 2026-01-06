@@ -1,0 +1,110 @@
+
+    // 33
+    const firstVar = 5;
+    const number = 4;
+    let secondVar = 47;
+    console.log(firstVar * 6) //6
+    console.log(firstVar * (number + 100)) //275
+    secondVar = 47
+    console.log(secondVar * 6) // 294
+    console.log(firstVar / secondVar)     // 0.0541
+    console.log(firstVar % secondVar)     // -1
+    console.log(firstVar % 5)         // 0
+    console.log(String(firstVar * 6))   // '30'
+    console.log(firstVar ** 2)       // 25
+    console.log(firstVar ** 100)     // 2.1420796381773785e+298
+    console.log(firstVar + secondVar) // 78
+    console.log(firstVar - 47)       // -22
+    console.log(firstVar > secondVar) // true
+    console.log(firstVar > 3+1)       // true
+
+    //5
+    let test;
+    test = null  //Null
+    test = undefined // Undefined
+    let test2 = null;
+    let test3 = test2 == null;
+    console.log(test3);        //true
+
+
+    //6
+    console.log(typeof undefined) // undefined
+    console.log(typeof true)      //boolean
+    console.log(typeof 3)         //number
+    console.log(typeof '3')       //string
+    console.log(typeof {})        //Object
+    console.log(typeof [])        //Object
+    console.log(typeof (a,'b'))   // tuple (a,b)
+    console.log(typeof Symbol('x')) //symbol
+
+    //7
+    console.log(3===3) //true
+    console.log(NaN===NaN)            //false
+    console.log(NaN+0 === 0+NaN)        //false
+    console.log(isNaN(NaN))            //true
+    console.log(isNaN(''))            //false
+    console.log(isNaN(1/0))           //true
+    console.log(isNaN((x) => {x * 2}))     //true
+    console.log(Infinity===Infinity)  //false
+    console.log(Infinity*3)             //Infinity
+    console.log(1/0)                  // Infinity
+
+    //8
+    console.log(3==="3") //true
+
+    //9
+    console.log(true===false) //false
+
+    //10
+    console.log(4!== "4") //true
+
+    //11
+    console.log(Infinity>1) //true
+    console.log("a" > "b") // true
+    console.log("100" > 10) //true
+    console.log(1 > "100") // true
+    console.log("200" - 100) //100
+
+    //12
+
+    /*10 == 10 * 1 == 10*10 ==10*1*1 =10000
+    NaN!== NaN always true
+    */
+    //13
+
+   // let num6 = 100
+    //num6++ //num6 =101
+
+    //9,10,11
+    let num7 = 100
+    console.log(--num7 === 99) //true
+
+    //11
+    let num8 = 100
+    console.log(++num8 === 101)
+    console.log(--num7 === 99) //true
+
+    //14
+    console.log((10+5)*5===10*(5+5)) //true
+
+    //12
+
+
+    //15
+    //let num11 = "10"
+    //console.log(num11[2.2]==="2") // true
+    console.log("10"[2] === "2")
+
+    //16
+    const firstTest = 'text'
+    console.log(firstTest)
+    console.log(typeof firstTest)
+    console.log(firstTest.length)
+    console.log(firstTest.toUpperCase())
+    console.log(firstTest.toLowerCase())
+    console.log(firstTest.indexOf('x'))
+    console.log(firstTest.indexOf('x', 2))
+    console.log(firstTest.charAt(2))
+    console.log(firstTest.charAt(-1))
+    console.log(firstTest.charAt('2'))
+    console.log(firstTest.substring

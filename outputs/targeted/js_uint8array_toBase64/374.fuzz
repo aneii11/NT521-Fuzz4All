@@ -1,0 +1,15 @@
+"use strict";
+
+
+for(let { name, signature, purpose } of [
+  { name: "Uint8Array", signature: "(options?)", purpose: "Converts an array-like to a byte array." },
+  { name: "Uint8Array.prototype", signature: "(options?)", purpose: "A typed view representing a byte array." },
+  { name: "Uint8Array.prototype.forEach", signature: "(callbackfn, thisArg)", purpose: "Calls a provided function on each byte in the array (and the array itself if `thisArg` is omitted). Returns `this`." },
+  { name: "Uint8Array.from", signature: "(buffer [, byteOffset [, length]])", purpose: "Returns a typed view of a portion of a typed array." }
+]) {
+  const description = generateDescription(purpose, signature);
+  console.group(`Uint8Array.prototype.${name}` + description);
+    console.log("Signature: " + signature);
+    console.log("Purpose: " + purpose);
+    console.groupEnd();
+}

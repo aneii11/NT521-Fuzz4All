@@ -1,0 +1,10 @@
+"use strict";
+/* **DataView**
+
+| TypedArray | Method | Signature | Purpose |
+|-------------|--------|-----------|---------|
+| `DataView`  | `getUint8(byteOffset)` | `number` | Get a UINT8 value at a given offset. |
+| `DataView`  | `getUint32(byteOffset, [littleEndian])` | `number` | Get a UINT32 value at a given offset. |
+| `DataView`  | `getFloat32(byteOffset, [littleEndian])` | `number` | Get a FLOAT32 value at a given offset. |
+| `DataView`  | `getFloat64(byteOffset, [littleEndian])` | `number` | Get a FLOAT64 value at a given offset. |
+| `DataView`  |

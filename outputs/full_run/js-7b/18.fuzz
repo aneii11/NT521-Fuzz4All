@@ -1,0 +1,13 @@
+
+// ---
+// Please create a class “Car”
+// Please make a function which calculates the average acceleration in the period from 1 to 2 minutes
+// Please make a function which calculates the average acceleration in the period from 1 to 20
+// Please make a function which calculates the average acceleration in the period from 1 to 50
+
+const car = new Car();
+car.setMaxSpeed();
+// car.setBrakeForce()
+// car.setTorque();
+
+const calculateAverageAcceleration = () => 0;

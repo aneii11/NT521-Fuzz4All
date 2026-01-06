@@ -1,0 +1,62 @@
+"use strict";
+
+
+let a = {};
+a.prop_ = 1;
+class C extends a
+{
+    constructor(b)
+    {
+        super(b);
+        (b instanceof C)? this : b;
+        this.method();
+    }
+}
+
+let c = new C(a);
+for (let i = 0; i == 0; i--) {
+    let j = i | 0;
+    let o = j === 0 >>> 64;
+
+    let p = i < 0 >>> 0 >>> 922337103841;
+    let q = "string"[2];
+    let r = j << 64 >>> 42;
+
+    let s = /asd/u;
+
+    console.log(j >>> 0);
+    console.log(a);
+    console.log(o);
+    console.log(/asd/);
+    console.log(s[2]);
+    console.log(s);
+    console.log(a.prop_, '0', j >>> 0);
+    console.log('string', 'test');
+    console.log(new ArrayBuffer(1024 * 1024));
+    console.log(new Int16Array(1024 * 1024));
+    console.log(new Float64Array(1024 * 1024 * 8));  
+    console.log(c);
+    console.log([]);
+    console.log({});
+    console.log({});
+    console.log([1, 2, 3]);
+    console.log(C);
+    console.log(Symbol(''));
+    console.log(Symbol('foo'));
+    console.log(Symbol.iterator());
+    console.log(Symbol('foo'));
+    console.log(Symbol.asyncIterator());
+    console.log(Reflect.ownKeys(a).map(a => a.toString()));
+    console.log(new Map([[1, 'a'], [2, 'b']]));
+    console.log(new WeakMap([[1, 'a'], [2, 'b']]));
+    console.log(new BigInt(BigInt(1)));
+    console.log(BigInt(2n));
+    console.log(BigInt(1n));
+    console.log(BigInt(0o1f));
+    console.log(BigInt(0o77));
+    console.log(BigInt(1736.769));
+    console.log(BigInt().toString());
+    console.log(BigInt(NaN).toString());
+    console.log(BigInt(Infinity).toString());
+    console.log(BigInt('-0x1effff'));
+    console.log(BigInt('-0

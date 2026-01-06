@@ -1,0 +1,5 @@
+'use strict';
+Array.prototype.repeat.repeat(50);
+Array.prototype.repeat.repeat(6);
+ 
+ 

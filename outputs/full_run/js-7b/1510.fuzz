@@ -1,0 +1,53 @@
+
+
+
+/*ES7
+
+Exponentiation (**): Math.pow(3, 4), 3**4
+Pipeline Operator (|>): 5 |> console.log   console.log(5)
+Async Iterator (for await of)
+Class Properties (class { name = "Tom" })
+Object.values/Object.entries
+Promises.many([
+  new Promise<void>(resolve => setTimeout(() => resolve(), 1000)),
+  new Promise<void>(resolve => setTimeout(() => resolve(), 2000)),
+  new Promise<void>(resolve => setTimeout(() => resolve(), 3000)),
+])
+Array.prototype.includes (v => ["A", "B", "C"].includes(v))*/
+
+/*ES8
+
+Async functions
+Object rest/spread
+Optional async
+RegExp named capture groups
+RegExp Lookbehind Assertions
+Array.prototype.at (index)
+Object.getOwnPropertyDescriptors
+String padding
+Logical Assignment Operators
+Template Literals Revision
+Async Iterators
+Optional Chaining
+Nullish Coalescing/Optional Chaining
+Object static methods
+Shared Memory (Atomics.wait and Atomics.notify)
+WeakRefs
+Typed Arrays
+Optional catch binding
+Function.prototype.toString
+Weak Sets and Weak Maps
+Promise.prototype.finally
+Promise.prototype.any
+Async Generators
+Top-Level Await
+Async iteration for-await(of)
+Object.fromEntries
+Class Fields
+Function.prototype.hasInstance
+Unicode property escapes/v flag
+RegExp Match Indices
+Promise.prototype.resolve, reject and/or allSettled
+Dynamic import, export * as namespace
+Unicode code point escapes
+Async iteration for-await(of)*/

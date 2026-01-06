@@ -1,0 +1,51 @@
+"use strict";
+let a = 2;
+const b = 2;
+console.log(a)
+console.log(b)
+let c = 4;
+console.log(a, c)
+c = 2;
+console.log(a, c)
+let d = 6;
+console.log(a, c, d)
+d = 4;
+console.log(a, c, d)
+console.log(b)
+console.log(c)
+console.log(d)
+ 
+"use strict";
+const log = x => console.log(x);
+let arr = [1, 2, 3];
+let x = {};
+let y = new Map();
+let z = { a: 1, b: 2, c: 3 };
+let w = new Promise(function(resolve) { resolve('ok'); })
+let m = { a: 1 };
+log(x);
+log(y);
+log(z);
+log(w);
+console.log([].push);
+log(x);
+log(y);
+log(z);
+log(w);
+console.log(z.a)
+log(z['a'])
+log(z[0])
+log(z[[Symbol.iterator]])
+log([...z]);
+let obj = { a };
+console.log(obj[Symbol.toPrimitive])
+let obj2 = { a: 1 };
+console.log(obj2.propertyIsEnumerable)
+let obj3 = { a: 1, b: 2, c: 3 };
+let objIterator = obj3[Symbol.iterator];
+let val = objIterator.next().value;
+console.log(val)
+console.log(val.a)
+log(obj3[0])
+let obj4 = { 1, b: 2, a: 1, c: 3 }; 
+let objIterator2 = obj4[Symbol

@@ -1,0 +1,28 @@
+'use strict';
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+for (var e = {}, a, b = 0; b < gc.MAX_EXECUTION_LENGTH; ++b, (a = gc.JIT.currentArguments[a])) arguments.length > 1 && (e[a] = 'x');
+gc.DEBUG && gc.log(GC_STRING_PREP + 'length =', Object.getOwnPropertyDescriptor(Object.prototype.length, 'length').value, GC_STRING_POSTP);
+GC_STRING_PREP + 'index =', a, GC_STRING_POSTP
+ 
+ 
+gc.DEBUG && gc.log(GC_STRING_PREP + "GC[a].byteLength: ", GC[a].byteLength, GC_STRING_POSTP);
+ 

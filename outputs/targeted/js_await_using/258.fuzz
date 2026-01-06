@@ -1,0 +1,3 @@
+"use strict";
+"let v = Promise.resolve(1234); v++; await using (v++) return Promise.resolve(1234);";
+ 

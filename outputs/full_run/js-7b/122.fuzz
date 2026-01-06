@@ -1,0 +1,57 @@
+
+
+let s = Symbol("desc");
+let o = {
+    x: 0,
+    y: {
+        z: 0
+    },
+    [s]: "Value"
+};
+
+delete o.x;
+console.log(o.x); //undefined
+console.log(o?.y.z); //undefined
+console.log(o?.[s]); //undefined
+console.log(o?.bar?.()); //undefined
+console.log(o?.bar?.() + 1); //undefined
+
+console.log(null?? 10); //10
+console.log(null?? 9 + 1); //10
+
+let a = [1, 2, 3, 4];
+let b = [...a];
+let c = [1, null, 3, { x: [1, 2, 3, null] }];
+
+let d = [1, 2, 3];
+let e = [1, 2, 3];
+
+console.log(a === b); //false [1, 2, 3, 4] vs [,,,]
+console.log(a); //[1, 2, 3, 4]
+console.log(b); //[1, 2, 3, 4]
+
+c[0].x.push(4);
+console.log(c[3].x.includes(5)); //true
+
+console.log([1, 2, [3, 4, [5, 6, [7, 8, [9, 10]]]]]); //10 [9, 10] [7, 8, [9, 10]]
+
+const getProp = (obj, prop) => obj?.[prop];
+const objWith = {
+   ...obj,
+    x: 1,
+    y: undefined,
+    foo: () => console.log("Called foo()"),
+};
+console.log(getProp(objWith, "x")); //1
+
+class User {
+    constructor(name) {
+        this.name = name;
+    }
+
+    static createUser(str) {
+       return new User(str)
+    }
+}
+
+console.log(User.createUser("John")); //User { name: 'John' }

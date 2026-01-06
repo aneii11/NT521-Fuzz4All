@@ -1,0 +1,4 @@
+;
+  let wordsArray = content.trim().split(/\P{Letter}/u);
+  console.log(wordsArray);
+}

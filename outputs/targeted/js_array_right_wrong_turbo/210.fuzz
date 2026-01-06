@@ -1,0 +1,55 @@
+'use strict';
+function foo(s, i) {
+    var obj = {
+        length: i
+    };
+    var objLength;
+    console.log({
+        'value': obj,
+        'length': Array.prototype.push.length,
+        toString: function () {
+            return i;
+        }
+    });
+    console.log({
+        'length': Array.prototype.push.length
+    }, obj);
+    switch (1) {
+    }
+    var str = null;
+    obj.length = 0;
+    console.log({
+        'value': obj,
+        'length': Array.prototype.push.length,
+        toString: function () {
+            return s;
+        }
+    });
+    console.log({
+        'length': Array.prototype.push.length
+    }, obj);
+    var arr = [1];
+    console.log({
+        'length': Array.prototype.push.length
+    }, arr);
+}
+(function () {
+    foo('', '-1');
+})(foo = foo && foo.apply(exports, arguments));
+ 
+'use strict';
+function foo(v1) {
+    var __result1 = 1, __expect1 = 1;
+    var __result2 = false, __expect2 = false;
+    for (var i = 0; i < 5; i++)
+        __result2 = v1 & i, __expect2 = false;
+    return true;
+}
+function main() {
+    var __result4 = foo(0), __expect4 = false;
+    for (var i = 0; i < 5; i++)
+        __result4 |= foo('0'), __expect4 = true;
+    print(__result4);
+}
+if (!main())
+    throw new Error("Test failed");

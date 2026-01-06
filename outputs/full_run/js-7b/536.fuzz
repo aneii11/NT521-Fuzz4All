@@ -1,0 +1,58 @@
+
+let text="HELLO WORLD";
+console.log(text.padStart(10,"*"));
+console.log(text.padEnd(10,"*"));
+console.log(text.trimStart());
+console.log(text.trimEnd());
+
+let a={"name":"<NAME>"};
+let b={...a};
+console.log(b);
+
+let obj={"name":"Sriram", "age":21};
+let {...x,...y,...z}={...obj};
+console.log(x);
+console.log(y);
+console.log(z);
+
+let obj2={{firstName:"Sriram", lastName:"Bhaduri", age:21}}
+let {firstName, lastName}={...obj2};
+console.log(firstName,lastName);
+
+obj2[Symbol.iterator] = ()=>[...firstName,...lastName]
+for (let key of obj2) {
+    console.log(key);
+} 
+
+let str=new Int8Array(["B", "C"]);
+let str1=new Float32Array(["Hello", "World", "for", "everybody", "here", "is", "the", "way", "to", "say", "Hello World!"]);
+let str2=new BigUint64Array([15928850718471123886, 6286060790338479407]);
+let str3=new BigInt64Array([18224531170483962136n, 6535286011869127063n]);
+let str4=new SharedArrayBuffer(62000);
+let str5=new Float32Array(str4);
+let str6=new BigInt8Array(str4);
+let str7=new BigUint64Array();
+let str8=new BigInt64Array();
+let obj={...str};
+let obj1={...str1};
+let obj2={...str2};
+let obj3={...str3};
+let obj4={...str4};
+let obj5={...str5};
+let obj6={...str6};
+let obj7={...str7};
+let obj8={...str8};
+
+let obj9={x:10, y:20,...a};
+let obj10={firstName:"Sriram",lastName:"Bhaduri",age:21,...b,...obj9};
+
+console.log(obj1);
+console.log(obj2);
+console.log(obj3);
+console.log(obj4);
+console.log(obj5);
+console.log(obj6);
+console.log(obj7);
+console.log(obj8);
+console.log(obj9);
+console.log(obj10);

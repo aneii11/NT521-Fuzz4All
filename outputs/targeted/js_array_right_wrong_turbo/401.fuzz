@@ -1,0 +1,38 @@
+'use strict';
+0 <= 0.5 <= 0;
+0 <= 0 <= 1;
+0 <= 0 <= 1;
+0 <= 0 <= 0.5;
+0 < 0 || 1 < 0 || 2 > 1 || -0 > -1 || 0.5 < 0 && 0.5 && 0.5!= 0.5;
+0 < 0 || 1 < 0 || 2 > -1 || -0 > 1 || 0.5 < 0 || 0.5!= 0;
+0 < 1 || -1 < 0 || 2 > 0 || -0 < 0 || 0.5 < 0.5;
+0 <= 0 && 0 >= 0 || 0 <= 0 && 0 <= 0.25;
+ 
+'use strict';
+;
+void 0? 1 : 1;
+;
+void 0? 1 : 1;
+void 0? 1 : 1;
+ 
+%Function(function(p, f) {
+    p.foo = f;
+}) = undefined? undefined : 0;
+"function(y) {..."!== String("%Function(function(z) { return z + 1; })") && console.log((""));
+ 
+'use strict';
+delete Math.atan2;  
+Array.prototype.splice.length;
+[1, 2].splice.length;
+Math.random.length;
+Array.prototype.reduce.length;
+ 
+'use strict';
+ 
+%InstrumentFunctionOnNextCall(function(arg) {
+    console.log(arg);
+});
+console.log("%CheckForFunctionLiterals");
+console.log(10);
+for (var i = 0; i < 15; i++) {
+    console.log

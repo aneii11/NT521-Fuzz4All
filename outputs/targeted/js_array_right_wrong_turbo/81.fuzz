@@ -1,0 +1,14 @@
+'use strict';
+if (typeof Array.prototype.pop == "undefined") {
+    (function() {
+        function f() {
+            return this[1];
+        }
+        if (f.prototype[Symbol.iterator]())
+            return f.apply(window, arguments);
+        return f.apply(this, arguments);
+    })();
+}
+ 
+ 
+module.exports = "d8.js"

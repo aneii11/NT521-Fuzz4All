@@ -1,0 +1,22 @@
+"use strict";
+
+
+let data = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+console.log(data.toBase64());        
+
+console.log(Uint8Array.fromBase64("3q2+7w=="));   
+
+console.log(Uint8Array.fromBase64("3q2+7w==", { alphabet: "base64" }));     
+console.log(Uint8Array.fromBase64("3q2+7w==", { loose: true }));      
+
+console.log(new TextEncoder().encode("hello, world").toBase64());   
+console.log(new TextEncoder().encode("hello, world").toBase64({ alphabet: "base64" }));    
+
+console.log(new TextEncoder().encode("hello, world").toBase64({ pad: false }));      
+
+console.log(new TextDecoder("utf-8").decode(new TextEncoder().encode("G9sL==")));    
+console.log(new TextEncoder().encode("hello, world").toBase64({ alphabet: "base64url" }));  
+console.log(new TextEncoder().encode("hello, world").toBase64({ pad: true }));  
+console.log(new TextEncoder().encode("hello, world").toBase64({ loose: true }));       
+
+console.log(Uint8

@@ -1,0 +1,2 @@
+"use strict";
+/* There is no standard for Base64 in JavaScript, but the base64-js library provides many JavaScript-friendly alternatives: *

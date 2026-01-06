@@ -1,0 +1,11 @@
+'use strict';
+var c = 1, a = function b(a) {
+    switch (c ++ ) {
+        case 1:a.n += 4; break;
+        case 2:a.n += 2; break;
+    default:a.n += 1; break;
+  }
+};
+var c = function() {
+}, a = function() {
+};

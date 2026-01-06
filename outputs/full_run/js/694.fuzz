@@ -1,0 +1,32 @@
+"use strict";
+let y = 15.99999999999999999;
+let x = 0.29905307609875575;
+x = 0.3;
+
+class Person {
+	 
+	static getName() {
+		return 'Rex';
+	}
+}
+
+class Person2 {
+	constructor(name, age = 1) {
+		this.name = name;
+		this.age = age;
+	}
+
+	getName() {
+		 
+		return this.name;
+	}
+
+	toString() {
+		return `${this.name}(${this.age})`;
+	}
+}
+
+const r = new Person2('Rex', 20);
+
+console.log(Person2.getName());
+ 

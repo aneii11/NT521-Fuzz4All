@@ -1,0 +1,11 @@
+"use strict";
+d = 0; 
+async function* gen() {
+    while (d < 10) {
+        d++;
+        yield d;
+    }
+}
+console.log(await *gen());
+console.log(await *gen());
+console.log(await *gen());

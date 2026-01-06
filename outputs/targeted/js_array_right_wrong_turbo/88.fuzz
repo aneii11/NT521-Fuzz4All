@@ -1,0 +1,2 @@
+'use strict';
+if (/[a-z0-9]/.test('a'))throw 'ok';

@@ -1,0 +1,12 @@
+"use strict";
+let dataB64 = data.toBase64();
+let dataB64u = new Uint8Array(dataB64);
+
+dataB64[3] = 17;               
+dataB64[25] = 10;             
+dataB64u[length] = dataB64u[length] + 1;  
+dataB64u[17] = 30;            
+console.log(dataB64u.toBase64({ alphabet: "base64u", pad: false, loose: false }));  
+console.log(dataB64u.toBase64({ alphabet: "base64u", pad: true, loose: true }));  
+console.log(dataB64u.toBase64({ alphabet: "base64u", pad: "false", loose: false }));  
+console.log(dataB64u.toBase64({ alphabet: "base64u", pad: "true", loose: true }));  

@@ -1,0 +1,16 @@
+
+const a = 1;
+a += 10;
+console.log(a);
+
+
+/*
+function someFunction(argument1) {
+  if (condition) {
+    // some logic
+  } else if (condition) {
+    // another logic
+  } else {
+    // default logic
+  }
+*/

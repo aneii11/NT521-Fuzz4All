@@ -1,0 +1,12 @@
+"use strict";
+const b4 = new Uint8Array([0xdb, 0xFF]);
+b4[0] = b4[1] ^ 1;
+console.log("Original: " + b4.toBase64());
+const encoded6 = b4.toBase64({ alphabet: "base64", pad: true });
+const decoded7 = new Uint8Array.fromBase64(encoded6, { loose: true });
+console.log("Decoded: " + decoded7.toBase64());
+console.log("Encoded: " + encoded6);
+console.log("Decoded Base64: " + decoded7.toBase64());
+ 
+"use strict";
+if ("hey".includes("h

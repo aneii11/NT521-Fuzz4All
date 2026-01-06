@@ -1,0 +1,12 @@
+"use strict";
+try {
+  const data = new Uint8Array([0x37, 0x69, 0x74, 0x61, 0x62, 0x09]);
+  const result = new Uint8Array([0x61]);
+  const encoder = new TextEncoder();
+  const bytes = encoder.encode("hello, world");
+  result.set(uint8Array.from(bytes));
+} catch (err) {
+  console.error("Error: ", err);
+}
+;
+

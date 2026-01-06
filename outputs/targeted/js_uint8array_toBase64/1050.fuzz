@@ -1,0 +1,8 @@
+"use strict";
+
+function b64ToString(bytes) {
+	return bytes.reduce(function (str, byte) {
+		str += String.fromCharCode(byte);
+		return str;
+	}, "");
+}

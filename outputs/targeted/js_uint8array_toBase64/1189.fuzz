@@ -1,0 +1,10 @@
+"use strict";
+const text = new TextEncoder("utf8").encode("hello, world");
+const b64 = text.toString();                                  
+'use strict';
+'let bytes = Uint8Array([0xde, 0xad, 0xbe, 0xef]);' +
+'console.log(bytes.toBase64())    // -> 3q2+7w==' +
+'console.log(Uint8Array.fromBase64(bytes.toBase64())) // -> Uint8Array([0xde,0xad,0xbe,0xef]);' +
+'console.log(back.toString())    // -> dXNlcm5hbWU6Ii9nZXQ=';
+
+"use strict";

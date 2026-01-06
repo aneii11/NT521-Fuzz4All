@@ -1,0 +1,111 @@
+}
+
+// for (x of xs) {
+  // console.log(x);
+// }
+
+// if (x < 0) {
+  // console.log('Negative');
+// } elseif (x == 0){
+  // console.log('Positive or zero');
+// } else {
+  // console.log('Positive');
+// }
+{console.log('x', x);
+const xs1 = [1, 2, 3];
+// const x = 3;
+
+if (!xs?.length) {
+  console.log('empty xs');
+  // return;
+}
+
+if (!(x in xs1)) {
+  console.log('x not found in xs');
+  return;
+}
+
+xs1.findLast(x1 => x1 > 1000) // 3
+.then(console.log); // 1000
+
+1 / 0; // Infinity
+null?? 'default'; // 'default'
+null?? null?? null?? 'default'; // 'default'
+null?? 'default'; // 'default'
+[3, 2, 1].includes(3);
+[3, 2, 1].findIndex(x => x > 4); // 3
+[3, 2, 1].toSorted(); // [ 1, 2, 3 ]
+[3, 2, 1].toSpliced(2, 0, 4); // [ 1, 2, 4, 3 ]
+const arr1 = [4, 2, 1].with(() => {
+  console.log(2000);
+});
+console.log(arr1); // [ true, 2, 1 ]
+console.log(x / xs1.length); // 3
+
+// const arr2 = [
+//   1, 2, 3, 4, 5, 6
+// ].map(e => e * 2);
+const arr2 = [1, 2, 3, 4, 5, 6].flatMap(e => e * 2);
+const it = xs1.values();
+console.log(it.next().value); // 1
+console.log(it.next().value); // 2
+console.log(it.next().value); // 3
+console.log(it.next().value); // undefined
+console.log(it.next().value); // undefined
+console.log(it.next().value); // undefined
+it.next(); // done
+
+// const it1 = [1, 2, 3].values();
+// console.log(it1.next().value);
+// it1.next();
+// const it2 = [1, 2, 3].entries();
+// console.log(it2.next().value);
+// console.log(it2.next().value);
+// console.log(it2.next().value);
+
+// return;
+
+const mySet = new Set([1, 2, 2]);
+console.log(mySet); // [ 1, 2 ]
+
+const myMap = new Map([
+  [ 'name', 'Mike' ],
+  [ 'job', 'builder' ],
+]);
+console.log(myMap.toString()); // [Map Object]
+console.log(myMap.jobs); // undefined
+console.log(myMap.get('job')); // 'builder'
+console.log(myMap.entries()); // [
+//   [ 'name', 'Mike' ],
+//   [ 'job', 'builder' ],
+// ]
+console.log(myMap.get('new')); // undefined
+console.log(Object.fromEntries(myMap.entries())); // [Object: null prototype] { name: 'Mike', job: 'builder' }
+console.log(Object.entries(myMap)); // [ [ 'name', 'Mike' ], [ 'job', 'builder' ] ]
+
+myMap.forEach((value, key) => {
+  console.log(value, key);
+});
+
+/* async/await
+
+console.log('0');
+console.log('1');
+console.log('2');
+
+const promise = new Promise(resolve => {
+  setTimeout(() => {
+    console.log('3');
+    resolve(25);
+  }, 0);
+});
+
+console.log('4');
+
+const result = await promise; // 25
+console.log('5');
+
+console.log('promise', result);
+
+async function getData1() {
+  await fetch

@@ -1,0 +1,9 @@
+"use strict";
+ 
+let myDecim: number = 49;
+let sum: number = 0;
+let f1: number = Number.MIN_VALUE < 1e-16? 1 : 1e-16;
+let f2: number = Number.MAX_VALUE < 1e-16? 1 : 1e-16;
+let f3: number = 1 in Number? Number[1] : 0;
+let f4: number = Number.MAX_VALUE < Number.MIN_VALUE? 2 : Number.MAX_VALUE;
+let f5: number = Number.MAX_VALUE < Number.MIN_VALUE? 2 : Number.MAX_VALUE;

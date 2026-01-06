@@ -1,0 +1,7 @@
+"use strict";
+
+
+ 
+
+const p = prompt("Enter a string here", "string");
+console.log("You said:", p);  

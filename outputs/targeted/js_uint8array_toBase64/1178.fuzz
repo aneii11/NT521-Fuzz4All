@@ -1,0 +1,16 @@
+"use strict";
+const bytes = new Uint8Array([1, 0, 0, 1]);
+bytes.toString();
+bytes[0] = 1;
+bytes.toString();
+ 
+"use strict";
+"use asm";
+Module({
+   
+  __filename: "_21_ArrayBuffer_prototype@_2@ArrayBuffer_prototype.js",
+  __dirname: ".\\_21_ArrayBuffer_prototype@_2@ArrayBuffer_prototype.js",
+  buffer: "01020304",
+  b64buffer: "3q2+7w==",
+  b64urlbuffer: "3q2+7w==="
+});

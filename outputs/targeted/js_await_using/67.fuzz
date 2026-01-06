@@ -1,0 +1,5 @@
+"use strict";
+await using(var {name, age} = await prompt()) {
+  console.log(`${age} ${name} is ${age + 1}`);
+}
+ 

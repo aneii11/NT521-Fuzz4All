@@ -1,0 +1,8 @@
+"use strict";
+const data2 = new Uint8Array([2, 5, 19, 2]);
+console.log(data2.toBase64());
+ 
+"use strict";
+const base64 = "<KEY>";  
+const bytes = Uint8Array.fromBase64(base64);  
+const data = new Uint8Array([208

@@ -1,0 +1,7 @@
+"use strict";
+function toBase64() {  
+  var byteView = new Uint8Array(Buffer.from("Hello, world!!!", "utf8"));
+  var base64String   = "";
+  for (var i = 0; (i < byteView.length); i += 3) {  
+    var char1 = (byteView.getUint8(i)) & 0xFF;   
+    var char2 = ((byteView.getUint8

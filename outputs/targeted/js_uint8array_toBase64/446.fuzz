@@ -1,0 +1,14 @@
+"use strict";
+
+ 
+const bytes = new Uint8Array("hello, world".split(""));
+ 
+const encodeBase64 = bytes.toBase64();
+ 
+const encodeBase64URL = encodeURIComponent(encodeBase64.replace(/=/g, ""));  
+ 
+const decoded = atob(encodeBase64URL);
+ 
+const decoded = decodeURIComponent(atob(encodeBase64URL));  
+ 
+const decoded = decodeURIComponent(encodeBase64URL);  

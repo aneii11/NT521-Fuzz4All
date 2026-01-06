@@ -1,0 +1,10 @@
+"use strict";
+ 
+" use strict";
+const data = new Uint8Array([9, 2, 3, 1]);
+console.log(data.toBase64({ alphabet: "base64url" }));
+"use strict";
+const data = new Uint8Array([9, 2, 3, 1]);
+const base64 = data.toBase64();
+const restored = Uint8Array.fromBase64(base64);
+console.log("restored: ", restored);

@@ -1,0 +1,9 @@
+"use strict";
+try {
+  const data = new Uint8Array([0, 3, 0, 1, 0, 4]);
+  const base64 = atob(data.toBase64({ pad: true, alphabet: "alphabet", loose: true }));
+  console.log(String.fromCharCode(...new Uint8Array(base64)));
+   
+} catch (err) {
+  console.error("Error", err);
+}

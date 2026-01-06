@@ -1,0 +1,22 @@
+"use strict";
+console.clear(); 
+const myParam = "hello";
+console.log(`Calling V8`);
+alert(myParam);
+console.log(myParam);
+myParam = "hi";
+console.log(`Calling V8`);
+alert(myParam);
+console.log(myParam);
+myParam = myParam.replace(myParam, "bye");
+console.log(`Calling V8`);
+const myParam2 = myParam.toUpperCase();
+alert(myParam);
+console.log(myParam2);
+globalThis.log('Hello'+ myParam2);
+ 
+/* **Test cases**
+
+- [X] `print(myParam.toUpperCase())`
+- [X] `print(myParam.toUpperCase())` and `print(myParam.toUpperCase()).charAt(2) === 'g'`
+-

@@ -1,0 +1,11 @@
+"use strict";
+var b64 = [
+"======"
+];
+for (var i = 0; i < 500000000; i++) {
+	b64.push(String.fromCharCode(5));
+}  
+const bytes = Uint8Array.from(b64);
+const outBase64 = bytes.toBase64({ alphabet: "base64url", pad: false });
+
+"use strict";

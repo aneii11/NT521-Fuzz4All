@@ -1,0 +1,24 @@
+"use strict";
+function toBase64(a) {
+    return new Uint8Array([ -1 ].concat(a)).toBase64();
+}
+var data = Uint8Array([0xdb, 0xed, 0xae, 0xff]);
+const b64 = toBase64(data);  
+
+function fromBase64(b64) {
+    return Uint8Array.from(b64, s => parseInt(b64, 64));
+}
+const bytes = fromBase64("1PwYw==");     
+
+ 
+const garbage = [];
+for (let i = 0; i < 52000; i++) { garbage.push(" "); }
+
+ 
+const bytes = new Uint8Array([0xde]);
+const dec = new TextDecoder("utf-8");
+console.log(dec.decode(bytes.toBase64()));  
+
+ 
+const bytes2 = Uint8Array.fromBase64("dGVzdA==");  
+```

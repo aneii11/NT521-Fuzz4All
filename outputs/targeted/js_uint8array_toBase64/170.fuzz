@@ -1,0 +1,2 @@
+"use strict";
+console.log('Please create a semantically equivalent program to the previous generation. Do not simply use Uint8Array.prototype.toBase64(), but also try adding base64url, btoa, or URL encoding.');

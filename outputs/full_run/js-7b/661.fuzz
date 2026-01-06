@@ -1,0 +1,36 @@
+
+
+5 ** 3; // 125
+const f = 0; // Infinity
+const a = 1n + 2n ** 5n * 5n; // 330282366920938463463374607431768211455
+
+const b = {
+	foo: 'bar',
+	x: 10n,
+	y: 27n
+};
+b?.foo; // "bar"
+b?.['foo']; // "bar"
+b?.x += 10n; // 10n
+[...'123']?.[3]; // "3"
+
+class A {
+	x = 10n;
+	static foo() {
+		return'static';
+	}
+}
+A.foo; //'static'
+
+function B({ x, y }) {
+	this.x = x;
+	this.y = y;
+}
+const c = new B(b);
+c?.x; // 10n
+c.x; // 10n
+c.y = 200n;
+
+const f = () => 1n + 2n**5n*5n;
+
+import('./myModule').then(module => module.myOtherModule); // 5 ** 3; // 125

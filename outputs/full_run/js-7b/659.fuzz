@@ -1,0 +1,58 @@
+
+   
+
+window.onload = () => {
+
+// Example: ES6 classes with super classes
+class Vehicle {
+    constructor() {
+        this.fuel = 0;
+        this.maxFuel = 100;
+    }
+
+    drive(speed) {
+        if (this.fuel < speed * 1.5) throw new Error('Not enough fuel!');
+
+        this.fuel -= speed * 1.5;
+    }
+}
+
+class Car extends Vehicle {
+    constructor(driveType, passengers) {
+        super();
+
+        // Public object fields (available in class and subclasses)
+        this.driveType = driveType;
+        this.passengers = passengers;
+
+        // Private object fields (available in class only)
+        this.#color = 'black';
+        this.#roof = 5;
+    }
+
+    #color;
+    #roof;
+
+    honk() {
+        console.log('Honk!');
+    }
+
+    // Public methods (available in class and subclasses)
+    drive() {
+        // Access private fields
+        this.#color = '#FF6600';
+
+        // Call privileged method
+        this.#authorizePassengers();
+
+        super.drive(...arguments);
+    }
+
+    // Private methods (available in class only)
+    #authorizePassengers() {
+    
+    }
+}
+
+};
+

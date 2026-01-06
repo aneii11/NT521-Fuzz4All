@@ -1,0 +1,2 @@
+"use strict";
+"function* gen() { for (; 1;) yield 1; }";

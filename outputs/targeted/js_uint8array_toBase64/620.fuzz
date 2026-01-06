@@ -1,0 +1,27 @@
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+const oldLen = data.byteLength;
+data[7]++;
+const newLen = data.byteLength;
+ 
+"use strict";
+let size = oldLen + 2;
+while (size < oldLen * 2) { size *= 2 }
+while (data.length!= size) {     
+     
+    if (0 == (size & 1)) { break  
+     
+    }
+     
+    const newData = new Uint8Array(size);
+    newData.set(data);
+     
+    data = newData;
+}
+ 
+"use strict";
+const data = new Uint8Array([22, 68, 117, 109, 101, 69, 114, 97]);
+const oldLen = data.byteLength;
+/* We have `oldLen` allocated.

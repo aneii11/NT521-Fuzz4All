@@ -1,0 +1,18 @@
+"use strict";
+let b = toBase64();
+function change() {
+    let f = "";
+    for (let j = 0; j < 1000000; j++) {
+        f += String.fromCharCode(j%65536);
+    }
+    return new TextEncoder("utf-8").encode(f);
+}
+ 
+"use strict";
+let y = "";
+let b64 = change();
+for (let i = 0; i < 1000; i++) {  
+    const bytes = b64.subarray(i*256, (i+1)*256);
+    let b = changes(bytes, "utf-8");      
+    const b641 = b.toBase64();           
+}

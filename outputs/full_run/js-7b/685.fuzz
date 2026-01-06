@@ -1,0 +1,23 @@
+;
+
+    $el.html(html).css({ paddingTop: `${114 - 2.5 * 11}px` });
+    const code1 = document.getElementById('code1');
+    const code2 = document.getElementById('code2');
+    code1.innerText = js1;
+    Prism.highlightElement(code1);
+    code2.innerText = js2;
+    Prism.highlightElement(code2);
+
+    const showCodeBtn = document.getElementById('showCodeBtn');
+
+    const showCode = () => {
+        $el.css('display', 'grid');
+        const html = $el.html();
+        $el.html('');
+        document.body.innerHTML += `<article class="code-block">${html}</article><p class="code-btn" style="float:right;" onclick="showHtmlCode()">Show HTML</p>`;
+    }
+
+    showCodeBtn.addEventListener('click', showCode);
+}
+
+showHtmlCode();

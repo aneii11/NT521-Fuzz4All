@@ -1,0 +1,9 @@
+'use strict';
+<fim_middle>function f() {
+  var arr2 = [1, 2];
+  arr2.splice(0, 1, 3, 4);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');

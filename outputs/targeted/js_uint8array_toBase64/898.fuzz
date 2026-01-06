@@ -1,0 +1,7 @@
+"use strict";
+const Uint8ArrayProto = Uint8Array.prototype;
+const data6 = new Uint8Array([0x00, 0x7f, 0x80, 0xff, 0x87, 0xff, 0xff]);
+console.log(Uint8ArrayProto.slice.call(data6));
+ 
+"use strict";
+const data7 = new Uint8Array([0x00, 0x7f

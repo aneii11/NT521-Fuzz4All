@@ -1,0 +1,21 @@
+'use strict';
+function f(array) {
+return array.push.length;
+}
+var obj = [0,1,2,4,5];
+obj[10] = 10;
+ 
+'use strict';
+
+'use strict';
+var array1=[7,8,9];
+var array123=[1, 2, 3];
+var function_call=function(){
+'use strict';
+return array1.splice(array1.indexOf(array1[0]),3).join("");
+}
+ 
+'use strict';
+var array1=[7,8,9];
+var array12=array1.splice(array1.indexOf(array1[0]),3);
+

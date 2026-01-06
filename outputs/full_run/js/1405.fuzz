@@ -1,0 +1,36 @@
+"use strict";
+console.x;
+console.x;
+console.x;
+console.x = [];
+console.x[0] = { y: 0 };
+console.x[0].z = "hello";
+console.x = {};
+console.x[1] = {};
+console.x[1].y = undefined;
+console.x = "a";
+console.x;
+ 
+"use strict";
+console.x;
+ 
+
+ 
+
+ 
+"use strict";
+
+console.log("hello");
+console.log(1 / 0);
+console.log(1);
+console.log([], Object.create(null));
+console["log"] = console["log"];
+console.log({ "bar": 42 });
+console["log"](true);
+console["log"](undefined, "hello");
+console.log(false!== true);
+console.log((function (x) { console.log(1 + x); })(10));
+console.log(undefined);
+console.log(Number.maxInteger, parseInt);
+console.log({ setPrototypeOf: Object.setPrototypeOf });
+console.log(Date.now());

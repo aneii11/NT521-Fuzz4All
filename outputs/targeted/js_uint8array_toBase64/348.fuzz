@@ -1,0 +1,10 @@
+"use strict";
+function toBase64(options = {}) {  
+  const alphabet = options.alphabet || 'base64';
+  const pad    = options.pad || true;
+  const loose = options.loose || false;
+  const encoder = new TextEncoder();
+  const bufferView = encoder.encode("Hello, world!!!");  
+  const byteString   = Uint8Array.from(bufferView);  
+  const startOffset  = 0;
+  const endOffset

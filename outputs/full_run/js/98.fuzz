@@ -1,0 +1,27 @@
+"use strict";
+let myObject = {};
+myObject.toString = function() { return ""; };
+myObject.prototype.name = "Object";
+myObject.__proto__ = Symbol();  
+let myArray = [];
+myArray.push(...arguments);
+myArray.__proto__ = Symbol();  
+let result = Math.random();  
+myArray.__proto__;
+console.log(myArray.__proto__);
+result;
+for (let i = 0; i <= Symbol.iterator; i++) {
+  let value = Symbol("random");
+  console.log(value, symbolHasToString(value));
+}
+console.log(result);
+result;
+function* gen() {
+  for (let i = 0; i <= Symbol.iterator; i++) {
+    yield Symbol("random");
+  }
+}
+let it = gen();
+console.log(JSON.stringify(it.next()));
+console.log(JSON.stringify(it.next()));
+console.log(JSON.stringify(it.next()));

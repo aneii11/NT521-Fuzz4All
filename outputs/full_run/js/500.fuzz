@@ -1,0 +1,21 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+const arr = [a, b, c];
+const addListNumbers = (arr) => arr.map((n) => addNumbers (n, arr));
+const addNumbers = (a, b, c) => addNumbers2(a, b, c, 0).toFixed().split(".").pop();
+const addNumbers2 = (a, b, c, i) => {
+  return a + b + c + i
+  a = a * a
+  b = b + c - a*b + b*a
+  c = a
+  a = b
+  b = c
+  return a + b;
+}
+let start
+if (!start)
+  start = true;
+log(addNumbers2(a, b, c, 0));
+console.log("success")

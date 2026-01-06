@@ -1,0 +1,54 @@
+
+
+'use strict';
+
+Array.from({ length: 2}, (v,k)=>[2*k,2*k+1]);
+
+Array.from([2,4], v=> v*v);
+
+(Array.of(1,2,3)).includes(2)
+
+(new String('f')).concat('oo')
+
+// const candies = ['🥶', '🥷', '🥸', '🥻'];
+// candies[2];
+// candies[0 % 4];
+// Object.fromEntries(candies.entries());
+// const users = [
+//   {name: 'Jack', role: 'admin'},
+//   {name: 'Jill', role: 'admin'},
+// ];
+// const nameCounts = Object.fromEntries(users.map(user => [`${user.name}[${user.role}]`, 1]));
+// console.log(nameCounts);
+
+// const str = '100424';
+// const d = str.match(/([\d]+)([\D])/)?.[0]
+// const l = str.match(/([\d]+)(\D)/)?.[0]
+// const dd = parseInt(d) + 1;
+// const ll = parseInt(l);
+// console.log(parseInt(ll), parseInt(dd));
+// console.log([ll, dd].join(''));
+
+['🌴', '🌵'].flatMap(str => [str.includes('☁'), ~~str.charAt(0).charCodeAt(0)]);
+
+await fetch('http://google.com')
+.then(res => res.text())
+.then(console.log)
+
+class Point {
+  constructor(x,y) {
+    this.x = x;
+    this.y = y;
+  }
+
+  add(p) {
+    return new Point(this.x + p.x, this.y + p.y)
+  }
+}
+
+const p1 = new Point(1,2);
+
+const promise1 = new Promise((resolve => resolve([1,2,3])));
+
+const promise2 = new Promise((resolve => Array.from({ length: 2 }, (v, i) => resolve(({ name: i + 1, value: i * 2 }))) ));
+Promise.allSettled([promise1, promise2]);

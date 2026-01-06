@@ -1,0 +1,115 @@
+
+
+var x = 0; // x is a new variable
+let y = 0; // y is same as above
+const z = 0; // z is same as "var"
+
+{ // Scope for blocks
+  const z = 4;
+  {
+    let z = 5; // "let" variable has less scope than "const" variable
+    const z = 6;
+    console.log(z); // 6
+  }
+}
+
+// "let" variables shadow "const" variables
+
+for (let i = 0; i < 10; i++) {
+  if (i == 6) {
+    const i = 1;
+    console.log(`Variable "i" in console.log() is ${i}`); // 1
+  }
+}
+
+let greeting = 'Hello'; // greeting is defined outside the if statement scope
+if (true) {
+  let greeting = 'How are you?'; // greeting is defined inside this scope
+  console.log(greeting); // How are you?
+}
+console.log(greeting); // Hello
+
+// "for, while" iterations have a special scope
+
+var items = ['a', 'b', 'c']; // items is an array
+for (let item of items) { // "let" variable is a shadowed "const" variable
+  console.log(item);
+}
+console.log(item); // ReferenceError item is not defined
+
+let users = [
+  {name: 'Eliseev', role: 'Developer'},
+  {name: 'Sergey', role: 'Teacher'},
+  {name: 'Danila', role: 'Developer'},
+];
+for (let {name, role} of users) {
+  if (role == 'Developer') {
+    console.log(`Hey, ${name}, you're the best developer in the world`)
+  } else {
+    console.log(`Nice ${role} ${name}`)
+  }
+}
+
+for (let a = 1; a < 10; a++) {
+  if (a == 5) { // Looping through the loop body is called "iteration shadowing"
+    for (let a = 1; a < 10; a++) {
+      console.log(`Value of a at index ${a} of the while loop`, a);
+    }
+  } else {
+    console.log(`Value of a at index ${a} of the while loop`, a); // Value: 5
+  }
+}
+
+// Array destructuring
+
+// Array destructuring works for array literal too
+var arr = [10, 20];
+var [a, b] = arr;
+console.log(a, b); // 10 20
+
+// It works with objects too
+var obj = {
+  a: 10,
+  b: 20,
+};
+var {a, b} = obj;
+console.log(a, b); // 10 20
+
+// Objects destructuring by keys
+var a = 'a';
+var b = 'b';
+var obj = {[a]: 10, [b]: 20};
+console.log(obj); // {a: 10, b: 20}
+for (let [key, value] of Object.entries(obj)) {
+  console.log(key, value);
+}
+
+obj = null;
+
+// Array methods are "pure" (no side effects)
+var nums = [1, 2, 3];
+
+var first = nums.shift();
+
+console.log(nums); // [2, 3]
+
+// Array methods are not "pure" (side effects)
+var nums = [1, 2, 3];
+
+var last = nums.pop();
+
+console.log(nums); // [1, 2, 3]
+
+// Array to object: Object.fromEntries()
+var nums = [
+  [1, 'one'],
+  [2, 'two'],
+  [3, 'three'],
+];
+console.log(Object.fromEntries(nums)); // {1: 'one', 2: 'two', 3: 'three'}
+
+// You can find even more array methods here:
+// https://thecodebarbarian.com/array-methods-that-make-your-code-more-readable.html
+// https://github.com/sagiv85/the-code-barbarian/blob/main/content/posts/array-methods-that-make-your-code-more-readable.md
+
+// You can find very detailed description of this topic

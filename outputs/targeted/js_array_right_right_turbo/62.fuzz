@@ -1,0 +1,11 @@
+'use strict';
+function f() {
+  var arr2 = [];
+  for (var i = 0; i < kLoopIterations; i++) {
+    arr2[i] = i;
+  }
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.reduce');

@@ -1,0 +1,10 @@
+"use strict";
+let data = new Uint8Array([65, 102, 109]);
+let encoded = toBase64(data);
+console.log("Original bytes:     " + bytes);
+console.log("Original Base64:    " + encoded);
+console.log("Modified bytes:     " + toBase64(data.slice(0, 1)));
+console.log("Modified string:     " + data.toString());
+console.log("Modified base-64:    " + encoded);
+console.log("Modified Base64:    " + toBase64(data.slice(0, 1), { pad: false }));
+console.log("Modified base-64url: " + toBase64(data.slice(0, 1), { alphabet: "base64url" }));

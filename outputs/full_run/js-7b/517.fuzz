@@ -1,0 +1,92 @@
+
+(function(){
+let str;
+
+// Strings & Templates: replaceAll, padStart, padEnd, trimStart, trimEnd, matchAll, toWellFormed.
+
+str = 'abc123'; // str = 123
+str = str.replaceAll(/[\D]/g, '0'); // str = 000
+console.log(str);
+str = '\n\t\r abc123abc \n\t\r'; // str ='abc abc '
+str = str.trim(); // str ='abc abc '
+str = str.padStart(10); // str =' abc abc '
+str = str.padStart(20,''); // str ='<NAME> abc abc '
+str = str.padEnd(10,''); // str ='<NAME> abc abc '
+str = str.padEnd(20); // str ='<NAME> abc abc  '
+console.log(str);
+let matches = str.matchAll(/.a/g) // [iterator]
+matches.forEach(m => console.log(m.index, m.input, m[0], m));
+str = 'abc123';
+console.log('^', str.toWellFormed(), '\n$', str.toWellFormed(true));
+// console.assert(str.toWellFormed() == str.replace(/[\W\n]/g, ''));
+str = `abc${true?0:1}def`; console.log(str);
+console.log(Object.keys(Object.fromEntries(str.matchAll(/^(?:(\w+)|\$\{\1\})|\$?\{(\w+)\})$/g))));
+console.dir({c:3}, { depth: Infinity });
+let [a, b,,] = 'cd' // a = 'c', b = 'd', c = undefined
+const {c=0,...d} = {a:1, b:2, c:3}; // c = 3, d = { a: 1, b: 2 }
+const values = obj[Symbol.iterator](); // iterator
+console.dir([1,2,3][Symbol.iterator]())
+console.dir({ values: obj[Symbol.iterator](), keys: obj[Symbol.iterator]() }, { depth: null });
+
+class A {
+  protected b = Number(new Date('2050-01-01')); // b = 1576300800000
+
+  constructor() {
+    console.dir([...this.b]);
+  }
+
+  get c() {
+    return!this.d? null : {};
+  }
+  set c(obj) {
+    if (!obj) obj = {};
+    this.d = Object.values(
+      Object.getOwnPropertyNames(obj)
+       .sort()
+       .reduce(
+          (obj, field) => {
+            obj[field] = (this.c || {})[field];
+            return obj;
+          },
+          { value: {...obj } },
+        )
+    ).join('0');
+  }
+}
+
+const obj = { a: 'foo', b: 'bar' };
+obj.c = { y: 1, x: 2 };
+console.log(obj.c); // -> '12'
+console.log(obj);
+
+console.log('%cHello World! I\'m a nice pink triangle!','color: red; text-shadow: 0 0 30px pink; font-weight: bold; font-size: 36px; transform: scale(1, 48); ');
+
+
+
+// https://web.dev/native-lazy-loading/
+/* Web Components Demo
+Please try to create several web components and publish it*/
+
+(function(){
+  let link = document.createElement('link');
+  link.rel ='stylesheet';
+  link.href = '/css/bulma.min.css';
+  document.head.appendChild(link);
+
+  let a = document.createElement('a');
+  a.href = '/js/demo.js';
+  a.setAttribute('data-src', '/js/demo.js');
+  a.classList.add('button', 'is-link');
+  a.innerText = 'Link Demo';
+  document.body.appendChild(a);
+
+  let b = document.createElement('button');
+  b.classList.add('notification', 'is-warning');
+  b.innerText = 'I am a button';
+  document.body.appendChild(b);
+
+
+  link = document.createElement('link');
+  link.rel ='stylesheet';
+  link.href = '/css/dark.css';
+  link

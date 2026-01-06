@@ -1,0 +1,33 @@
+"use strict";
+
+const base64 = require("base64-array");
+
+ 
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const encoded = new TextEncoder().encode(bytes.toString());
+console.log(encoded.toString());  
+
+ 
+const base64 = base64.arrayToBase64([0x3q, 0x2+7w==]);
+const decoded = new TextDecoder().decode(atob(base64));
+console.log(decoded);  
+
+console.log("==============================================");
+
+ 
+const dv = new DataView([0xde, 0xad, 0xbe, 0xef]);
+const encoded = dv.getUint8(0);
+console.log(encoded);  
+console.log(atob(encoded.toString(2)));   
+
+ 
+ 
+const base64 = "38";
+console.log(`"${base64}" | ${dv} = "base64:${base64}"`);  
+
+const dataView2 = new DataView([66]);
+const value = value | dv;
+console.log("value: " + value + "; dv: " + dv);
+console.log(`"${base64}"` | dataView2);  
+```
+

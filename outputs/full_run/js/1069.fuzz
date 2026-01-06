@@ -1,0 +1,71 @@
+"use strict";
+
+
+(async () => {
+    const array = [false, 3, NaN, Infinity, "1", "0xdeadbeef", Symbol(), ["a", Symbol("b")]];
+    const index = Symbol();
+    let a = 123;
+
+    function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+    async function gen() {
+        while (index < 5) {
+            if (array.length <= 0) {
+                array.push(false);
+            }
+            await sleep();  
+        }
+    }
+
+    try {
+        print(typeof array);
+        print(array.length);
+
+        console.error("Array:");
+        console.error(await array.next());
+        console.error(await array.next());
+        console.error(await array.next());
+        console.error(await array.next());
+
+        console.error("Object:");
+        console.error(await Object(array).next());
+        console.error(await Object(array).next());
+        console.error(await Object(array).next());
+        console.error(await Object(array).next());
+
+        console.error("Set:");
+        console.error(await new Set(array).next());
+        console.error(await new Set(array).next());
+        console.error(await new Set(array).next());
+        console.error(await new Set(array).next());
+
+        console.error("Map:");
+        console.error(await new Map(array).next());
+        console.error(await new Map(array).next());
+        console.error(await new Map(array).next());
+        console.error(await new Map(array).next());
+
+        console.error("Proxy:");
+        console.error(await new Proxy(array, gen).next());
+        console.error(await new Proxy(array, gen).next());
+        console.error(await new Proxy(array, gen).next());
+        console.error(await new Proxy(array, gen).next());
+
+        console.error("Symbol:");
+        console.error(await Symbol().toString().next());
+        console.error(String(index).next());
+        console.error(String(a).next());
+        console.error(await Symbol(String(index)).toString().next());
+        console.error(await Symbol(String(a)).toString().next());
+
+        console.error("WeakMap:");
+        console.error(await new WeakMap().next());
+        console.error(await new WeakMap().next());
+        console.error(await new WeakMap().next());
+        console.error(await new WeakMap().next());
+
+        console.error("WeakSet:");
+        console.error(await new WeakSet().next());
+        console.error(await new WeakSet().next());
+        console.error(await new WeakSet().next());
+        console.error(await new WeakSet().next

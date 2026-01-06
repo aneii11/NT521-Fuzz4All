@@ -1,0 +1,6 @@
+"use strict";
+"use future syntax";
+console.log("Привет");
+console.log("Мир");
+
+const print = console.log;

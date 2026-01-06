@@ -1,0 +1,54 @@
+'use strict';
+
+
+
+
+var valueOf = require('./utils').valueOf;
+
+function foo(array) {
+
+	var len = array.length;
+
+	 
+	let sum = array.reduce(function(x, y) { return x + y; }, 0);
+
+	 
+	return valueOf(sum);
+}
+
+
+if (typeof assert === 'undefined') {
+	var assert = require("assert");
+	var check = require("check-more-types");
+}
+
+ 
+
+['reduce','reduceRight'].forEach(function(method) {
+	Array.prototype[method] = function f() {
+		return Array.prototype[method].apply(this, arguments).apply(this, arguments.length > 0? arguments : [0]);
+	};
+});
+
+Object.assign(Array.prototype, require('./f'));
+check(foo, "f(array)(int)", [[]]);<fim_middle>
+
+
+ 
+var checkObservable = require("./common");
+
+it('returns 42', checkObservable.property(foo, [], 42));
+
+
+ 
+Object.assign(Array.prototype, {
+	indexOf: function(value)  {
+		return Array.prototype.indexOf.apply(this, arguments).apply(this, arguments.length > 0? arguments : [0]);
+	}
+});
+it('detects indexes that change at end', function() {
+	assert(!Array.prototype.indexOf.apply(this, [2,1]));
+});
+it('detects indexes that change at beginning', function() {
+	assert(!Array.prototype.indexOf.apply(this, [1,2]));
+});

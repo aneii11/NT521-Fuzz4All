@@ -1,0 +1,32 @@
+"use strict";
+ 
+let world;
+ 
+let x = [1];
+ 
+let x2 = 2;
+ 
+let x3 = {a: "xyz", b: "123", c: "xyz"};
+ 
+ 
+"use strict";
+ 
+let x3 = {a: "xyz", b: "123", c: "xyz"};
+ 
+var constructorWrapper = function (ctor,   args) {
+  return ctor.prototype.constructor.apply(
+    new ctor( )
+  );
+};
+var foo = constructorWrapper(Date, 0, 1, 2, 3);   
+ 
+"use strict";
+var x = 2;
+ 
+var x3 = {a: "xyz", b: "123", c: "xyz"};
+ 
+ 
+"use strict";
+ 
+var x = 0;
+/**

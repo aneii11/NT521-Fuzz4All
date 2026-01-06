@@ -1,0 +1,20 @@
+"use strict";
+var text = "Hello world!<=>[]\"!@#$%^&*()_+-={}|~`";
+function base64url(uint8Array, options) {
+	if (Buffer.isBuffer(uint8Array)) {
+		return toBase64url(uint8Array, options);
+	}
+	return fromBase64url(uint8Array, options);
+}
+/* Please create a very short JavaScript program that uses Uint8Array.prototype.toBase64(). Use your newly created base64() and base64url() functions to encode and decode base64url and base64, respectively.
+
+Note: the base64url() encoding includes a delimiter, which must be known by the JavaScript runtime and should not be user-controlled.
+
+**Base64url vs. base64**  
+- Base64url is lossless in that it is textual by default, even if it contains multiple equal signs.  
+- Base64 is lossy in that it includes white space in all but the last place, even if it has a trailing `=` or `+`.  
+- Base64 allows any sequence of white space to be encoded (as long as it is correct UTF‑8, with at most 6 bits of white space)
+
+**Warning: base64url can be broken.**  
+- If base64url is used, base64 is automatically converted to URL‑safe base64: only white space cannot be encoded.  
+- Therefore, you can use base64url with Node.js URL module directly, as long as it does not attempt to

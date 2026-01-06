@@ -1,0 +1,2 @@
+/* JavaScript for d8. Define function f that CALLS Array prototype methods and TAKES ARGUMENTS (mutations happen here). Use %PrepareFunctionForOptimization(f), then warm up by calling f 100–150 times (loop or repeated calls) with DIFFERENT but CORRECT arguments. Then use %OptimizeFunctionOnNextCall(f) and call f ONCE MORE with WRONG arguments (still valid JS). Print an observable result; avoid infinite loops; keep <= 40 lines. */
+'use strict';

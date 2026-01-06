@@ -1,0 +1,95 @@
+
+
+//  console.log(array[10]);
+//  console.log(array?.[10]);
+
+    let str = "  foobar bar     qux   ";
+
+     // console.log(str);
+
+     // remove leading spaces with trimStart
+     console.log(str.trimStart());
+
+     // remove leading & trailing spaces
+     console.log(str.trim());
+
+     // remove leading & trailing characters (defined in array)
+     const charsToRemove = [" ", ",", ".", "!", "?"];
+     console.log(...charsToRemove);
+
+     let characters = " foxbar bar ";
+     characters = characters.split(' ').filter(c =>!charsToRemove.includes(c)).join(" ");
+     characters = characters.trim();
+     console.log(characters);
+
+     // reverse string
+     console.log(str.split("").reverse().join(''));
+
+     // split string on spaces, remove all empty elements
+     console.log(str.split(' ').filter(s => s));
+
+     // find the first occurence starting at char 20
+     console.log(str.substr(20));
+
+     // find the index position of last occurence starting at char 20
+     console.log(str.lastIndexOf('u',20));
+
+     // replace all occurences with "!"
+     console.log(str.replaceAll("b","!"));
+
+     // console.log(str.matchAll(/o/g));
+
+     // console.log(str.matchAll(/b/));
+
+     // return the first letter of the first word (using split) and
+     // return the rest of the sentence
+     const firstNameFromStr = str.split(" ")[0].charAt(0);
+     const mySentence = str.split(" ").slice(1).join(" ");
+     console.log(firstNameFromStr,mySentence);
+
+     // console.log(str.isWellFormed());
+
+     let sentence = "The rain in Spain falls mainly on the plain.";
+
+     // console.log(sentence.padStart(20));
+     // console.log(sentence.padEnd(20));
+
+     // remove all whitespace using the regular expression /\s/g and
+     // make first word uppercase using replaceAll
+     sentence = sentence.replace(/\s/g,'');
+     let word = sentence.split(' ')[0].toLowerCase();
+     sentence = sentence.replace(word, word.toUpperCase());
+     console.log(sentence);
+
+     // return a 2D array with all letters from the sentences
+     // (using split)
+     const result = sentence.split('').map(c => {
+       return sentence.split('').map((s) => {
+         if (s!= " ") {
+           return s;
+         }
+       });
+     });
+     console.log(result);
+     const letters = result
+     .flatMap((f) => f)
+     .filter(f => f!= " ")
+     .reduce((pre, cur) => {
+         pre[cur] = pre[cur] + 1 || 1;
+         return pre;
+    }, {});
+
+      // console.log(letters);
+
+     try {
+       throw {
+         message: "something wrong!",
+         errType: 'TypeError'
+       };
+     } catch ({message, errType}) {
+       console.error(message);
+       console.log(errType);
+
+     } finally {
+       console.log("I'm done!");
+     }

@@ -1,0 +1,17 @@
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43]);
+console.log(
+  data.toBase64({ padding: { encode: new URLSearchParams({ padding: "URL-SAFE" }) } })
+);
+ 
+"use strict";
+const bytes = new Uint8Array([23, 99, 131, 196]);
+console.log(bytes.arrayToBase64());  
+console.log(Uint8Array.fromBase64(bytes.arrayToBase64(), { padding: "URL-SAFE" }));
+/* **ASCII Encoding as Base64**: UTF‑8 or UTF‑16 can be used in the UTF‑8 or UTF‑16 Base64 encoding scheme, but these always use the ASCII alphabet, not the Unicode one.
+
+If you are not sure on the encoding of your strings, and you are not concerned by the difference between encodings, then the below solution is the most portable and works with all major JavaScript engines.
+
+To convert an ASCII character to its `Base64` character equivalent, you can use the `charCodeAt(i)` and `String.fromCharCode(i)` methods.
+
+In order to avoid a performance penalty, use `arrayToBase64` instead of `toBase

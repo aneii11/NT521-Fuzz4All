@@ -1,0 +1,3 @@
+"use strict";
+const data7 = new Uint8Array([123, 216, 199, 205, 34, 73, 66, 88, 59, 211, 81]);
+console.log(data7.toBase64({ alphabet: "base64url", pad: true }));

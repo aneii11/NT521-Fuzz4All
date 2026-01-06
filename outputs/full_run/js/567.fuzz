@@ -1,0 +1,28 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+let d = 4; 
+let e = 6;
+const addNumbers = (x) => parseInt(a.toFixed() * Math.pow(x, 2)) + parseInt(b.toFixed() * c.toFixed());
+const print = console.log; 
+print(`${d} * ${7} = ${addNumbers(e)}`);
+/* **JS/TypeScript Prompts**
+
+- The `prompt()` API is missing a parameter for input prompt, which should use default platform line editor.  
+- JavaScript/TypeScript should **not** use regexes, or any of its `search()`, `replace()`, `split()`/`splitLines()`.
+  - Use ES6 or later regular expressions (especially `ES2018` and `ES2019`).  
+- Aside from the `read()` / `stdout.write()` / `stdin.read()` / `stdin.pause()` APIs, provide at least a solution which works on both JS & TS and also cross platform.  
+- Your submission should be 100-ish lines.
+
+For instance, this is not what we're after: `console.log("Hi") -> Hi -> console.log("hello?".toLowerCase()) -> hello?`  
+(Instead, you should try: console.log("Hi"), and expect the prompt to display `Hi` as you type, but will display `hI` when the user has finished typing the character `i`)
+
+Your console.log output should be: `Hi`, `hello` when the user has finished typing the character 'i' and display `hI`.
+
+Please try to use `read()`/`readln()` to help get the input and `stdout.write()`/`stdout.writeln()`/`stdout.write(...)`/`stdout.writeln()` to help the user type a `hello` after `1`.
+
+Please, **preferably**, do not touch the console API, because it’s designed to be used in scripts. It’s recommended that any use of the console API include an explanation of the rationale in the body of the console API. In some other cases, please explain how the API behaves in an implementation.
+
+Other important notes for TS/JS prompts:
+ 

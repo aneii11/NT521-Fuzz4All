@@ -1,0 +1,46 @@
+
+const array = [12,22,3,4,4,5,6,4,3,78,23,3,8,16,7];
+const [first,...rest] = array;
+document.writeln(`First item: ${first}`);
+document.writeln(`Rest items: ${rest}`);
+const person = {
+    firstName: 'John',
+    lastName: 'Doe',
+    job: {
+        title: 'CEO',
+        company: 'Google'
+    },
+};
+const { firstName, job: { title: jobTitle } } = person;
+document.writeln(`Full name is ${firstName} ${jobTitle}`);
+document.writeln(`Full name is ${firstName} ${jobTitle}`);
+document.writeln(jobTitle)
+
+const object = { test: true };
+const clone = {...object };
+document.writeln(clone.test);
+document.writeln({...object,...clone }.test);
+
+class Car {
+    constructor(make, model, year){
+        this.make = make;
+        this.model = model;
+        this.year = year;
+    }
+    drive(){
+        console.log(`${this.model} driven`);
+    }
+}
+
+
+const car = new Car('Tesla','model 3', 2023)
+document.writeln(car)
+car.drive();
+
+(function(){
+    let a = {test: true};
+    document.writeln(a);
+    return (a.test = a.test + 1);
+    document.writeln(a);
+})();
+document.writeln(car);

@@ -1,0 +1,13 @@
+"use strict";
+let g = "4.0";
+print(g + " is " + c);
+console.log(c + " is " + (6 + 2));
+ 
+"use strict";
+let k = "4.0";
+console.log(v8.evaluate("4 * 2", d8.run()));
+console.log(v8.evaluate("4 * 2", d8.run()));
+console.log("A + B is C: " + (a + b) + " is " + c);
+ 
+
+ 

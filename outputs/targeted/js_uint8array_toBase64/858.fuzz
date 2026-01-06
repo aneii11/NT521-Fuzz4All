@@ -1,0 +1,25 @@
+"use strict";
+const str = "Hello World!";
+const b64 = str.repeat(5).toBase64({ alphabet: "base64", pad: false });
+const orig = base64.repeat(5);
+for (let i = 0; i < orig.length; ++i) {
+  if (!orig[i] === b64[i]) {
+    console.log(`Error at index = ${i}`);
+    break;
+  }
+}
+ 
+"use strict";
+const padded = pad("abcdef", undefined);
+console.log(padded);  
+for (let i = 0; i < 10; ++i) {
+  console.log(pad("abcdef", "x"));
+}
+/* **Random Number Generation**
+
+Create a simple JavaScript function (say, random) that generates a number in a range (inclusive) that begins either at the input number `start` or at `0`:
+
+Example:
+- `random(0, 10)` → `0`.
+- `random(0, 10, 3)` → `0`.
+- `

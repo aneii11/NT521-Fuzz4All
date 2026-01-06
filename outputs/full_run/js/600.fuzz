@@ -1,0 +1,9 @@
+"use strict";
+let a = 2;  
+x = 2;  
+a = 3;  
+let x = 2;  
+ 
+print(a - b);  
+print((a + 1) % a);  
+ 

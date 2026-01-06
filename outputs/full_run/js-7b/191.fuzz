@@ -1,0 +1,13 @@
+
+
+const myMap = new Map()
+const m = Array.from({ length: 10000 }, (_, i) => [i, i])
+const paddStr = 'abc_'
+console.time('for')
+for (let mKeyVal of m) {
+    const mKey = mKeyVal[0]
+    const mVal = mKeyVal[1]
+    myMap.set(paddStr + mKey, mVal)
+}
+console.timeEnd('for')
+console.log({ myMap })

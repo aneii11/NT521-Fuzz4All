@@ -1,0 +1,31 @@
+'use strict';
+'use asm';
+if (typeof Array.prototype.push!= "function") {
+    throw new Error("%s is not defined", "Array.prototype.push");
+}
+function gen() {
+    %OptimizeFunctionOnNextCall(gen);
+    var A = _new.i32,
+        B = _new.i32,
+        D = _new.i32,
+        D0 = _new.i32,
+        D1 = _new.i32,
+        D2 = _new.i32,
+        D3 = _new.i32,
+        D4 = _new.i32,
+        D5 = _new.i32,
+        D6 = _new.i32,
+        D7 = _new.i32,
+        D8 = _new.i32,
+        D9 = _new.i32,
+        D10 = _new.i32,
+        D11 = _new.i32,
+        D12 = _new.i32,
+        D13 = _new.i32,
+        D14 = _new.i32,
+        D15 = _new.i32;
+    B = A;
+    B = A % 11 | D;
+    B = A / D;
+    return {};
+}

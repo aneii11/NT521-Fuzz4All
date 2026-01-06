@@ -1,0 +1,5 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+data.set(Buffer.from("world"));
+const b64 = data.toBase64({ pad: true });
+console.log(b64);

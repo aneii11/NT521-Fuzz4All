@@ -1,0 +1,24 @@
+'use strict';
+(((function (){
+  function f() {
+    this.a = 1;
+    Array.prototype.pop.call(this);
+  }
+  return f();
+}).call(this))).a;
+ 
+'use strict';
+var o = (((function (){
+  function f() {
+    var _this$proto = this.proto, proto = _this$proto === undefined? Object.getPrototypeOf(Array.prototype) : _this$proto;
+    this.proto = proto;
+  }
+  f.prototype.proto = null;
+  Object.setPrototypeOf(f.prototype, null);
+  return f;
+}).call(this))).proto = null;
+o.proto;
+ 
+'use strict'; var v = {a: 1}; o.proto = v; o.proto.a;
+ 
+console.log({ 'x': {}.__defineGetter__('length', (function () { debugger;  return function () {  };  })), console.log({ 'x': {}.__defineGetter__('length', (function () { debugger; return function () { return arguments.length; }; })), });

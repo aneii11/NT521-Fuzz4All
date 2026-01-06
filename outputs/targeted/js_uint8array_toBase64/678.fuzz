@@ -1,0 +1,26 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13, 15]);
+data[4]++;
+const b64 = data.toBase64({ pad: true });
+console.log(b64);
+"use strict";
+const text = "Hello, world!";
+const encoder = new TextEncoder();
+const data = new Dataview(encoder.encode(text));
+data[0] *= 2;
+data[4]++;
+const b64 = data.toBase64({ pad: "always" });
+console.log(b64);
+"use strict";
+const data = new ArrayBuffer(32);
+data[0] *= 2;
+const b64 = data.toBase64({ pad: "always" });
+console.log(b64);
+ 
+/* **Promise-based async helper libraries**  
+
+| Promise | Purpose |
+|---------------|-----------|
+| `.asyncForEach(iterable, callbackFunction)` | Performs a callback for each value in an iterable, in order. |
+| `.asyncMap(iterable, callbackFunction)` | Executes the callback function once for each key in an iterable, storing the result in a key-value store and return a promise that resolves after all the calls in the iterable have returned. |
+| `.asyncReduce(iterable, callbackFunction, initialValue

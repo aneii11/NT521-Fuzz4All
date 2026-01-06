@@ -1,0 +1,14 @@
+"use strict";
+try {
+  const bytes = new Uint8Array();
+  const b64 = bytes.toBase64({ alphabet: "url", pad: false });
+} catch (err) {
+  console.log("Error", err);
+}
+try {
+  const b64 = "4G4UIG2CcgD9tSGPA8k";
+  const rest = Uint8Array.fromBase64(b64, { alphabet: "url", pad: false });
+  console.log(rest);
+} catch (err) {
+  console.log("Error", err);
+}

@@ -1,0 +1,12 @@
+"use strict";
+
+
+ 
+
+ 
+
+/** @typedef { import('./../types/types.js') } Base64UrlEncodingType
+* @typedef { import('./../types/types.js') } Base64EncodingType
+* @typedef { import('./../types/types.js') } Base64UrlDecodingType
+* @typedef { import('./../types/types.js') } Base64DecodingType
+* @typedef { import('./../types/types.js') } Base64EncodingWithPadding

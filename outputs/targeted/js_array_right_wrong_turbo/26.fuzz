@@ -1,0 +1,24 @@
+'use strict';
+
+%PrepareFunctionForOptimization(function() {
+  function ArrayProto(arg) {
+    return Array.prototype.filter.call(arguments[0], function(elem) {
+      return elem < 2;
+    });
+  }
+  var func = new Proxy([], {
+    get: function(arr, prop) {
+      arr.push(prop);
+      console.log(arr);
+      console.log(prop);
+      console.log(Number.isNaN(prop));
+      return func;
+    }
+  });
+  console.log([].filter.call([], function(elem) {
+    return elem <= 2;
+  }));
+});
+%OptimizeFunctionOnNextCall(function() {
+  ArrayProto(0);
+});

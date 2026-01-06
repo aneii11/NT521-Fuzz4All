@@ -1,0 +1,19 @@
+"use strict";
+console.dir({ name: 'World' });
+ 
+"use strict";
+console.dir({
+    toString() {
+        return 'World';
+    },
+});
+ 
+"use strict";
+Object.assign(Object.prototype, {
+    log() {
+        console.log('I log.');
+    },
+});
+"use strict";
+eval(`'use strict'; print('Hello World?');`);
+ 

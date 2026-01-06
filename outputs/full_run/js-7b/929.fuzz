@@ -1,0 +1,22 @@
+
+"use strict";
+
+//const b = [];
+//for (let i = 0; i < 10; i++) {
+//    b.push(() => i);
+//}
+
+//for(const x of b) alert(x()); // 9, 9, 9,...
+
+/* const b = [];
+    for(var i = 0; i < 10; i++){
+        b.push(function () {
+            return i;
+        });
+    }for (const x of b) alert(x()); // 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+const b = [];
+    for(let i = 0; i < 10; i++){
+        b.push(function () {
+            return i;
+        });
+    }for (let x of b) alert(x()); // 9, 8, 7, 6, 5, 4, 3, 2, 1, 0*/

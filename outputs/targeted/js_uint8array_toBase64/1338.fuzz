@@ -1,0 +1,17 @@
+"use strict";
+try {
+  let bytes = new Uint8Array([48, 49, 50]);
+  console.log(new Uint8Array(bytes).toBase64());  
+  bytes = new Uint8Array([123, 124, 125]);
+  console.log(new Uint8Array(bytes).toBase64());  
+} catch (err) {
+  console.error("Error", err);
+}
+(function() {
+  const bytes = new Uint8Array([55, 48, 66, 12, 101, 99, 95, 57, 68, 53, 78]);
+  const res = Uint8Array.from("ABCDEF".split(""), "utf-8");
+  res.set(bytes);
+  const data = res.toDataView();
+  console.log(new Uint8Array(data.buffer.slice(2, 10)).toBase64({ pad: true }));  
+})();
+ 

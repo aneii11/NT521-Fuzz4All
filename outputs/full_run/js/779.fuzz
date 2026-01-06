@@ -1,0 +1,33 @@
+"use strict";
+if (x) {
+  let y = "bar";
+  y = 1;
+  y = new Map();
+  y = new Set();
+  y = {foo:"bar"};
+  y = new Uint8Array(4);
+  let z;
+  z = y;
+}
+
+const foo = Symbol("foo");
+const bar = Symbol("bar");
+const baz = Symbol.for("baz");
+console.log("FOO", foo);
+console.log("BAR", bar);
+console.log("BAZ", baz);
+
+
+/* **Hacker News**
+https: 
+https: 
+https: 
+https: 
+https: 
+https: 
+https: 
+https: 
+https: 
+https: 
+https: 
+https: 

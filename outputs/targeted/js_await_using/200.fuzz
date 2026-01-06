@@ -1,0 +1,2 @@
+"use strict";
+"using (let v = 5678, t = 2345;) /* Do not modify this */";

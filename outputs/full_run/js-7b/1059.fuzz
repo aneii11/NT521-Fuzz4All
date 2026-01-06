@@ -1,0 +1,13 @@
+
+
+export const name="khaled";
+
+let a=[]
+let b={[name]:'25-07-2021'}
+console.log({...b})
+
+/*
+Object [
+  "khaled": "25-07-2021"
+]
+*/

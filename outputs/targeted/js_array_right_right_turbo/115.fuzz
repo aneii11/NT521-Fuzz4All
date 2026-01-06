@@ -1,0 +1,9 @@
+'use strict';
+function f() {
+  a[42] = a;
+  return a;
+}
+f();
+if (typeof reportCompare === 'function') {
+  reportCompare(expected, actual, 'Object.defineProperty');
+}

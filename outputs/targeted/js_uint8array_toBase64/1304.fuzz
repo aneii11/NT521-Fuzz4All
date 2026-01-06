@@ -1,0 +1,17 @@
+"use strict";
+try {
+  const orig = new Uint8Array([176, 160, 192, 112, 77]);
+
+  const b64 = orig.toBase64({ alphabet: "ascii", pad: false });         
+   
+  const base64 = Uint8Array.fromBase64(b64, {
+    alphabet: "utf-8"
+  });                               
+
+   
+  console.log(`0x${b64.slice(0, 2).map(v => v.toString(16).padStart(2, "0")).join("")}`);  
+  console.log(`0x${base64.slice(0, 2).map(v => v.toString(16).padStart(2, "0")).join("")}`);  
+} catch (err) {
+  console.error("Error: ", err);
+}
+;

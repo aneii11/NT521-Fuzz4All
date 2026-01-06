@@ -1,0 +1,94 @@
+
+
+"use strict";
+
+// const 10 =
+// const a = "";
+// let b = "";
+let b = 'hello';
+const arr = [];
+let foo = {
+  b: 'test',
+  c: 100,
+};
+const arrFoo = [
+  foo,
+  { d: 200, e: 300 },
+  { f: 400, g: 500 },
+  foo,
+  { h: 600, i: 700 },
+];
+const num = 97,
+  str = 'z';
+let num2 = 100;
+let str2 = 'd';
+
+const strConcat = str + str2;
+console.log('strConcat:', strConcat);
+console.log('str.indexOf(\'y\'):', str.indexOf('y'));
+console.log('str.includes(\'X\'):', str.includes('X'));
+console.log('str.startsWith(\'y\'):', str.startsWith('y'));
+console.log('str.endsWith(\'c\'):', str.endsWith('c'));
+console.log('str.repeat(5):', str.repeat(5));
+console.log('foo.d:', foo.d);
+console.log('foo.b:', foo.b);
+console.log('foo.c:', foo.c);
+console.log('foo.toString()', foo.toString());
+
+arrFoo.push(foo);
+console.log('arrFoo:', arrFoo);
+console.log(foo in arrFoo);
+console.log(Object.hasOwnProperty.call(arrFoo, 'f'));
+console.log(foo == arrFoo[2].f);
+
+console.log('foo.h:', foo.h);
+arrFoo.push(foo);
+console.log(arrFoo.includes(foo));
+
+console.log('arr.join(\'-\'):', arr.join('-'));
+console.log('arr.join(undefined):', arr.join(undefined));
+
+console.log('foo.v:', Object.getOwnPropertyDescriptor(foo, 'v'));
+
+console.log('Object.keys(foo):', Object.keys(foo));
+console.log('Object.keys(arrFoo):', Object.keys(arrFoo));
+arrFoo[4].d = 600;
+console.log(Object.values(foo));
+console.log(Object.values(arrFoo));
+console.log('foo[Symbol.for("yada")]', foo[Symbol.for('yada')]);
+console.log(Object.entries(foo));
+console.log(Object.entries(arrFoo));
+console.log(Object.fromEntries(Object.entries(foo)));
+
+const objString = { str:'str' };
+const objNumber = { num: 1 };
+console.log('objString:', objString);
+console.log('objNumber:', objNumber);
+console.log('objString.num:', objString.num);
+console.log('objString.str:', objString.str);
+console.log('objString.num = 100:', objString.num = 100);
+console.log('objNumber.num:', objNumber.num);
+console.log('objNumber.str:', objNumber.str);
+objString.num ='str';
+console.log('objString.num:', objString.num);
+console.log('Object.assign(objString, objNumber):', Object.assign(objString, objNumber));
+console.log('Object.assign(objString, objNumber):', Object.assign({}, objString, objNumber));
+console.log('Object.assign({}, objString, objNumber):', Object.assign({}, objString, objNumber));
+console.log('Object.assign(objString, { str: \'1\' }):', Object.assign(objString, { str: '1' }));
+console.log('objString:', objString);
+console.log('objNumber:', objNumber);
+
+if ('num' in objString) {
+  objString.num = 'asd';
+  console.log('objString.num:', objString.num);
+}
+console.log('"num" in objString:', 'num' in objString);
+
+console.log('Object.getOwnPropertyDescriptor(objString, \'num\'):', Object.getOwnPropertyDescriptor(objString, 'num'));
+
+try {
+  objString.throw = 'throw new Error()';
+  throw new Error();
+} catch (error) {
+  console.log('Error: ', error);
+}

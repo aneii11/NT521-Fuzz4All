@@ -1,0 +1,16 @@
+"use strict";
+let o = {};
+let h = {};
+o.length = 42;
+h.length = 42;
+h.name = "abc";
+o.a = new o.b();
+h.a = new h.b();
+o.a.a = 1;
+o.b = "ab";
+h.b = "ab";
+
+/* **V8‑friendly JavaScript Prompts**
+
+- Write strictly‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+- Aim for ≤ 30 lines that weave at least **three** of the modern ECMAScript features

@@ -1,0 +1,18 @@
+#include <iostream>
+
+int main() {
+  auto str = "Hello World";        
+  auto ch1 = str[0];            
+  auto ch2 = str[1];            
+  auto &ch3 = str[3];          
+  auto &ch4 = str[4];          
+  auto tmp1 = std::move(str);   
+  std::cout << tmp1 << '\n';        
+   
+  auto ch5 = std::to_string(5);            
+  auto ch6 = std::stoi("5");             
+  auto ch7 = std::stoi("a3s_6", nullptr, 10);  
+  return 0;
+}
+
+ 

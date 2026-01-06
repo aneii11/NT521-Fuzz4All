@@ -1,0 +1,39 @@
+
+
+"use strict";
+
+let x_1 = 10;
+let myVar_1 = x_1;
+let isEnabled_1 = false;
+let myString_1 = "this is a string";
+let myObj_1 = {
+  id: 1,
+  name: "object",
+};
+let myArr_1 = ["uno", "dos", "tres"];
+let listValues_1 = myArr_1.slice();
+const [first, second] = myArr_1;
+let person = {
+  id: 1,
+  name: "<NAME>",
+  printData() {
+    console.log(this.id, this.name);
+  },
+};
+class User {
+  constructor(name, password) {
+    this.name = name;
+    this.password = password;
+  }
+  get name() {
+    return this._name;
+  }
+  set name(v) {
+    this._name = this.validateName(v);
+  }
+  changePassword(password) {
+    this.password = this.validatePassword(password);
+  }
+}
+UserController.id = 77;
+UserController.name = "controller";

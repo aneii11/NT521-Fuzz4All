@@ -1,0 +1,2 @@
+"use strict";
+let d = new Date(); let v = Promise.resolve(5); v = v.then((_v)=>{ console.log(_v); }).then((_v)=>{});

@@ -1,0 +1,23 @@
+#include <iostream>
+
+#include <string>
+using namespace std;
+ 
+int main(int, char**)
+{
+    const string s = "hello world";
+    stringstream ss(s);
+         
+     
+    cout << "ss now has: " << ss.str();  
+     
+      
+      
+    ss.clear();
+    ss.str("");         
+    ss<<s;
+    ss.clear();
+    ss << ss.str();     
+    system("pause");
+    return 0;
+}

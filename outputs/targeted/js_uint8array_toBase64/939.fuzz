@@ -1,0 +1,5 @@
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43]);
+console.log(data.toBase64({ padding: { encode: "URL-SAFE" } }));
+ 
+"use strict";

@@ -1,0 +1,22 @@
+"use strict";
+
+
+const encoder = new TextEncoder();
+
+const data = new Uint8Array([ 1, 0xc3, 41, 10, 13, 0, 0xc3, -96, -10, 0, 0xa, 70, -65, 110, -53, -78, -62, -49, 111, -48, -100, 97, -129, -118, 43, -92, -88, -98, -32 ]);
+console.log(encoder.encode('hello'));  
+
+console.groupCollapsed('Uint8Array.prototype.toBase64(options?)');
+const b64 = data.toBase64;
+console.log(`b64 = ${b64? 'yes' : 'no'}`);
+console.dir(data, { depth: null });
+const string = b64({ alphabet: 'ascii', pad: true });
+console.log(`string = ${string}`);
+console.dir(data, { depth: null });
+console.log(b64({ alphabet: 'base64', pad: true }));  
+console.dir(data);
+console.groupEnd();
+
+const decoder = new TextDecoder();
+
+const data2 = new Uint8Array([ 2

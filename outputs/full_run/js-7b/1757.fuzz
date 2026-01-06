@@ -1,0 +1,38 @@
+
+
+// The most effective way to implement this solution, that I found, is using a function.
+
+function toObject(array) {
+  let obj = {};
+
+  const arrLen = array.length,
+    keysArr = array[0],
+    valuesArr = array[1];
+
+  if (!arrLen ||!keysArr ||!valuesArr || arrLen!== keysArr.length || arrLen!== valuesArr.length) {
+    return array;
+  }
+
+  for (let i = 0; i < arrLen; i += 1) {
+    obj[keysArr[i]] = valuesArr[i];
+  }
+
+  return obj;
+}
+
+// Test
+console.log(
+  toObject([
+    ["name", "John"],
+    ["surname", "Smith"],
+  ])
+);
+
+// Function calls toObject.call in two conditions:
+let arr1 = [
+  ["name", "John"],
+  ["surname", "Smith"],
+];
+let arr2 = [["name1", 1], ["name2", 2]];
+console.log(toObject.call(undefined, arr1)); // { name: "John", surname: "Smith" }
+console.log(toObject.call(undefined, arr2)); // [["name1", 1], ["name2", 2]]

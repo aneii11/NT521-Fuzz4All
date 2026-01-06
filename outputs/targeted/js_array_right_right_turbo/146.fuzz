@@ -1,0 +1,10 @@
+'use strict';
+function f() {
+  var arr2 = [1, 2, 3];
+  arr2.length === 3 && (arr2.length++, arr2.push(arr2));
+  return arr2;
+}
+f();
+ 
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push');

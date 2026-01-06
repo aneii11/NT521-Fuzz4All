@@ -1,0 +1,13 @@
+"use strict";
+try {
+	let buffer = Buffer.alloc(1);
+	toBase64(fromBase64(buffer), { type: "arrayBuffer" });
+} catch (e) {
+	console.log(e);
+	console.log(e instanceof TypeError);
+	console.log(e instanceof RangeError);
+	console.log(e instanceof Error);
+	console.log(e instanceof ReferenceError);
+	console.log(e instanceof RangeError);
+	console.log(e instanceof SyntaxError);
+}

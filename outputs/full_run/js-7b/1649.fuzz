@@ -1,0 +1,25 @@
+
+
+'use strict';
+
+const express = require('express');
+const fs = require('fs');
+
+const app = express();
+
+app.get("/", (request, response) => {
+  fs.readFile(__dirname + '/views/index.html', 'utf-8', (error, content) => {
+    if (error) {
+      throw error;
+    };
+    response.send(content);
+  });
+});
+
+app.listen(3000, (error) => {
+  if (error) {
+    throw error;
+  }
+
+  console.log("Express server is listening on port 3000");
+});

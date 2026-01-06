@@ -1,0 +1,12 @@
+"use strict";
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);        
+let a = new TextEncoder("utf-8").encode("hello, world");
+let b = new TextEncoder("utf-8").encode(b64);
+let c = new Uint8Array(a);                                      
+let d = new Uint8Array(b.slice(0, 3))  
+let e = [...c,...d];  
+let f = new TextDecoder("utf-8").decode(e);
+ 
+console.log(f);  
+ 
+ 

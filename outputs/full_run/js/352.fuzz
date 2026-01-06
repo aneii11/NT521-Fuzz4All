@@ -1,0 +1,11 @@
+"use strict";
+const greet = function(string) {
+  return `Hello ${string}`;
+}
+greet("V8");  
+let message = "Hello";
+message = greet(message);  
+console;  
+console;  
+console.log(typeof message);  
+*/

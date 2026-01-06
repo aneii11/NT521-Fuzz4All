@@ -1,0 +1,6 @@
+"use strict";
+if (0 &&
+    (console.log('hooray!') || false) &&
+    0) {
+    console.log(result7);
+}

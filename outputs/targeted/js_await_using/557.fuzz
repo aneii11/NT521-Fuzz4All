@@ -1,0 +1,9 @@
+"use strict";
+ 
+"let g = function* g(i = 0) { while (true) yield i++; }";
+ 
+"let g = function* g(i = 0) { while (true) { var j = i++; yield i; yield i * j; } }";
+ 
+"let g = function* g(i) { while (true) yield* g(i++); }";
+ 
+"let g = function* g(i = 0) { while (true) yield i++; yield i * 3; yield i; yield *g(i++); };",

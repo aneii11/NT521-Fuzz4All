@@ -1,0 +1,28 @@
+"use strict";
+const a = [1];
+const b = [2];
+a[0] = a[0] + b[0];  
+```
+
+## Code Structure
+
+```js
+ 
+const {
+  runExample,
+} = require("javascript-console");
+const {
+  assert,
+} = require("assert");
+
+module.exports = runExample;
+
+ 
+const { print } = require("javascript-console");
+assert(print("Hello world"), "print should return 'Hello world'");
+
+print("Hello world");
+```
+
+## Resources
+

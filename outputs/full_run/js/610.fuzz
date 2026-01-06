@@ -1,0 +1,19 @@
+"use strict";
+let a = 10 - 5;
+let b = "10 - 5" + 1;
+let c = -5 - 4;
+let d = 10 - (2 - 2);
+let e = -2 * -2;
+print(b);
+print(c);
+print(d);
+print(e);
+```
+> **Tip:**  
+By passing an unescaped backslash (`\`) to the program as a command line argument or through a `stdin.ondata` callback, pass V8’s “**repl**” mode, which will automatically run that input line code in the Node process console.
+
+> **Hint:**  
+[Repl.it - "How to use Node.js console"](https: 
+
+---
+

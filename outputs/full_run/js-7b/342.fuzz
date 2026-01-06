@@ -1,0 +1,12 @@
+;
+
+  let i1 = i;
+
+  console.time("forEach (modern/ES6+) version");
+  for (let el of modern_var) {
+    i1 = el;
+  }
+  console.timeEnd("forEach (modern/ES6+) version");
+
+  console.warn("Final version: ", i1);
+})();

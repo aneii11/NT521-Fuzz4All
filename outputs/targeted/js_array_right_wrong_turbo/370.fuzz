@@ -1,0 +1,16 @@
+'use strict';
+function newWorld() {
+}
+[1].push.length;
+ 
+'use strict';
+describe('myArray', function () {
+ 
+test('has tests', function () {
+ 
+expect(2 + 2 === 4).toBe(true);
+expect(helloWorld).toEqual('Hello, World!');
+expect(1 + 1 === 2).toBe(true);
+});
+});
+it('can have a comment');

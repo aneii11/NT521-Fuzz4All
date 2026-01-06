@@ -1,0 +1,7 @@
+"use strict";
+{
+    let a = {
+        b: "hello"
+    };
+    let b = a;
+}

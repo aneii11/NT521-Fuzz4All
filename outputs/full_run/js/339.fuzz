@@ -1,0 +1,16 @@
+"use strict";
+const greetV8 = function(myParam = "hello", myParam2 = "world") {
+  console.log(myParam);                   
+  const messageString = myParam + ' world';
+  console.log(myParam2);                  
+  const formattedString = new Intl.MesssageFormat(messageString);
+  console.log(myParam2 + " " + formattedString.format({ name: "World"}));
+}
+```
+
+
+----
+
+<!-- ## The Big Picture
+
+These are the fundamental ideas behind this document. They help you to define what the author wanted in your use case, which you can then build upon. You can then use the code examples themselves as reference to build upon. They are in a *big picture* format that you can easily compare with the actual implementation as to which feature should be used and how. When we talk about JavaScript itself, we usually talk in terms of the **ECMAScript specification**. -->

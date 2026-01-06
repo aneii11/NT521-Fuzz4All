@@ -1,0 +1,19 @@
+"use strict";
+
+const arr = new Uint8Array([0, 1, 0, 0, 0, 1, 0, 0, 2, 127, 126, 127, 127, 127, 126, 126, 126, 126, 2, 1, 0, 127]);
+const b64 = arr.toBase64({ pad: false });   
+
+console.log(b64);  
+const b64ur = arr.toBase64({ alphabet: "base64url", pad: false });    
+console.log(b64ur);  
+
+const b64arr = Uint8Array.fromBase64(b64, { alphabet: "base64url", pad: false, loose: true });    
+
+console.log(b64arr);  
+
+"use strict";
+const arr = [0, 1, 0, 0, 0, 1, 0, 0, 2, 127, 126, 127, 127, 127, 126, 126, 126, 126, 2, 1, 0, 127];
+const b64 = arr.toBase64({ pad: false });   
+
+console.log(b64);  
+const b64ur = arr.toBase64({ alphabet: "base64url

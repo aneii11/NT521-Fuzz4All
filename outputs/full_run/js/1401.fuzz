@@ -1,0 +1,14 @@
+"use strict";
+console.x = { x: 0 };
+console.x.x = "xy";
+console.x;
+ 
+const fs = require("fs");
+console.log(fs);
+console.log(Array.from);
+console.log(Object.getOwnPropertyNames);
+console.log(JSON.parse);
+console.log(Number.parseInt);
+console.log(isNaN(parseInt("abc")));
+console.log(["a", "b"].includes("a"));
+ 

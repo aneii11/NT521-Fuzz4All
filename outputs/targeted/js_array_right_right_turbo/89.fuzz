@@ -1,0 +1,20 @@
+'use strict';
+var arr1 = new Array(1);
+var n = 1024;
+
+for (var i = 0; i < n; i++) {
+  var arr1 = new Array(1);
+  arr1.length = 1;
+  arr1[0] = 0;
+  (function() {
+    arr1.splice(0, 5, 1);
+  })();
+}
+
+ 
+'use strict';
+'var obj = {};'
+'obj.length = 0;'
+'obj.foo = "bar";'
+'eval("obj.fizzbuzz()");'
+'console.log(obj);'

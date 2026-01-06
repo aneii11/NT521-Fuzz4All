@@ -1,0 +1,4 @@
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43, -5, 108]);
+console.log(data.toBase64({ alphabet: "latin1" }));
+ 

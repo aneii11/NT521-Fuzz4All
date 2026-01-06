@@ -1,0 +1,23 @@
+}
+
+
+/* 11. Create short programs using JS language features */
+
+
+let a = 5;
+a++
+a // expected output: 6
+
+let b = 5;
+b++
+++b // expected output: 7
+
+// example 1
+let obj = {};
+obj.name = 'Mary';
+obj.age = 20;
+obj.sayHi = function(){ console.log(`Hi! I'm ${this.name}! I'm ${this.age} years old.`);};
+obj.sayHi() // expected output: Hi! I'm Mary! I'm 20 years old.
+
+
+/* 12. Write own functions*/

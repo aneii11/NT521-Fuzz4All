@@ -1,0 +1,25 @@
+'use strict';
+ 
+"use strict";
+var Array;
+(function (Array) {
+    Array.of = function () {
+        var a = arguments;
+        a.unshift(a.pop() - 1);
+        Function.apply.call.apply(Function, a);
+        return a.shift();
+    };
+})(Array || (Array = {}));
+ 
+const array = [
+    Array,
+    1,
+    Array.of(1),
+    2,
+    Array.of(2),
+    3,
+    Array.of(3),
+    4,
+    Array.of(4),
+];
+console.log(array[5]);

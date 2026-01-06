@@ -1,0 +1,71 @@
+"use strict";
+console.log("This program demonstrates a lot of modern JS features, but is not portable and deterministic for V8's own evaluation environment.");
+ 
+ 
+class MyClass {
+    constructor() {
+        this.state = 1;
+    }
+    state = 1;
+    constructor() {
+        this.state = 2;
+    }
+    state = 2;
+    constructor() {
+        this.state = 3;
+    }
+    state = 3;
+    a() {
+    }
+    b() {
+    }
+}
+MyClass.prototype.a();
+ 
+async function asyncFunc() {
+    console.log("Starting");
+    console.log(await asyncFunc());
+    await asyncFunc();
+    console.log("Finished");
+}
+asyncFunc();
+let result = 0;
+async function asyncFunc() {
+     
+    result += i;
+    return result++;
+}
+ 
+class Squares {
+    constructor() {
+        this.values = [];
+    }
+    *[Symbol.iterator]() {
+        yield i ** 2;
+    }
+    a() {
+    }
+    b() {
+    }
+}
+Squares.prototype.a();
+ 
+class MyObject {}
+const object = new MyObject();
+Reflect.ownKeys(object);  
+Symbol.asyncIterator(object);  
+let value = Reflect.get(object, Symbol.iterator);  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

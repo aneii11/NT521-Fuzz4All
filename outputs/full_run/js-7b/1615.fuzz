@@ -1,0 +1,28 @@
+
+
+let person1 = {
+  name: "Nicholas",
+  age: 29,
+  greeting: function(lang){
+    console.log("Hello, my name is",this.name,"!" );
+  }
+}
+
+let person2 = {
+  name: "Greg",
+  age: 30,
+  greeting: function(lang){
+    console.log("Buenos dias, mi nombre es",this.name,"!" );
+  }
+}
+
+// person1.greeting();
+// persons[0].greeting("en");
+
+
+Promise.all([person1.greeting("es"),person2.greeting("en")])
+   .then(()=>{
+      console.log("All done");
+    })
+
+

@@ -1,0 +1,23 @@
+
+
+let isOdd = (n, o) => {
+    if ((n + o) % 2 == 0) {
+        return false;
+    } else {
+        return true;
+    }
+};
+
+for (let i = 0; i <= 10; i++) {
+    if (isOdd(i, 2)) {
+        console.log(i); // 1
+    }
+}
+
+Math.trunc(4.1); // 4
+Math.trunc(4.9); // 4
+Math.trunc(-4.1); // -4
+Math.trunc(-4.9); // -5
+
+// let string = "  foo bar \t";
+//   console.log(string.trim());  # "foo bar"

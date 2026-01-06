@@ -1,0 +1,6 @@
+"use strict";
+ 
+ 
+const options = { alphabet: "numeric", pad: false, loose: true };
+function toBase64URL(uint8Array) {
+	

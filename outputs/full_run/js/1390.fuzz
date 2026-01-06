@@ -1,0 +1,4 @@
+"use strict";
+console.x[0] = 2;
+console.x = console.x.slice();
+console.log("Hello");

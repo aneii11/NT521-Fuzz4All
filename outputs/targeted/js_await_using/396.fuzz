@@ -1,0 +1,2 @@
+"use strict";
+"async function gen() { await using (var res = 0) { var { x, then, then = d => {}, catch = d => {}, finally = d => {}, } = res + 1; then(x / 2); }; };";

@@ -1,0 +1,3 @@
+"use strict";
+"let d = 0; async function* g() { for (;;) yield* g(d++); yield* g(+d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } }, g = h => h % 2 == 0? 0 : *new Set([...g(h - 1)]); d++;";
+

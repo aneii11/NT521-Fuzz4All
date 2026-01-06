@@ -1,0 +1,12 @@
+"use strict";
+let x = y;
+x = 1;    
+
+"abc\ndef\t\r\nef".split(/(?<=[\r\n])/)  
+   .map(x => x.replace(/\n/g,''))
+   .filter(x => x.length > 2)
+   .join('<x> +<y> = <z>\n    where x, y, z ∈ <x>')
+   .replace(/<x>/g,x)
+   .replace(/<y>/g,y);
+
+console.log("done!");

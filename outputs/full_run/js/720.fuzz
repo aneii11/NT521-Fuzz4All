@@ -1,0 +1,3 @@
+"use strict";
+
+let [p, i, o] = [x.replace(/^foo\s*|\s*foo$/, "bar"), ~~x, x];

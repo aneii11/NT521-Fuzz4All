@@ -1,0 +1,163 @@
+
+
+  let countEven = 0;
+  let sumOdd = 0;
+  let total = 0;
+
+  {
+    const [a, b, c] = [1, 2, 3] // Destructuring
+    console.log(a + b + c);
+  }
+  countEven=2;
+  countEven += 2 * (5 - countEven);
+
+  for (const num of [1, 2, 3]) { // For-of looping
+    console.log(num);
+  }
+}
+var test2 = function (a) {
+
+}
+
+var getArrayValues = function (array) {
+// Array Map/Reduce:
+
+  var sum = 0;
+  const count = array.map((numb) => {
+    sum += numb;
+    return numb;
+  }).reduce((prev, next) => {
+    return prev + next;
+  }, -1);
+  console.log(count, sum);
+}
+
+var sortInArray = function (arr) {
+// Array Sorting
+
+  // arr.sort((a, b) => a - b); //ascending order
+  // arr.sort((a, b) => b - a); //Descending order
+
+  arr.sort((a, b) => { //Sort with comparator
+    if (a < b) return -1;
+    if (a > b) return 1;
+    return 0;
+  });
+
+  arr.sort(); //Default Ascending order
+
+  arr.sort((a, b) => { //Multi level sort
+    if (a.length > b.length) return 1;
+    if (a.length < b.length) return -1;
+    return a.localeCompare(b);
+  });
+}
+
+// Object literal
+
+var object1 = {
+  count: 1,
+  value: 1000
+
+};
+var object2 = {
+  // count: 1,
+  readonly_val: "Read only",
+};
+
+/*
+Object.keys(), Object.values(), Object.entries(), Object.is(), Object.getOwnPropertyDescriptors(), Object.getOwnPropertyNames()
+
+Object property descriptors: configurable, enumerable, value, writable, get, set */
+
+class Person {
+  constructor(name, job) {
+    this.name = name;
+    this.job = job;
+  }
+
+  getIntro() { //Getter function
+    return `Hi! I am ${this.name} and I am ${this.job}.`;
+  }
+
+  // name: {
+    // configurable: false,
+  // writable: false,
+  // value:'some value'
+  // },
+
+  setIntro() { //Setter function
+    // console.log(this.name);
+  }
+}
+
+var demo_object = {
+  count: 1,
+  prop: 1,
+  [Symbol.for("color")]: "Red", //symbol
+
+  name: "Kavya", //named properties
+  person: new Person("Kavya", "Developer"), //object
+
+  // get getname() {return this.name;},
+  // get getjob() {return this.job;},
+  // set setname(name) {this.name = name;},
+  // set setjob(job) {this.job = job;}
+
+};
+
+
+
+var myArray = [];
+
+// var test_function = myArray.map(item => item);
+
+
+function *myGen() {
+  yield 1;
+  yield 2;
+};
+
+[for (num of myGen()) console.log(num)]; // 1 2
+
+
+
+
+// let myArray = [1, 2, 3, 4, 5];
+//
+// myArray = myArray.sort((a, b) => a - b); ///ascending
+//
+// console.log(myArray);
+
+var arr = [1,2,3,4,5,6,7,8,9,10]
+// arr = arr.sort((a,b) => a - b ); // Ascending/Descending order
+console.log(arr.find((i)=>i>5));
+
+
+var arr = [
+  {
+    name: 'John',
+    age: 23
+  },
+  {
+    name: 'Victoria',
+    age: 67
+  },
+  {
+    name: 'Max',
+    age: 42
+  },
+  {
+    name: 'John',
+    age: 50
+  }
+]
+
+// var newArr = arr.filter((i) => i.name==='John');
+// console.log(newArr);
+
+// var newArr = arr.filter(((i) => {
+//   return i.name === 'John';
+// }));
+//
+//

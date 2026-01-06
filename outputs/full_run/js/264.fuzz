@@ -1,0 +1,63 @@
+"use strict";
+console.log(1, 2 + 3, 4, 5 % 2, 8 / 42, (9 * 0xff) | 0xff * 2, 1, Math.random(), true, null, undefined, {});
+ 
+"use strict";
+function printNumbers() {
+    return [...Array(8).keys()].map(value => [value, value*2]);
+}
+printNumbers();
+ 
+"use strict";
+(function(){
+    setImmediate();
+
+    console.add = function(...args) {
+        let output = args[0] + "";
+        while (args[1]) {
+            args[1] = args[1] + "";
+            console.error("   " + output);
+            output = args[0] + "+" + args[1];
+        }
+        return output;
+    };
+
+    console.time = function(label) {
+        console.group(label);
+    };
+
+    console.timeEnd = function(label) {
+        console.log(console.groupEnd(label));
+    };
+
+    console.group = function(label) {
+        console.error("[group start]");
+        console.error("  " + label);
+        console.error("[group end]");
+    };
+
+    console.groupEnd = function(label) {
+        return `  [group end]   `;
+    };
+
+})();
+ 
+"use strict";
+"use strict";
+console.clear();
+function printNumbers() {
+    try {
+        return [...Array(8).keys()].map(value =>
+            console.log(
+                value, Array.from({length: 4}, () => 
+                    Math.pow(3, value),
+                    )
+                 .reduce((r, v, i) => `${r} ${i}:${v}`),
+                )
+             .reduce((r, v, i) => `${r}${v} `)
+             .trim()
+        ).slice(5).split("\n");
+    } catch (error) {
+        throw new Error("The execution caused invalid syntax for: " + error.message);
+    }
+}
+printNumbers();

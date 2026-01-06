@@ -1,0 +1,14 @@
+"use strict";
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+"use strict";
+console.debuggers_print_info(null);
+console.debuggers_print_info(undefined);

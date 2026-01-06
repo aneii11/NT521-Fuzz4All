@@ -1,0 +1,6 @@
+"use strict";
+var v = 1234;
+(function (v) {
+    v++;
+    return v;
+})(v);

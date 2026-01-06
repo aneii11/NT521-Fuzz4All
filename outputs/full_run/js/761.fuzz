@@ -1,0 +1,37 @@
+"use strict";
+let y = true;
+try {
+  switch(typeof y) {
+    case "boolean":
+      console.log("Boolean");
+      y = 1;
+      y = "bar";
+      break;
+    case "number":
+      console.log("Number");
+      y = 1;
+      y = "bar";
+      break;
+    case "string":
+      console.log("String");
+      y = "";
+      y = "bar";
+      break;
+    case "symbol":
+      console.log("Symbol");
+      y = Symbol("bar");
+      y = Symbol.for("baz");
+      y = Symbol.keyFor("-");
+      break;
+    case "object":
+      console.log("Object");
+      y = 1;
+      y = "bar";
+      y = new Map();
+      y = new Set();
+      y = [1,2,3];
+      y = [];
+      break;
+  }
+}
+catch(e) {}

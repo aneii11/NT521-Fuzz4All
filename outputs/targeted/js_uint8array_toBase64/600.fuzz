@@ -1,0 +1,21 @@
+"use strict";
+const t = new TextEncoder();
+const d = new TextDecoder();
+const arr = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const b64 = t.encode(arr.get());  
+const slice = d.decode(b64.slice(0, 2));  
+const back = new Uint8Array([slice[0], slice[1]]);
+ 
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+const b64 = data.toBase64({pad: false});  
+"use strict";
+const t = new TextEncoder();
+const d = new TextDecoder();
+const arr = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const b64 = t.encode(Uint8Array.from(arr))  
+"use strict";
+const arr = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const b64 = Uint8Array.from(arr).toBase64();  

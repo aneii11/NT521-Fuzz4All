@@ -1,0 +1,28 @@
+"use strict";
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef, 0x7f, 0x74, 0x65, 0x73, 0x74]);
+const encodedString = encoder.encode("Hello World!");
+const decodedString = decoder.decode(encodedString);
+console.log(decodedString);
+ 
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43]);
+const b64 = data.toBase64({
+  pad: false,
+  alphabet: "hex",
+   
+});
+const restored = Uint8Array.fromBase64(b64, {
+  pad: false,
+  alphabet: "hex",
+  loose: true,
+});
+console.log(restored);
+ 
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43]);
+const b64 = data.toBase64({
+  pad: false,
+  alphabet: "hex",
+   

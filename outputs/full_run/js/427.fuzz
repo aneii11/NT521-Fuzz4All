@@ -1,0 +1,9 @@
+"use strict";
+let addNumbers =  Object.assign(function (x, i) {
+  if (!x)
+    return i;
+  if (!i)
+    return x;
+  return addNumbers(x - 1, i++ + 1);
+},  {}));
+console.log(x, addNumbers(x, x));

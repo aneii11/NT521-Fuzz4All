@@ -1,0 +1,41 @@
+"use strict";
+
+const a = new TextEncoder().encode("Hello, world");
+const b = new TextDecoder().decode(a);
+console.log('Data bytes: ', new Uint8Array(a).buffer);
+    console.log('Base64 string: ', b);
+    console.log('Base64bytes: ', b.length);
+    console.log('---');
+     
+    console.log(window.btoa(b));
+    console.log(window.atob(window.btoa(b)));
+    console.log(window.btoa(b).length);
+    console.log('---');
+     
+    console.log(window.atob(atob("MTIzNDU=")));
+    console.log(window.atob(atob("MTIzNDU=")).length);
+    console.log(window.atob(atob("MTIzNDU=")) == b);
+    console.log(window.atob(atob("MTIzNDU=")).toString());
+    console.log("---");
+     
+    const a = new TextEncoder().encode("Hello, world");
+    const abytes = new Uint8Array(a.buffer);
+    console.log('Data bytes:', abytes.buffer);
+    console.log("Decoded string");
+    const adecoder = new TextDecoder();
+    const b = adecoder.decode(abytes);
+    console.log(b);
+    console.log("Decoded data");
+    const bdata = new Uint8Array(abytes.buffer);
+    console.log(bdata);
+     
+    console.log(abytes.buffer);
+    console.log(window.btoa(abytes.buffer));
+    console.log(atob(window.btoa(abytes.buffer)));
+ **Array Shrink** **Array Deconstruct**
+
+**Array slice**  
+const slice1 = [1, 2, 3];
+const slice2 = slice1.slice();
+
+ 

@@ -1,0 +1,12 @@
+"use strict";
+let a = 3;
+let b = 3;
+let sum = 0;
+let res = (a *= b += 1 * a);
+sum += res;
+let res = (a *= b += 1 * a);
+res *= res;
+sum += res;
+let res = (a *= b += 1 * a);
+res /= res;
+sum += res; a /= res;   addNumbers(a, a); addNumbers(a, a); a /= res;   sum = 12 + 13 + 15 + 16 + 18 + 100;   let res = a + 1;   res *= res; 

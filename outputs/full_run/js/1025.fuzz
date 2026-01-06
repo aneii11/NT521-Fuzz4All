@@ -1,0 +1,7 @@
+"use strict";
+"a";
+console.log(0);
+console.log(`a`);
+console.log(0);
+ 
+module.exports = "Hello world";

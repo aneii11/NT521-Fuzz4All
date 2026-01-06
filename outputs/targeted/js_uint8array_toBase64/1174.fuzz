@@ -1,0 +1,9 @@
+"use strict";
+const mod = bytes[0];                      
+mod += 1;                                  
+bytes[0] = mod;                         
+bytes[2] = mod + 1;                       
+b64 = bytes.toBase64();             
+back = Uint8Array.fromBase64(b64);
+bytes2 = Uint8Array.fromBase64(b64);
+console.log(!back.equals(bytes2) === true);

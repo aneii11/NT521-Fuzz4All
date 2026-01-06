@@ -1,0 +1,6 @@
+
+
+var arr = [1, 2, 3, 4, 5];
+console.log(
+  arr.map((number) => number * number).find((num) => num > 25) || "Not Found!"
+); // 64

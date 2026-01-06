@@ -1,0 +1,2 @@
+"use strict";
+"function* gen() { use(d); for (;;) yield *gen(); use(d); yield d++; return d++; } function use(h) { d--; h++; }";

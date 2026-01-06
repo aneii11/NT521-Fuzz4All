@@ -1,0 +1,12 @@
+'use strict';
+((function (a1, a2) {
+    (void 0);
+    'use strict';
+    console.log({
+        'length': Array.prototype.push.length
+    });
+    return [
+        a1,
+        a2
+    ].join('\n');
+}).call(this, 'c', 0.3 + 3));

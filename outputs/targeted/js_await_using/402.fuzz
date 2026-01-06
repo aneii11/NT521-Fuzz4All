@@ -1,0 +1,2 @@
+"use strict";
+"async function* gen() { var y = " + (JSON.stringify(gen()).replace(/\\n/g, "") + "; return y; }";

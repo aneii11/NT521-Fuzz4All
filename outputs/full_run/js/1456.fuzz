@@ -1,0 +1,4 @@
+"use strict";
+console.x = "abc";
+console.x = undefined;
+for (var _ of console) { console.log("World"); }

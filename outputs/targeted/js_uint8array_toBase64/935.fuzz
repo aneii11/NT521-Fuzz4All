@@ -1,0 +1,12 @@
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43]);
+console.log(data.toBase64({ pad: false }));
+const urlEncoded4 = data.toBase64({ alphabet: "utf-8", padding: "ascii" });
+console.log(urlEncoded4);
+const data5 = Uint8Array.fromBase64(urlEncoded4, { alphabet: "utf-8", padding: "ascii", loose: true });
+data5[6] = 77;
+console.log(data5);
+data5[0] = 47;
+console.log(data5);
+data5[7] = 77;
+console.log(data5);

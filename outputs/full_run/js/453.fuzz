@@ -1,0 +1,24 @@
+"use strict";
+let a = 2;
+let addNumbers = function (a, b = 0) {
+  return a + addNumbers(a, b, 0);
+}
+console.log(a, addNumbers(a, a));
+ 
+ 
+ 
+ 
+/* **V8‑friendly JavaScript Prompts**
+
+- Write strictly‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+- Aim for ≤ 30 lines that weave at least **three** of the modern ECMAScript features listed below.  
+- Output only a single value via `print()` or `console.log()` (if available).  
+- Ensure deterministic, finite execution (no infinite loops or unbounded recursion).
+
+| Feature | Typical Usage |
+|---------|---------------|
+| **Classes / inheritance** | Class hierarchies, private fields (`#x`), static blocks, getters/setters. |
+| **Async/await** | `async function`, `await`, `for await` with async generators. |
+| **Generators / iterators** | Custom `[Symbol.iterator]` or `[Symbol.asyncIterator]` implementations. |
+| **Proxies** | Trap object/array accesses via `Reflect`, adding dynamic behaviour. |
+| **TypedArrays / DataView** | Manipulate binary data; slicing, endianness, BigInt support

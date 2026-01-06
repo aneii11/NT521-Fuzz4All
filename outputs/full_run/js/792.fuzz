@@ -1,0 +1,11 @@
+"use strict";
+let x = "";
+if (typeof x === "number" || typeof x === "string") {
+    x = 12;
+} else {
+    x = symbol.iterator;
+}
+ 
+ 
+ 
+ 

@@ -1,0 +1,10 @@
+"use strict";
+let x = true;
+console.log(x);x = 1;
+ 
+console.log(undefined);switch(x) {
+  case 1:
+    console.log("Switch");break;
+  default:
+    console.log("Default");
+  }console.log(x);

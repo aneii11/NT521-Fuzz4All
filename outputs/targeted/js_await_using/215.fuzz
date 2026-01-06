@@ -1,0 +1,2 @@
+"use strict";
+"let a = 42;  await using (a + 1) { a += 1; } else { a += 1; await 1; } await a;",

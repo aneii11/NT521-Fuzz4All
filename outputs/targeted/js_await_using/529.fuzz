@@ -1,0 +1,6 @@
+"use strict";
+"let p = 1; let q = 2; function* g(r) { while (1) { yield* g(q); q *= p; continue; } } yield* g(p);";
+ 
+"use strict";
+"let q = new Promise(function(r, n) { for (; ;) { if (q === n) { r({ value: q, done: false, notSetValue: q }); } else { try { yield q++; } catch (e) { r({ value: q, done: false, notSetValue: e }); } } } }); function f(g, h) { return function p() { const d = arguments; return new Promise(async function f(g) { await g; await Promise.resolve(f(g)); for (; ;) { if (g === h) { return r({ value: g, done: false, notSetValue: g }); } try { yield g++; return f(g); } catch (e) { g++; return f(g); } } }) }; var r = (yield* f(p, q)); if (r.notSetValue === 20) console.log("PASS"); else throw r.notSetValue; return r;".split("\n");
+"

@@ -1,0 +1,13 @@
+"use strict";
+const myArray = [1, 2, 3];
+const myString = 'Hello, World!';
+const myBigInt = BigInt(42);
+const myObject = { foo: 1, bar: 2 };
+const fooFunction = (x) => {
+  if (x > 0)
+    return fooFunction(x - 1);
+  return x;
+};
+const barFunction = (x) => BigInt(x)
+console.log(fooFunction(2) + barFunction(2));
+ 

@@ -1,0 +1,7 @@
+
+
+console.log((() => {
+  const a = (a)=> {while(e--)c>3}||function(){}
+  const c = 1
+  let e = 1
+})())

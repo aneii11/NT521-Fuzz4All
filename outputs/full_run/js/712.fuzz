@@ -1,0 +1,8 @@
+"use strict";
+let y;
+y = "foo";
+y = function* () {};
+
+ 
+"use strict";
+let x = (Math.random());

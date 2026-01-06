@@ -1,0 +1,23 @@
+"use strict";
+console.log("Hello", "World");
+ 
+"use strict";
+let x = {"a": 1, "b": { "c": 2 }};
+let y = Reflect.set( x, "d", 1);
+console.log(y, x, Reflect.get( x, "d", 0));
+ 
+"use strict";
+ 
+"use strict";
+function* myGenerator(start){
+    while (start <= 100){
+        start = start / 2;
+        yield start;
+    }
+}
+let myGenerator = myGenerator(Math.random());
+let myArray = [];
+"use strict";
+new Iterator(myGenerator()).next();
+"use strict";
+const myIterator = new Iterator((()=> new Iterator(){}).call());

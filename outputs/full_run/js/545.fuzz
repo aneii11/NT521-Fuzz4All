@@ -1,0 +1,11 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+let d = 4;
+let e = 6;
+a += c;
+b += d;
+c += e;
+if (a + e!= 18)
+  throw Error("The calculation went wrong.");

@@ -1,0 +1,10 @@
+"use strict";
+let y = 6;
+ 
+console.log("Hello World!");
+ 
+console.log("Hello, World!");
+ 
+ 
+ 
+ 

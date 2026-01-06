@@ -1,0 +1,2 @@
+"use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); } function g(h) { if (--h == 0) return false; h = g(h); if (h) yield h; else yield* g(h); }; function h() { while(g(++d)); }; h();";

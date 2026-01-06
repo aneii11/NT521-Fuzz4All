@@ -1,0 +1,40 @@
+"use strict";
+var a = 10, b = 17;
+var c = a++;  
+var d = a++;
+console.log(a, b, c, d);
+ 
+"use strict";
+var a = 10, b;
+var c = a++;
+for (b = a++;!(isNaN(a)) && b++ < 10; a++) {}
+console.log(a, b, c);
+ 
+"use strict";
+var a = 2, b = 0;
+while (!isNaN(a)) {
+    a++;
+    b++;
+}
+console.log(a, b);
+ 
+"use strict";
+(function myGenerator() {
+    var a = 5;
+    while (++b < 10) yield a++;
+    console.log(a)
+})();
+ 
+"use strict";
+for (var a in {}) console.log(a);
+ 
+"use strict";
+for (var a = 0; a++ < 10;) console.log(a);
+var a = 2;
+var b = 0;
+while (++b < 10) {
+    a += a++;
+    console.log(a + b);
+}
+console.log(a + b);
+/* Finally, print out the variable at every step of the `for` loop. What’s

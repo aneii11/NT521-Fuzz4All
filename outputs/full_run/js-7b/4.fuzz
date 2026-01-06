@@ -1,0 +1,43 @@
+`
+  }
+  if (e.key === 'Backspace' && input.value === 'const') {
+    input.value = `
+let name ='someName';
+// some other code
+console.log("The variable is ${name}");`
+  }
+  if (e.key === 'Backspace' && input.value === 'export') {
+    input.value = `
+// some other code
+
+let name ='someName';
+
+export default someFunc(someArg, 'otherArg');
+
+console.log("This code runs even in the case of errors.");`
+  }
+  if (e.key === 'Enter') {
+    try {
+      const result = eval(input.value)
+      output.innerHTML = typeof result === 'object'? JSON.stringify(result, undefined, 2) : result
+      output.style.background = ''
+      output.style.color = ''
+    } catch (err) {
+      console.error(err)
+      output.style.color ='red'
+      output.style.backgroundColor = 'pink'
+      output.innerHTML = err
+    }
+    output.style.paddingLeft = '30px'
+    clearInput()
+  }
+  if (output.textContent.length > 299) {
+    output.innerHTML = output.innerHTML.slice(0, 294)
+    output.style.background = '#f2d6d6'
+    output.style.paddingTop = '2px'
+    output.style.paddingBottom = '2px'
+  }
+  if (input.value.length && e.key.match(/^\d$/)) {
+    input.value = ''
+  }
+}

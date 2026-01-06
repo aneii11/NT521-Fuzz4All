@@ -1,0 +1,42 @@
+"use strict";
+let myNumber = 2;
+const myString = 'Hello, World!';
+const myBoolean =!myNumber;
+const myObject = { foo: 1, bar: "Hello" };  
+const addOne = num => {
+  myNumber   = num + myNumber;
+  return `I added 1: ${myNumber}`;
+}
+console.log(addOne(1));
+console.log(addOne(2));
+console.log(addOne("2") + addOne(3) + addOne(5));  
+const getProp = (target, key) => {
+  console.log("Observed value for '"+ key +"' = " + target[key]);
+  console.log("Observed object for '"+ key +"': " + Object.getPrototypeOf(target)[key]);
+  return 5;
+}
+getProp(myObject, 'foo');
+getProp(myObject, 'bar');
+getProp(myObject, 'foobar');  
+const fooFunction = (x) => {
+  if (x > 0)
+    return fooFunction(x - 1);
+  return x;
+}
+let fooIter = fooFunction(6);
+console.log(fooIter);  
+const fibFun = (x) => {
+  if (x < 2)
+    return 1;
+  else
+    return fibFun(x-1) + fibFun(x-2);
+}
+console.log(fibFun(6));  
+ 
+let fooFun;
+do 
+{
+  fooFun = fooFunction(fooFun);
+} while (fooFun!== 0);
+console.log(fooFun);  
+ 

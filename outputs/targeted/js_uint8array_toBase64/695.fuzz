@@ -1,0 +1,20 @@
+"use strict";
+const b63 = new Uint8Array([5, 4, 7, 9, 2, 8, 4, 9, 8, 11, 4, 7]).toBase64({ pad: false, alphabet: "base63" });
+console.log(b63);
+/* **ArrayBuffer and DataView Helpers**
+
+Both methods expect array-like objects, e.g.
+
+- Int8Array, Uint8Array, Uint8ClampedArray, Uint16Array, Uint32Array, Int16Array, Int32Array
+- Float32Array, Float64Array, BigUint64Array, BigUint32Array, BigUint16Array, BigUint8Array
+
+As with Uint8Array base64 encoding/decoding, both methods return a promise.
+
+**New feature note**: base64-encoding/decoding in plain JavaScript (without Uint8Array) is now available (v5.4.0).
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `arrayBuffer.prototype.toBase64([type?, options?])` | Returns a Base64 string representation of the array buffer in the specified type. |
+| `dataView.prototype.toBase64([type?, options?])` | Returns a Base64 string representation of data in the view. |
+| `dataView.prototype.toBase64String([type?, options?])` | Returns a JavaScript `string` representation of the view. |
+

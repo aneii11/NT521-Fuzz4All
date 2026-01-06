@@ -1,0 +1,12 @@
+
+
+
+
+var array = [1, 2, 3]
+var result1 = array.filter(
+  element => element > 5
+);
+
+console.log(result1);
+
+//[6, 7]

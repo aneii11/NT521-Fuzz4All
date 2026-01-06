@@ -1,0 +1,6 @@
+"use strict";
+<fim_middle>
+
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+console.log(bytes.toBase64({ alphabet: "base64", pad: false }));
+

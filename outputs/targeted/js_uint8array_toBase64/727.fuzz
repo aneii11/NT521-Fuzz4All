@@ -1,0 +1,25 @@
+"use strict";
+let data2 = new Uint8Array();
+const decoded = Uint8Array.fromBase64(bytes, { pad: false }); 
+let last = data2[data.length - 1];
+for(let i = 0; i < data.length; i++)
+{
+    data2[i] = decoded[i];
+    data2[data.length - i] = last;
+}
+data2[data2.length - 1] = 1;
+data2[data2.length - 13] = 17; 
+data2[data2.length - 4] = 0;   
+console.log(data2.toBase64());               
+ 
+/* **DataView Helpers**
+
+**API**  
+- `DataView.prototype.getUint16()`
+- `DataView.prototype.getUint32()`
+- `DataView.prototype.getUint8(byteOffset)`
+- `DataView.prototype.getUint8(bytesOffset, byteCount)`
+- `DataView.prototype.setInt8(byteOffset, value)`
+- `DataView.prototype.setInt8(bytesOffset, int8, byteCount)`
+- `DataView.prototype.setUint8(byteOffset, value)`
+- `Data

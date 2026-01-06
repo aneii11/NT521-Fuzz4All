@@ -1,0 +1,19 @@
+"use strict";
+const bytes16 = new Uint16Array([0x80, 0x80]);
+console.log(1);
+bytes16[1] = (bytes16[1] ^ 1) | 0;
+console.log(1);
+console.log(bytes16.toBase64({ alphabet: "base64", loose: true }));
+
+/* **Uint8Array Subarray (as of ECMA 262 Edition) Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint8Array.prototype.subarray(begin, end)`  
+| `Uint8Array.prototype.subarray(begin)`  
+
+See also:
+- [[Typed Arrays]], part of the typed array spec, to see a collection of typed array methods.
+- [Array.prototype.slice], to see how to slice an array. The `begin` and `end` parameters are zero‑based (same as those in `slice()`).
+
+The new `subarray()` method in JS is a drop‑in replacement for the old [[Typed Arrays]] `slice()`. The previous `slice()` method was considered too much or

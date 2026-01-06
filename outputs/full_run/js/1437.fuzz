@@ -1,0 +1,21 @@
+"use strict";
+var arr = [1, 2, 3, 4];
+console.log(arr);
+console.x;
+console.x[0] = "b";
+console.log(arr);
+console.x[0] = "c";
+console.log(arr);
+console.x.push(...arr);
+console.log(arr);
+console.x = [];
+console.x.push(...arr);
+console.log(arr);
+console.x = [];
+console.x.push(...arr);
+console.log(arr);
+console.x = [...arr];
+for (var _i = 0, arr_1 = arr; _i < arr_1.length; _i++) {
+    var el = arr_1[_i];
+    console.log(el);
+}

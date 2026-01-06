@@ -1,0 +1,28 @@
+"use strict";
+let x = 2;
+x = false;
+y = 15;
+y = 2;
+x = 14;
+let f = (function() {
+  return (function() {
+    return 1000;
+  });
+})();
+let g = f();
+let h = 200;
+let k = 0;
+console.log(
+  f(),
+  g,
+  h,
+  k,
+  x.toString(),
+  y.toString(),
+  y!== 2,
+  x!== 14,
+  10 === 3,
+  x.valueOf() === h,
+  k.toString() === 0,
+  k.toLocaleString() === "0"
+);

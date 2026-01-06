@@ -1,0 +1,21 @@
+"use strict";
+
+ 
+
+ 
+"use strict";
+let result = Math.random();
+if (result.a) {
+    result = 0;
+}
+if (result2) {
+    result2 = 0;
+}
+console.log(result);
+ 
+"use strict";
+let testInterval = setInterval(() => {}, 0);   
+clearInterval(testInterval);           
+
+let result = setInterval(() => {}, 0, 1);
+clearInterval(result);

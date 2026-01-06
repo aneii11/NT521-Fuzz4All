@@ -1,0 +1,41 @@
+
+
+/*
+
+For now, I will stick to a simple example program that does some math
+* calculate a random user from a list
+* calculate a random number of coins (100, 130,...., 310, 330)
+* calculate the amount of user coins by adding every single coin
+* calculate and show a table for a range of numbers from 0 to 3623
+
+*/
+
+/*
+
+# Program
+
+Here we have two functions which does some math:
+* get_random_id(): will generate a random UUID
+* get_random_coins(amount): will make a table with random numbers
+*/
+
+// export function get_users(): string {
+//   return ['admin',
+//      'james'].join(',');
+// }
+
+
+
+/*
+
+module.exports = {
+get_random_id,
+get_random_coins
+}
+
+# Usage
+
+const random_id = require('functions/getRandomId').get_random_id;
+console.log(randomUUID())
+
+*/

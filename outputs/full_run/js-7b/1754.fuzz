@@ -1,0 +1,19 @@
+ 
+
+// Write a function “helloThere” which concatenates string “Hello!” and any given second parameter (a name) with string “there” then returns that string.
+
+// If no name was provided, the function would just return “Hello! there”.
+
+var helloThere = (name) => {
+    var returnMe = 'Hello!';
+    if (typeof name!=='string') {
+        return 'Hello! there';
+    } else {
+        returnMe = returnMe.concat(' ', name);
+        returnMe = returnMe.concat(' there');
+        return returnMe;
+    }
+}
+
+console.log(helloThere('Max'));
+console.log(helloThere());

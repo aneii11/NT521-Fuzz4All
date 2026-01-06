@@ -1,0 +1,22 @@
+"use strict";
+let sum = function (a, b) {
+  return a + b;
+}
+let myObject = {};
+myObject.sum = sum;
+myObject.myNumber = myObject.sum(10, 20);
+console.log(myObject.myNumber);
+ 
+ 
+"use strict";
+let myFunction = function (myNumber) {
+  let addNums = function (a, b) {
+    return a + b;
+  }
+  addNums.sum = function(a,b) {
+    return a + b;
+  }
+  addNums.myFunction = addNums;
+  let myObject1 = addNums.myFunction.sum(10, 20);
+  console.log(myObject1);
+}

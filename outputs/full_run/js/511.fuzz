@@ -1,0 +1,20 @@
+"use strict";
+"use strict"
+let a = 3,
+  b = {
+    c: a,
+    d: a,
+    e: a,
+    f: addNumbers2(a, b, a, 0).toFixed().split(".").pop(),
+  },
+  c = 5,
+  d = []; 
+d.push(b)
+let e = [d, b]
+ 
+"use strict";
+let d = 3, a = 4,
+  c = [], d = [], a = 4, e = 4, g = {
+    h: new Proxy({}, () => [])
+  }
+"use strict";

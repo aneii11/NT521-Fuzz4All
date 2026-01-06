@@ -1,0 +1,9 @@
+"use strict";
+const b = new TextEncoder("iso-8859-1");
+const bytes = b.encode("12345");
+const b64 = b.encode(bytes);
+const back = Uint8Array.fromBase64(b64);
+new TextDecoder().decode(back);
+ 
+ 
+ 

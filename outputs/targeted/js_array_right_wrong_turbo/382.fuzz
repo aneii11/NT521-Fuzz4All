@@ -1,0 +1,19 @@
+'use strict';
+var a = [1, 2,'sum', undefined, [1, 2]];  
+a[3];  
+function foo() {
+    console.log.apply(console, arguments);
+}
+foo.bind(null)('Hello');  
+var x;
+function f() {
+    x = arguments;
+}
+f();
+(function () {
+    var arg2 = arguments;
+})();
+ 
+'use strict';
+var x = {foo: undefined};
+x.foo.length;

@@ -1,0 +1,29 @@
+
+
+	// Variable
+	let arr = [4, 5, 6];
+	arr = [7, 8, 9];
+	console.log(arr);
+	let obj = { name: "Rick", city: "London" };
+	obj.city = "Hong kong";
+	console.log(obj);
+	const obj1 = obj;
+	obj1.city = "Seoul";
+	console.log(obj);
+
+	// Objects
+	let obj2 = {
+		name: "Ryan",
+		age: 25,
+	};
+	console.log(Object.entries(obj2));
+	console.log(Object.fromEntries(Object.entries(obj2)));
+	let arr1 = Object.values(obj2);
+	console.log(arr1);
+	const obj3 = {...obj2 };
+	obj3.age = 41;
+	console.log(obj2.age);
+	console.log({...obj2 });
+}
+
+main();

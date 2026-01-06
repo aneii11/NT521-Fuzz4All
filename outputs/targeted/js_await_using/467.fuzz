@@ -1,0 +1,2 @@
+"use strict";
+'async function *gen() {} using ((await Promise.resolve(1)).d++, yield (await Promise.resolve(2)));";

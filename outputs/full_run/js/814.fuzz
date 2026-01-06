@@ -1,0 +1,9 @@
+"use strict";
+
+
+const myText = "Hello World!\n";
+
+print(myText.length);   
+console.log(myText.length);   
+```
+

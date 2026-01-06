@@ -1,0 +1,42 @@
+"use strict";
+"this is a very long string with characters that the JavaScript engine understands";
+try {
+  const bytes = Uint8Array.from("こんwith chinese world!".split(""));  
+   
+  bytes[5] = 13;                                
+  console.log(bytes.toBase64());                   
+} catch (err) {
+  console.error("Error", err);
+}
+ 
+"use strict";
+let input = "abc012";  
+try {
+  console.log(input.repeat(Math.ceil(input.length / 50))).split("").map(function(x, i) {
+    return x.charCodeAt(0).toString(64);
+  }).join(" ").padStart(input.length, "0"));
+} catch (err) {
+  console.error("Error", err);
+}
+
+/* **Float32Array**  
+
+There are four JavaScript values, `Number`, `BigInt`, `Math`, and `BigInt.prototype.toJSON`, accessible via `Number.prototype`.
+```
+console.log(Number.prototype);
+```
+**To string**
+```
+console.log(Number.prototype.toString());
+```
+**To number** and **Boolean**
+```
+console.log(Number.prototype.toNumber());
+console.log(Number.prototype.isSafeInteger());
+```
+
+The `Number` object also exports a primitive `parseFloat()` and `parseInt()`. Their primary purpose is to provide a generic way to parse and format numbers.
+
+**Examples**
+
+```

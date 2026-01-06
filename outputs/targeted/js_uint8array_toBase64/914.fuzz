@@ -1,0 +1,13 @@
+"use strict";
+const urlB64 = 'SGVsbG8sIFdvcmxkIQ==';
+const data = Uint8Array.fromBase64(urlB64);
+const decData = new TextDecoder().decode(data.buffer);
+ 
+ 
+const origEnc = new TextEncoder();
+const origDec = new TextDecoder();
+ 
+const origStr = (new URL(urlB64)).toString();
+const origB64 = origEnc.encode(origStr);
+const origData = origDec.decode(origB64);
+const origDecData = atob(origData);

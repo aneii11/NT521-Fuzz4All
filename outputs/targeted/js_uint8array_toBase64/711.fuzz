@@ -1,0 +1,15 @@
+"use strict";
+const data2 = data.view.getUint32(4, true);
+console.log(data2);
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+const data3 = enc.encode(dec.decode(data2));
+console.log(data2);
+ 
+"use strict";
+const a0 = new Uint8Array([100, 200]);
+const a1 = a0.slice(0, 100);
+const a2 = a0.slice(100);
+console.log("a0 -> a1: ", a0.toString(16).slice(2, -2));  
+console.log("a1 -> a2: ", a1.toString(16).slice(2, -2));  
+console.

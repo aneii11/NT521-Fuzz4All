@@ -1,0 +1,23 @@
+"use strict";
+const origData = new Uint8Array([0x80, 0xFF]);
+origData[0] = origData[0] << 1 ^ 1;
+const encoded = origData.toBase64();
+console.log("Encoded: \"" + origData + "\" -> " + encoded);
+console.log("Decoded: " + decodeURIComponent(encoded));
+ 
+"use strict";
+const mutatedData = new Uint8Array([origData[0] >> 3 | 0x80, origData[0] & 0x7F]);
+const encodedB64 = mutatedData.toBase64();
+const encodedData = mutatedData.subarray(0, origData.length);
+console.log("Encoded: " + encodedData + " -> " + encodedB64);
+const decodedB64 = Uint8Array.fromBase64(encodedB64, {alphabet: "base64url"});
+console.log("Decoded: " + decodedB64);
+ 
+"use strict";
+function genBytes(count) {
+    const newBuf = new Uint8Array(count);
+    let i = 0;
+    while (i < count) {
+        newBuf[i++] = (Math.random() * 1_000) >>> 0;
+    }
+    return newBuf;

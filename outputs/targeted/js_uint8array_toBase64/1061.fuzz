@@ -1,0 +1,18 @@
+"use strict";
+function base64URL(uint8Array) {
+	return toBase64({ alphabet: "base64url" }, uint8Array);
+}
+ 
+"use strict";
+function fromBase64(uint8Array, options) {
+	return bufferToDataView(toBase64({ alphabet: "base64" }, uint8Array), { byteOffset: 0, byteLength: Buffer.byteLength(uint8Array) }, options);
+}
+/**
+* Gets a base64 representation of the provided `Uint8Array` that is valid in binary form.
+*
+* The default options are `"base64"`, but it is possible to configure a special `Options` object to select a
+* different representation.
+*
+* The options passed in must have a `alphabet` set to either `"base64"` or `"base64url"`. `"base64"` and `"base64url"` can be used interchangeably here. In that case, they will simply become one another, with `"base64"` being treated as `"base64url"` when possible. In other words, a `"base64url"` option has no effect but for `"base64"`.
+* The `pad` option specifies whether to include padding (equal characters to `[A-Z]` or `[a-z]`) or to omit padding (`=`).
+* The `loose` option specifies whether to treat white spaces and non‑standard padding (equal characters

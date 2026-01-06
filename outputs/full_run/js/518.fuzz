@@ -1,0 +1,38 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+const addNumbers3 = a => b => c => addNumbers(a, b, c, 0);
+const addNumbers = addNumbers3(a)
+    addNumbers3(b)
+    addNumbers3(c)
+    (a * a + b + c + 0);
+let d
+let e2 = "abc";
+let e12 = "abcde";
+let e3 = {a: 3, b: 4};
+let e4 = {a: 3, b: 4, c: 5};
+let e5 = ["one", "two"];
+let addE1 = (a, b, c) => a * a + b * b + c * c * c;
+const sum = addE1(...e2);
+log(sum, addNumbers3(...e4));
+log(addNumbers3(...e5));
+let str1
+let str = "abcdefgh";
+const addS = (a, b, c) => addNumbers(a, b, c, 0).toString();
+log(str, addS(...str));
+log(str, addNumbers3(...str1, addNumbers3(..."ab", addNumbers3(...str1, "bc"), str1.reverse().pop())));
+let f = {
+    a() {
+        const b = {
+            get(a) {
+                if (!d && e3[a]) return e3[a];
+                const c = [a, b.a? (b.x = b.x || Date.now()) : new Map()];
+                c.reverse();
+                return e3[a] = c.join("-");
+            }
+        };
+        const c = typeof Symbol === "function"? e12 : e1;
+         
+        b.get(Symbol.iterator)();
+        return b[c

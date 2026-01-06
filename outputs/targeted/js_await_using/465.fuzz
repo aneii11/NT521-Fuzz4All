@@ -1,0 +1,2 @@
+"use strict";
+"async function f() { try { yield d++; f--; await using [d] var x = d++; } finally { d++; } };";

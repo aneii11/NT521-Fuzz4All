@@ -1,0 +1,2 @@
+"use strict";
+"async function* foo() { await (20 + 21).d(); yield 0; }";

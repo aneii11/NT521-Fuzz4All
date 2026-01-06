@@ -1,0 +1,30 @@
+"use strict";
+let result = Math.random();
+if (result > 0) {
+    "0";
+    for (let i = 0; i < 100000000; i++) {
+
+    }
+    console.log(0);
+    console.log("abc");
+}
+else {
+    result = 0;
+}
+console.log(result);
+"use strict";
+const a = { value: "a" }, b = { value: "b" }, c = { value: "c" };
+const map = new Map([[a, 1], [b, 2], [c, 3]]);
+let result = map[b];
+let result = map.get(b);
+map.forEach((value, key) => {
+    if (key === a) {
+        "1";
+    }
+    else {
+        "2";
+    }
+    map.get("not found");
+});
+map.set(b, 4);
+map.delete(b);

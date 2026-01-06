@@ -1,0 +1,5 @@
+"use strict";
+const helloX = [];
+helloX.push("Hello");
+helloX.push("World");
+console.log(helloX);

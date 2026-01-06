@@ -1,0 +1,27 @@
+'use strict';
+console.log(Array.prototype.concat.length);
+function mutatedConcat() {
+}
+ 
+'use strict';
+console.log({
+    'length': (function () {
+        console.log({
+            'length': Array.prototype.push.length
+        });
+        return Array.prototype.concat.length;
+    })()
+});
+ 
+'use strict';
+(function () {
+    console.log({
+        'length': Array.isArray
+    });
+}).call(this);
+ 
+'use strict';
+console.log(Array.isArray.length);
+(function () {
+    console.log(Array.isArray.length);
+})();

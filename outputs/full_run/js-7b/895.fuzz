@@ -1,0 +1,19 @@
+
+    // Example:
+    dogs.push(new Dog("Watson", "dog"));
+    // console.log(cats[0]);
+    console.log(cats.length);
+    /*
+    let count = 0;
+    do {
+        cats[count].barking = "meow - 3!";
+      } while (count < cats.length);
+    /*
+    cats = cats.map((cat) => {
+        cat.barking = "meow - 3!";
+    })
+    /*
+    catsforEach((cat) => {
+        cat.barking = "meow - 3!";
+    })
+    */

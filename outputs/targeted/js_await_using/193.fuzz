@@ -1,0 +1,2 @@
+"use strict";
+"let v = 8765; /* Do not add to this. This function modifies the value inside a variable. */";

@@ -1,0 +1,31 @@
+"use strict";
+function fromBase64(raw, options) { if (typeof Uint8Array == "undefined" || Buffer.isBuffer(raw)) {
+	options = options || {};
+	if (!hasBuffer(raw))
+		throw new TypeError("Argument must be an ArrayBuffer");
+	if (options.alphabet!= null && typeof options.alphabet!== "string")
+		throw new TypeError("Invalid alphabet option");
+	if (options.alphabet!= null && ["base64", "base64url"].indexOf(options.alphabet) === -1)
+		throw new TypeError("Invalid alphabet option: " + options.alphabet);
+	if (options.pad!= null && typeof options.pad!== "boolean")
+		throw new TypeError("Invalid pad option");
+	if (!options.alphabet && (options.pad!= null || options.loose!= null))
+		throw new RangeError("Must provide alphabet, pad or loose unless a buffer is passed as raw");
+	options.alphabet = options.alphabet || "base64";
+
+	if (options.alphabet == "base64") {
+		const decoder = new TextDecoder("utf-8");
+		return Uint8Array.from(decoder.decode(raw));
+	}
+
+	const chars = [];
+	let remainingLength = raw.byteLength;
+
+	while (remainingLength) {
+		const octets = remainder(raw, remainingLength > 64? 64 : remainingLength);
+		remainingLength -= octets.byteLength;
+		chars.push(String.fromCharCode.apply(void 0, octets));
+	}
+
+	chars.reverse();
+	

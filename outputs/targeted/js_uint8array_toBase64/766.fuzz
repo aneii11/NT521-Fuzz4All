@@ -1,0 +1,4 @@
+"use strict";
+let decoded = data.toBase64();    
+decoded = decoded.slice(0, length - 1);
+console.log(decoded.toBase64());

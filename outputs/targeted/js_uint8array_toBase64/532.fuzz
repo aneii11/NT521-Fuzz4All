@@ -1,0 +1,4 @@
+"use strict";
+const result_2 = Uint8Array.fromBase64("46756e2d736c7f");
+console.log(result_2);
+"use strict";

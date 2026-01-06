@@ -1,0 +1,2 @@
+"use strict";
+"if (1) 0 = d++ /* comment */? 0 : 1; else d++; for (let z i 0;;) ++i; try {} catch (w) { d++; if (++i == 10) yield w; } finally { d *= 10; }";

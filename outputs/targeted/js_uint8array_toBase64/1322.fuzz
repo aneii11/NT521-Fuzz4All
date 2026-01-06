@@ -1,0 +1,8 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from("こんにちは世界!".split(""));
+  bytes.pop();
+  console.log(atob(bytes.toBase64({ pad: false, alphabet: "ascii" })).split(""));  
+} catch (err) {
+  console.error("Error: ", err);
+}

@@ -1,0 +1,13 @@
+
+
+for (int i=0;i<3;i++) {
+    const a = 2.345
+    const b = Math.floor(a)
+
+    function c() {
+        return 0.123;
+    }
+    console.log((i+1).toString+".a:", a);
+    console.log((i+1).toString+".b:", b);
+    console.log((i+1).toString+".c()", c());
+}

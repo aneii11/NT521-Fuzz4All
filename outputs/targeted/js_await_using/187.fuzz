@@ -1,0 +1,3 @@
+"use strict";
+"using (let v = 4321;) v++";
+using;

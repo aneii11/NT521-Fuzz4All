@@ -1,0 +1,28 @@
+"use strict";
+function fromBase64(s) {
+    var decoder = new TextDecoder();
+    var code = Number(s);
+    if (code.toString(36).length % 4!= 0) {
+        return null;
+    }
+    return decoder.decode(code.toString(36));
+}
+function base64Decode(b64) {
+    var string = atob(b64);
+    if (string === undefined) {
+        return string;
+    }
+    var decoder = new TextDecoder();
+    var bytes = [];
+    for (var i = 0; i < string.length; i += 3) {
+        var charCode = atob(string.substr(i, 4));
+        var charCodeLow = charCode.charCodeAt(0);
+        var charCodeMid = charCode.charCodeAt(1);
+        var charCodeHigh = charCode.charCodeAt(2);
+        bytes.push(String.fromCharCode(charCodeLow << 2 | charCodeMid >>> 4));
+        bytes.push(String.fromCharCode(charCodeMid << 4 | charCodeHigh >>> 2));
+        bytes.push(String.fromCharCode(charCodeHigh << 6 | charCodeLow >>> 0));
+    }
+    return decoder.decode(bytes);
+}
+ 

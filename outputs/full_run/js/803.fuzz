@@ -1,0 +1,22 @@
+"use strict";
+
+
+print("Hello world!");  
+
+print(Array.from(new Set(["1", "2", "3"])));  
+print(Date.now());  
+print(Number.POSITIVE_INFINITY);  
+print(Number.NEGATIVE_INFINITY);  
+print(isNaN(Date.now()));  
+print(Math.trunc(0.5) === 0.5);  
+
+ 
+(console.log('Math.PI:'+ Math.PI));
+(console.log('Infinity:'+ Infinity));
+(console.log('Number.POSITIVE_INFINITY:'+ Number.POSITIVE_INFINITY));
+(console.log('Number.NEGATIVE_INFINITY:'+ Number.NEGATIVE_INFINITY));
+(console.log('Number.EPSILON:'+ Number.EPSILON));
+
+ 
+var obj = (function(){ return { one:1, two:2 }; }).call({});
+(console.log(JSON.stringify(obj)));  

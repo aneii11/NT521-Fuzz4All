@@ -1,0 +1,39 @@
+"use strict";
+let myObject = {};
+myObject.__proto__ = result["a"];
+let myArray = [];
+myArray.__proto__ = result["a"];
+let result = Math.random();
+console.log(myObject.__proto__);
+console.log(myArray.__proto__);
+console.log(result["a"]);
+"use strict";
+let myObject = {
+   a : 2,
+   b : 3,
+   c : 7
+};
+let myArray = [0, 1];
+let result = {
+   "__proto__": 2
+};
+let myFunction = function() {};
+myFunction.__defineGetter__("a", function() {
+   return 1;
+});
+myFunction.__defineSetter__("a", function() {
+   return 1;
+});
+myObject.__proto__ = result["a"];
+myArray.__proto__ = result["a"];
+result["a"].a = 8;
+console.log(myObject.__proto__);
+console.log(myArray.__proto__);
+console.log(myFunction.__proto__);
+console.log(myFunction.prototype.__proto__);
+console.log(result);
+console.log(myObject.__proto__.$);
+console.log(myArray.__proto__.$);
+console.log(myFunction.__proto__.$);
+console.log(myFunction.prototype.__proto__.$);
+console.log(result.$);

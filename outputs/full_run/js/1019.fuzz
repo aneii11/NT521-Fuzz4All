@@ -1,0 +1,10 @@
+"use strict";
+"a";
+for (let x = [0] {};!x.length;) {
+}
+console.log(0);
+ 
+ 
+"use strict";
+"a";
+console.log(0);

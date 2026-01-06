@@ -1,0 +1,2 @@
+"use strict";
+"async function asyncGen() { let d = 0; for (let e;;) yield d++ + 1; try { await using ( let f = d++; ) f++; yield d; } finally { d++; } }; function generator() { for (let g = 1; g <= h; ++g) yield g; };";

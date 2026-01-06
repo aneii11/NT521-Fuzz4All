@@ -1,0 +1,8 @@
+"use strict";
+Uint8Array.fromBase64
+console = { log: function () {} };
+const b64 = Uint8Array.fromBase64("<KEY>", { alphabet: "base64" });
+console.log(b64);  
+console.log(b64[8]);  
+
+Uint8Array.fromBase64

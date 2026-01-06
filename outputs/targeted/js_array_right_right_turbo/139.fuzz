@@ -1,0 +1,16 @@
+'use strict';
+function f() {
+  for (var arr3 in [1, 2]) {
+    arr3++;
+  }
+  return arr3;
+}
+f();
+function f() {
+  var arr3 = [1, 2];
+  arr3[0]++;
+  return arr3;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array methods with a write barrier');

@@ -1,0 +1,10 @@
+'use strict';
+function f() {
+  var arr1 = [];
+  var arr2 = [25];
+  arr1.splice(0, arr2.length, arr1);
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push and Array.prototype.unshift');

@@ -1,0 +1,8 @@
+"use strict";
+function toBase64Url(uint8Array, options) {
+	options = options || {};
+	return toBase64(uint8Array, assign({}, options, { alphabet: "base64url", pad: false }));
+}
+function fromBase64Url(base64, options) {
+	options = options || {};
+	return fromBase64(base64,

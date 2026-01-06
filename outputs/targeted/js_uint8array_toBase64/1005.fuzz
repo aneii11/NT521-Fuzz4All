@@ -1,0 +1,44 @@
+"use strict";
+  
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const str = "£☉é℃";
+ 
+ 
+const encoded = encoder.encode(str);
+ 
+const decoded = decoder.decode(encoded);  
+console.log(str === decoded);        
+
+"use strict";  
+
+const bin = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+console.log(bin.toBase64());
+
+"use strict";  
+
+const bin2 = new Uint8Array(16);
+bin2[0] = 0xff;
+bin2[2] = 0xff;
+bin2[8] = 0xab;
+bin2[12] = 0xcd;
+bin2[15] = 0xef;
+console.log(bin2.toBase64());
+
+/** UTF‑8 to ArrayBuffer conversion
+
+The code below can convert UTF‑8 strings to ArrayBuffers, without the need to decode them. Converted ArrayBuffers may be used with various Uint8Array methods.
+
+> NOTE: UTF‑8 supports the 2 to 6-bit code points and 63 to 126 are reserved for the UTF‑8 surrogate halves.
+
+**Uint8Array to ArrayBuffer conversion**  
+First, the input ArrayBuffer must be converted to Uint8Array format.
+
+> NOTE: You must pass `arrayBufferLikeBytes` to these methods!  
+> NOTE: `arrayBufferLikeBytes` can be retrieved from [ArrayBuffer.prototype.slice()](https: 
+
+***UTF‑8 to ArrayBuffer conversion***
+
+| Method | Signature | Purpose |
+|--------|-----------

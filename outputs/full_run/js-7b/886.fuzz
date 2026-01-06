@@ -1,0 +1,10 @@
+
+function log(x) {
+    console.log(x);
+}
+const { parse } = JSON;
+log(parse("{    \"a\": [1,2,3,4,5]  }", null, 4));
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+Object.entries("abcde".matchAll(/./g)).forEach(([x, val]) => console.log(x, val))

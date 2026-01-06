@@ -1,0 +1,50 @@
+"use strict";
+let sum = function (a, b) {
+  let c = sum(a * 2, b * 2);
+  c = c + b;
+  c = c + a;
+  return c;
+}
+let myNumber = new Number(sum(5, 5));
+console.log(myNumber);
+
+"use strict";
+let sum = function (a, b) {
+  let sumOfProducts = a * b;
+  sumOfProducts = sumOfProducts + sum(a, b);
+  return sumOfProducts + a / b;
+}
+let myNumber = new Number(sum(5, 5));
+console.log(myNumber);
+
+"use strict";
+ 
+let product = function (x) {
+  let result;
+  if (x % 3 === 0) {
+    result = x + x;
+  } else if (x % 3 === 1) {
+    result = x * 3;
+  } else {
+    result = x + x + x * 6;
+  }
+  return x * 2 * result;
+}
+let a = 5;
+let myNumber = new Number(product(a));
+console.log(myNumber);
+
+"use strict";
+ 
+"use strict";
+let doSomething = {
+  message: "Hello",
+  doStuff: function () {
+    console.log("First message" + this.message);
+  }
+}
+let myNumber = new Number(doSomething.doStuff());
+console.log(myNumber);
+
+"use strict";
+/* You’ll be given a method called `multiply`—the `number` function—which takes an argument—its value—which could be anything—then a second argument, also a number or another `multiply` method, and returns the method called. Write a mutated method called `mul2` which, when called, takes `multiply(this, arguments[1])` and

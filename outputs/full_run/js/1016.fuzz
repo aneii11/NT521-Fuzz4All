@@ -1,0 +1,27 @@
+"use strict";
+"a";
+console.log(console.log("a"));
+module.exports = { a: "b" };
+ 
+"use strict";
+"a";
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);
+console.log(0);

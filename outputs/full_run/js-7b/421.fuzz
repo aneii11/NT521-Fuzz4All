@@ -1,0 +1,10 @@
+
+
+// function test() {
+//     console.log(this);
+// }
+// test.call(console.log(this));
+// test();
+
+// console.log(Math.max(...[1, 2,  3,,  , ,,,,,, 1, 2, 9,,,,,,, ...90000132]), 90000132); // [ ] is a valid argument to the function in this test!
+// console.log(...(Array.from(document.querySelectorAll('ul li'))));

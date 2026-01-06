@@ -1,0 +1,13 @@
+// Please comment your code where it is not clear for yourself, and explain why the code is commented.
+// Please describe the purpose of the variable:
+
+const a = {
+  b: [
+    c,
+    d,
+  ],
+  e: {
+    f: f,
+    g: g,
+  },
+};

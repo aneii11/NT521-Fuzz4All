@@ -1,0 +1,4 @@
+"use strict";
+var a = BigInt("15");
+a += BigInt("5");
+console.log(BigInt.asUintN(128, a));

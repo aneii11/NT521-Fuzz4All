@@ -1,0 +1,9 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from(Buffer.from("こんにちは世界!".split("")));  
+  const b64 = bytes.toBase64({ alphabet: "base62", pad: true });
+  console.log(b64[14]);
+  console.log(bytes);
+} catch (err) {
+  console.log("Error", err);
+}

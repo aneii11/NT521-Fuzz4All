@@ -1,0 +1,6 @@
+
+
+var _ = require('lodash');
+
+const test = null;
+console.log(`test: ${test}`);

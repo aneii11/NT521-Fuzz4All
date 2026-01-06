@@ -1,0 +1,10 @@
+"use strict";
+var a = 2 * 3 + a / b + b ** 2 * 3 + d % a + (d = {
+  foo: false
+});
+a = d.bar / 3;
+console.log("" + a);
+a = 1 - (a < (a / 2) || (a | 0) + (a = a % Object.freeze(this))[c]);
+b = (a / ++c) > --[1];
+a += new Number(a);
+console.log(a, b);

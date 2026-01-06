@@ -1,0 +1,9 @@
+"use strict";
+console.log(a, a += -1, g === x);
+ 
+"use strict";
+console.log(a, a += -1);
+ 
+"use strict";
+console.log(e.reduce(function (sum, item) { return sum + item; }, 0));
+ 

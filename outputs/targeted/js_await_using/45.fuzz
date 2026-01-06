@@ -1,0 +1,18 @@
+"use strict";
+
+(async _ => {
+
+class Hello {
+    constructor(name) {
+        this.name = name;
+    }
+    getGreeting() {
+        console.log(`Hail. ${this.name}!`);
+    }
+}
+
+const h = new Hello('Alice');
+
+await h.getGreeting();
+
+})();

@@ -1,0 +1,66 @@
+"use strict";
+console.log("Hello World");
+
+const a = 4;
+console.log(a);
+ 
+
+const a = true;
+console.log(a);
+ 
+
+const a = false;
+console.log(a);
+ 
+
+const a = null;
+console.log(a);
+ 
+
+const a = undefined;
+console.log(a);
+ 
+
+const a = undefined;
+console.log(a++);
+ 
+
+const a = undefined;
+console.log(a++);
+ 
+
+const a = undefined;
+console.log(a--);
+ 
+
+const a = undefined;
+console.log(a--);
+ 
+
+const a = null;
+console.log(a++);
+ 
+
+const a = 4;
+console.log(a--);
+ 
+
+const a = -4;
+a++;
+console.log(a--);
+ 
+
+const a = -4;
+a--;
+console.log(a++);
+ 
+
+const a = -4;
+a--;
+console.log(a--);
+ 
+
+const a = -4;
+a++;
+console.log(a++);
+ 

@@ -1,0 +1,2 @@
+"use strict";
+"let d = 0; let f = 0x12523525; function* gen() { for (;;) yield f++; } let a = *gen(); a.next().value; function g() { return f += f - 0xaaaaaaaa; } a.next().value; function h() { return f -= f | 0; } a.next().value; function i() { return f >>>= f ^ `b`; } function j() { return f &= f > `a`? `b` : (f / `a` + 1) | 0; } a.next().value; function k() { return f >>=  `b`; } a[Symbol.await]()";

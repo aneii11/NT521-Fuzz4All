@@ -1,0 +1,11 @@
+"use strict";
+let i = 0;
+let x = 2;
+const addNumbers = x => y => {
+  if (!x)
+    return y;
+  if (!y)
+    return x;
+  return addNumbers(x - 1, y - 1); }
+const timesTwo = n => { if(n > 0) return addNumbers(timesTwo(n - 1)); return n; }
+console.log(x, addNumbers(x, timesTwo()), timesTwo(addNumbers(addNumbers(x, timesTwo()), addNumbers(x, timesTwo())), addNumbers(addNumbers(addNumbers(timesTwo(x), timesTwo(),), x), addNumbers(timesTwo(x), timesTwo(x),,))), addNumbers(addNumbers(addNumbers(timesTwo(x), x), addNumbers(timesTwo(x), timesTwo(),), x), addNumbers(addNumbers(timesTwo(x), x), addNumbers(timesTwo(x), timesTwo(),), x)), addNumbers(addNumbers(timesTwo(x / 1), timesTwo(x/2), timesTwo(x / 3 / 4),( timesTwo(x / 1),), x)));

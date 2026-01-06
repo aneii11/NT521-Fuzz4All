@@ -1,0 +1,20 @@
+"use strict";
+var array = new Uint8Array([57, 111, 109, 8, 71, 114, 118, 111, 114, 65, 114, 114, 97, 121]);
+toBase64(array);
+ 
+/* **DataView Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `DataView.prototype.toBase64(options?)` | Returns a Base64 string representation of the `DataView` bytes. |
+| `DataView.prototype.toBase64Array(options?)` | Converts to Base64 and returns an Array of Base64 values. |
+| `base64ToBuffer(base64, options?)` | Returns a Buffer containing the decoded string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set.  
+- `pad`: `true` (default) or `false` – include or omit padding (`=`).  
+- `loose`: `false` (default) or `true` – allow whitespace or non‑standard padding when decoding.
+
+**Typical usage**  
+ 
+const bytes = new Uint8Array([0xde, 

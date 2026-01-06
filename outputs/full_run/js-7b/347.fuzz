@@ -1,0 +1,7 @@
+;
+  
+  function parse(str) {
+    result.innerHTML = str;
+  }
+  result.innerHTML = parse(sentence);
+})();

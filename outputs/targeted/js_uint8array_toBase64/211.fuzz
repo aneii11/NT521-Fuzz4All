@@ -1,0 +1,26 @@
+"use strict";
+"use strict";
+ 
+"use strict";
+function encode(bytes) {
+    var encoder = new TextEncoder();
+    var buffer = encoder.encode(bytes + "?");
+    return toBase64(buffer);
+}
+ 
+"use strict";
+"use strict";
+ 
+function decode(base64String, loose) {
+    var decoder = new TextDecoder(loose? "utf-8" : "base64");
+    var buffer = decoder.decode(toBase64(base64String));
+    return buffer;
+}
+"use strict";
+ 
+"use strict";
+ 
+"use strict";
+var fiveHundred = 500;
+var bytes = new Uint8Array([
+    0x80, 0x00, 0x00, 

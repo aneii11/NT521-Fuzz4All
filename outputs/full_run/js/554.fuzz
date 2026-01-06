@@ -1,0 +1,30 @@
+"use strict";
+let a = 13;
+let b = 14;
+let c = 15;
+let p = 50;
+let q = 750;
+const getP = (num) => {
+  p = [];
+  for (let i = 1; i <= num; i *= 2) {
+    p.push(i);
+  }
+}
+const getQ = (num) => {
+  q = [];
+  for (let i = 1; i < num; i++) {
+    q.push(i);
+  }
+}
+const getPermutations = (num) => {
+  getP(p.length);
+  getQ(q.length).forEach((num, index)=>{
+    a *= num; 
+  });
+}
+console.log(a);
+console.log(b);
+console.log(c);
+console.log(p);
+console.log(q);
+console.log(getPermutations(10));

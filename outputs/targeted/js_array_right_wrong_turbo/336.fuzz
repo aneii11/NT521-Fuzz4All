@@ -1,0 +1,13 @@
+'use strict';
+function newWorld() {
+}
+Array.prototype.push.length;
+function newWorld() {
+}
+function newWorld() {
+}
+var p;
+function f(u, v) {
+}
+p = f;
+f.prototype.constructor = f;

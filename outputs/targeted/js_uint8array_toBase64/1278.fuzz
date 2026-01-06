@@ -1,0 +1,8 @@
+"use strict";
+if (Uint8Array.of() instanceof Uint8Array) {
+  console.log("Well, I expected some error!");
+}
+```
+
+---
+

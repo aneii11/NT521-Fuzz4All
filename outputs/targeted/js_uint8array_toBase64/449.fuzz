@@ -1,0 +1,8 @@
+"use strict";
+const encodeBase64 = bytes.toBase64({ alphabet, pad: base64pad, loose: true });
+console.log(encodeBase64);
+console.log(encodeBase64.charCodeAt(0));
+const encodedURL = encodeURI(encodeBase64);
+const decodedURL = decodeURIComponent(encodedURL);
+console.log("Encoded URL: \"" + encodedURL + "\"");
+console.log("Decoded URL: " + decodedURL);

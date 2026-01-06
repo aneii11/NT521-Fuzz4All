@@ -1,0 +1,13 @@
+
+
+// let count = 0;
+let obj = {
+      age: 36,
+      hello: () => { return 'hello'; },
+      get age() {
+        this.age += 2;
+        return this[age];
+      }
+    };
+
+console.log(obj.age)

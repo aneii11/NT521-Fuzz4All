@@ -1,0 +1,9 @@
+"use strict";
+<fim_middle>let data = new Uint8Array([
+  3, 4, 7, 9,    5, 2, 8, 4, 9, 8, 3, 2, 4, 9, 8,    10,    11, 4, 7, 5, 9,    8,
+  9, 3, 4, 7,    5, 8, 3, 2,    6, 3, 4, 7,    5, 8, 3, 2,    6, 3, 4, 7,    5, 8, 3,
+    2,    6, 3, 4,    7, 5, 4, 9,
+]);
+const length = data.length;
+const lastItem = data[length - 1];
+data[length - 

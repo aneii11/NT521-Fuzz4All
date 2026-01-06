@@ -1,0 +1,105 @@
+
+
+
+// function firstFunction() {
+//   console.log("I am firstFunction");
+// }
+
+// firstFunction();
+
+// function secondFunction() {
+//   log.warn(`I am secondFunction`);
+// }
+
+// // secondFunction();
+// try {
+//   secondFunction();
+// } catch(error) {
+
+// }
+
+// if (condition) {
+//   log.warn(`I am conditional function`);
+// }
+// else {
+//   log.info(`I am else conditional function`);
+// }
+
+// for ( var i = 0; i < arr.length; i++) {
+//   log.info(`${i}`);
+// }
+
+// var a = [`One`,`Two`,`Three`];
+// for ( let val of a) {
+//   log.info(val);
+// }
+
+// let a = 1;
+// let b = 2;
+// const c = 3;
+// log.info(`a: ${a}, b: ${b}, c: ${c}`);
+
+// let string = "hello";
+// let number = 3;
+// let boolean = true;
+// let nullValue = null;
+// let undeclaredVariable;
+// undefinedVariable = 0;
+
+// console.log(`typeof string: ${typeof string}`);
+// console.log(`typeof number: ${typeof number}`);
+// console.log(`typeof boolean: ${typeof boolean}`);
+// console.log(`typeof nullValue: ${typeof nullValue}`);
+// console.log(`typeof undefined: ${typeof undefined}`);
+// console.log(`typeof undeclaredVariable: ${typeof undeclaredVariable}`);
+
+// console.log(string.length);
+
+// var names = ['Nicholas', 'Greg', 'Robin'];
+
+// var name = names[0];
+// names[1] = 'Maurice';
+// var [age, name, height] = [74, 'Nicholas', '65'];
+// console.log(name);
+
+// console.log(parseInt("ABC"));
+
+// // let a;
+// // a = 5;
+// // a = "7";
+
+// const log = require("console-log-level")({
+//   prefix: "myapp: ",
+//   level: "info",
+// });
+
+// log.info("Log this is!");
+// log.info({ x: 5, y: 10 });
+// log.warn("Log this is a warning!");
+// log.error("Log this is an error!");
+// log.debug("Log this is a debug messages!");
+
+// for (var i = 0; i < 10; i++) {
+//   log.info("Logging info!");
+//   log.warn({ a: 5, b: 10 });
+// }
+
+// console.log("Before timeout");
+// setTimeout(() => {
+//   console.log("During timeout");
+// }, 1000);
+// console.log("After timeout");
+
+// try {
+//     function foo(a = "defaultStr") {
+//         log.info("Called foo with " + a + " a: " + a);
+//     }
+  
+//     foo();
+//     console.log("before called");
+//     foo();
+//     console.log("after called");
+// }
+// catch(error) {
+//     log.info(`Something wrong ${error}`);
+// }

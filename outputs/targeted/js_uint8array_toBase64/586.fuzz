@@ -1,0 +1,22 @@
+"use strict";
+const data = new Uint8Array([
+    70, 111, 116, 32, 98, 97, 115, 116
+]);
+const b64 = data.toBase64();
+ 
+ 
+"use strict";
+const a = "1234";
+console.log(String.raw`Hello, world! ${a}`);  
+ 
+ 
+"use strict";
+const enc = new TextEncoder();
+const text = "Hello World!";
+console.log(enc.encode(text));  
+console.log(enc.encode(text).length);  
+ 
+"use strict";
+const enc = new TextEncoder();
+const text = "Hello World!";
+console

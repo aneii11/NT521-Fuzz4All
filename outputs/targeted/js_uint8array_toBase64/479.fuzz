@@ -1,0 +1,5 @@
+"use strict";
+let bytes = new Uint8Array([0x80, 0xFF]);
+bytes[0] = bytes[0] << 1 ^ 1;   
+console.log("Original:\n" + bytes.reduce((p, c, i) => p + String.fromCharCode(c), ""));
+console.log("\nMutated:\n" + bytes.join("\n").replace("\n", " "));

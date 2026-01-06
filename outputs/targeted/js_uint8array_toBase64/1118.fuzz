@@ -1,0 +1,22 @@
+"use strict";
+function pad(input) {
+		input += "_";
+	return input;
+}
+class TextEncoder {
+	constructor() {
+	}
+	encode() {
+	}
+	finish(result) {
+	}
+}
+class TextDecoder {
+	constructor() {
+	}
+	decode() {
+	}
+	getDecoder() {
+	}
+}
+ 

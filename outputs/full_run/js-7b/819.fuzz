@@ -1,0 +1,29 @@
+
+
+let numbers=[10,9,8,7,6,5,4,3,2,1];
+
+console.log(
+   numbers.flatMap((element)=>{
+       if(element%2==0){
+           return`even number: ${element}`
+       }else{
+           return`odd number: ${element}`
+       }
+   })
+);
+/*
+let evenNumbers=numbers.filter((element)=>{
+   if(element%2==0){
+      //return element
+   // }else{
+     // return `odd number: ${element}`
+   }
+   return "even number: "+element 
+})
+
+
+console.log(evenNumbers);*/
+
+
+
+

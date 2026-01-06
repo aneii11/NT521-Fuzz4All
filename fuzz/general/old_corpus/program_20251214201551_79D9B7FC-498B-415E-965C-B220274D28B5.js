@@ -1,0 +1,2 @@
+Symbol.iterator;
+Symbol.iterator;

@@ -1,0 +1,16 @@
+"use strict";
+"use strict";
+ 
+/* **String.prototype.padStart(),.padEnd()…**. The.padStart(n) and.padEnd() methods modify the String value to include or omit padding characters at the start and end.
+
+They have the same syntax as their pad counterparts to the left, like + and.
+
+The number of padding characters can specified instead of the length of the string, in which case it defaults to the length of the string.
+
+The padding is selected from one of three possible values:
+
+"„″": Default padding. All characters are repeated.
+
+"„″?": A repeating character after the specified number of characters is added.
+
+"„″?″″": A repeating character before

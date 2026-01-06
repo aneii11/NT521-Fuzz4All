@@ -1,0 +1,4 @@
+"use strict";
+const gen = gen2();
+console.log(gen.next().value);
+gen.next().value;

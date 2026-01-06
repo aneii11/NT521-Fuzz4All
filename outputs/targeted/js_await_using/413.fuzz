@@ -1,0 +1,25 @@
+"use strict";
+const x = 0;
+function* generator() { x++; yield x++; }
+generator().next().value;
+ 
+const f = 0;
+function* generator() { f++; yield f; }
+generator().next(x).value;
+generator().next(0).value;
+ 
+const F = x => x;
+function* generator() { F(0).next().value; yield F(0);  F(0).next().value; yield F(0); }
+generator().next(0).value;
+generator().next(f).value;
+ 
+"use strict";
+"async function*gen() { yield d; await using (var x) x += 1; }";
+d = 2;
+let g = function* _generator() {
+    yield d;
+    await using (var x) x += 1;
+};
+g.next().value;
+g.next().value;
+generator().next(0).value;

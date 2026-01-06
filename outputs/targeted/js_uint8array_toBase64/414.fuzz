@@ -1,0 +1,4 @@
+"use strict";
+function toBase64_v1(input, options) {
+  options = options || {};
+  const alphabet = String(options.alphabet).

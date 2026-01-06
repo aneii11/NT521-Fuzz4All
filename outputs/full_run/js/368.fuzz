@@ -1,0 +1,35 @@
+"use strict";
+let myNumber = 2;
+const myString = 'Hello, World!';
+const myBoolean =!myNumber;
+const myObject = { foo: 1, bar: "Hello" };  
+const addOne = num => {
+  myNumber = num + myNumber;
+  return `I added 1: ${myNumber}`;
+}
+const getNumber = () => addOne(0);
+console.log(getNumber());  
+const incrementNumber = num => addOne(num + 1);
+console.log(incrementNumber(1));  
+const getFirstHalf = str =>
+  str.slice(0, Math.floor(str.length / 2));
+const getSecondHalf = str =>
+  str.slice(Math.floor(str.length / 2));
+const getUppercase = str =>
+  str.toLocaleUpperCase();
+const concatenate = (a, b) => {
+  let res = '';
+  if (a.length > 0) res += a;
+  return res + b;
+};
+console.log(concatenate('1', '2'));
+console.log(concatenate('12', '1', '4'));
+console.log(getFirstHalf(getUppercase("Hello, World!")));
+console.log(concatenate(getNumber(), getFirstHalf(getSecondHalf(getNumber()))));  
+ 
+/* **V8 ​-friendly JavaScript Prompts**
+
+- Write strictly‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+- Aim for ≤ 30 lines that weave at least **three** of the modern ECMAScript features listed below.  
+- Output only a single value via `print()` or `console.log()` (if available).  
+- Ensure deterministic, finite execution

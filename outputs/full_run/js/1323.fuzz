@@ -1,0 +1,65 @@
+"use strict";
+function logWorld() {
+  console.log("World");
+}
+function logHello() {
+  console.log("Hello");
+}
+function main() {
+  logWorld();
+  logHello();
+  logWorld();
+  logHello();
+  logWorld();
+  logHello();
+  logWorld();
+  logHello();
+  logWorld();
+  logHello();
+  logWorld();
+  logHello();
+  logWorld();
+  logHello();
+}
+main();
+console.x = [];
+
+
+ 
+ 
+function getURLHashValue(e) {
+  if (
+    typeof e === "string" &&
+    typeof window.location === "object" &&
+    typeof window.location.href === "string"
+  ) {
+    if (window.location.href.match(/#(.*)/)) return RegExp.$1;
+  }
+  return undefined;
+}
+console.log(getURLHashValue('google.com'));
+ 
+ 
+
+(function init(el) {
+  var el = document.querySelector('#main');
+  var render = function render() {
+    el.innerHTML = `
+    <div class="example-output-text">
+    ${Math.random() > 0.7? 'Yes' : 'No'} 
+    </div>
+    <div class="example-code-text">
+      var matchStr = getURLHashValue(window.location.href);
+      if (matchStr) {
+        document.querySelector(".example-output-text").innerText = "This is not a string.";
+      } else {
+        document.querySelector(".example-output-text").innerText = "This is not a string!";
+      }
+    </div>
+    `;
+  };
+  render();
+  el.addEventListener("load", render);
+  el.addEventListener("load", render);
+   
+})(document

@@ -1,0 +1,8 @@
+"use strict";
+let y = "";
+let c = "";
+function mutate() {
+    y += c;
+    c = "";
+}
+ 

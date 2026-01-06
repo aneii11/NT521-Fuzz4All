@@ -1,0 +1,34 @@
+"use strict";
+
+
+const test = "Hello, world!";
+console.log(`Input: ${test}`);
+const testData = Uint8Array.from(test);
+console.log(`Converted: ${testData.toBase64()}`);
+
+ 
+ 
+const file = new File(["Hello, world!"], "test.gif");
+const fileData = Uint8Array.from(file);
+console.log(`Converted: ${fileData.toBase64()}`);
+
+/** **Binary Buffer**
+`Uint8Array` and `DataView` are an excellent way to represent binary data. However, for some data types (like numbers), `Uint8Array` is not ideal. `Uint8Array` lacks a lot of useful methods so we might as well go back to `DataView`: a two‑dimensional memory buffer.
+
+```js
+const binaryData = new Uint8Array([0xF0, 0x00, 0x00, 0x01, 0x00, 0x01]);
+const binaryDataView = new DataView(binaryData.buffer);  
+
+console.log(`Data view bytes: ${binaryDataView.getUint8(0)}`);
+console.log(`Data view string: ${binaryDataView.getUint8(0).toString(16)}`);  
+
+
+ 
+ 
+ 
+const binaryDataGetter = binaryData.getUint8(0);
+binaryDataGetter += 44;
+binaryData.setUint8(0, binaryDataGetter);
+
+console.log(`Binary data view modified: ${binaryDataView.getUint8(0)}`);  
+console.log(`Binary data

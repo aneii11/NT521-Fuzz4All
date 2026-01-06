@@ -1,0 +1,17 @@
+"use strict";
+try {
+    let result = Math.random();
+}
+catch (err) {
+    let result = 0;
+}
+if (result > 0) {
+     
+}
+else {
+     
+}
+export class C1 
+class C2 {
+    return a + b  
+}

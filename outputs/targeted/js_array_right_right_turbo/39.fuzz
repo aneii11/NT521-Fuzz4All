@@ -1,0 +1,30 @@
+'use strict';
+var foo = f;
+function innerBar(array) {
+  var bar = array.concat();
+  bar[0] = bar;
+}
+innerBar(new Array(1));
+if (typeof reportCompare === 'function')
+  reportCompare(EXPECTED, actual, 'Array.prototype.concat');
+function foo() {
+  var outerArr = new Array(2);
+  outerArr[0] = outerArr;
+  var innerArr = [];
+  innerArr[0] = innerArr;
+
+  for (var i = 0, x = foo, y = x; i < 50; i++) {
+    if (x instanceof Array) {
+      y = x.concat();
+    }
+    if (x instanceof Array) y = foo.call(x);
+    x = y;
+  }
+
+  if (typeof reportCompare === 'function')
+    reportCompare(EXPECTED, actual, 'Array#concat');
+}
+foo();
+if (typeof reportCompare === 'function')
+  reportCompare(EXPECTED, actual, 'Array#concat as a function');
+}

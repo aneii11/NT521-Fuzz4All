@@ -1,0 +1,16 @@
+"use strict";
+console.log(Math.random().a);
+ 
+ 
+ 
+"use strict";
+let myObject = {};
+let result = 10;
+myObject[result] = 0;
+console.log(myObject[result]);
+result = 30;
+myObject[result] = 0;
+console.log(myObject[result]);
+result = 40;
+myObject[result] = 0;
+console.log(myObject[result]);

@@ -1,0 +1,41 @@
+"use strict";
+
+const bytes = new Uint8Array();
+const b64 = bytes.toBase64({ alphabet: "a128", pad: true });
+
+
+
+
+function toBase64(bytes, options) {
+  const alphabet = getAlphabet(options.alphabet, DEFAULT_ALPHABET); 
+  const pad = pad(options.pad === true); 
+  const loose = loose(options.loose === true);
+  
+  const byteLen = bytes.length;
+  if (byteLen === 0) {
+    return "";
+  }
+  const chunks = splitBytes(byteLen, charLen);
+  
+  const base = alphabet[0];
+  let result = "";
+  chunkLoop:
+  while (chunks.length) {
+    const byte = chunks.shift();
+    for (let i = 0; i < charLen; i++) {
+       
+      chunks.push( byte << i & ((base ^ pad) | byte & (base ^ pad))));
+    }
+    const charLen = baseLen(alphabet, chunks);
+    if (charLen === 4) {
+      result += String.fromCharCode.apply(null, chunks);
+    } else if (charLen > 3) {
+      chunks.pop();
+      chunks.push(alphabet[baseLen(alphabet, chunks)]);
+      continue chunkLoop;
+    } else if (charLen > 1) {
+      chunks.pop();
+      chunks.push(alphabet[baseLen(alphabet, chunks)]);
+      continue chunkLoop;
+    } else {
+     

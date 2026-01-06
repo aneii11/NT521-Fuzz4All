@@ -1,0 +1,17 @@
+"use strict";
+const encoded2 = Uint8Array.fromBase64(encoded, { pad: false });
+const bytes3 = Uint8Array.fromBase64(encoded, { pad: true });
+bytes3
+"use strict";
+const encoded2 = Uint8Array.fromBase64(encoded, { pad: false });
+const bytes3 = Uint8Array.fromBase64(encoded, { pad: true });
+bytes3
+"use strict";
+Uint8Array.from(data,  
+    {
+        pad: true,  
+         
+         
+        filler: "\0",  
+                     
+                     

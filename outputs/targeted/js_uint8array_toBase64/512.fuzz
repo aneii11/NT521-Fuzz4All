@@ -1,0 +1,3 @@
+"use strict";
+const bytes8 = new Uint8Array([0xdb, 0xFF]);
+console.log(bytes8.toBase64({ alphabet: "base64", pad: "++", loose: true }));

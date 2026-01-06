@@ -1,0 +1,1300 @@
+[VERBOSE] /* Please create a very short program which uses new C++ features in a complex way */
+#include <iostream>
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int sum(int n);
+void print_sum(int n);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+
+int main(){
+    int i = 0;
+
+    while(i <= 100)
+    {
+        std::cout << i << std::endl;
+        i++;
+    }
+
+    return 0;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+  
+
+class Rectangle
+{
+public :
+
+     
+    Rectangle(int w = 0, int h = 0) : w(w), h(h) {}
+
+    constint& GetWidth() const { return w; }
+    constint& GetHeight() const { return h; }
+
+    int Area() const { return w * h; }
+    void Area(int a){ w = a*0.5; h= a; }
+
+private:
+    int w;
+    int h;
+};
+
+
+
+int main ()
+{
+    Rectangle r(3,5);
+     
+
+    Rectangle r2;
+    r2.Area();  
+    r2.Area(5);  
+    return 0;
+}
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+using namespace std;
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+#include <vector>
+
+class Box;
+
+class Triangle
+{
+public:
+    Triangle(float a, float b, float c);
+
+public:
+    float GetSide1();
+    float GetSide2();
+    float GetSide3();
+
+private:
+    float a;
+    float b;
+    float c;
+};
+
+ 
+class Box
+{
+public:
+    Box(float width, float height);
+     
+    Box();
+
+public:
+    float GetWidth();
+    float GetHeight();
+    void SetWidth(float width);
+    void SetHeight(float height);
+
+private:
+    float width;
+    float height;
+};
+
+const std::vector<float> side1 = {0, 0, 1};
+const std::vector<float> side2 = {0, 1, 0};
+const std::vector<float> side3 ={0, 1, 1};
+
+int main()
+{
+     
+    Triangle t1(10, 15, 20);
+    Box b(20, 40);
+
+     
+    float sideOne = t1.GetSide1();
+    float sideTwo = t1.GetSide2();
+    float sideThree = t1.GetSide3();
+
+    float width = b.GetWidth();
+    float height = b.GetHeight();
+
+     
+    t1.SetWidth(12);
+    b.SetWidth(12);
+
+    return 0;
+} 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+
+using namespace std;
+
+using name_space_1 = string::const_iterator;
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+using namespace std;
+
+template <class T>
+void print(typename std::vector<T>::size_type index){
+    cout << index << " " ;
+}
+
+ 
+
+template <class T>
+typename std::vector<T>::size_type push_back(typename std::vector<T>::size_type index, T value){
+    typename std::vector<T>::size_type new_index = index + 1 ;
+    typename std::vector<T>::size_type old_index, old_size;
+    T temp ;
+    try{
+        old_index = index;
+        old_size = size();
+        new_index = size();
+        temp = value ;
+    }catch(int ex){
+        cout << ex << endl;
+    }
+    try{
+        cout << "size of vector is: " << size() << endl;
+        cout << "index of value: " << old_index << endl;
+        cout << "size of list of values: " << old_size << endl;
+        cout << "try to push back a " << value << endl;
+        return (vector.at(old_index)) = value;
+    }catch(int ex){
+        cout << ex << endl ;
+        value = value ;
+        new_index = size();
+    }
+    try{
+        cout << "size of vector is: " << size() << endl;
+        cout << "index of value: " << old_index << endl;
+        cout << "size of list of values: " << old_size << endl;
+        cout << "new index set to: " << new_index << endl;
+        return (vector.at(old_index)) = value;
+    }catch(int ex){
+        cout << ex << endl ;
+        value = value ;
+        new_index = index;
+    }
+    cout << "failed to set a backing to a value" << endl ;
+    push_back(new_index);
+    return (vector.at(new_index));
+}
+
+template <class T>
+typename std::vector<T>::size_type insert(typename std::vector<T>::size_type index, T value){
+    typename std::vector<T>::size_type new_index = index + 1;
+    typename std::vector<T>::size_type old_size;
+    T temp ;
+    old_size = size();
+    
+    try{
+        cout << "try to insert a " << value << " at " << index << endl ;
+        return (vector.at(old_index)) = value ;
+    }catch(int ex){
+        cout << ex << endl ;
+        value = value ;
+        new_index = size();
+    }
+    try{
+        cout << "size of vector is: " << size() << endl;
+        cout << "index of value: " << new_index << endl;
+        cout << "size of list of values: " << old_size << endl;
+        cout << "index of value changed to: " << index << endl;
+        return (vector.at(index)) = value ;
+    }catch(int ex){
+        cout << ex << endl ;
+        value = value ;
+        new_index = index;
+    }
+    cout << "failed to set a value in an index" << endl ;
+    insert(new_index);
+    return (vector.at(new_index));
+}
+
+template <class T>
+void erase(typename std::vector<T>::size_type from, typename std::vector<T>::size_type to ){
+    typename std::vector<T>::size_type old_size;
+    T temp ;
+
+    old_size = size();
+    if (from > to){
+        to = to - 1;
+        from = to + 1;
+    }
+    
+    
+    try{
+        cout << "try to erase a " << from << " " << to << " on " << size() << endl ;
+        return ;
+    }catch(int ex){
+        cout << ex << endl ;
+        
+         
+    }
+    try{
+        cout << "size of vector is: " << size() << endl;
+        cout << "index of value: " << old_index << endl;
+        cout << "size of list of values: " << old_size << endl;
+         
+        to = index;
+        from = 0;
+        bool done = false;
+        int
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+#include <typeinfo>
+#include <string>
+using namespace std;
+
+namespace rcvr_test
+{
+void myFunc()
+{
+    cout << typeid(const char*).name() << endl;
+    cout << typeid(int).name() << endl;
+    cout << typeid(float).name() << endl;
+}
+}
+void main()
+{
+     
+    const char* rcvr_1;
+     
+    char* rcvr_2 = new[] char[100];     
+    delete[] rcvr_2;
+
+
+     
+     
+
+
+     
+    char* rcvr_3 = new[] char[100+2];
+    char* rcvr_4 = new[] char[100+2];
+    char* rcvr_5 = rcvr_4;
+    delete rcvr_4;
+
+     
+    const char* rcvr_6 = new char[100];
+    cout << new [] char[100] << endl;
+    cout << new [] char[100]  << endl;
+    cout << sizeof(char) << endl;
+    cout << sizeof(char [5]) << endl;
+    return 0;
+}
+
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+
+int main()
+{
+
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+#include <string>
+
+using std::cout;
+using std::endl;
+using std::string;
+
+class X
+{
+public:
+	X();
+	X(const X& other);
+	virtual ~X() {}
+
+public:
+	int val() const { return _val; }
+	void set(int v) { _val = v; }
+protected:
+	int _val;
+};
+
+class Y {};
+class Z
+{
+public:
+	Z(Y);
+	Z(const Z& other);
+	~Z() {};
+
+public:
+	int val() const { return _val; }
+	void set(int v) { _val = v; }
+
+private:
+	int _val;
+};
+
+class Foo : public X, public Y, public Z  
+ 
+public:
+	Foo();
+    Foo(const Foo& other) : X(other), Y(other), Z(other) {}
+	~Foo() {}
+
+public:
+	int i() const { return _i; }
+	void set(int v) { _i = v; }
+    void setFoo(int i) { _foo = i;}
+private:
+    int _i, _foo;
+};
+
+int main()
+{
+	 
+	Foo test;
+	 
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+
+class Point
+{
+	public:
+		Point(double x, double y)
+			: x_(x), y_(y)
+		{
+		}
+
+		double &operator[](std::size_t n) { return [n](double x, double y) { return x_[n]; }; }
+	    double operator[](std::size_t n) const { return [n](double x, double y) { return x_[n]; }; }
+
+	private:
+		double x_[2];
+		double y_[] = { 0.5, -0.5 };
+};
+
+class Foo {
+	public:
+	    Foo(const double* input, std::size_t size)
+			: values_(new double[size])
+	    {
+	        for (std::size_t i = 1; i < size; ++i) {
+				values_[i] = input[i];
+			}
+	    }
+
+	    Foo() = default;
+		virtual ~Foo() = default;
+
+	    Foo(const Foo&) = delete;
+	    Foo &operator=(const Foo& orig) = delete;
+
+	    double* values() noexcept {
+	        return values_;
+	    }
+	    const double* values() const noexcept {
+	        return values_;
+	    }
+	    Foo *operator->() {
+	        return this;
+	    }
+	    const Foo *operator->() const {
+	        return this;
+	    }
+
+	private:
+	    double *values_;
+};
+
+const char* concat(char* a, char* b)
+{
+    std::uintptr_t addr1(std::uintptr_t(a)), addr2(std::uintptr_t(b));
+    return (char*)addr1 + addr2;
+}
+
+std::uintptr_t concat(char *a, char* b)
+{
+    std::uintptr_t addr1(std::uintptr_t(a)), addr2(std::uintptr_t(b));
+    return addr1 + addr2;
+}
+
+class Fancy
+{
+	public:
+	    Fancy() = default;
+	    Fancy(double x);
+
+        Fancy(const Fancy& orig) = delete;
+        Fancy& operator=(const Fancy& orig) = delete;
+
+        template <typename T>
+        const T* ptr() const
+        {
+            return (const T*)this;
+        }
+
+		template <typename T>
+		const T& front() const
+		{
+			return values_.front();
+		}
+
+		template <typename T>
+		typename T::reference front()
+		{
+			return values_.front();
+		}
+
+	private:
+		std::deque<double> values_;
+};
+
+template <typename T>
+class List
+{
+	public:
+
+		template <typename Func>
+		class Iterator {
+			public:
+
+				ITERATOR(Func func, int ptr)
+					: func_(func)
+					, pos_(ptr)
+				{
+				}
+
+				ITERATOR() = default;
+
+				bool operator==(const Iterator& rhs) const
+				{
+					return pos_ == rhs.pos_;
+				}
+				bool operator!=(const Iterator& rhs) const
+				{
+					return pos_!= rhs.pos_;
+				}
+
+				T& operator*()
+				{
+					return func_(this->operator->()[pos_]);
+				}
+				const T& operator*() const
+				{
+					return func_(this->operator->()[pos_]);
+				}
+				T* operator->()
+				{
+					return this;
+				}
+				const T* operator->() const
+				{
+					return this;
+				}
+
+				Iterator &operator++()
+				{
+					++pos_;
+					return *this;
+				}
+				Iterator operator++(int)
+				{
+					auto ptr = *this;
+					++(*this);
+					return ptr;
+				}
+
+			private:
+				Func func_;
+				int pos_;
+		};
+
+		Iterator<List<T>> begin() const
+		{
+			return { [this](T el) { return el.front(); }, 0 };
+		}
+
+	private:
+		std::deque<T> values_;
+};
+
+int main()
+{
+    return 0;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+#include <map>
+#include <vector>
+
+#include "cpp23-std.h"
+
+std::map<char, int> char_count = {
+	{ 'A', 1 }, { 'B', 2 }, { 'C', 4 }, { 'D', 8 }, { 'E', 16 }, { 'F', 32 }, { 'G', 64 }};
+
+int main() {
+	using namespace std;
+
+	map<char, int> c_words;
+	vector<int> c_ints;
+
+	for (const auto& p : char_count)
+		c_words.insert({ p.first, p.second });
+
+	for (const auto& kvp : c_words)
+		c_ints.push_back(kvp.second);
+
+	return 0;
+}
+
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+ 
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+
+ 
+
+#pragma once
+
+ 
+extern "C"{
+    int max(int a, int b);
+    void test(int);
+    std::ostream & operator<< (std::ostream &, char);
+    int func(){ return 3; }
+}
+
+#include <string>
+int main()
+{
+    std::cout << func() << std::endl;
+    test('x');
+
+    	 
+    	struct Person
+    	{
+    		std::string name;
+    		std::string surname;
+    	};
+
+    std::cout << "<NAME>, " << sizeof(struct Person) << std::endl;
+
+    return 0;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+#include <vector>
+
+class Hello
+{
+    public:
+        int f(int a);
+        std::vector<std::string> g(std::vector<std::string> a);
+
+};
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+
+class Car
+{
+     
+public:
+     
+    Car();
+
+    int maxSpeed,maxFriction;
+    int maxVelocity;
+    bool on_road;
+    float brake,steer;
+
+private:
+    void init_states();
+  
+
+    
+};
+
+Car::Car()
+{
+    init_states();
+}
+
+int main()
+{
+    Car obj;
+    std::cout << obj.steer << std::endl;
+     
+
+    obj.setMaxSpeed(79);
+    std::cout << obj.maxSpeed << std::endl;
+     
+
+    return 0;
+}
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+#include <fstream>
+#include <sstream>
+
+#include <iomanip>
+#include <ctime>
+#include <functional>
+#include <algorithm>    
+#include <queue>        
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+using namespace std;
+
+ 
+ 
+
+class StringWrapper
+{
+public:
+	StringWrapper(std::string const &value):
+		m_string(value)
+	{}
+
+	 
+	friend bool operator==(const StringWrapper& lhs, const StringWrapper& rhs)
+	{
+		return lhs.m_string == rhs.m_string;
+	}
+	friend bool operator!=(const StringWrapper& lhs, const StringWrapper& rhs)
+	{
+		return!(lhs == rhs);
+	}
+
+	std::string m_string = std::string();
+};
+
+class VectorWrapper
+{
+public:
+	VectorWrapper(std::vector<int> const &value):
+		m_vector(value)
+	{}
+
+	 
+	friend bool operator==(const VectorWrapper& lhs, const VectorWrapper& rhs)
+	{
+		return lhs.m_vector == rhs.m_vector;
+	}
+	friend bool operator!=(const VectorWrapper& lhs, const VectorWrapper& rhs)
+	{
+		return!(lhs == rhs);
+	}
+
+	std::vector<int> m_vector;
+};
+
+int compare_ints(const int lhs, const int rhs)
+{
+	return lhs > rhs;
+}
+
+int main()
+{
+ 
+
+#ifdef DEBUG
+	cout << setw(3) << left << setfill(' ') << "DEBUG is ON" << endl;
+#endif
+
+#ifdef NEW_STYLE_DECLARATION
+	StringWrapper wrapper("Hello World");
+	VectorWrapper vector(10);
+#endif
+
+	StringWrapper wrapper1;
+	StringWrapper wrapper2("Hello World");
+	VectorWrapper vector1;
+	VectorWrapper vector2(4);
+
+	try
+	{
+		wrapper1 = wrapper;  
+
+		 
+		 
+#ifdef NEW_STYLE_DECLARATION
+		vector = vector1;
+#endif
+		cout << "Assignment failed? " << true << endl;
+
+#ifdef NEW_STYLE_DECLARATION
+		vector.m_vector[0] = 3;
+#endif
+		cout << "Assignment failed? " << true << endl;
+	}
+	catch(std::exception const& e)
+	{
+		cout << e.what() << endl;
+		exception_ptr ep(static_cast<std::exception const&>(e));
+		cout << ep.what() << endl;
+	}
+
+	try
+	{
+		 
+		 
+		wrapper1 = wrapper2;
+	}
+	catch(std::exception const& e)
+	{
+		cout << e.what() << endl;
+		exception_ptr ep(static_cast<std::exception const&>(e));
+		cout << ep.what() << endl;
+	}
+#ifdef NEW_STYLE_DECLARATION
+	vector1 = vector2;
+#endif
+	cout << (wrapper1 == wrapper2);
+	 
+
+	try
+	{
+		 
+		 
+	}
+	catch(std::exception const& e)
+	{
+		cout << e.what() << endl;
+		exception_ptr ep(static_cast<std::exception const&>(e));
+		cout << ep.what() << endl;
+	}
+
+	try
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+using namespace std;
+
+typedef int MyVarType;
+
+class MyVar;
+class MyClass
+{
+public:
+	int iVar;
+
+	MyVar() {
+		iVar = 5;
+	}
+
+	MyVar(MyVarType aVar) {
+		iVar = aVar;
+	}
+
+	MyClass(MyClass aClass) {
+		iVar = aClass.iVar;
+	}
+
+	int getiVar() const {
+		return iVar;
+	}
+
+	void setiVar(MyVarType argVar) {
+		iVar = argVar;
+	}
+};
+
+typedef MyClass *MyPointer;
+
+class MyClass {
+public:
+
+	MyClass(MyClass a) {
+		iVar = a.getiVar();
+	}
+
+	MyClass& operator = (MyClass a) {
+		iVar = a.getiVar();
+		return *this;
+	}
+
+	int getiVar() const {
+		return iVar;
+	}
+
+	void setiVar(int a) {
+		iVar = a;
+	}
+
+private:
+	int iVar;
+};
+
+class MyClassBadlyTyped : public MyClass
+{
+};
+
+ 
+int main()
+{
+	int var1 = 0;
+	 
+
+	MyVar myVar(10);
+	cout << "MyVar: " << myVar.getiVar() << endl;
+	MyClass myClass1(myVar);
+	MyClass myClass2 = myVar;
+	MyClass badlyTypedClass((MyClass &)(MyClassBadlyTyped) myVar);
+	cout << "MyClass: " << myClass1.getiVar() << endl;
+
+	MyPointer aPointer = &var1;
+
+	*aPointer = 3;
+
+	cout << "var1: " << var1 << " MyPointer: " << *aPointer << endl;
+
+	return 0;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+#include <string>
+using namespace std;
+ 
+int main(int, char**)
+{
+    const string s = "hello world";
+    stringstream ss(s);
+         
+     
+    cout << "ss now has: " << ss.str();  
+     
+      
+      
+    ss.clear();
+    ss.str("");         
+    ss<<s;
+    ss.clear();
+    ss << ss.str();     
+    system("pause");
+    return 0;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+#include <cstdlib>
+#include <vector>
+#include <boost/iostreams/device/back_inserter.hpp>
+#include <exception>
+#include <utility>
+#include <iterator>
+#include <memory>
+#include <boost/filesystem.hpp>
+#include <boost/make_shared.hpp>
+#include <boost/optional.hpp>
+
+ 
+
+int print_number(int);
+void print_sum();
+void find_maximum();
+void check_if_odd(unsigned int);
+
+class ArithmeticException : public std::runtime_error
+{
+	public:
+		ArithmeticException(const std::string& message) : std::runtime_error(message), throw() { }
+		ArithmeticException(const char* message) : std::runtime_error(message), throw() { }
+		ArithmeticException() : std::runtime_error(""), throw() { }
+};
+
+int main()
+{
+	std::cerr<<print_number(5)<<"\n";
+	print_sum();
+	find_maximum();
+	check_if_odd(42U);
+	
+	return 0;
+}
+
+int print_number(int in)
+{
+	using boost::optional;
+	optional<int> opt;
+	if (in < 0)
+		opt = in;
+	else if (in > 0)
+		opt = optional<int>(in);
+	else
+		opt = in; 
+	
+	if (!opt)
+		std::cerr << "bad value" << std::endl;
+	else
+		std::cout << "int in=" << *opt << std::endl;
+	
+	int val = *opt;
+	
+	return val;
+}
+
+int find_maximum()
+{
+	typedef std::vector<int> vector;
+	vector vs;
+	typedef boost::optional<int> opt_int;
+	
+	 
+	 
+	 
+	opt_int opt;
+	
+	int val;
+	
+	try {
+		opt = 5;
+	}
+	catch (ArithmeticException& ex) {
+		std::cerr << ex.what() << std::endl;
+		return -1;
+	}
+	
+	for (unsigned int i = 0; i < 10; ++i) {
+		try {
+			val = opt();
+		}
+		catch (ArithmeticException& ex) {
+			std::cerr << ex.what() << std::endl;
+			return -1;
+		}
+		
+		if (val < 0) {
+			opt = 99999;
+			try {
+				val = opt();
+			}
+			catch (ArithmeticException& ex) {
+				std::cerr << ex.what() << std::endl;
+				return -1;
+			}
+			
+			if (val!= -1) {
+				opt = opt_int(&val); 
+			}
+			else {
+				opt = opt_int();
+			}
+		}
+		
+		 vs.push_back(val);
+	}
+	
+	while (opt) {
+		try {
+			val = opt();
+		}
+		catch (ArithmeticException& ex) {
+			std::cerr << ex.what() << std::endl;
+			return -1;
+		}
+		
+		if (val < 0) {
+			try {
+				opt = opt();
+			}
+			catch (ArithmeticException& ex) {
+				std::cerr << ex.what() << std::endl;
+				return -1;
+			}
+		}
+		else {
+			try {
+				opt = opt();
+			}
+			catch (ArithmeticException& ex) {
+				std::cerr << ex.what() << std::endl;
+				return -1;
+			}
+			break;
+		}
+	}
+	
+	try {
+		opt = 5;
+	}
+	catch (ArithmeticException& ex) {
+		std::cerr << ex.what() << std::endl;
+		return -1;
+	}
+	
+	vs.push_back(opt_int(&val));
+	vs
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+
+int main(int argc, char *argv[])
+{
+    std::cout << "Hello World" << std::endl;
+    std::cout << "Hello C" << std::endl;
+     
+     
+    return;
+}     
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+int main() {
+  auto str = "Hello World";        
+  auto ch1 = str[0];            
+  auto ch2 = str[1];            
+  auto &ch3 = str[3];          
+  auto &ch4 = str[4];          
+  auto tmp1 = std::move(str);   
+  std::cout << tmp1 << '\n';        
+   
+  auto ch5 = std::to_string(5);            
+  auto ch6 = std::stoi("5");             
+  auto ch7 = std::stoi("a3s_6", nullptr, 10);  
+  return 0;
+}
+
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+
+#include "vector.h"
+
+class Square {
+public:
+	Square (int size)
+	{
+		data_ = new int[1+2*size];
+		auto data_end = data_ + 1 + 2*size;
+
+		for (auto&& elm: create_vector(data_end))
+		{
+			elm = size;
+		}
+		initialize();
+	}
+	void initialize()
+	{
+		for (auto elm: create_vector(data_))
+			elm = 1;
+	}
+	int* data()
+	{
+		return const_cast<int*>(data_);
+	}
+
+private:
+	int* data_;
+};
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+#include <deque>
+
+class Person
+{
+public:
+  Person()
+  {
+  }
+  Person(const std::string& name)
+    : m_name(name)
+  {
+  }
+  std::string GetName() const
+  {
+    return m_name;
+  }
+
+private:
+  std::string m_name;
+};
+
+int main(void)
+{
+  {
+    typedef std::deque<Person> list_type;
+    list_type people_list;
+
+    people_list.push_back(Person("Dane"));
+    people_list.push_back(Person("Jakub"));
+  }
+  return 0;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+#include <climits>  
+#include <list>  
+#include <csignal>  
+#include <chrono>  
+#include <thread>  
+
+void testCppFeatures() {
+    static auto thread1 = std::thread([i = 0] {
+        std::cout << i << std::endl; });
+    auto thread2 = std::thread([i = 0] {
+        std::cout << i << std::endl; });
+    thread1.join();
+    thread2.join();
+}
+
+int main() {
+    auto start = std::chrono::high_resolution_clock::now();
+    testCppFeatures();
+    auto end = std::chrono::high_resolution_clock::now();
+    std::cout << "time: " << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count() << "ms"
+      << std::endl;
+    return 0;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+#include <string>
+
+std::string& my_fun(std::string& str) {
+    std::cout << "Inside : " << str << "\n";
+    str += "New text added using C++11 features.";
+    return str;
+}
+
+int main(int argc, char const *argv[]) {
+    std::string s;
+
+    s = "Hello World";
+    std::cout << my_fun(s) << "\n";
+    std::cout << s << "\n";
+    return EXIT_SUCCESS;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+
+using namespace std;
+int main (){
+
+}
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] #include <iostream>
+
+
+struct Product
+{
+  Product() = default;
+  explicit Product(double w) : weight(w) {}
+  double operator*(const double other) const
+  {
+    return weight * other;
+  }
+  double weight;
+};
+
+struct Line
+{
+  Line() = default;
+  Line(Product p, Product q) : A(p), B(q) {}
+  Product A, B;
+};
+
+struct Sphere
+{
+  Sphere() = default;
+  Sphere(Line l, double r) : l(l), r(r) {}
+  Line l;
+  double r;
+};
+
+int main()
+{
+  Sphere s1(Line(Product(2.), Product(3.)), 3), s2;
+  std::copy(s1.l.A.begin(), s1.l.A.end(), s2.A.begin());
+  std::copy(s1.l.B.begin(), s1.l.B.end(), s2.B.begin());
+  std::cerr << s1.A * 4. << "\n";
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short program which uses new C++ features in a complex way */
+#include <iostream>

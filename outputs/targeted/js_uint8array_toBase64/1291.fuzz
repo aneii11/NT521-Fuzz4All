@@ -1,0 +1,12 @@
+"use strict";
+try {
+  console.log(["Hello! 🧑‍🌾"].join(""));                                   
+  console.log(["Hello! 🧑‍🌾"].join("").toBase64({ alphabet: "url" }));               
+  console.log(["Hello! 🧑‍🌾"].join("").toBase64({ alphabet: "url", pad: false }));  
+  console.log(["Hello! 🧑‍🌾"].join("").toBase64({ alphabet: "url", loose: false }));
+  console.log("Hello! 🧑‍🌾".replace(/\u0020/g, "").toBase64({ alphabet: "url", pad: false }));
+   
+} catch (err) {
+  console.error("Error: ", err);
+}
+console.log("All tests passed correctly!");

@@ -1,0 +1,13 @@
+'use strict';
+Array.prototype.pop = function() {
+  throw'msg';
+};
+function testCall(f) {
+  return f.apply(null, arguments);
+}
+function f() {
+  testCall([1, 2, 3]);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.pop');

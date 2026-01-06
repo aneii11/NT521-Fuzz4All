@@ -1,0 +1,12 @@
+"use strict";
+const data = new TextEncoder().encode("This is a test");
+const bytes = Uint8Array.from(data).buffer;
+const modified = bytes;
+modified[2] = 32;  
+console.log(modified);  
+
+if (true)  
+  throw "We're doing some good and we're doing some bad!";  
+
+if (false)  
+  window.alert("The alert will not run in production!");  

@@ -1,0 +1,13 @@
+"use strict";
+let z = 99;
+y = 999;
+x = 9999;
+const print = str => console.info(str);
+print(1);
+print(y);
+print(z);
+print(x);
+let x = 15, y = 99;
+[[[[0]]]]();
+print(x);
+print(y);

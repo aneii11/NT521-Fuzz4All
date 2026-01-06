@@ -1,0 +1,12 @@
+"use strict";
+try {
+  const textData = "こんにちは世界!".split("");
+   
+  textData[0] = 0xe7;
+  textData.push.apply(textData, [...new Uint8Array(textData).subarray(0, 1)]);
+  const byteData = [...new Uint8Array(textData)];
+  const b64 = byteData.toBase64();
+  console.log(textData.map(d => String.fromCharCode(d)).join(""));  
+} catch (err) {
+  console.error("Error: ", err);
+}

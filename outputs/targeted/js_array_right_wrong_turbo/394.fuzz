@@ -1,0 +1,22 @@
+'use strict';
+var genarr = [];
+for (var i = 0; i < 100000; ++i) {
+  genarr.push(i);
+}
+var genarr2 = [1, 2];
+for (var i = 0; i < 100000; ++i) {
+  genarr2[0] = 20;
+  genarr2[1] = 40;
+  genarr2.push(20);
+  genarr2.push(40);
+  for (var j = 0; j < genarr.length; ++j) {
+    genarr[j] = j;
+  }
+  genarr.push(j);
+}
+for (var i = 0; i < 100000; ++i) {
+  genarr.push(30);
+}  
+
+print(genarr);
+ 

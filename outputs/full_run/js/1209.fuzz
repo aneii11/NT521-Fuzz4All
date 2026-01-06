@@ -1,0 +1,18 @@
+"use strict";
+
+var x = "Hello";
+
+var X = ("World");
+
+console.log(x, X);
+
+x = x.toLowerCase();
+ 
+"use strict";
+
+var x = "Hello World";
+
+var X = "Hello";
+
+ 
+console.log(x == X);

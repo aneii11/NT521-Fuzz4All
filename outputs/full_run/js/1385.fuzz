@@ -1,0 +1,25 @@
+"use strict";
+function world() {
+    console.log(this.constructor.name);
+}
+exports.world = world;
+console.log("World");
+ 
+"use strict";
+function world() {
+    console.log(exports.world.name);
+}
+exports.world = world;
+console.x = 100;
+const consoleOriginal = console;
+console = {
+    log() {
+        console.x += 10;
+        consoleOriginal.log(...arguments);
+    },
+    x: 0
+};
+console.log("Hello world");
+console = consoleOriginal;
+console.x = 1;
+world();

@@ -1,0 +1,11 @@
+"use strict";
+console.log(orig.toBase64({ pad: false }));
+console.log(orig.toBase64({ pad: true }));
+console.log("done");
+"use strict";
+console.log(orig.toBase64({ pad: true }));
+console.log(orig == orig2);
+"use strict";
+console.log(orig.toBase64({ pad: false }));
+console.log(orig == orig2);
+"use strict";

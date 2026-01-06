@@ -1,0 +1,9 @@
+"use strict";
+const result = greetV8();
+const greeter = Object.getPrototypeOf(greetV8);
+const greeterProto = greetV8();
+greeterProto.greet = function() {
+  console.log("My greeterProto is");
+  greeterProto.greet();
+}
+greeterProto.greet();

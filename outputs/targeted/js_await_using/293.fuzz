@@ -1,0 +1,22 @@
+"use strict";
+<fim_middle>foo(x => { return 1234; });
+ 
+"use strict";
+foo((x) => { return 1234; });
+foo(x => {
+    let r;
+    using (throw 1234) r = x;
+    return r;
+});
+"use strict";
+var x = foo(async () => { return 1234; });
+foo((y) => {
+    if (y) throw 98765;
+    using (throw 1234) {
+    }
+});
+foo(async (y) => {
+    if (y) throw 98765;
+    using (throw 1234) {
+    }
+});

@@ -1,0 +1,13 @@
+"use strict";
+function slice(uint8Array, start) {
+	const end = start + uint8Array.byteLength;
+	const sliced = new Uint8Array(end - start);
+	slice.copy(sliced, 0, start, end);
+	return sliced;
+}
+ 
+"use strict";
+function fromBase64(uint8Array, options) {
+	const alphabet = options === undefined? undefined : options.alphabet;
+	const pad = options === undefined? undefined : options.pad;
+	const loose = options === undefined? undefined : options.loose

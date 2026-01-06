@@ -1,0 +1,20 @@
+'use strict';
+
+
+function f() {
+  Object.prototype.foo = 'bar';
+}
+
+%PrepareFunctionForOptimization(f);
+
+(function() {
+  %OptimizeFunctionOnNextCall(f);
+  f('arg1');
+  f();
+  f(3);
+  f('baz');
+
+  var ob = new Map();
+  ob.set(thisObj, {foo: 'bar'});
+  ob.get(thisObj);
+})();

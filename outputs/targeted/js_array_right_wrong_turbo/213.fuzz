@@ -1,0 +1,9 @@
+'use strict';
+console.log({
+    'length': Array.prototype.push.length
+});
+ 
+'use strict';
+console.log({
+    'length': Function.length
+});

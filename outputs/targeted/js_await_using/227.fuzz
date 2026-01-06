@@ -1,0 +1,6 @@
+"use strict";
+let v = 1234;
+(async() => {
+    await v++;
+    throw v;
+})();

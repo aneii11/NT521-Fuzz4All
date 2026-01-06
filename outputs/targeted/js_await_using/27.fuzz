@@ -1,0 +1,11 @@
+"use strict";
+
+var awaiting_using_IIFE = async IIFE() => {
+    "use strict";
+    var x = 1;
+    var awaited_x = await x;  
+     
+    var awaited_x2 = await await Promise.resolve(x);  
+    var awaited_x3 = await x + await await Promise.resolve(x);  
+};
+ 

@@ -1,0 +1,11 @@
+
+import {
+  add,
+  subtract
+} from '../util';
+
+console.log(add(1, 5));
+
+let arr = ['1', '2', '3'];
+arr = ['a', 'b', 'c',...arr, 'd'];
+console.log(arr);

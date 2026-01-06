@@ -1,0 +1,6 @@
+
+
+var a; // declare a variable a
+a = 'test'; // set value to variable a
+console.log(a); // print the value of variable a
+console.log('a is now'+ a);

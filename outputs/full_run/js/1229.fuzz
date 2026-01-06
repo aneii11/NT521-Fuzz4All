@@ -1,0 +1,9 @@
+"use strict";
+let name = "V8";
+console.log(name *= []);
+console.log(name *= []);
+ 
+console.log((console["x"].length)? "Not" : "Already");
+{
+    "length": false
+}

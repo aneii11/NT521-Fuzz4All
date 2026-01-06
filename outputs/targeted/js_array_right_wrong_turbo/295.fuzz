@@ -1,0 +1,13 @@
+'use strict';
+ 
+var myArr = ['hi', 'by', 'the', 'world'];
+var mutated = myArr.concat(123);
+'use strict';
+var myArr1 = ['hi', 'by', 'the', 'world'];
+var mutated1 = myArr1.concat(undefined);
+ 
+ 
+"use strict";
+var f = 'hi';
+function mutated() {
+}

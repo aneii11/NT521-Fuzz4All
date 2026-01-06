@@ -1,0 +1,6 @@
+"use strict";
+
+
+let someAsyncAction = async () => {
+    return await somethingThatUsesANewThing();
+};

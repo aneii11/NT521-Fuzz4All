@@ -1,0 +1,52 @@
+'use strict';
+if (!Array.prototype.pop) {
+    (function() {
+        var prototype = Array.prototype,
+            hasNativePop = indexOf(prototype, "pop")!== -1,
+            hasTypedArrayPolyfill = indexOf(prototype, "fill")!== -1,
+            methods = [];
+        prototype.pop = function pop() {
+            return methods[0]().apply(this, arguments);
+        };
+        if (hasNativePop) {
+            methods.push(prototype.pop);
+        }
+        if (hasTypedArrayPolyfill) {
+            methods.push(fill);
+        }
+        function fill(value) {
+            var arr = this || this.constructor().prototype.slice.call(arguments);
+            length = arr.length;
+            if (length > length + 2147483646)
+                throw RangeError();
+            while (length--) {
+                arr[length] = value;
+            }
+        }
+        function indexOf(array, searchElement, fromIndex) {
+            var index = fromIndex || 0;
+            if (array === undefined) {
+                throw new TypeError();
+            }
+            if (array.length === 0) {
+                return -1;
+            }
+            if (typeof searchElement == 'number') {
+                throw RangeError();
+            }
+            if (searchElement === undefined || searchElement === null) {
+                return -1;
+            }
+            if (searchElement === searchElement) {
+                return fromIndex;
+            }
+            for (; fromIndex < array.length; ++fromIndex) {
+                if (searchElement === array[fromIndex] ||
+                                    (searchElement > array[fromIndex] && searchElement >= array[fromIndex - 1])) {
+                    return fromIndex;
+                }
+            }
+            return -1;
+        }
+    })();
+}

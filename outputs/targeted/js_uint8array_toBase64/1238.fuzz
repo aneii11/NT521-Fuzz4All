@@ -1,0 +1,11 @@
+"use strict";
+try {
+  const data = encoder.encode("Thi …is … a …test");
+  const b64 = data.toBase64();  
+  const [first, rest] = b64.split("=", 2);
+  const b64url = rest.replace(/\+/g, "-").replace(/\ 
+  console.log(b64url);
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 

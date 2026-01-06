@@ -1,0 +1,20 @@
+"use strict";
+let y = 0;
+y = 1;
+ 
+"use strict";
+let z = {
+    array: [2, 3, 4],
+    number,
+    string
+};
+ 
+ 
+ 
+ 
+
+for (let i = 0; i < 10000; i++) {
+    var str = "a".repeat(100000);
+    str = 2 * str;
+    console.log(this);  
+}

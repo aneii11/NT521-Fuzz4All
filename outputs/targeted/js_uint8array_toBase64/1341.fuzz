@@ -1,0 +1,19 @@
+"use strict";
+
+const bytes = Uint8Array.from("こんにちは世界!".split(""));
+ 
+bytes.0 += 1;
+console.log(bytes);
+ 
+bytes[1] += 1;
+console.log(bytes);
+
+/* To generate a Uint8Array, first encode a binary stream into a sequence of bytes.
+
+There are many ways of generating such a sequence without creating a whole buffer; let's look at each of these alternatives one at a time:
+
+- Buffering your input data as a sequence of bytes by using a `Uint8Array`, with the additional constraints of having the data in the same sequence you intend to convert the bytes to a string.
+- Creating a Uint8Array from the sequence of bytes directly, but that requires two pass‑through steps, since the input data must be converted to bytes before the array exists and this is very slow.
+- Creating a new Uint8Array from the input data itself, but this requires creating an array buffer and copying that buffer into the new array, since the input data is already in bytes and the new array can fit the input data.
+
+All of these alternative approaches require two steps to create a byte array: the first step is to create the byte array, and the second step is creating the byte sequence as an array. Creating the byte sequence itself is an easy process, since creating them directly is a fast operation. However, creating the byte array is slow, especially if the input data is a sequence of bytes. Creating the byte array requires two pass‑through steps, one for populating the array and the other creating the byte sequence. This is extremely slow, especially if there are a lot of

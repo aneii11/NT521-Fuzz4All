@@ -1,0 +1,57 @@
+"use strict";
+
+
+ 
+const ALPHABETS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+const PAD = '='
+
+function encodeByteStream(arr, charmap, pad) {
+    let l = arr.length
+    const e = [...charmap.keys()]
+    let i = 0,
+        j = 0,
+        b = '',
+        c,
+        o = 0,
+        k = 0;
+
+    while (i < l) {
+        c = arr[i++]
+        if (i === l) {
+            b += pad;
+            break;
+        }
+        j = i++
+        b += charmap.get(c) + charmap.get(arr[j - 1]);
+    }
+    if (pad === true) {
+        for (k = 0; k < pad - 4 - (l % 3); k++) {
+            e[o++] = PAD
+        }
+    }
+    else {
+        if (pad === false) {
+            for (k = 0; k < (3 - (l & 3)) % 4; k++) {
+                e[o++] = PAD
+            }
+        }
+        else {
+            throw new RangeError("Invalid bitCount of " + pad + ".")
+        }
+    }
+    return e.map((e) => charmap.get(e)).join("");
+}
+
+function encodeString(s, charmap, pad) {
+    let b = "", o = 0, k = 0;
+    if (pad!== '-' && pad!=='') {
+        throw Error("Invalid padding, should be \"-\" or \"\"")
+    }
+    if (!s) {
+        b += 'A'.repeat(s.length);
+        return b;
+    }
+    for (let i = 0; i < s.length; i++) {
+        b += charmap.get(s[i]);
+        o += 1;
+        k

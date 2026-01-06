@@ -1,0 +1,21 @@
+"use strict";
+
+
+ 
+
+if (/[a-z]/i.exec("John")) {
+  console.log("YES");
+   
+}
+else {
+  console.log("NO");
+   
+}
+
+ 
+
+console.log(user);
+console.log(globalThis);  
+console.log(globalThis === user);  
+
+ 

@@ -1,0 +1,15 @@
+"use strict";
+try {
+  const bytes = new Uint8Array(5);
+  bytes.set(0xFF, 0);
+  bytes.toBase64({ alphabet: "base64" });
+} catch (err) {
+  console.log("Error", err);
+}
+try {
+  const b64 = "3gQ";
+  const rest = Uint8Array.fromBase64(b64, { alphabet: "base64" });
+  console.log(rest[0], rest[1]);
+} catch (err) {
+  console.log("Error", err);
+}

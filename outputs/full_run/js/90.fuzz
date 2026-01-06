@@ -1,0 +1,4 @@
+"use strict";
+let myObject = {};
+myObject.__proto__ = Symbol();
+console.log(result["a"]);

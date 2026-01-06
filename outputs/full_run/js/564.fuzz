@@ -1,0 +1,7 @@
+"use strict";
+let a = "A";
+let a_2 = "a";
+a = a + a_2 + "A";
+print(a);
+a.toUpperCase();
+print("Hello " + "world");

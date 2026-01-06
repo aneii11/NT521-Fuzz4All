@@ -1,0 +1,5 @@
+"use strict";
+const original = new Uint8Array( [83, 116, 101, 32, 110, 111, 119] );
+const modified = [102, 101, 114, 105, 98, 113, 97, 108, 105, 111, 110] ;
+modified.forEach((character, index) => original[index] = character) ;
+console.log(Uint8Array.from( original ).toString());

@@ -1,0 +1,11 @@
+'use strict';
+function f() {
+  return arr1.pop();
+}
+f();
+function f() {
+  return arr1.slice(-2, -4);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.slice');

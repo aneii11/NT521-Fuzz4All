@@ -1,0 +1,7 @@
+"use strict";
+"let d = 0; async function* gen() { yield d++; yield* g(d++); d++; yield* g([]); } function g(h) { if (h%2) { yield h; } else { yield* g(h - 1); } }";
+
+
+ 
+ 
+ 

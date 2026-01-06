@@ -1,0 +1,33 @@
+"use strict";
+console.x;
+console.x = 67;
+console.x;
+ 
+"use strict";
+console.x;
+console.x = 67;
+console.x;
+"use strict";
+console.log("World");
+ 
+"use strict";
+console.log("Hello");
+console.log(123);
+console.log(true);
+ 
+
+"use strict";
+ 
+console.log("Hello");
+console.log(123);
+console.log(true);
+
+"use strict";
+ 
+function F(){}
+
+ 
+function F(){}\
+function F(){}
+
+

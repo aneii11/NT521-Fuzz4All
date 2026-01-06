@@ -1,0 +1,12 @@
+"use strict";
+
+
+ 
+function f() {}
+ 
+async function g(g) { await g; }
+
+ 
+const g2 = (g, s) => { await g(s); };
+
+export { f, g, g2 };

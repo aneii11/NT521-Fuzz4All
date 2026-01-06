@@ -1,0 +1,8 @@
+"use strict";
+
+console.log(1);
+async function greeting() {
+    var a = await new Promise(r => setTimeout(() => r(1), 0));
+    console.log(a);
+}
+greeting();

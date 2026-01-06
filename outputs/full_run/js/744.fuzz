@@ -1,0 +1,57 @@
+"use strict";
+let x = true;
+switch(typeof x) {
+  case "number":
+    console.log("Numbers");
+    x = "not-a-number";
+    break;
+  case "string":
+    console.log("Stings");
+    x = "not-a-string";
+    break;
+  case "boolean":
+    console.log("Booleans");
+    x = false;
+    x = "not-a-boolean";
+    break;
+  case "object":
+    console.log("Objects");
+    x = null;
+    x = "not-an-object";
+    x = {};
+    x = Symbol(42);
+    x = { bar: "baz" };
+    console.log({ bar: "baz" });
+    break;
+  case "symbol": 
+    console.log("Symbols");
+    break;
+}
+ 
+"use strict";
+let x = true;
+switch(x) {
+  case "number":
+    console.log("Numbers");
+    x = false;
+    break;
+  case "string":
+    console.log("Stings");
+    x = "foo";
+    break;
+  case "boolean":
+    console.log("Booleans");
+    x = 1;
+    x = "foo";
+    break;
+  case "object":
+    console.log("Objects");
+    x = 1;
+    x = "foo";
+    x = 123;
+    x = "foo";
+    break;
+  case "symbol": 
+    console.log("Symbols");
+    break;
+}

@@ -1,0 +1,17 @@
+"use strict";
+let x = 6;
+if(typeof x) {
+  x = "bar";
+} else {
+  x = "baz";
+}
+ 
+ 
+"use strict";
+Object.freeze({
+  prop: "bar",
+  enumerable: true
+});
+ 
+ 
+/* **Warning:** The above code will work, but will **never** print `X` to the console, because `typeof x` returns `"function"`, which is not undefined. This behavior is what

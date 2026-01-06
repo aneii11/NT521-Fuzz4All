@@ -1,0 +1,2 @@
+"use strict";
+"async function* gen() { var d = 0; while(d === 0) yield d++; const x = d++; yield d; finally {d++; }}";

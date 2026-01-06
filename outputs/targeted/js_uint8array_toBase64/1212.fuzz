@@ -1,0 +1,18 @@
+"use strict";
+try {
+  let bytes = new BytesReader(new Uint8Array(utf8ToBytes("This is a test")));
+  bytes.read_byte();
+  let test = bytes.read_bytes(14);
+  let data = new TextDecoder().decode(test);
+  BytesWriter w = new BytesWriter();
+  w.write_byte(0x12);
+  w.write_bytes(test, 16);
+  w.mark_used();
+  let b64 = w.to_base64();
+  let data2 = b64ToString(b64);
+  console.log(data2);
+  console.log(test);
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 

@@ -1,0 +1,6 @@
+'use strict';
+var __g = function(z) { return x = x * 23 }  
+
+function f1(z, k, x, x1) {
+    var _var = __g;   
+}

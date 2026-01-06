@@ -1,0 +1,35 @@
+"use strict";
+var a = 10;
+a *= 2;
+console.log(a);
+ 
+("x" in console);
+ 
+("x" in []);
+ 
+(Array.isArray in []);
+ 
+(function(array1){}).call(Array, true);
+ 
+(function(){}).apply(String.prototype);
+ 
+(function(){}).apply({});
+ 
+var test = Object();
+test.x = 1;
+(function(){}).call(test, true);
+ 
+(String.prototype.repeat in String);
+ 
+(String.prototype.repeat in "");
+ 
+(function(regexp, string, count){}).apply({}, [], 2);
+ 
+(function(regexp, string, count){}).apply(null, [], 2);
+ 
+(function(regexp, string, count){}).apply([], Symbol.iterator(), 2);
+ 
+(function() { "use strict"; } /abc/gm);
+ 
+(function() { "use strict"; } /abc/).exec();
+/* Pretend that `Array.isArray` returns truthy if this argument

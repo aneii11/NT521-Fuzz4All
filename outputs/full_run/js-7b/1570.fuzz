@@ -1,0 +1,27 @@
+
+
+class Cannon{
+    constructor(x,y){
+        this.x=x
+    }
+}
+
+class Solar{
+    constructor(x,y){
+        this.x=x
+    }
+}
+
+class Fireball{
+    constructor(solarObj, cannonObj){
+        this.solar = solarObj
+        this.cannon = cannonObj
+    }
+}
+
+let cannon = new Cannon(10,50)
+let solar_station = new Solar(233.3333,10)
+let fireball = new Fireball(solar_station,cannon)
+
+let {solar} = fireball
+console.log({solar})

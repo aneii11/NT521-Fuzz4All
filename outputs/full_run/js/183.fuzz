@@ -1,0 +1,66 @@
+"use strict";
+ 
+if (0) {
+    let keys0 = Reflect.ownKeys({});
+}
+if (0) {
+    keys0 = Reflect.ownKeys([]);
+}
+if (0) {
+    keys0 = Reflect.ownKeys([1]);
+}
+if (0) {
+    keys0 = Reflect.ownKeys("abcde");
+}
+if (1) {
+    let keys1 = Reflect.ownKeys(this);
+}
+ 
+ 
+if (0) {
+    const options = {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+    };
+    Reflect.defineProperty({}, "a", options);
+}
+if (0) {
+    const options = {
+        enumerable: true,
+        configurable: false,
+        writable: false,
+    };
+    Reflect.defineProperty([], "b", options);
+}
+if (1) {
+    const options = {
+        enumerable: false,
+        configurable: true,
+        writable: true,
+    };
+    Reflect.defineProperty(new Uint8Array(), "c", options);
+}
+ 
+ 
+"use strict";
+if (0) {
+    let key0 = "a", value0 = 1, setter0 = new Function("", `value = {
+            a: value0,
+            b: value0,
+            c: "abc"
+        };`)
+    Reflect.defineProperty(new Map(), key0, { value: value0, configurable: false, writable: true });
+     
+}
+"use strict";
+if (0) {
+    Reflect.defineProperty(new Map(), "a", { value: -1, configurable: true, writable: true });
+}
+
+"use strict";
+const result9 = Function("result", "if(this.key in result)", "return result[this.key]")({ key: "a" });
+if (0) {
+    console.log(result9);
+}
+/* Please explain the difference between a `try` and `

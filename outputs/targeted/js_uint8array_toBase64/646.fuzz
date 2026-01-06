@@ -1,0 +1,13 @@
+"use strict";
+const data1 = new DataView([3, 7, 9, 11, 13]);
+data1.setUint8(4, data1.getUint8(4) + 1);
+const b641 = data1.buffer.toString("base64");
+const b642 = new Uint8Array([3, 9, 11]).buffer.toString("base64");
+console.log(b641);
+console.log(b642);
+for (let i = 0; i < data.length; i++) data1.setUint8(i, data1.getUint8(i) + i);
+const b643 = data1.buffer.toString("base64");
+console.log(b643);
+for (let i = 0; i < data1.byteLength; i++) data.setUint8(i, data.getUint8(i) + i);
+const b644 = data1.buffer.toString("base64");
+console.log(b644);

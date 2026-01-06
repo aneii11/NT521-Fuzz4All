@@ -1,0 +1,111 @@
+
+
+
+//variables, opearators, nullish coalescing, optional chaining, logic assignment, and numeric separators.
+
+const greeting = 'Hello';
+const message;
+const result = (2**3)-3-1;
+
+message = greeting+' John'+" "+'How Are You'??'I am soso!!!'??'Not bad at all!';
+message = greeting+' '+(greeting=='Hello'? 'John':'Bob')+(greeting==='Hello'?'How Are You':'So Good.');
+
+var a = 8, b, c = 1.8;
+[b,,,c] = [8,9,10];
+
+console.log('result ', a, b, c)
+
+let num = 32;
+//console.log('unary num', -num);
+//console.log('unary num', +num);
+//console.log('unary num',!num);
+
+
+let num_1 = 13, num_2 = 18;
+var value = 1234567;
+var number = 100;
+let number_1 = 200, number_2 = 300, number_3 = 400;
+let { a=12,b="my name is Bilal"} = value;
+//console.log(a,b)
+let { number,...restNum } = number;
+console.log('rest number', restNum)
+
+result = num_1 == num_2;
+result = num_1!= num_2;
+result = num_1 === num_2;
+
+//console.log(result);
+
+
+//console.log('string concatenation');
+result = 'hello ''John' ;
+result = 'hello'+ 'John';
+result = 'hello'+' '+"John";
+//console.log(result);
+
+var firstName = 'John', lastName = 'Doe';
+//console.log('variables', firstName, lastName);
+//console.log('properties', firstName.length, lastName.length);
+//var isCool = 'Yes' + 2020;
+//var myNewStr = '18'+ firstName;
+var myNewStr = '18'+ firstName +'' + lastName;
+//console.log('New'+ myNewStr);
+
+var myNewStr_1 = '18 '.concat(firstName,' ', lastName);
+console.log('Newer str', myNewStr_1);
+
+
+var isCool_1 = 'Yes';
+result = isCool_1 + '2020';
+console.log('result', result);
+
+
+var greeting_1 = 'Hello';
+var greeting_2 = 'Hello';
+result = greeting_1 === greeting_2;
+console.log('result', result);
+
+
+//console.log('nullish operator', greeting??'Good Evening');
+result = greeting == 'Hello'?? 'Good Evening';
+//console.log('nullish operator', greeting??'Good Evening');
+
+//console.log('null or undefined');
+let a_1 = null;
+let a_2 = undefined;
+let a_3 = undefined?? 10;
+
+let null_value = null??'my name is null';
+console.log('null or undefined', null_value);
+
+var greeting_1 = 'Good Evening';
+result = (greeting_1?? 'Welcome') +'' + 'James';
+console.log('null or undefined', result);
+
+result = 0 || 'zero';
+//console.log('null or undefined', greeting_1, 'Hello')
+
+
+
+var num_1 = 13, num_2 = 18;
+value = num_1 < num_2;
+result_1 = 'Yes' || value;
+console.log(result_1);
+
+
+///Arrays
+var myNewStr_2 = 'New';
+var result = myNewStr_2 + " String";
+console.log(result);
+
+
+ //result = ['a',...['b'], 'c'];
+var ages = [2000,2019,2028,2012];
+var results = ages.map(age => (age < 2028));
+
+console.log('map',ages, results)
+
+
+//console.log('new Array methods');
+
+const numbers = [0, 1, 2, 3, 4, 5, [1, 1, 2, 3, 4,

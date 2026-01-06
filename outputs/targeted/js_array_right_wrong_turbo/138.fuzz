@@ -1,0 +1,2 @@
+'use strict';
+new Date().toString.call(Symbol.iterator);

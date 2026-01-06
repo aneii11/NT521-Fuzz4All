@@ -1,0 +1,10 @@
+"use strict";
+let myArray = [];
+myArray.__proto__ = result["a"];
+myObject.__proto__ = result["b"];
+console.log(myObject.__proto__);
+"use strict";
+let myArray = [];
+myArray.__proto__ = result;
+myObject.__proto__ = result["b"];
+console.log(myObject.__proto__);

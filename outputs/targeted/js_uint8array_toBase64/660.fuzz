@@ -1,0 +1,26 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+data[4]++;
+const b64 = data.toString("base64");
+console.log(b64);
+ 
+"use strict";
+let data1 = new Uint16Array([162, 97, 1]);
+let data2 = new Uint32Array([162, 148, 203]);
+data1[2]++;
+data1.set([162, 148], 1);
+console.log(data1);
+const b64 = data1.toBase64();
+console.log(b64);
+let data3 = new Uint16Array(["a", "b"]);
+console.log(data3);
+const encoded = data3.toBase64();
+console.log(encoded);
+ 
+"use strict";
+let bytes8 = new Int8Array([0, 0, 128, 255]);
+let b64 = bytes8.toBase64({ alphabet: "base64" });
+console.log(b64);
+
+let b64url = bytes8.toBase64({ alphabet: "base64url" });
+console.log(b64url

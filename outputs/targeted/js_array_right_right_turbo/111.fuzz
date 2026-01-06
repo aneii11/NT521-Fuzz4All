@@ -1,0 +1,9 @@
+'use strict';
+function f() {
+  var arr2 = new Uint16Array(1)[0];
+  arr2 = arr2;
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Uint16Array');

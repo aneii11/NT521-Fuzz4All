@@ -1,0 +1,17 @@
+"use strict";
+let x;
+let y, foo;
+foo = function() {
+  "use strict";
+  return String.raw`
+    ${x * 123}
+    ${y}
+    ${y * 30};
+  `;
+};
+ 
+ 
+"use strict";
+const array = ['console.log(""Hello, world!"")'];
+array[0] = 'console.log("Hello, %s!', 'world');
+console.log(array);

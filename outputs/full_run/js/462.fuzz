@@ -1,0 +1,36 @@
+"use strict";
+let a = new Array(2);  
+a[0] = 11;
+for (const b of a)
+  b *= b;  
+console.log(a);  
+ 
+"use strict";
+a = [11];  
+const addBigNumbers = (a, b) => addBigNumbersOf(a, b, 0n, null);
+const addBigNumbersOf = (a, b, acc, i) => {
+  if (!a)
+    return b;  
+  if (!b)
+    return a;  
+  if (i === null)
+    i = new BigInt(0);
+  if (acc === null)
+    acc = new BigInt(0);  
+  let delta = 0x10000000000000000n;
+  if ((a >>> 63n) && (b >>> 63n))
+    return addBigNumbersOf(a & acc ^ b & ~acc, b & acc ^ a & ~acc, delta, i << 1n);  
+  return addBigNumbersOf(a ^ b, delta, i);
+}
+console.log(addBigNumbers(a, a));
+ 
+"use strict";
+a = [1n];  
+for (let b of a)
+  b *= b;  
+console.log(a);  
+ 
+ 
+ 
+ 
+/* There are no other guarantees

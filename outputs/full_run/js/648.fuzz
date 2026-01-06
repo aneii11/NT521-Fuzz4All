@@ -1,0 +1,8 @@
+"use strict";
+let y = 1;
+y = 2;
+console.log(y);
+ 
+"use strict";
+const p = y ** 3;
+if(p > 3) console.log(`I should have returned`);

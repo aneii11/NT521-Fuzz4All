@@ -1,0 +1,11 @@
+
+    "arrowFunctions": true, /* Allow to use Arrows */
+    "forOf": true, /* Allow iterable object to be assign to "for...of" */
+    "multilineStrings": true, /* Allow multiline strings */
+    "optionalChaining": true, /* Allow to use "?" operator */
+    "nullishCoalescing": true /* Allow "??" operator */
+  }
+}
+```
+<hr>
+

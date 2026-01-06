@@ -1,0 +1,50 @@
+
+  /*let myVariable1 = () => {
+  
+  }
+  
+  let myVariable2 = () => {
+  
+    () => {
+  
+    }
+  
+  }
+  
+  let myVariable3 = () => {}
+  
+  let myVariable4 = () => async () => {}
+  
+  let myVariable5 = () => async () => await 1
+  
+  let myVariable6 = () => ({test: () => { console.log("It works!")}})
+  
+  let myVariable7 = () => {
+  
+    return {test: () => { console.log("It works!")}};
+  
+  }*/
+  /*var myVariable8 = () => {
+  
+    setTimeout(() => {}, 11000000);
+    
+  }*/
+  //await myVariable7().test()
+  //await myVariable1()
+  //await myVariable2()
+  //await myVariable3()
+  //await myVariable4()
+  //await myVariable5()
+  //await myVariable6()
+  /*if (myVariable8()) {
+  
+    await myVariable1()
+    
+  }
+  
+  if (myVariable7().test()) {
+  
+    await myVariable8()
+    
+  }*/
+}

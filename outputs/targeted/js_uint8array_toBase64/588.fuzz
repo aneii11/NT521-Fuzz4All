@@ -1,0 +1,3 @@
+"use strict";
+const urlB64 = data.toBase64({ alphabet: "base64url", pad: false });
+const back = Uint8Array.fromBase64(urlB64, { alphabet: "base64url", loose: true });

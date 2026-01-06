@@ -1,0 +1,12 @@
+"use strict";
+
+function mutatedBufferFromBase64(...args) {
+	const b64 = toBase64(...args);
+	return new Uint8Array(atob(b64));
+}
+
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+const data = enc.encode("hello, world");
+const base64 = data.toBase64();
+const restored = mutatedBufferFromBase64(base64, "utf8");  

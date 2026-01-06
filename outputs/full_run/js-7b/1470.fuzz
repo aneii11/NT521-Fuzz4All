@@ -1,0 +1,13 @@
+
+
+// Task 2: Write in your own words
+
+/*1 The purpose of this practice is to get familiar with js and be fluent in the js language.
+To implement js features in the context of an application, we can use it to write functions in es6 
+and then use the function to solve it.
+There are two approaches of using es6 with js.*/
+
+/*First is a transpliation, where we use babel to transpile js  to es5. This can be done by using
+browserslist in the package.json file and then the babel plugin in the.babelrc file. The second
+method is to use a bundler that supports es6 like Parcel, Webpack, or Rollup. This is the prefer method 
+for using es6 in js.*/

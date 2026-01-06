@@ -1,0 +1,24 @@
+"use strict";
+try {
+	function toBase64(bytes) {
+		const encoder = new TextEncoder();
+		const value = encoder.encode(bytes);
+		return encoder.getBuffer().toString("base64");
+	}
+	function fromBase64(base64) {
+		const decoder = new TextDecoder();
+		const value = decoder.decode(Buffer.from(base64, "base64"));
+		return value;
+	}
+} catch (e) {
+	console.log(e);
+}
+/* **TypedArray Operations**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `TypedValue.prototype.set(offset, value)` | Sets a `TypedValue` member to a value in `TypedArray.prototype.set()`. |
+| `TypedArray.prototype.compare(typedArray2)` | Determines whether two TypedArrays are equal. |
+| `TypedArray.prototype.clear()` | Sets all `TypedArray2` members to 0. |
+| `TypedArray.prototype.copyWithin(target, start)` | Copies the `TypedArray` members within a target ArrayBuffer into `target` at a specified offset. |
+| `TypedArray.prototype.every(callbackfn[, thisArg?])` | Returns `true` if all members in `TypedArray2` are truthy for all members in the `Typed

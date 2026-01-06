@@ -1,0 +1,128 @@
+
+
+// Code examples
+
+function f(): void {}
+
+const obj = {
+  [Symbol.iterator]() {
+    console.log("inside Symbol.iterator");
+    return {
+      [Symbol.iterator]() {
+        return undefined;
+      },
+      next: () => ({
+        value: "hello",
+      }),
+    };
+  },
+};
+async function g() {
+  await async () => {};
+}
+
+/**
+
+const c = 1;
+const d = { c: 2 };
+let x = 1;
+
+const obj = {
+  a: 1,
+  get b() {
+    return 2;
+  },
+  set b(v) {},
+  get c() {
+    return 3;
+  },
+  set c(v) {},
+  * g() {
+    yield 4;
+  }
+}
+
+const arr = [0, 1];
+
+const g = (x) => {
+  const y = { z: -x };
+  return y;
+};
+
+{
+  const data = {};
+  const f = 5;
+  [
+    f
+  ] = data;
+}
+
+const v = {
+  c: 1,
+  d: 2,
+};
+[
+  v.c,
+  v.d
+] = [
+  2,
+  3
+];
+
+{
+  const obj = {
+    c: 1,
+    d: 2,
+  };
+  const ref = obj;
+  [
+    ref.c,
+    ref.d
+  ] = [
+    2,
+    3
+  ];
+}
+
+async function a() {
+  const obj = await async data => {
+    await someAsyncWork();
+    return someSyncWork(data);
+  };
+}
+
+async function c() {
+  const obj = await async (data) => {
+    await someAsyncWork();
+    return someSyncWork(data);
+  };
+}
+
+function x(y = 1) {}
+
+{
+  const obj = {
+    a() {},
+    b(c) { },
+
+    ["long-key"]({ prop }) { },
+  };
+}
+
+{
+  const obj = (function* a() {
+    yield 1;
+    yield 2;
+  })();
+}
+
+/*
+const a = 1;
+let b = () => {};
+[c, d,...e, { f,...g }] = 0;
+
+class A {
+  a = 1;
+  static b = 2;
+}
+*/

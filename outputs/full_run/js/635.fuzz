@@ -1,0 +1,4 @@
+"use strict";
+let y = 1.0;
+console.log(y.toLocaleString());
+console.log(y.toString());

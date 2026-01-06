@@ -1,0 +1,24 @@
+"use strict";
+let myObject = {
+  name: "foo",
+  bar: Symbol(),
+};
+ 
+myArray.length = 100000;
+let result = Math.random();
+myObject.__proto__ = result;
+console.log(result);
+ 
+ 
+console.log(myArray.__proto__);
+"use strict";
+let myObject = {
+  name: "bar",
+  bar: Symbol(),
+  __proto__: Symbol(),
+};
+ 
+myArray.__proto__ = result;
+console.log(result);
+console.log(myArray.__proto__);
+ 

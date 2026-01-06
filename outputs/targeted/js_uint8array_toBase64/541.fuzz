@@ -1,0 +1,14 @@
+"use strict";
+function print(bytes) {
+    return Array.from(bytes).map(b => (b & 0xFF).toString(16).padStart(2, "0")).join("\n");
+}
+console.log(print((new Uint8Array([97, 98, 99])).map(b => b - 87 + 2)));
+console.log(print((new Uint8Array([97, 98, 99])).map(b => b + 255)));
+/* **Web Cryptography API**
+
+The following API provides ways to use the Web Cryptography API using the `crypto` global object.
+
+**Crypto key exchange (ECDH)**  
+- Exchanges a key pair as defined by the elliptic curve.
+- Generates a key pair. The key pair may be readily used as a symmetric secret.
+- Can be used simultaneously for both public‑key encryption (e.g., for signing with HMAC or public key authentication and password auth) or private-key decryption (e.g., when doing as

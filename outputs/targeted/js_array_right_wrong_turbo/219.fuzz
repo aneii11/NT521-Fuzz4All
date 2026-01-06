@@ -1,0 +1,24 @@
+'use strict';
+ 
+var arr = [];
+Object.defineProperty(arr, 'push', {
+    "configurable": false,
+    "writable": true,
+    value: function (x){
+        console.log('Calling "push". First one is preserved.');
+    }
+});
+
+ 
+var arr = [];
+Object.defineProperty(arr, 'pop', {
+    "configurable": false,
+    "writable": true,
+    value: function () {
+        arr.push(this);
+    }
+});
+
+arr.pop();
+
+ 

@@ -1,0 +1,5 @@
+"use strict";
+console.log("World");
+console.x = [];
+console.log("Hello");
+console.x = [];

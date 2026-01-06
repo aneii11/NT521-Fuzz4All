@@ -1,0 +1,15 @@
+"use strict";
+
+
+/* **Buffer Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Buffer.from(bytesArray[, byteOffset][, length][, encoding])` | Creates a `Buffer` containing the provided bytes (or a slice thereof). |
+| `Buffer.alloc(size[, byteOffset][, length][, encoding])` | Creates a `Buffer` of static size. |
+| `Buffer.allocUnsafe([size][, byteOffset][, length][, encoding])` | Same as `Buffer.alloc(size, byteOffset, length, encoding)`, but doesn’t use the default type-checking logic. |
+| `Buffer.allocUnsafeSlow([size][, byteOffset][, length][, encoding])` | Same as `Buffer.alloc(size, byteOffset, length, encoding)`, but doesn’t use the default type-checking logic. |
+| `Buffer.compare(buf1, buf2[, offset][, length])` | Returns the number of bytes in common between two buffers (positive or negative). |
+| `Buffer.concat([list[, offset][, length]]` | Returns a new `Buffer` containing the concatenation of `list` buffers (zero-terminated strings). |
+| `Buffer.copy([src][, dst][, offset][, length])` | Copies `length` bytes (or a slice thereof) from `src` to `dst`. |
+| `Buffer.from(str[, encoding][, start][, end][, byteOffset][, length])` | Creates a `Buffer`, where each byte of `str` is converted to its `encoding` representation. For a buffer containing UTF‑8 bytes, `encoding` defaults to `"utf8"`. For a buffer containing code units between 0 and 255, `encoding` defaults to `"ascii"`. For a buffer containing code units beyond 255 (like the Latin character set), you can include a [surrogate marker](https: 

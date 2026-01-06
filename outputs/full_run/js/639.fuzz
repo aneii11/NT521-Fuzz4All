@@ -1,0 +1,7 @@
+"use strict";
+let z = Infinity;
+z = 1;
+"use strict";
+z = y;
+"use strict";
+z = z + 1;

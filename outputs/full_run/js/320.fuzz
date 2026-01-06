@@ -1,0 +1,34 @@
+"use strict";
+function makeUniqueID() {
+  return new Date().getTime() + "" + Math.random().toString().substr(2, 9);
+}
+function makeMessage(myParam = "hello", myParam2 = "world") {
+  return `Hello ${myParam} ${myParam2}`;
+}
+function makeParam(paramText) {
+  return ` ${paramText}`;
+}
+let myPromise = new Promise(function(resolve, reject) {
+  setTimeout(function() {
+    setTimeout(function() {
+      resolve(new Date().getTime() + " " + Math.random());
+    }, 500);
+  }, 500);
+});
+const myPromise2 = myPromise.then(function(paramText) {
+  return `${paramText}${makeParam("2")}`;  
+}, function(paramText) {
+  return `${paramText}${makeParam("3")}`;
+});
+/* **V8-friendly TypeScript Prompts**
+
+Write strictly‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+Aim for ≤ 30 lines that weave at least **three** of the modern ECMAScript features listed below.  
+Output only a single value via `print()` or `console.log()` (if available).  
+Ensure deterministic, finite execution (no infinite loops or unbounded recursion).
+
+| Feature | Typical Usage |
+|---------|----------------|
+| **Classes / inheritance** | Class hierarchies, private fields (`#x`), static blocks, getters/setters. |
+| **Async/await** | `async function`, `await`, `for await` with async generators. |
+| **Function literals** | Custom `[Symbol.iterator]` or `[Symbol.asyncIterator

@@ -1,0 +1,7 @@
+
+
+let name = 'Nemanja';
+let fullname = 'Nemanja Antevoda';
+let nameLength = fullname.length;
+
+console.log(`Nemanja's name is ${name}. His full name is ${fullname}. His name is ${nameLength} characters long.`);

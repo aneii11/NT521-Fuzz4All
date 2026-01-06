@@ -1,0 +1,7 @@
+"use strict";
+const bytes8 = new Uint8Array([0xe3, 0xC3, 0xC7]);
+bytes8[0] ^= 0xE0;
+console.log(2);
+console.log(bytes8.toBase64().match(/[0-9A-Z]/gi)[0].charCodeAt(0));
+const result = Uint8Array.fromBase64("2fY5MThM", { alphabet: "base64url" });
+console.log(result);

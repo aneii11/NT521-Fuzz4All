@@ -1,0 +1,12 @@
+"use strict";
+console.x = 123456789;
+console.x = { x: 67 };
+console.x = undefined;
+console.x;
+console.x = "";
+console.x;
+console.x = { x: [0] };
+console.x.x.push(123);
+console.log(console.x.x);
+/* If possible, create a minimal demo program that uses the existing features and demonstrates the limitations imposed by using them. Also, consider the following: *
+

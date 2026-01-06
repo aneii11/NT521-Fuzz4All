@@ -1,0 +1,7 @@
+
+  
+for await (const x of f1([1,2,3])) {
+    console.log(`f1 returned ${x}`);
+}
+await f2([5,4])/0;
+f3("a",undefined,Infinity); 

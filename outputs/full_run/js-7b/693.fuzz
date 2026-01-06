@@ -1,0 +1,12 @@
+
+// const promise = Promise.all([Promise.resolve(100),Promise.resolve(200),Promise.resolve(300)]);
+// const [err,values]= await promise.catch(error=>{
+//     console.log(error);
+// });
+// console.log(values['0']);
+
+// Error Handling => Optional catch binding, Error.cause
+
+
+/*
+*/

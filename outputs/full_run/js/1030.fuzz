@@ -1,0 +1,67 @@
+"use strict";
+ 
+(async function () {
+     
+    await new Promise(f => setTimeout(() => f(123), 0));
+    console.log(0);
+     
+    const sum = await Promise.all([
+        new Promise(f => setTimeout(f, 0)),
+        new Promise(f => setTimeout(f, 0)),
+        new Promise(f => setTimeout(f, 0))
+    ])  
+    sum.forEach(d => console.log(d));
+    console.log(sum);
+    console.log(0);
+})();
+ 
+(function () {
+    setTimeout(() => { console.log(123); }, 0);
+}());
+console.log(0);
+ 
+class Santa {
+    toSantas() {
+        return "🙏";
+    }
+    isGrumpy() {
+        return "grumpy";
+    }
+}
+class Santa2 extends Santa {
+    constructor(name) {  
+        super();  
+        this.name = "Santas";  
+        this.name = name;
+        console.log(this);
+        console.log(0);
+    }
+    toString() {
+        const SANTAS = ["🙏", "🙍", "🙇", "🙇", "⭐👍", "🙃🙃", "🙃"];
+        const spliceArgs = [];
+        for (let splice of ["SANTAS", "🙃", "👍"].map(b => `SANTAS.indexOf(${b}) === -1)`)) {
+            spliceArgs.push(String(SANTAS).indexOf(splice));
+        }
+        return SANTAS[parseInt(spliceArgs.join(" + "), 2)];
+    }
+    #something() {
+        console.log(0);
+        return 123;
+    }
+}
+const santa = new Santa2();
+santa;
+santa.toString();
+santa.isGrumpy();
+ 
+ 
+class Santas {
+    static get() {
+        if (!module.parent) {
+            console.log(santa.toString());
+        }
+        return santa.toString();
+    }
+    static set(value) {
+        if (!module.parent) {
+            santa

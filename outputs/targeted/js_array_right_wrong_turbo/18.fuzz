@@ -1,0 +1,33 @@
+'use strict';
+
+ 
+var f = function() {
+  x = 0;
+  console.log("Initial value: "+x);
+  var i = 5;
+  var j = 5;
+  while (i = j++) {
+    if (i++ < 10) continue;
+    x++;
+  }
+  console.log("New value: "+x);
+};
+ 
+var x = 0;
+Array.prototype['@@iterator'] = function() {
+  x++;
+  return this;
+};
+ 
+x = 0;
+function f() {
+  x = 0;
+  console.log("Initial value: "+x);
+  var i = 5;
+  var j = 5;
+  while (i = j++) {
+    i++;
+  }
+  console.log("New value: "+x);
+}
+x = 0; %PrepareFunctionForOptimization(f); %OptimizeFunctionOnNextCall(f); x = 0; console.log("New value: "+x);

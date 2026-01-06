@@ -1,0 +1,10 @@
+"use strict";
+function fromBase64(base64, options) {
+  var decoder = new TextDecoder();
+  var byteString   = Uint8Array.from(decoder.decode(base64), "utf-8");
+  var startOffset  =  0;
+  var endOffset    =  3;
+  if (options && options.alphabet) {
+    var alphabet = options.alphabet;
+    var max = base64.length;
+    for

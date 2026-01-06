@@ -1,0 +1,102 @@
+'use strict';
+function foo(p0) {
+}
+new Array('a', 'b').push(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+function foo(p0) {
+}
+new Array('a', 'b').push(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+function bar(p0) {
+}
+new Array().splice(p0, 0, 'a', 'b')(p0);
+bar('a', 'b').splice(p0, 0, 'a', 'b')(p0);
+function foo(p0) {
+}
+var x = [];
+new x.splice(0, 0, 'a', 'b');
+(new Array()).splice(0, 0, 'a', 'b');
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+function bar(p0) {
+}
+new Array().splice(p0, 0, 'a', 'b')(p0);
+bar('a', 'b').splice(p0, 0, 'a', 'b')(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+function qux(p0) {
+}
+qux(p0);
+new Array().splice(p0, 0, 'a', 'b')(p0);
+qux(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+foo(p0);
+function something(p0) {
+}
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+function stuff(){
+}
+function something(p0) {
+}
+stuff('a', 'b').splice(p0, 0, 'a', 'b')(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+function stuff(){
+}
+function something(p0) {
+}
+stuff('a', 'b').splice(p0, 0, 'a', 'b')(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+something(p0);
+function foo() {
+}
+(new Array()).push('a', 'b')(p0);
+Array.prototype.forEach.length;
+function foo() {
+}

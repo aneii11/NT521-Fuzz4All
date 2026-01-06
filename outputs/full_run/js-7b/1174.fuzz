@@ -1,0 +1,6 @@
+
+function complexNumbers(a, b) {
+  return `I have a complex number ${a} + j${b}`;
+}
+
+console.log(`Example complex number: ${complexNumbers(1, 2)}`); // Example complex number: I have a complex number 1 + j2

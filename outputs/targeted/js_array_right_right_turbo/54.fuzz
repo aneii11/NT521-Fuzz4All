@@ -1,0 +1,7 @@
+'use strict';
+var testArr1 = Array.prototype.concat.call([], arguments);
+var testArr2 = testArr1.concat.apply([], arguments);
+if (typeof reportCompare === 'function') {
+  reportCompare(expected, testArr1, 'Array.concat.call');
+  reportCompare(expected, testArr2, 'Array.concat.apply');
+}

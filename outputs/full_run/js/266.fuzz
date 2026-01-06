@@ -1,0 +1,44 @@
+"use strict";
+let result = Math.random();
+if (result > 50) result = 40;
+const x = Math.random();
+const y = Math.random();
+const z = Math.random();
+x = x + y;
+x = x - z;
+y = y - x;
+if (x > 50) { x = 40; y = 90; }
+if (y > 50) { x = 40; z = 90; }
+x = 100 * x - y;  
+x = 10 + 10;  
+y = 28;  
+const x = [1, 2, 3];  
+const y = [...x, 4];  
+const z = [1,...x,...x, x[0]];  
+console.log(x, y, z, 100 * 32);  
+ 
+"use strict";
+let name = "Amanda";
+name = name + name;
+console.log(name, name === "Amanda");  
+ 
+"use strict";
+if (true) console.log("");  
+name = "Brad";
+if (true) console.log(name);  
+name = "Brad";
+if (++name!== "Brad") name = "Amanda";
+console.log(name);
+ 
+"use strict";
+const line1 = "Brad ";
+console.log(line1);
+const line2 = "Fla";
+console.log(line2);
+const line3 = "\nFla\n";
+console.log(line3);
+let result = 0;
+for (let line of process.argv.slice(2)) {
+	result += eval(line);
+}
+console.log(result

@@ -1,0 +1,36 @@
+"use strict";
+<fim_middle>function base64ToString(b) {
+    return toBase64(b);
+}
+function utf8FromString(b) {
+    return toUtf8(b);
+}
+function toBase64(b) {
+    var arr = Array.isArray(b)? b : Array.from(b);
+    var uarr = Uint8Array.from(arr);
+    var opts = {
+            alphabet: "base64",
+            encode: false,
+            pad: true
+        },
+        buff = encodeTo(uarr, opts),
+        buf = Array.from(buff);
+    return base64ToString(buf);
+}
+function base64ToArrayBuffer(r) {
+    var _a;
+    r = toUtf8(r);
+    var darr = r.split("=")[0];
+    var uarr = atob(darr);
+    uarr = Uint8Array.from(uarr);
+    return (_a = Array.from(uarr)).splice.apply(_a, [0, 2].concat(slice.call(r.split("=")[1], 2)));
+}
+function toUtf8(b) {
+    return [...b].map(String.fromCharCode).join("");
+}
+function fromArrayBuffer(b) {
+    if (b instanceof ArrayBuffer) {
+        return toArrayBuffer(b);
+    }
+    return Uint8Array.prototype.from.apply(Uint8Array.from(b), slice.call(b));
+}

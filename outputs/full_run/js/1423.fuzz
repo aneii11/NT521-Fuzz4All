@@ -1,0 +1,54 @@
+"use strict";
+console.log("World");
+Object.create(null); 
+ 
+console.x[0] = 1;
+console.x;
+console.x[0] = 69;
+console.x;
+console.x = 123456789;
+console.x;
+console.x = 67;
+console.x;
+console.x = "abc";
+console.x;
+console.x = [];
+console.x[0] = 1;
+console.x = [];
+console.x.push(...["a", "b", "c"]);
+console.x;
+"use strict";
+console.log("World");
+Object.create({}, {length: {value: 0}});
+ 
+console.x = 1;
+console.x = 69;
+console.x;
+console.x = 123456789;
+console.x;
+console.x = 67;
+console.x;
+console.x = "abc";
+console.x;
+ 
+"use strict";
+console.log("a");
+console.log("b");
+console.log("c");
+ 
+ 
+console.x = 1;
+console.x = 2;
+console.x = 3;
+console.x = 4;
+for (var prop in console.x) {
+  Object.defineProperty(console, prop, {
+    enumerable: true,
+    get: function() {
+      return this.x[prop];
+    },
+    set: function(value) {
+      this.x[prop] = value;
+    },
+  });
+}

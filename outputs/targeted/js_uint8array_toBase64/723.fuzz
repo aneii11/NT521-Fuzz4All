@@ -1,0 +1,32 @@
+"use strict";
+let base64Data;
+try {
+    base64Data = new Uint8Array.fromBase64(bytes);
+} catch (e) {
+    console.log("Error in base 64 conversion!", e);
+    return;
+}
+base64Data.set([10, 5], 25);
+console.log(base64Data.toBase64());
+const bytes = "AB=CD";
+console.log("Base64: " + bytes.toBase64());
+console.log("Base64 URL: " + bytes.toBase64({ alphabet: "base64url", pad: false, loose: true }));
+```
+
+## Example 2
+```js
+/* **Uint8Array Binary Encoding**
+
+Data is transformed via a series of steps into binary encoding.
+There are two ways to create a binary encoding given data.
+
+- Using a binary encoding of an array of bytes.
+- Using a `DataView` object that represents an array of bytes.
+
+When using the second method, encoding may introduce undesirable side‑effects.
+Take for example encoding large values:
+
+```js
+let data = new Uint8Array([74, 75, 76,...]);
+const bytes = data.toUint8Array();
+const view = new Data

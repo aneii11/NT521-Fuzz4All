@@ -1,0 +1,11 @@
+"use strict";
+await foo();
+ 
+"use strict";
+await foo();
+ 
+"use strict";
+await (async function () { });
+ 
+"use strict";
+foo();

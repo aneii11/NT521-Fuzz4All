@@ -1,0 +1,8 @@
+'use strict';
+function f() {
+  var arr = [];
+  arr = Array.prototype.unshift.apply(arr, arguments);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.unshift.apply');

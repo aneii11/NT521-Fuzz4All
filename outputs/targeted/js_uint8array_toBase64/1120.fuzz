@@ -1,0 +1,6 @@
+"use strict";
+import { toBase64 } from "./base64.js";
+const original = "This is a test.";
+let mutated = "";
+for (let i = 0; i < original.length; i++) mutated += String.fromCharCode(original.charCodeAt(i) + "+"[Math.round(Math.random() * (5 - 0 + 1))]);
+console.log(toBase64(new Uint8Array(mutated.match(/.{1,5}/g).map(String.fromCharCode)), { pad: true }));  

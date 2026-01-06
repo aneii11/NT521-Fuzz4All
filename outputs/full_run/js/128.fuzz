@@ -1,0 +1,4 @@
+"use strict";
+let result_1 = Math.random();
+let result_2 = [result_1.a];
+console.log(result_2[0]);

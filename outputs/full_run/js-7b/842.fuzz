@@ -1,0 +1,138 @@
+
+
+const newArr = [5, 7, 12, 24, 19, 33, 2, 44, 18, 98];
+const newObj = { firstName: "John", lastName: "Doe", dob: new Date(1988, 1, 28, 22, 13, 23) };
+const result = newArr.map((item) => item ** 2)
+ .filter((elem) => elem > 30)
+ .sort((a, b) => b - a)
+ .reverse();
+
+console.log("Original array", newArr);
+console.log("New array with squared elements", result);
+
+const arr = [];
+const obj = { firstName: "John", lastName: "Doe", dob: new Date(1988, 1, 28, 22, 13, 23) };
+
+arr
+ .push(5)
+ .push(7)
+ .push(12)
+  //.push(24, 19, 33, 2, 44, 18, 98);
+  //.push(...newArr);
+
+
+obj
+/*.merge(obj)
+*/.extend(obj);
+
+console.log("Original obj", obj);
+console.log("Merged obj", obj.merge(obj));
+
+console.log("Merged obj", obj.merge(newObj));
+
+let newPerson = obj.merge(obj, { address: { city: "Pretoria" } });
+
+console.log("New Person", newPerson);
+
+newPerson.forEach(element => {
+  if (element === "undefined") return;
+
+  console.log(`${element} ${obj[element]}`);
+});
+
+console.log("Last name", obj.lastName);
+console.log("Object has some prop?", obj.hasSomeProp);
+
+const newPerson2 = Object.create(obj);
+newPerson2.firstName = "Somebody";
+
+console.log(newPerson2.merge(newPerson));
+console.log("Full name", newPerson2.firstName + " " + newPerson2.lastName)
+*/
+
+function createPersonConstructor(config) {
+  class Person {
+    constructor(config) {
+      const defaults = {
+        firstName: "",
+        lastName: "",
+        middleName: "",
+        age: 0,
+      }
+
+      Object.assign(this, defaults, config);
+
+      this.fullName = `${this.firstName} ${this.middleName? `${this.middleName} ` : ""}${this.lastName}`;
+    }
+
+    get fullName() {
+      return `${this.firstName} ${this.middleName? `${this.middleName} ` : ""}${this.lastName}`;
+    }
+
+    set fullName(value) {
+      const parts = value.split(" ");
+
+      this.firstName = parts[0];
+      this.lastName = parts[parts.length - 1];
+      this.middleName = parts[1];
+    }
+
+    extend(data) {
+      return Object.assign(this, data);
+    }
+
+    merge() {
+      // const mergedObj = {};
+
+      // Object
+      //  .keys(this)
+      //  .forEach((prop) => { mergedObj[prop] = this[prop] });
+      //   Object.assign(mergedObj, obj);
+
+      // return mergedObj;
+
+      return Object.assign({}, this,...arguments)
+    }
+
+    foreachElement(callback) {
+      // for (const [key, value] of Object.entries(this)) {
+      //   console.log(`${key}: ${value}`);
+
+      //   if (typeof value === "object" && value!== null) {
+      //   }
+      // }
+
+      Object
+       .entries(this)
+       .map(([key, value]) => {
+          if (typeof value === "object" && value!== null) {
+            console.log(value);
+            value.foreachElement(callback);
+          } else if (typeof value === "string" || typeof value === "number") {
+            console.log(`key: ${key}: value: ${this[key]}`);
+          }
+        });
+
+      callback(this);
+    }
+
+    *[Symbol.iterator]() {
+      for (const [key, value] of Object.entries(this)) {
+        yield { key, value };
+
+        if (typeof value === "object" && value!== null) {
+          yield * value;
+          // value.each(callback)
+        }
+      }
+    }
+  }
+
+  return new Person(config);
+}
+
+const newPerson = createPersonConstructor({
+  firstName: "",
+  lastName: "",
+  middleName: "",
+  age: 

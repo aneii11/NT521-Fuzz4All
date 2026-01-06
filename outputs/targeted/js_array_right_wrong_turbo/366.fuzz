@@ -1,0 +1,4 @@
+'use strict';
+function hypot2(x, y) {
+    return Math.pow(x, 2) + Math.pow(y, 2);
+}

@@ -1,0 +1,22 @@
+"use strict";
+ 
+var editor = document.querySelector("code.mutant");
+
+ 
+editor.innerText = editor.innerText.substr(0, 4000);
+
+ 
+const original = editor.innerText.substr(0, 3500);
+editor.innerText = original;
+
+ 
+console.log(new TextEncoder("utf16le").encode("こんにちは世界!").toBase64());
+console.log(Uint8Array.from(btoa("This is a test.")).toBase64());
+console.log(Uint8Array.from(atob("<KEY>")).toBase64());
+console.log(Uint8Array.from(atob("<KEY>").buffer).byteLength);  
+console.log(Uint8Array.from("<KEY>", { byteLength: true }).length);  
+console.log(Uint8Array.from("data:image/bmp;base64,<KEY>", { byteLength: true }).length);  
+
+ 
+ 
+ 

@@ -1,0 +1,8 @@
+'use strict';
+let array = [1, 2, 3];
+for (var _i = 0, array_1 = array; _i < array_1.length; _i++) {
+    const i = array_1[_i];
+    for (let j = i - 1; typeof j === 'number';) {
+        j++;
+    }
+}

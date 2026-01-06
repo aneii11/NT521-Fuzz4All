@@ -1,0 +1,38 @@
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var data_store_data_store_1 = require("../index");
+var db = new data_store_data_store_1.DataStore("data_store");
+async function createNew() {
+    var obj = new Person({
+        firstName:"Sherlock"
+    });
+    await obj.set("favoriteThings", ["bagels", "beer", "milk", "soda", "watermelon"]);
+    await obj.set("favFruit", "apple");
+    obj.favoriteThings.push("bananas");
+    await db.put("Sherlock", obj);
+}
+var Person =   (function () {
+    function Person() {
+    }
+    Person.fromDictionary = function (aDict) {
+         
+         
+    };
+    Person.fromObject = function (o) {
+         
+         
+    };
+    return Person;
+}());
+async function main() {
+    var obj = new Person();
+    obj.set("age",35);
+    obj.set("isAlive",false);
+    await db.put("Sherlock", obj);
+    var sherlock = await db.get("Sherlock");
+    await sherlock.set("age", 50);
+    await sherlock.set("isAlive", true);
+    console.log(await db.get("Sherlock"));
+}
+main();

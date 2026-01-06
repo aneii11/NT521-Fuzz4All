@@ -1,0 +1,5 @@
+"use strict";
+const str = new TextEncoder().encode("Hello, world!");           
+let urlB64 = str.toBase64({ base64url: true, pad: false });  
+let restored = new TextDecoder("base64").decode(urlB64);   
+console.log(restored);                                         

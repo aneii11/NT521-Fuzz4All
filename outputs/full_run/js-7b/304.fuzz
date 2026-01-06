@@ -1,0 +1,97 @@
+
+
+// const x = 1;
+// let y = 2;
+// const s1 = "value";
+// const s2 = s1;
+// s1 = "another value";
+// console.log(s2);
+// let x = [1, 2, 3, 4, 5];
+// let y = [...x, 6, 7, 8];
+// console.log(x.length === 6);
+// const arr = new Array(99, 98, 97, 96, 95);
+// console.log(arr.length);
+// let arr = new Array(99, 98, 97, 96, 95);
+// arr.splice(2, 3, 3, 2, 1);
+// console.log(arr);
+// console.log(x.includes(1));
+/* const arr1 = [1];
+const arr2 = [1];
+const arr = [arr1, arr2];
+console.log(arr[0] === arr1);
+console.log('---------------------------------------');
+const arr = [new Set([1, 2, 3, 4, 5])];
+console.log(arr[0].has(4));
+console.log(arr[0].delete(1));
+console.log(arr[0].has(1)); */
+// const arr = [1, 2, 3, 4, 5];
+// const [a,...b] = arr;
+// console.log(a);
+// console.log(b);
+// [a, b] = [b, a];
+// console.log(a);
+// console.log(b);
+// for (const [c, d] of arr.entries()) {
+//     console.log(c);
+//     console.log(d);
+//}
+/*  Object.entries(obj).forEach((item) => {
+    const [key, value] = item;
+    console.log(`key: ${key}, value: ${value}`);
+});
+console.log('---------------------------------------');
+console.log(Object.values(obj));
+Object.entries(obj).forEach((item) => {
+    const [key, value] = item;
+    console.log(obj[key]);
+});
+const obj = {
+    a: [1, 2, 3],
+    b: {
+        key0: 'value0',
+        key1: 'value1'
+    },
+    c: {
+        key2: 'value2'
+    }
+};
+console.log(Object.keys(obj));
+console.log(Object.entries(obj));
+console.log(Object.fromEntries(Object.entries(obj))); */
+// console.log(class {});
+// console.log(class { constructor() { console.log('Constructor.'); }});
+// const obj = {
+//     key0: 'value0',
+//     key1: 'value1',
+//     key2: 'value2'
+// };
+// obj.hasOwnProperty('key0');
+// obj.hasOwnProperty('toString');
+// console.log(Object.getOwnPropertyNames(obj));
+// console.log(Object.getOwnPropertySymbols(obj));
+// console.log(Object.getPrototypeOf(obj));
+// const x = {
+//     c: 'value C'
+// };
+// const y = {
+//    ...x,
+//     a: 'value A'
+// }
+// console.log(y);
+// const z = {
+//    ...y,
+//     b: 'value B',
+//     c: 'value C overrided'
+// }
+// console.log(y);
+// console.log(z);
+// const arr0 = ['1', '2', '3'];
+// const arr1 = arr0.slice();
+// console.log(arr1);
+// arr1[0] = 1;
+// console.log(arr1);
+// console.log(arr0);
+// const arr = [1, 1, 2, 2, 2];
+// // const arr1 = [...new Set([...arr, 3, 3, 4, 4, 4])];
+// const arr1 = arr.map((el) => el + 'A').filter((el) => el!== '1A' && el!== '2A' && el!== '3A' && el!== '4A').slice();
+// const arr2 = arr.map((el) => el

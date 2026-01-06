@@ -1,0 +1,7 @@
+"use strict";
+let a = 4;
+let b = 5;
+let c = 6;
+const log = console.log
+log(a, addNumbers1(a, b, c));
+log(b, addNumbers1(a, b, c));

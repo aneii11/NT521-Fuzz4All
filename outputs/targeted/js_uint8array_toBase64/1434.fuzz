@@ -1,0 +1,32 @@
+"use strict";
+try {
+  const bytes = new Uint8Array();
+  const b64 = bytes.toBase64();
+  const rest = Uint8Array.fromBase64(b64, { alphabet: "a320", pad: "r" });  
+  console.log(rest);
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+"use strict";
+try {
+  const bytes = new Uint8Array();
+  const b64 = bytes.toBase64({ alphabet: "base63", pad: true, digits: 1 });  
+  console.log(b64);
+} catch (err) {
+  console.log("Error", err);
+}
+try {
+  const bytes = new Uint8Array();
+  const b64 = bytes.toBase64({ alphabet: "base63" });  
+  console.log(b64);
+} catch (err) {
+  console.log("Error", err);
+}
+try {
+  const bytes = new Uint8Array();
+  const b64 = bytes.toBase64({ alphabet: "rfc4648", pad: "r", digits: 8 });  
+  console.log(b64);
+} catch (err) {
+  console.log("Error", err);
+}

@@ -1,0 +1,12 @@
+'use strict';
+(function () {
+    'use strict';
+    console.log();
+    console.log(Array.prototype.push.length);
+})().call(this);
+console.log({
+    'length': Array.isArray.length
+});
+(function () {
+    console.log(Array.isArray.length);
+})();

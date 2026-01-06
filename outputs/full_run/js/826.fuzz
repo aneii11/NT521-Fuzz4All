@@ -1,0 +1,51 @@
+"use strict";
+ 
+const foo = 'foo';
+const bar = 'bar';
+const baz ='static';
+const arr =  [0];
+
+arr.forEach((e) => {
+	print(e);
+});
+
+class C {
+	foo() {
+		return this.x;
+	}
+
+	bar() {
+		return this.x;
+	}
+
+	constructor(x) {
+		this.x = x;
+		this.foo = this.foo.bind(this);
+		this.bar = this.bar.bind(this);
+	}
+}
+
+class D extends C{
+	constructor(x) {
+		super(x + 1);
+	}
+}
+
+const d = new D(1);
+const i = d.bar();
+d.bar = function() {
+	const result = super.bar.call(this);
+	return 'bar';
+};
+
+setTimeout(function() {
+	const j = d.bar();
+	print(`foo=${foo}`);
+	print(`bar=${bar}`);
+	print(`baz=${baz}`);
+}, 0);
+
+print(`[1..10000][${typeof i}`);
+ 
+"use strict";
+print('foo');

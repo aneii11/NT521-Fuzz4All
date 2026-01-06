@@ -1,0 +1,180 @@
+
+
+
+
+
+// #9
+
+function hello(firstname, lastname, age, height) 
+{
+    age >= 30 && (console.log(`Hey, I am ${firstname} and i'm ${lastname} and I am ${age}`)) || console.log(`Hey, I am ${firstname} ${lastname} and I am ${age}`);
+}
+
+/*
+
+1) Write a Javascript code with a loop.
+Write the following steps in loop.
+
+* Print the message "Loop 1".
+* Print the string "ABC".
+* Print the message "Loop 2".
+* Print the string "XYZ".
+* Print the message "Loop 3".
+*/
+
+for (i = 1; i <=3 ; i++) 
+{
+    var i=String(i);
+    console.log("Loop "+i);
+}
+
+for (i = 1 ; ; i++) 
+{
+    i = String(i);
+    console.log("Loop "+i);
+    if (i<=3)
+    {
+        break;
+    }
+}
+
+for (i = 1; i <=3 ; i++ ) 
+{
+    i = String(i);
+    console.log("Loop "+i);
+}
+
+for (i = String(Symbol("i")); i <= String(3); i++) 
+{
+    console.log("Loop "+i);
+}
+/*
+2) Write a Javascript code with a while loop.
+Write the following steps in while loop.
+
+* Print the message "Loop 1".
+* Print the string "ABC".
+* Print the message "Loop 2".
+* Print the string "XYZ".
+* Print the message "Loop 3".
+
+*/
+
+while (i <=3) 
+{
+    var i=String(i);
+    console.log("Loop "+i);
+    i++;
+}
+
+while (true) 
+{
+    i = String(i);
+    console.log("Loop "+i);
+    i++;
+    if (i>3)
+    {
+        break;
+    }
+}
+
+while (i<=3) 
+{
+    i = String(i)
+    console.log("Loop "+i)
+}
+
+i = String(Symbol("i"))
+while (i<=3) 
+{
+    console.log("Loop "+i)
+    i = String(i)+String(Symbol("1"));
+}
+
+/*
+
+3) Write a Javascript code with a do-while loop.
+Write the following steps in while loop.
+
+* Print the message "Loop 1".
+* Print the string "ABC".
+* Print the message "Loop 2".
+* Print the string "XYZ".
+* Print the message "Loop 3".
+
+*/
+
+do
+{
+    i = String(i);
+    console.log("Loop "+i);
+    i++;
+}while (i<=3);
+
+i=String(Symbol("i"))
+do
+{
+    console.log("Loop "+i);
+    i=String(i)+String(Symbol("I"))
+}while (i<=3);
+
+/*
+
+4) Write a Javascript code with a for loop.
+Write the following steps in a for loop.
+
+* Print the message "Loop 1".
+* Print the string "ABC".
+* Print the message "Loop 2".
+* Print the string "XYZ".
+* Print the message "Loop 3".
+
+*/
+
+for (i=1; i<=3; i++) 
+{
+    var i = String(i);
+    console.log("Loop "+i);
+}
+
+for (i = 1 ; ; i++) 
+{
+    i = String(i);
+    console.log("Loop "+i);
+    if (i>3)
+    {
+        break;
+    }
+}
+
+for (i = 1; i<=3; i++) 
+{
+    i = String(i)
+    console.log("Loop "+i);
+}
+
+/*
+
+5) Write a Javascript code with a for each loop.
+Write the following steps in a for each loop.
+
+* Print the message "Loop 1".
+* Print the string "ABC".
+* Print the message "Loop 2".
+* Print the string "XYZ".
+* Print the message "Loop 3".
+
+*/
+
+let arr = ["Loop", "1", "ABC", "Loop", "2", "XYZ", "Loop", "3"];
+
+for (var i in arr)
+{
+    console.log(i, arr[i]);
+}
+
+function sum(x) 
+{ 
+    return x+x; 
+} 
+

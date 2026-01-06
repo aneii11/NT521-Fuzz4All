@@ -1,0 +1,11 @@
+"use strict";
+const mutated = new Uint8Array([]);
+const orig = mutated.slice(0, 256);
+const orig2 = orig.slice(orig.length - 10, 64);
+const orig3 = orig2.slice(64);
+let result = "";
+orig3.forEach((byte) => {
+  result += "A";
+  result += (byte == orig3[orig3.length - 1]? "=" : (String.fromCharCode((byte + 10) % 256))).repeat();
+});
+console.log(result);

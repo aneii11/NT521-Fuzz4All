@@ -1,0 +1,35 @@
+"use strict";
+
+
+ 
+class MyClass {
+    myMethod() {
+        return setTimeout(function () { return myVariable; }, 0);
+    }
+
+    static myStaticMethod() {
+        return Promise.resolve(myStaticVariable);
+    }
+
+    myStaticProperty = "";
+    myInstanceProperty = "";
+}
+
+const myObject = new MyClass();
+
+ 
+let awaitingPromise = myObject.myMethod();
+let myValue = await usingPromise;
+
+ 
+const usingObject = myObject;
+let usingValue = await usingObject.myMethod();
+let myOtherObject = await usingPromise;
+let myOtherValue = await usingObject.myMethod();
+
+ 
+let usingObjectClass = await usingObject;
+let usingStaticObjectClass = await MyClass.myStaticMethod();
+
+const usingString = "Hello";
+const awaitingPromiseString = await usingString;

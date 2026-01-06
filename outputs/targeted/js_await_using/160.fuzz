@@ -1,0 +1,4 @@
+"use strict";
+"const b = (b) => { b.prop1 = 'Changed';";
+"    b.prop3 = '3'; }";
+"using (b) { b.prop1 */ };

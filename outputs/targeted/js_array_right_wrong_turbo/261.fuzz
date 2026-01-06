@@ -1,0 +1,28 @@
+'use strict';
+ 
+'use strict';
+console.log(Array.prototype.indexOf.length);
+function mutatedIndexOf() {
+}
+console.log({
+    'length': (function () {
+        console.log({
+            'length': Array.prototype.indexOf.length
+        });
+        return Array.prototype.indexOf.length;
+    })()
+});
+(function () {
+    console.log({
+        'length': Array.prototype.indexOf.length
+    });
+})();
+console.log(Array.prototype.indexOf.length);
+ 
+var __result11 = (Object.prototype.toString.call(Array.prototype.length));
+var __expect11 = 'Object';
+var __result12 = (function () {
+    console.log(Array.prototype.toString.call(Array.prototype.length));
+    return Object.prototype.toString.call(Array.prototype.length);
+}());
+var __expect12 = 'Function';

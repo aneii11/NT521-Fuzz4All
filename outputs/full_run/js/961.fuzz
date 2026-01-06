@@ -1,0 +1,4 @@
+"use strict";
+var a = BigInt("100");
+a = Number.MIN_SAFE_INTEGER;
+console.log(a);

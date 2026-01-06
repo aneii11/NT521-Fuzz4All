@@ -1,0 +1,14 @@
+
+
+// let
+// * ES5: use var;
+// * let is introduced in ES6*;
+// * Syntax: declares a lexical variable binding, with the syntax let name ; or let name = initialiser;
+// * let does not have hoisting*, which is good.
+
+// const
+// * ES5: use Object.freeze or Object.defineProperty to make a "constant" object;
+// * const is an immutable declaration;
+// * Variables declared with const are not mutable, but the value can be replaced;
+// * const is initialized, it can't be initialized later;
+// * Syntax: declares a read-only bindings, the syntax const name = initialiser;

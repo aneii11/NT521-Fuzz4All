@@ -1,0 +1,3 @@
+"use strict";
+var gen = foo();
+gen[Symbol.iterator]().next().value += 1;

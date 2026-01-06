@@ -1,0 +1,5197 @@
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+var myModule = (function () {
+    var value = "";
+    console.info(`Inside myModule.js: ${value}`);
+    try {
+        await (new Promise((resolve, reject) => (new Promise(resolve)).then(resolve)));
+        value = `after Promise.resolve(${value})`;
+    }
+    catch (error) {
+        value = `after Promise.reject ${error}`;
+    }
+    console.info(`After awaiting Promise.resolve(${value})`);
+    return value;
+});
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+function get() {
+    return getAsyncFromPool();
+}
+function getAsyncFromPool() {
+    return _async().c;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+(function (asyncUsing) {
+     
+    let numberArray = [];
+    let i;
+    for (i = 0; i < 10000; ++i) {
+        numberArray.push(i);
+    }
+
+    asyncUsing(numberArray, async function iterator(element) {
+        console.log(element);
+        return element;
+    }).then(function (arrOfResults) {
+        console.log("Results", arrOfResults);     
+        console.log(typeof (arrOfResults));    
+    });
+}(asyncUsing));
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+let asyncUsing;
+
+asyncUsing = async function() {
+  await someMethod();
+  await someOtherMethod();
+}
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+(function (e) {
+    if (typeof module == "object" && typeof module.exports == "object") {
+        var t = e(require, exports);
+        t!== undefined && (module.exports = t);
+    }
+    else if (typeof define == "function" && define.amd) {
+        define(["require", "exports", "@google-cloud/node-spanner/bigtable", "@google-cloud/node-spanner/spanner", "@google-cloud/node-spanner/common", "@google-cloud/node-spanner/object-url"], e);
+    }
+}(function (t, e) {
+    function i(n) {
+        return function() {
+            return void 0 === n || null === n? Promise.resolve() : n.apply(this, arguments);
+        };
+    }
+    var n = t(t);
+    i.wrapError = n.wrapError.bind(n);
+    var o = t.createCommonjsModule(function (t, e) {
+        e.__esModule =!0;
+        var i = t.exports = {};
+        t.extend = function(t) {
+            Object.keys(t).forEach(function(e) {
+                i[e] = t[e];
+            });
+        };
+    });
+    o.spanner = {
+        session: require("./session"),
+        util: require("./util"),
+        Client: t.Bigtable.v1.BigtableClient,
+        InstanceAdminClient: t.InstanceAdminClient,
+        DatabaseClient: t.DatabaseAdminClient
+    };
+    t.bigtable = {
+        Connections: o.spanner.util.Connection,
+        Table: t.v1.Table,
+        BucketOptions: t.BucketOptions,
+        Row: t.Row
+    };
+    e.exports = t;
+}));
+(function(module, exports) {
+'use strict';
+
+const {
+    extend,
+} = t;
+const {
+    DatabaseQuery,
+} = n;
+const {
+    SpannerOptions,
+} = p;
+const {
+    BigtableOptions,
+} = o;
+const {
+    common,
+} = i;
+const {
+    ObjectURL,
+} = q;
+
+class BigTableService {
+
+    _spanner = null;
+    options = null;
+
+    constructor(spanner, options) {
+        this._spanner = spanner;
+        this.options = extend({}, BigTableOptions.DEFAULT, options || {});
+    }
+
+    async listTables({
+        parent,
+        pageToken = null,
+        pageSize = 1000,
+        filter
+    } = {}) {
+        const {
+            instanceAdminClient
+        } = this._spanner;
+
+        const db = await instanceAdminClient.createDatabase({
+            parent,
+            databaseId: common.databaseId(),
+        });
+
+        const query = new DatabaseQuery({
+            parent,
+            pageToken,
+            pageSize,
+            filter,
+        });
+
+        return this._exec(db, query, async db => {
+            const {
+                data: {
+                    tables,
+                    nextPageToken
+                }
+            } = await db.listTables({
+                filter: `kind="TABLE" AND projectId="${common.projectId().replace(/'/g, "\\'")}"`,
+                pageSize,
+                pageToken
+            });
+
+            if (tables.length > 0) {
+                await Promise.all(tables.map(table => this._exec(db, table, async table => {
+                    table.selfLink = table.name;
+                })), {race: true});
+
+                await Promise.all(TablesList.chunk({
+                    tables,
+                    nextPageToken,
+                    options: this.options
+                }));
+            }
+
+            return nextPageToken;
+        });
+    }
+}
+extend(BigTableService.prototype, common.retryable.methods({
+    createChild() {
+        throw new Error("use listTables for creating child BigTables");
+    },
+}));
+extend(BigTableService.prototype, common.promisifyAllMethodsOf({
+    BigTableClient: SpannerClient,
+    InstanceAdminClient: SpannerAdminClient,
+    DatabaseAdminClient: SpannerDatabaseAdminClient,
+}));
+BigTableService.prototype.createChild = () => null;
+const TablesList = require("../tables-list");
+const {
+    SpannerClient,
+} = require("./client");
+const {
+    SpannerAdminClient,
+} = require("./admin");
+const {
+    SpannerDatabaseAdminClient,
+} = require("./database-admin");
+
+module.exports = BigTableService;
+}).call(this,require("_process"))
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+class Foo  
+    constructor(_a) {
+        _a.id = 1;
+    }
+
+    async getName() {
+        return "aName";
+    }
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+if (new Promise((resolve, reject) => {}).then) {
+    console.log("hello world!");
+}
+
+try {
+    (new Promise((resolve, reject) => {
+        const obj = {};
+        obj.ok = () => resolve(true);
+    })).ok();
+} catch(e) {
+    console.log(e);
+}
+
+const [value, done] = Promise.all([
+    new Promise(resolve => setTimeout(resolve, 100)),
+    (new Promise((resolve, reject) => setTimeout(resolve, new Promise((resolve, reject) => setTimeout(() => reject("This never happens"), 3000)))))
+]);
+
+console.log("Promise: ", value);
+console.log("Done:", done);  
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+if (!"class") {
+    class Person {
+        constructor(name) {
+            this.name = name;
+        }
+        sayHi() {
+            console.log(this.name);
+        }
+    }
+}
+else {
+    async function Person(name) {
+        await (new Promise(resolve => setTimeout(resolve, 200)));
+        return `Hi, ${name}.`;
+    }
+}
+let alice = new Person("Alice");
+alice.sayHi()
+   .then(result => console.log(result))
+   .catch(error => console.error(error));
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+class MyClass { }
+function my() {
+    await using(MyClass);
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+var a = async () => {
+    var a = await (1);
+    console.log(await a * 2);
+}());
+(async () => {
+    var a = (await asyncGenerator());
+    console.log(await a);
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+function greeter() {
+    console.log("Hello, Node!");
+}
+
+(async () =>
+{
+    let r = await using(fetch("http://localhost:8080/test.html"), (response) => [response, response.ok? response.html() : 'Could not load the HTML content']);
+    let code = r[0].status;
+    let html = r[1];
+    console.log(code, html);
+})();
+
+
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+(()=>{
+    class MyClass {
+
+    }
+    const myClass = new MyClass();
+    await using(myClass);
+
+     
+    class MyClass {
+
+    }
+    const myClass = new MyClass();
+    await Promise.resolve().then(()=>{ return using(myClass) });
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+var asyncTest = (function () {
+     
+});
+var test = 2;
+asyncTest();
+setTimeout(function () { return console.log(test); }, 500);
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+console.log("this is the body of the script");
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+function asyncFunction1() {
+    return await Promise.resolve("Value");
+}
+exports.asyncFunction1 = asyncFunction1;
+async function asyncFunction2() {
+    return await Promise.resolve("Value");
+}
+exports.asyncFunction2 = asyncFunction2;
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+async using() {
+    let result = await someFunction();
+
+    checkResult();
+
+    async function checkResult() {
+         
+    }
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+var a = await (async () => {
+    return await (async () => {
+        await new Promise((res) => res(false));
+    });
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var data_store_data_store_1 = require("../index");
+var db = new data_store_data_store_1.DataStore("data_store");
+async function createNew() {
+    var obj = new Person({
+        firstName:"Sherlock"
+    });
+    await obj.set("favoriteThings", ["bagels", "beer", "milk", "soda", "watermelon"]);
+    await obj.set("favFruit", "apple");
+    obj.favoriteThings.push("bananas");
+    await db.put("Sherlock", obj);
+}
+var Person =   (function () {
+    function Person() {
+    }
+    Person.fromDictionary = function (aDict) {
+         
+         
+    };
+    Person.fromObject = function (o) {
+         
+         
+    };
+    return Person;
+}());
+async function main() {
+    var obj = new Person();
+    obj.set("age",35);
+    obj.set("isAlive",false);
+    await db.put("Sherlock", obj);
+    var sherlock = await db.get("Sherlock");
+    await sherlock.set("age", 50);
+    await sherlock.set("isAlive", true);
+    console.log(await db.get("Sherlock"));
+}
+main();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+const asyncUsingDemo = async () => {
+    for (let id = 1; id <= 10;  id++) {
+        setTimeout(async (message) => {
+            console.log(message);
+        }, `${id}`);
+
+    }
+}
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+var awaiting_using_IIFE = async IIFE() => {
+    "use strict";
+    var x = 1;
+    var awaited_x = await x;  
+     
+    var awaited_x2 = await await Promise.resolve(x);  
+    var awaited_x3 = await x + await await Promise.resolve(x);  
+};
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+class C {
+    async method() {
+        await;
+    }
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+async using (var x, y) {
+    var my_async_code = await y + 1;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+module.exports = (async () => {
+     
+    for(let i = 0; i < 10; ++i)
+        await new Promise(resolve => setTimeout(resolve, 1));
+    console.log("Program complete");
+     
+})().catch(error => console.log(error.message));
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+class CyclicA {
+    async foo() {
+        await this.bar();
+    }
+    bar() {
+        return this;
+    }
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+if ((async function () {
+    await Promise.resolve();
+})());
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+ 
+
+class Calculator {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    getA() {
+        return this.x + this.y;
+    }
+}
+
+ 
+(async function example() {
+    let calculator = new Calculator(3, 4);
+     
+    await calculator.usingA();
+})().catch(x => {
+    console.log(String(x.stack));
+});
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+var __awaiter = (this && this.__awaiter) || function(thisArg, _arguments, P, generator) {
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done? resolve(result.value) : new P(function(resolve) { resolve(result.value); }).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+console.log('Async using');
+(async () => {
+    await showHelloAndGreetUser();
+})();
+function showHelloAndGreetUser(name) {
+    return __awaiter(this, void 0, void 0, function* () {
+        console.log(`Hello, ${name}`);
+        yield sleepMs(3000);
+        return `Hi, ${name}`;
+    });
+}
+function sleepMs(ms) {
+    return new Promise(function (resolve) {
+        setTimeout(resolve, ms);
+    });
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+ 
+exports.__esModule = true;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+console.log(1);
+async function greeting() {
+    var a = await new Promise(r => setTimeout(() => r(1), 0));
+    console.log(a);
+}
+greeting();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+let someAsyncAction = async () => {
+    return await somethingThatUsesANewThing();
+};
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+class MyClass {
+    constructor() {
+        console.log("A constructor");
+    }
+    async foo() {
+        console.log("An async foo...");
+        return await "A synchronous return";
+    }
+    async bar() {
+        console.log("A bar async method");
+        let f = await this.foo();
+        return f + " foo";
+    }
+    static async staticMethod() {
+        console.log("A static async method");
+        let f = await MyClass.staticMethod();
+        return f.toUpperCase();
+    }
+}
+async function asyncMethod() {
+    let a = await MyClass.staticMethod();
+    console.log(a);
+}
+function staticMethod() {
+    return asyncMethod().then(
+        v => console.log(v)
+    );
+}
+console.log("The global scope is", await asyncMethod());
+try {
+    await staticMethod();
+    console.log("I should be ignored");
+}
+catch (ex) {
+    console.log(ex);
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+async using(let x = new Promise(() => {})) {
+    console.log(x);
+    await x;
+    console.log(x);
+}
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+var Promise = require("bluebird");
+if (await Promise.resolve(true).then(() => ({ ok: true })).ok) {
+     
+     
+}
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+const obj = {};
+await(using(obj));
+foo(obj);
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+"await using"
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+(async _ => {
+
+class Hello {
+    constructor(name) {
+        this.name = name;
+    }
+    getGreeting() {
+        console.log(`Hail. ${this.name}!`);
+    }
+}
+
+const h = new Hello('Alice');
+
+await h.getGreeting();
+
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var bannedWords = [0, 0.0];
+var uncensored = function (word) { return word; };
+var censored = function (word) { return bannedWords.indexOf(parseFloat(word)) === -1?'*'+ word +'*': word; };
+var print = function (word) { return console.log(word); };
+var printAsync = function (word) { return __awaiter(void 0, void 0, void 0, function () { return __generator(this, function (_a) {
+    switch (_a.label) {
+        case 0: return [4  , word];
+        case 1: return [2  , _a.sent()];
+    }
+}); }); };
+var asyncTask = function (word) {
+    return __awaiter(this, void 0, void 0, function () {
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0: console.log("asyncTask"); return [4  , printAsync(word)];
+                case 1: return [2  , _a.sent()];
+            }
+        });
+    });
+};
+ 
+ 
+ 
+async function fAsyncTask() {
+    console.log("fAsyncTask");
+    return 0xffeedd1;
+}
+ 
+var fAsyncFunc = function () { return __awaiter(void 0, void 0, void 0, function () {
+    return __generator(this, function (_a) {
+        return [2  , 0xffffeedd];
+    });
+}); };
+ 
+var fAsyncUsing = function () { return __awaiter(void 0, void 0, void 0, function () {
+    return __generator(this, function (_a) {
+        return [2  , fAsyncFunc()];
+    });
+}); };
+ 
+var fIIFE1 = (function () {
+    return function () { };
+})();
+ 
+var fFuncExprOrStrict = function (arg) {
+    if (bannedWords.indexOf(parseFloat(arg)) === -1)
+        return "* " + arg + " *";
+    else
+        return arg;
+};
+ 
+var fNonIIFE = function () { };
+ 
+var fNonIIFE2 = function () {
+    var num = 5;
+};
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+let x = 'value';
+try {
+    await using(10, async x => {
+        return await x / 0;
+    });
+}
+catch (e) {
+    console.log('Caught', e);
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+module.exports = async () => {
+    try {
+        const num = await Promise.race([
+            doSomething(),
+            doSomethingAsync().then(() => "Hi async")
+        ])
+         
+        console.log("Got number: " + num);  
+    }
+    catch (ex) {
+        console.log((await doSomethingAsync()).stack);  
+    }
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+if (true)
+    ;
+else
+    await useAsync();
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+(function () {
+    var MyModule = (function () {
+        function MyGlobal() {
+        }
+        return MyGlobal;
+    }());
+
+    var myGlobalObject = new MyGlobal();
+
+     
+    var result = await using(myAsyncIIFE, myAsyncModuleMethod, myAsyncClassMethod);
+
+     
+    result = myGlobalObject[await aMethodThatUsesJavaScript];
+
+     
+    var result2 = await using(new Object());
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+exports.__esModule = true;
+const fs = require("fs");
+const path = require("path");
+class MyClass {
+    constructor() {
+        this.name = "MyClass";
+        this.age = 12;
+        this.data = {};
+    }
+    printSomething() {
+        return this.name + ";" + this.age + ";" + JSON.stringify(this.data);
+    }
+}
+const instance = new MyClass();
+const filePath = "C:/Users/Jason/Documents/temp.txt";
+console.log("filePath: " + JSON.stringify(filePath) + "; instance: " + (instance.printSomething()));
+ 
+async function testUsing() {
+    const stream = fs.createReadStream("C:/tmp.txt");
+    console.log("stream: " + JSON.stringify(stream) + "; await: ");
+    try {
+        for await (const line of stream) {
+            console.log("line: " + line);
+        }
+    }
+    catch (error) {
+        console.log("error: " + JSON.stringify(error));
+    }
+}
+async function taskUsing() {
+    const stream = fs.createReadStream("C:/tmp.txt");
+    for await (const line of stream) {
+        console.log("line: " + line);
+    }
+}
+(async () => {
+    await testUsing();
+    taskUsing();
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+ 
+class MyClass {
+    myMethod() {
+        return setTimeout(function () { return myVariable; }, 0);
+    }
+
+    static myStaticMethod() {
+        return Promise.resolve(myStaticVariable);
+    }
+
+    myStaticProperty = "";
+    myInstanceProperty = "";
+}
+
+const myObject = new MyClass();
+
+ 
+let awaitingPromise = myObject.myMethod();
+let myValue = await usingPromise;
+
+ 
+const usingObject = myObject;
+let usingValue = await usingObject.myMethod();
+let myOtherObject = await usingPromise;
+let myOtherValue = await usingObject.myMethod();
+
+ 
+let usingObjectClass = await usingObject;
+let usingStaticObjectClass = await MyClass.myStaticMethod();
+
+const usingString = "Hello";
+const awaitingPromiseString = await usingString;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"await using"
+/* Please create a semantically equivalent program to the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using"
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+'await using'
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using"
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+ 
+class MyClass {
+  myPrivateMethod() {
+    return 0;
+  }
+}
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"use let;"
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+module.exports = "await using";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+await (function (y) {
+    let x = y;
+    await x;  
+})(await);  
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+await using(var {name, age} = await prompt()) {
+  console.log(`${age} ${name} is ${age + 1}`);
+}
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await-using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using"
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using async namespace"
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using
+
+";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await".then(async(_){
+   await;
+});
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"awaitusing"
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let _ = await __loader.require("./await-using.js");
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await"
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+<fim_middle>await using
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+await using;
+
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+await using.asyncMethod()
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using"
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+function f(){};
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using(await);
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using {
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+<fim_middle>"await using"
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"awaiting"
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+(async () => {
+    await import("path/to/module/here");
+    var f = await import("path/to/module/here");
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"using";
+/* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+export class ClassDeclaration {
+    
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+"using";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+"
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+ 
+
+
+ 
+function useBlock() {
+    using(var x = await createX()) {
+        var y = await createY();
+        x.z = await y.z;
+    }
+}
+
+async function createX() {
+    var z = 10;
+    return { z: await z };
+}
+
+async function createY() {
+    var z = 15;
+    return { z: await z };
+}
+
+useBlock();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+a;
+a
+.toString;
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const c = {})";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+"
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"using (const c = {})";
+/* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const c = null)";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const c = {})\n(c.foo = 17);";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const c = {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using ({ a: b });";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const c = async function() {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"Using (const c = {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"throw new Error('hello');";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let f = {}, e = {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using;const c={};";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+new Promise((resolve, reject) => {});  
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let i = 0) { for(;;) { } }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const c = c())";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const x = { x:1 })";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const c = {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (() => {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using ()";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let x = {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let p = {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const c = {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const c = { a: () => {} };
+"using (let b = {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (this);
+var P = module.exports || (() => {});"
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const c = new Promise(c) { })";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const c = {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using (const c = {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (await (async fn(){}))";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+<T>const f = (async ()=>{ const o = Object.keys(a), e = v;});
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using (const c = {})";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let c = {})";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const c = {});";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const b = { prop1: '1', prop2: '2', prop3: '3' })";
+ 
+"use strict";
+"using (const a = 1234;) /* Please define this and don't use that variable */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"using (const b = { prop1: '1', prop2: '2', prop3: '3' })";
+"using (const a = 1234;) /* Please define this and don't use that variable */";
+/* Please create a mutated program that modifies the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const b = { prop1: '1', prop2: '2', prop3: '3' })";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"const a = 1234, b = " + JSON.stringify(Object.freeze({ prop1: '1', prop2: '2', prop3: '3' }));
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let a = 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const b = { prop1: '1', prop2: '2', prop4: '4' };
+b.prop3 = '3';
+b.prop2 = '2';
+b.prop1 = '2';
+'b.prop1 = 3;';
+ 
+"use strict";
+const a = 1234;
+a = 3;
+'a = 33;';
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function f() { /* You should have a single await here */ await; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+async function get(name) {
+    for (let i = 0; i < 3; ++i) {
+        name = await name;
+    }
+    console.log(`${name} is done`);
+}
+get(`world`);
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const b = { prop1: '1', prop2: '2', prop3: '3' });"
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"var a = 1234;";
+a = 12;  
+console.log(a);
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+await using (const b = { prop: '1', subProp: '2' }) {
+    await b.subProp();
+    b.prop();
+    b.prop ='modified';
+}
+ 
+"use strict";
+var a = await using (const b = { subProp: '123' });
+a.subProp();
+a.subProp = '567';
+a();
+a();
+ 
+ 
+ 
+ 
+"use strict";
+ 
+ 
+ 
+(async () => {
+    await using (const variable = "use strict") {
+        variable = "using";
+    }
+    const result = variable;
+    console.log(result);
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"const b = (b) => { b.prop1 = 'Changed';";
+"    b.prop3 = '3'; }";
+"using (b) { b.prop1 */ };
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const b = b, b2 = {})";
+
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+[1, 2, 3, 4].forEach(v => {
+    for (const [i, e] of v.entries()) {
+        v[i] += 1;
+         
+    }
+});
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"not used";
+"using (const a = 1234) /* Please create a new variable in this block. Then use it instead of the old one for the rest of the program */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let a = 1234; await b;";
+"let b = { prop1: '2', prop2: '123', prop3: '3' };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const b = { prop1: '1', prop2: '2'});
+setTimeout(d, 5);
+";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"const a = /* Please do not use this variable */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const a = 1234;";
+"a = 2222; // This causes a change in the mutated a (2223 instead of 1234) */
+"
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let b = { prop1: '1', prop2: '2', prop3: '3' })";
+"using (let a = 1234;) /* Please define this and don't use that variable */";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (const a = 1234; let b = 5678) /* A comment here. It needs to be there to be inlined.  */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"const b = { prop1: '1', prop2: '2', prop3: '3' };
+async using (b) {
+    b.prop1.toUpperCase();
+    b.prop2.toUpperCase();
+    b.prop3 = { prop4: '4' };
+    b.prop3.prop4.toUpperCase();
+}
+b.prop3.prop4 = { prop5: '5' };
+await b.prop3.prop4.propertyIsEnumerable('prop5'); // This will throw a SyntaxError
+const a = {};
+await a.propertyIsEnumerable('propertyIsEnumerable'); // This will not throw an Error
+"using (const a = 1234) { a.hasOwnProperty('hasOwnProperty'); }" // This should throw an error
+"using (const a = 1234) { a.propertyIsEnumerable('propertyIsEnumerable'); }" // This should throw an error
+"var x = Symbol('x'); const a = { [x]: 'test' }; let b = a.x; b = a[x];" // This will return an object containing 1 element (the symbol of what symbol gets assigned)
+"function x() { return x; } using (const b = 1234) { async using (x) { b = a; let t = await b.toUpperCase(); b = 2345; } } b = undefined; return a; }"
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"const x = false";
+"x *= true";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+console.log('Hello, world!');
+ 
+"use strict";
+"console.log('Hello, world!');";  
+return;
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+globalThis.a = 1234;
+"using (const a = 1234;) /* The modification will NOT be visible */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const a = 123;
+a += 10;  
+"using (const d = { prop1: '1', prop2: '2', prop3: '3' })";
+"using (const c = 1234) /* Now use the d variable and mutate that instead */";
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const b = { prop1: '1', prop2: '2', prop3: '3' };
+ 
+"use strict";
+for (let { prop1, prop2, prop3 } of [b.prop1, b.prop2, b.prop3]) {
+    console.log(prop1, prop2, prop3);
+}
+ 
+"use strict";
+function foo() {
+    return new Promise(resolve => resolve(123));
+}
+ 
+"use strict";
+const foo = () => new Promise(resolve => resolve(123));
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let v = 1234;) /* Do not modify this */";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const b;
+b.prop3 = '5';
+ 
+"using (const a = 100; a < 5; a++); /* This shouldn't be allowed */ "  
+ 
+ 
+"using (const b = 1; const e; let b = 2; break) /* This shouldn't be allowed*/"  
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+(function(a) {
+    const b = { prop1: '1', prop2: '2', prop3: '3' };
+    a = a + 1;
+    a = a;
+})(a);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"using (let v = 1234;) /* Do not modify this */";
+/* Please create a mutated program that modifies the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"with (let v = 1234;) /* Do not modify this */";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; (let v = 4567;)"
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let v in 'abc') /* Do not modify this */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let mutated = 1234;) /* Do not modify this */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using (let v = 1234) /* Do not modify this */";
+ 
+'use strict';
+ 
+var foo = 'bar';
+ 
+ 
+class MyClass {
+    get bar() {
+        return 'bar';
+    }
+}
+var myClass = new MyClass();
+console.log(myClass.bar);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let (let v = 1234;) /* Do not modify this */";
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let v = 4321;) v++";
+using;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"var v = 1234;",
+ 
+"if (!await (v >= 1 && v < 130000)) alert('ERROR: Program is broken because 'v' was not mutated at line 1');",
+ 
+"function doStuff(callback) { setTimeout(() => callback(), 15); }",
+"function callFunction(callback) { doStuff(() => callFunction(callback)); }",
+"callFunction(() => doStuff(function() { callFunction(() => doStuff(() => callFunction(function() { callFunction(() => doStuff(() => callFunction(() => doStuff())}); })}); });",
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234;
+v = 1256;
+1234 == 1256";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let v = 1234) v++;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let v = 1234;) /* DO NOT MODIFY THIS */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let v = 1234  ;
+"using (v += 55) {
+	console.log(String(v));
+	let w = 52;
+	using (w = 56) {
+		w === 52 && (w = 56);
+		console.log(String(w));
+		w!== 52 && (w += 1);
+		console.log(String(w));
+	}
+	w === 56 && (w -= 1);
+	console.log(String(w));
+}
+w === 52 && (w += 1);
+console.log(String(w));
+";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 8765; /* Do not add to this. This function modifies the value inside a variable. */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let v = 1234;;) v = v.toString();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const v = 1234;
+ 
+"use strict";
+var v,
+    gvar,
+    f;
+gvar = new Function("var f=0; if (f==0) { gvar=1; return gvar; } else  {gvar=1; return f;}");
+v = gvar();
+const f0 = gvar();
+ 
+ 
+ 
+v = v * 2;
+v = v + f0;
+ 
+"use strict";
+(async () => {
+    for (let v = 0;;) {
+        if (v == 42) {
+            await 123;
+        }
+        v += 1;
+    }
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+"var v = 1234;", void eval("function f() { eval('var v = 5678'); }");
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let v = 0; v++;) v -= 1";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let v = 7654;) /* Do not modify this */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let v = 1234;) /* Do not modify this */\nlet v = 132 /* Modify previous generation */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (let v = 5678, t = 2345;) /* Do not modify this */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let v = 0;
+"using (let v = v + 42;)";
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using (let v = 1234;) /* Do not modify this */";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+await (let v) = 1234;`
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+do {
+  "using (var a = 1234;) /* Do not modify this */;";
+} while (a > 10);
+"use strict";
+ 
+"use strict";
+function f() {
+  return new Promise(function (resolve, reject) {
+    for (let v of ["Apple", "Pear", "Banana"]) {
+      if (v === "Banana") {
+        reject();
+      };
+      resolve(v);
+    }
+  });
+}
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"using (var v = 0;) /* Do not modify this */";
+ 
+"use strict";
+"as v = 1234 /* do not modify this */";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; // this one changes the value";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; await using (v++) throw v;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+10;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"const obj = {}; /* Do not modify this */";
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"let v = 1234; await using (v++) throw v;";
+/* Please create a mutated program that modifies the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; let w = 1235; v++; w++; v = w = 0;");
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let v = 131234;
+let x = 7309;
+await using (v) {
+    v = x++;
+    x++
+}
+console.log(v);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; await using (v++) throw v;");
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using (v++) throw v;";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+[""].forEach((i) => i.repeat(1000));
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let a = 42;  await using (a + 1) { a += 1; } else { a += 1; await 1; } await a;",
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using (var x of [1, 2, 3, 4, 5, 6]) x *= 2;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using (v++) throw v;";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; while (true) { v++; await using (v++) throw v; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; await (v++) throw v;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; let l = () => {return 3 + v ++}(); v = 2345; await using (l()) throw 5;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1111; await using (let mut v++) v++;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"012.toString(2);";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let v;
+ 
+"v = 1";
+ 
+"use strict";
+let v;
+try
+{
+    v = 1;
+    v = -1;
+}
+catch (exception)
+{
+    v = 1/exception;
+}
+v = -1;
+ 
+"use strict";
+let v;
+(async () =>
+{
+    v = 1;
+    await timeout(0);
+    v = -1;
+    console.log(v);
+})();
+ 
+v = -1;
+console.log(v);
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class A {method(){}} class B extends A {method(){}} B.method = () => { throw 1234.6; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const v = 1111;
+function f()   {
+    return   (Promise.resolve(v + 10));
+}
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+var value = 0;
+value++;
+console.log(value);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let v = 1234;
+(async() => {
+    await v++;
+    throw v;
+})();
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; let v = 5678; v--; var a= await v;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; await v = 12345; throw v;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+async function ret(e) {
+    return e * 2;
+}
+ 
+let x = ret(2);
+ 
+x = 3;
+ 
+async function myFunc(_pMyFunc) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            reject("foo bar");
+        }, 1000);
+    });
+}
+myFunc(async () => new Promise((resolve, reject) => {
+    await ret(25);  
+    resolve("This line should be executed");
+};
+ 
+let x = await myFunc(() => new Promise((resolve, reject) => {
+    await ret(25);  
+    resolve("This line should be executed");
+});
+return promise.then((res) => "Yip");
+}).catch((err) => "Boo");
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Person { getName() { return " +
+    "\"I am <name>\"" +
+    " }; } var p = new Person; await using (p++) p.getName();";
+ 
+"use strict"; var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using (v++) throw v;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let i = 0; let p = 0; let v = 1234; await using (p = await (i++); (p++ += ++i++ = await using (Math.cos(p = await v += await v = v--)); v--) { v += v -= v *= v **) { v += await (i += i--) } v **= v /= v -= v >>= v <<= v **= v %= v &= v || v ^= v **= v **= await p **= await v **= typeof p!= typeof v **= typeof v!= v **= (await p); await (await v) // comment for the purpose of this line");
+ 
+"use strict";
+"using int a[2] = await using(int a++) { await using(int a++) { await using(int b = a*) b += b += } a * }; await (a + 123)");
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let a1 = 1234; let t = await a1; a1++; t; a1 -= t; await a1; a1++;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+(async () => { 
+ 
+await using (v++ = 5) ++v)  
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+for (const v in v)
+	v++;
+await for (const v in v);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ "let v = 1234; v++; await using (v++) throw 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let v = 1;
+for (const i of [1, 2, 3]) await v++;
+v++;
+v--;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var v = 1234;
+(function (v) {
+    v++;
+    return v;
+})(v);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"let v = 1234; v++; await using (v++) throw 1234;";
+/* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let x1 = v, y; await using (v) y = v++; await x1]++; await 0;",
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using (v++) throw 1234;";
+ 
+let test1 = "async (() { await 1234 + using (1234) { } })();";
+let test2 = "async (() { await 1234 + using (await 1234) { } })();";
+let test3 = "async (() { await 1234 + using (await using v => v) { } })();";
+let test4 = "async (() { await 1234 + using (await v++++) { } })();";
+let test5 = "async (() { await 1234 + using (await v) { } })();";
+let test6 = "async (() { await 1234 + using (await v++) throw 1234 })();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; (async () => 1234)(); await using (v++) throw 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; await using (v++) throw 1234; v = 1234;";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using (v++) throw new Error(1234);";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using (v) throw 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let d = new Date(); let v = Promise.resolve(5); v = v.then((_v)=>{ console.log(_v); }).then((_v)=>{});
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let v = 1234; v++;
+await using (v++)
+    throw 1234;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using (let v=v++ await ()) throw 1234;";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var a = 1234; a++; return await a * 3;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v--; await using (v--) throw --1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = (async function() { return 1234; })(); v++; await using (v++) throw 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using (v++) throw v;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 'world'; v += await using (v); v +=''; await v; await v;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = [1234]; v++;await using (v--) throw 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v  = 1234; v++; await using (v++.c)() throw 1234;";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v--; await using (v--) throw 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using (v++) throw 1234;",
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = Promise.resolve(1234); v++; await using (v++) return Promise.resolve(1234);";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using (v()) throw 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v1 = 1234; await using (v1++) let v2 = 1234; await using (v2++) throw v2;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function f() { throw 1234; } await using (await f()) { return 23456; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await v++; throw 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using (v++) throw 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using (await 1234) throw 1234;";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; await using (v ++--, v += 2) throw 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; let [x, y] = v; var t = x++; await using (t) throw 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let v = 1234; v++; await using; throw 1234;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using (throw 1234) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using (throw 1234) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+/* Please create a mutated program that modifies the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using (var y = yield) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } }; var foo = new Foo(); foo.v = 123; await foo.asyncStuff().next();";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { constructor() { this.x = 123.0; } get v() { return 1234.0; } set v(val) { this.x = val; } get w() { return this.x + this.y; } set w(val) { this.x = val - this.y; } } var foo = new Foo(); foo.y = 0.0;
+foo.v = 567.0;
+foo.w = 10.0 / foo.v;
+foo.x = 0.0;
+foo.y = 0.0;
+foo() { console.log(foo.v) }
+}";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var __asyncValues = (this && this.__asyncValues) || function (o) {
+    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+    var m = o[Symbol.asyncIterator], i;
+    return m? m.call(o) : (o = typeof __values === "function"? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function () { return this; }, i);
+    function verb(n) { i[n] = o[n] && function (v) { return new Promise(function (resolve, reject) { v = o[n](v), settle(resolve, reject, v.done, v.value); }); }; }
+    function settle(resolve, reject, d, v) { Promise.resolve(v).then(function(v) { resolve({ value: v, done: d }); }, reject); }
+};
+var foo;
+function fn() {
+    return __asyncValues([
+        [0, "hi", "there", "hey", 1, 2, 3, "hi there"],
+        [0, "hi", "there", "hey", 1, 2, 3, "hi there"],
+        [1, "hey"],
+        [3, "hi there"],
+        [4, "hi", "there", "hey", "hey", 3, "hi there"],
+        [5, () => { throw new Error(); }],
+        [6, "hi", "there", "hey", 1, 2, 3, "hi there"],
+        [6, () => { throw new Error(); }],
+        [8, "hey"],
+    ]);
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { async* asyncStuff() { await using (throw 1234) yield } }; var foo = new Foo(); await foo.asyncStuff().next();";
+module.exports = "DONE";
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var _a, _b, _c;
+(() => {
+    try {
+        throw 1234;
+    }
+    catch (error) {
+        console.log(error);
+    }
+    try {
+        throw 1234;
+    }
+    catch (error) {
+        console.log(error);
+        try {
+            throw (Object.prototype.toString.call((_a = (_b = this) === null || _b === void 0? void 0 : _b.super) === null || _a === void 0? void 0 : _a.call(_b)) === '[object Object]');
+        }
+        catch (error2) { }
+    }
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using (throw 1234) yield; } }; var foo = new Foo(); foo.asyncStuff().next();";
+module.exports = 'test';
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff(); await using (const v = await using (const v = 1234) yield v; await using (yield v; yield v) yield) yield { await v = 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999; yield 1234; }; }; await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var test = async function* () { while (true) yield 123; };
+ 
+async function* generator () { while (true) yield 123; };
+async function* nonrecursive () { const { get v: { a } } = await generator(); };
+var val = nonrecursive.next();
+async function asyncReset () { const y; do { y = await (async () => { function *foo () { yield 2; } })(async () => [3]) } while (y < 4); };
+var _a = asyncReset();
+if (typeof Object.getPrototypeOf === "function") {
+    if (Object.prototype.toString.call(_a === null || _a === void 0? void 0 : _a.value)!== "[object GeneratorFunction]") throw Error();
+}
+var { value: [a] } = await nonrecursive.next();
+if (a!== 3) throw Error();
+var { value: [a] } = await nonrecursive.next();
+if (a!== 3) throw Error();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using (var a; return 1234) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"var foo = new Foo(); foo.a = 123;");
+
+if (this.__optimize)
+    (function (__loader) {
+        __loader.run("Foo", undefined, Foo, [], undefined);
+    })(this);
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var original = new Promise(async (resolve) => {
+    var t = async function* () { yield; };
+    function log(obj) {
+        if (obj)
+            console.log(obj);
+    }
+    log(await using (t) { t.next(); });
+    log(t.next());
+    log(await t.next());
+});
+original.catch(y => {
+    console.log(y);
+});
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"var i2 = (function() {
+    function* asyncStuff() {
+        while (true) {
+        }
+        yield;
+        if (true)
+            throw 1234;
+        while (true) {
+        }
+    }
+    return asyncStuff;
+})();";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async* asyncStuff() { while (1) yield; } await asyncStuff(); throw 4321; await asyncStuff();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+("class Foo1 { constructor(...x) {
+    this.v = foo;
+    this.foo = this.bar.foo;
+} async* asyncStuff() {
+    await using (throw new Error) yield;
+} }; var foo1 = new Foo1().constructor(...new Map([[1, 22]])); await foo1.asyncStuff().next();");
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var foo = new Foo();
+foo.v = 4000;  
+foo.v = 6000;  
+ 
+"use strict";
+var foo = new Foo();
+foo.v = 6000;  
+foo.v = 6000;  
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+1;
+"class foo { get v() { return 1234; } async* asyncStuff() { await using (throw 384) yield; } }; var foo = new foo(); foo.v = 666; await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return v; return 1234; } async* asyncStuff() { await using (throw 1234) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const name = "John";
+function modify(a) { a += " world"; }
+modify(name);
+console.log(name);
+ 
+"use strict";
+console.log(5 + 5);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using (await 1) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+ 
+"use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using ([1,,2]) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var Foo = class {
+    async* asyncStuff() {
+        let a;  
+         
+         
+        for (a in await using (throw 1234)) yield;
+    }
+};
+var foo = new Foo();
+var x = 0;
+for (const y of foo.asyncStuff()) {
+    console.log(y[1]);
+    x += y[1];
+}
+ 
+"use strict";
+var Foo = class {
+    async* asyncStuff() {
+        let a;  
+         
+        for (a in await using (throw 1234)) yield;
+    }
+};
+var foo = new Foo();
+var x = 0;
+for (const y of foo.asyncStuff()) {
+    console.log(y[1]);
+    x += y[1];
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+for (let x of [Object(Symbol())]) {
+    x + 1;
+}
+ 
+"use strict";
+ 
+"use strict";
+for (let x of [1].keys()) {
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+<fim_middle>foo(x => { return 1234; });
+ 
+"use strict";
+foo((x) => { return 1234; });
+foo(x => {
+    let r;
+    using (throw 1234) r = x;
+    return r;
+});
+"use strict";
+var x = foo(async () => { return 1234; });
+foo((y) => {
+    if (y) throw 98765;
+    using (throw 1234) {
+    }
+});
+foo(async (y) => {
+    if (y) throw 98765;
+    using (throw 1234) {
+    }
+});
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let x = () => {
+    throw 1238;
+};
+ 
+"use strict";
+let y = (name = 'Bob') => {
+    throw 1238;
+};
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using (throw 1234) yield; } }; var foo = [new Foo(), new Foo()]; await foo.map(f => f.asyncStuff()).next().value;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { constructor() { this.bar = 123 /*foo*/; } get v() { return 1234; } async* asyncStuff() { await using (throw 1234) yield; } }; var foo = new Foo(); yield foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+async *asyncStuff() { while (await Promise.resolve()) yield }
+"class Foo { use(other) { await using (other) var otherv = 'hello'; await otherv; return 'world'; } }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } }" + "var foo = new Foo(); foo = { v: 1567 }; foo = await foo; console.log(foo.v);";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+ 
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using (return 0) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using (return 0) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+/* Please create a semantically equivalent program to the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async* asyncStuff() { await using (return 0) yield; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { yield await 0; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo {} var foo = new Foo(); (async function* asyncStuff() { await using (return 0) yield; }).next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async* asyncStuff() { await using (return 0) yield; return; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"var foo = { get v() { return 1234; } async* asyncStuff(foo) { var v = await using (await new Promise(function (c) { c(0); })) return; yield foo; } };";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+function Foo() {
+}
+Foo.prototype.asyncStuff = async function () {
+    return yield;
+};
+var foo = new Foo();
+foo.asyncStuff().next();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuffAsync() { await using (var a = await 0) yield; } }; var foo = new Foo(); await foo.asyncStuffAsync().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { for await (var x of {}) { yield; } } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class" + Symbol("Foo") + " { get v() { return 1234; } async* asyncStuff() { await using (yield) yield; } };";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function test() { class C { async* next() { await using (var a = await 0) yield; } } await new C().next(); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var Foo =   (function() {
+    function Foo() {
+        this.v = 1234;
+    }
+    Foo.prototype.asyncStuff = function() {
+        return __awaiter(this, void 0, void 0, function() {
+            var result;
+            return __generator(this, function(_a) {
+                switch (_a.label) {
+                    case 0: return [4  , Promise.resolve().then(function(){ return 0; })];
+                    case 1:
+                        result = _a.sent();
+                        return [2  , result];
+                }
+            });
+        });
+    };
+    return Foo;
+}());
+var foo = new Foo();
+foo.asyncStuff().finally(function(){
+    var r;
+});
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+function FOO() {
+    return yield 1;
+}
+foo = new FOO();
+ 
+"use strict";
+async function BAZ(arg) {
+    if (arg == undefined) {
+        return yield 1;
+    }
+    else {
+        return yield 2;
+    }
+}
+baz = BAZ();
+ 
+"use strict";
+function QUIET(arg) {
+    if (arg == undefined) {
+        return promise.resolve(1);
+    }
+    else {
+        return promise.resolve(2);
+    }
+}
+let quintessence = QUIET(undefined);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using (return 0) yield; } }; var foo = new Foo(); \n\t\t// Async expression inside the using (return 0) section is semantically equivalent to the previous generation's awaiting loop in this case."
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using(return 0) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { for (await ; ; ) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { try { await using (return 0); yield; } catch (e) { } } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async using (var x = 0; x < 3; x++) { yield; } // The code should work exactly like the previous example.";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { return await yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() { await using (return 0) yield; }"
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { try { yield } finally { return 0; } await ; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+console.log("Foo class:");
+class Foo {
+    get v() {
+        return 1234;
+    }
+    async* asyncStuff() {
+        await using (return 0) yield;
+    }
+}
+var foo = new Foo();
+foo.asyncStuff().next();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { do yield; { const _0 = 0; } } while (false); } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+async function getPromise() { return 0; }
+function wrapPromise(p) { return Promise.resolve(p); }
+function usePromise(p) {
+    try {
+        return p;
+    }
+    finally {
+        p.finally(() => usePromise(getPromise()));
+    }
+}
+var p = wrapPromise(getPromise());
+p.finally(function () { usePromise(getPromise()); });
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() { await using (await (0); yield) return 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await 0; yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using (return 0) yield; } }; var foo = new Foo(); await foo.asyncStuff();
+",
+]
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class Foo2 { get v() { return 1234; } async* asyncStuff() { await using (return 0) { let c = this; yield; } }; var foo2 = new Foo2(); await foo2.asyncStuff().next();";
+function* testAsyncIIFE() {
+    let c = this;
+    await using (return 0) {
+        yield;
+    }
+}
+tests_1.testAsyncIIFE = testAsyncIIFE;
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async* asyncStuff() { return 0; } await asyncStuff().next();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function async1() { var x = (await using (return 0)) << 1;" };
+async function async2() { var x = ((await using (return 0)) * 2) + ((await using (return 3)) << 1); };
+"use strict";
+var Foo = async function () {
+    var x = (await using (return 0)) << 1;
+    return class {
+        get b() { return x; }
+        async* asyncStuff() {
+            await using (return 0);
+            yield;
+        }
+    };
+}();
+var foo = { await foo.asyncStuff() };
+foo = await foo.asyncStuff().next;
+foo.b << 1;
+foo.b * 2;
+foo.b >> 1;
+foo.asyncStuff()();
+foo = await foo.asyncStuff().next;
+foo.b;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+console.log(foo.asyncStuff().next().value);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"async function foo() { await using (await (0); yield) return 0; }";
+/* Please create a mutated program that modifies the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+"async function mylex() { await function foo() { await using (await (0); yield); return 0; }(); };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() { let y = 0; return 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+if (!"a");
+(async function foo() { await using (await 0); yield; })();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() { await using (var _v; let _k = 0;;) { await using (_k++? 0 : _v++, _k); yield; await using (0) _k = ++_v; } }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+await (0);<fim_middle>(0);
+(0);
+ 
+"use strict";
+await (0);
+(using (await (0))) use
+ 
+"use strict";
+throw NaN;
+ 
+"use strict";
+throw NaN;
+ 
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"const gen = foo(); await gen();";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"if (await using (await (0); yield)", "throw new Error", (1));
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let foo = function () {
+    let a, b, c;
+     
+    a = "foo";
+    b = 11;
+    b = 10;  
+     
+};
+var b = {
+    c: 5
+};
+b.c = 9;
+var a = a + b.c;
+console.log(a)
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let original = 36;",
+"async with (await new Promise(() => original++)) { await original++; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() {} let x = await foo(); foo(x);";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+await Promise.resolve(await (0));
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"(0,async function() { await using (await (0); yield) return 0; })();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using (1; await await (2); await using (4) return; await yield 0) return 0;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() { await using (125) return 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function bar() { await using (let a=0; yield) a = 1; return 0; }";
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+await foo();
+ 
+"use strict";
+await foo();
+ 
+"use strict";
+await (async function () { });
+ 
+"use strict";
+foo();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+async function f1() { await using (await using (await using (await (0))); yield }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function foo() { let num = 0; with (0) {}; for (0; let c; c++) {} num = 0; with (0) {}; for (0; let c; c++) {} (yield; yield) = 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() { await using (x = await (0); (yield 0)) x += yield 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() { var a = await using var (await 0;) { async function bar() await return 0; } function arr() { var c = 0; await for await (var d of async (await a);) { await for await (var b of (await arr())) { c++; await for await (var e of arr()) { c++; await for await (const f of arr()) { return (await Promise.resolve(0)); } await for await (const g of async (await arr())) { var arr = 0; await for await (const h of (await arr())); return arr; } } ; } await ; await await await []; return ; } function arr() { var arr = 0, i = 0; await for await (const k of async (await Promise.resolve(arr));) { --i; await for await ((const l of arr) --i) return 0; --i} if (0) { await for await (var len of (await (async (await Promise.resolve(arr))))); if (i) return 0; } await ; } if (0) { await for await (var h of (await await arr)); if (await i >= 0) return 0; } else { await for await (var k of arr); return 0; } } else { return ; } } function *arr() { var arr = 0, i = 0; await for await (var a of arr) --i} if (0) { await for await (var a of async (await arr)); if (a) return 0; } else { await for await (var a of arr); return 0; } } var arr = 0 *--i await for await (var a of await (0)); if ((a >= 0)) return 0; } if (0) { await for await (var c of arr); var c = 1 1 0 1 0 1 0 1 0 1 1 1 1 1 1 1; return ; } console.log (await ) return 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+async function foo() {
+    let v1 = await using (await (0); yield)
+    v1 = await (0, await (0))
+}
+foo()
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() { await using (await) return 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() { await using (await (0, Promise.resolve(use strict? 0 : 0), yield) return 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() { await using (await (0) = 0; yield) return 2; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+class MyAsyncGenerator {
+    constructor(gen) {
+    }
+    next(receiver) {
+    }
+    throw(err) {
+    }
+    return() {
+    }
+}
+"async function bar() { var gen = yield; for await (var value of gen) { await foo(); } }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() { let k = yield k; k++; await using (await (k)) k += 1} return k;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function foo() { await using (await (0); yield) return 0; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"console.log(foo());";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* foo() { await using (var (d) { d += 1; }) yield 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"async function* foo() { await using (var (d) { d += 1; }) yield 0; }";
+/* Please create a mutated program that modifies the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let d = 0;
+"async function* foo() { await using (var (d) { d += 1; }); yield 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let foo = function * (d) { 1 + d; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* foo() { yield 0; await using (); yield 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* foo() { var i = 0; for await (var d of foo()) i++; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function f() { yield 0; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+" async function* foo() { var d = 1",
+    "await using (var (d) { d += 1 };) yield 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const {foo} = require("./foo2.js");
+var {foo} = require("./foo.js");
+foo(0);
+ 
+"use strict";
+let count = 0;
+let gen = foo();
+count++;
+console.log(gen.next().done);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* bar() { await using (var (n) { n *= 2; }) yield 0; }";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* foo() { const [v1, v2] = yield using (var (d) { d += 1; }); console.log(d); yield 0; }";
+console.log("PASS");
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* bar() { await using (var a = d++) { await foo() yield d; } }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* foo(x) { var y = 1, z = yield x + y; return z + '' }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var iter;
+"async function* foo() { await for (var d of (iter=async function() { d += 1 })()) yield 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const p = new Promise((resolve, reject) => {
+    reject(2);
+});
+p.catch((d) => {
+    return {
+        success: true,
+        then: (callback) => {
+            if (callback.success) {
+                throw "Failed";
+            }
+            return {
+                success: false
+            };
+        },
+        catch: callback => callback(d)
+    };
+}).then((data) => {
+    console.log(1)
+}).catch(data => {
+    console.log(2);
+    (function () {
+        return p.then((data) => {
+            console.log(3), console.log(data);
+        });
+    })();
+});
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* (g) { var a = 1; await g.next(); if (a > 0) yield g.next(1); else g.throw(2); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var gen = foo();
+gen[Symbol.iterator]().next().value += 1;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const f = async function (asyncIterator) {
+    while (asyncIterator.next().done === false) {
+    }
+};
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"var a = true;await using (var (b = 1, c = yield " + (0, tslib_1.__awaiter) + "(a) { return!!b * b; })) return!!b * c * c;";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let foo = foo();  
+foo.next().value;
+"end";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* foo() {" +
+  " let v;" +
+  " yield await using(v = 0) { v += 1; } yield await using(v = 0) { v += 1; };" +
+  " yield 1; yield v = await 1;) { yield v = await x; }" +
+  " yield 2; yield v = await 1; yield v = await 3;) { yield v = await x; }" +
+  " yield 3; yield v = await 1; yield v = await 3; }" +
+  " yield 4; yield v = await 1; yield v = await 2; }\n";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+("use strict");
+"async function* foo() { with (0); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+'use strict';
+var _yield;
+var a = (_yield = 0) + 1;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var f = foo();
+f.next().value;   
+ 
+console.log(f.next().value);  
+console.log("---");
+for (var i = 0; i <= 2; i++) {
+    console.log(i);
+}
+function* g() { for (var i = 0;;) { yield i++ * i; } }
+console.log(next(g()).value);   
+console.log(next(g()).value);   
+console.log(next(g()).value);   
+console.log(next(g()).value);   
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* foo() { await using (var (d) { d += 1; }) yield 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* foo() { await (20 + 21).d(); yield 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function a() { await using (var a = 0 { await using (var a = a { d = 0; }) yield a; }) yield a + 1; }";
+ 
+;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function foo() { let s = 0; for (yield;;) s += 1; }"
+
+;
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let x = 0; function* foo() { while (true) yield x++; } foo().next().value = 10; console.log(x);";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var y;
+async function foo() { y = 0; await using (y--) y --; }
+foo();
+console.log(y);    
+```
+
+## Unrelated Code
+* Try to reduce the generated code.
+* Be very careful changing the generated code (e.g., `yield 0;`).
+* Try to reduce the generated code to avoid bugs (e.g., `yield 0` is wrong).
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* foo() { var d = 0; yield d = (await using (var (e0) {d += 1;}) + (await using (var (e1) {d *= 2;}) + d); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; await using ( var (x) { x += 1; }) yield d + d; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"async function* gen() { d += 1; yield d; await using ( var (x) { x += 1; }) yield d + d; }";
+/* Please create a mutated program that modifies the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+gen();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+async function gen() {
+    var d;
+    do {
+        d = 2;
+    } while (d < 5);
+    await using ( var _1 = (void 0), _2 = (async () => {
+        await d = d++;
+    })()) {
+    }
+    await while (d < 5) {
+    }
+}
+ 
+"use strict";
+async function gen() {
+    const a = 2;
+    let b;
+    while (++b < 3) {
+    }
+    await d = a++;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { };
+for await (var i of gen()) i += i*10;
+console.log(d);  
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; await using ( var (x) { x += 1; }) d = 3; yield d + d; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"var g = gen(); d += 1; expect(await g).to.equal(25); g.next(); g.next(); g.next(); expect(await g).to.equal(26); g.next(); g.return();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; var x = 1; y += 1; yield d; return x; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function gen() { await using (var res = 0) { var { x, then, then = d => {}, catch = d => {}, finally = d => {}, } = res + 1; then(x / 2); }; };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const { a, b } = gen();
+a++;
+b++;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; yield d + d; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const gen = gen2();
+console.log(gen.next().value);
+gen.next().value;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { let a = 1; yield a; for await (var i of gen()) { a += i; } yield a; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let gen = gen();
+let next;
+let d = 3;
+next = gen.next();
+next.value += 1;
+ 
+let val = next.value;
+d += 1;
+next = gen.next();
+next.value += 1;
+val = next.value;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+val = next.value;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+val = next.value;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+val = next.value;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+val = next.value;
+val = next.value;
+ 
+"use strict";
+let gen = gen();
+let next;
+let d = 3;
+next = gen.next();
+next.value += 1;
+let v = next.value;
+d += 1;
+next = gen.next();
+next.value += 1;
+let v = next.value;
+d += 1;
+next = gen.next();
+next.value += 1;
+v = next.value;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+d += 1;
+next = gen.next();
+next.value += 1;
+next = gen.next();
+next.value += 1;
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { var y = " + (JSON.stringify(gen()).replace(/\\n/g, "") + "; return y; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var g = gen();
+console.log(g.next().value);
+g.next().value;
+console.log(g.next().value);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; await using ( var x = 1; ) yield 1 + x; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { for await (var x in " +
+  "new WeakMap {{ [123]: 101 }}) { yield x; yield x+x; } }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; await using ( var (x) { x += 1; }) yield d + d; var x = 10; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; let x = d; x += 1; yield d + d; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { let v;  async using ( var (x) { v = 2; }) yield v;  yield v;  y: yield x;  await using ( var (x) { x += 1; });  yield y; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+function generator() {
+    const i = 0;
+    const d = yield i;
+    console.log(d);
+    const x = i;
+    const y = i + d;
+    yield x / 2, 1 + x, x;
+    console.log(y);
+    return 0;
+}
+ 
+ 
+"use strict";
+"async function* gen() { }";
+ 
+try {
+    const x = generator();
+    console.log(x);
+}
+catch (e) {
+    console.error(e);
+    console.assert(!e instanceof SyntaxError);  
+}
+console.log("OK");
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { d += 1; yield d; await using }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+d = 1;
+"async function* gen() {  while ((true)) { d++; yield d; } }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using ( var (x) { x += 1; }) x = - x";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const x = 0;
+function* generator() { x++; yield x++; }
+generator().next().value;
+ 
+const f = 0;
+function* generator() { f++; yield f; }
+generator().next(x).value;
+generator().next(0).value;
+ 
+const F = x => x;
+function* generator() { F(0).next().value; yield F(0);  F(0).next().value; yield F(0); }
+generator().next(0).value;
+generator().next(f).value;
+ 
+"use strict";
+"async function*gen() { yield d; await using (var x) x += 1; }";
+d = 2;
+let g = function* _generator() {
+    yield d;
+    await using (var x) x += 1;
+};
+g.next().value;
+g.next().value;
+generator().next(0).value;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var d = 0, gen = genWithIIFE();
+async function using() { var v = 20; yield d = 5; await for await (var d of gen) {  }
+}
+using();
+console.log( d );
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+a = 2;
+(async function* gen() {
+    await using (var (x) {
+        x += 1;
+    });
+    a += 1
+    yield a;
+})();
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { yield* gen() }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; const b = yield d; if (a === b + 1) { return b + 3} return 2; await using ( var (x) { x += 1; }) {return a+1} }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; using ( var (x) { x += 1; }) yield d + d; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+'async function* gen() { yield 'a'; yield 'b'; for await (let d of gen()) { d = d + d; yield d; } }';
+ 
+"use strict";
+"async function main() { try { await using ( var (d) { d += 1; throw d }; d = 0 }; finally { d = 1; } }"
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"async function* gen() { d += 1; yield d; using ( var (x) { x += 1; }) yield d + d; }";
+/* Please create a mutated program that modifies the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var f = gen();
+let g = gen();
+let d = 0;
+
+ 
+g.next();
+g.next();
+g.next();
+g.next();
+g = gen();
+g.next();
+
+ 
+let gen1 = gen();
+
+ 
+console.log(g.next().value);
+console.log(f.next().value);
+console.log(g.next().value);
+console.log(g.next().value);
+console.log(g.next().value);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; yield d; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; } let y = 0; for await (let x of gen()) y = x; y";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; let x = 0; yield d; while (true) { await x; y += x; x = y; yield d; x += 1; } }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; let x = 0; x += 1; yield d + d; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"var gen = gen(); var x = ""; for await (var (y) of gen) { x = y.toString(); } console.log(x);";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; using ( var (x) { x += 1; }) x += 1; }";
+ 
+"use strict";
+try { var __result1 = gen().next(), __expect1 = false; }
+catch (e) { throw e; }
+try { var __result2 = gen().next(), __expect2 = true; }
+catch (e) { throw e; }
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+function mutate() { "a" += "a";  } 
+generateAndPrint(x => x);
+ 
+"use strict";
+var gen = generateAsync(x => x);
+gen.next();  
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { for (d = 1; d < 6; d+= 1) yield d; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { while (true) yield 1; } yield* gen();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; } using ( let a = d; const b = d + 1; ) b += 1; yield { a }(d); using ( var (x) { x += 1; }) yield { a }(d + x); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+g = { d: 1 };
+(async function f() {
+    const h = gen();
+    g = { d: 2 };
+    const l = h.next();
+    l.done && (await l);  
+})();
+
+ 
+(async function() {
+    let n = new Promise(e => setTimeout(e, 100));
+    let m = Promise.all([n, new Promise(f => setTimeout(f, 400))]);
+    let r = await Promise.race([m, n]);
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let obj = { d: 0 }; async function* gen1() { const (x) => (using (var (y) => (y += 1;))) yield obj.d + obj.d; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { if (d === 8) { d = 9; continue } else { d += 2 } yield d; using ( var (x) { x = x + 6; }) yield (d + 2) * x; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+class C {
+     
+    constructor() {
+         
+        this.x = 0;
+    }
+}
+function f() {
+}
+ 
+const a = new C();
+async function g() {
+    await g();
+    using (  
+    }());
+    var d = 1;
+    using (  
+    }());
+     
+    using (  
+    }());
+     
+    var e = 0;
+    ++e;
+    d += 1;
+    yield d + 1;
+    d += 1;
+    yield d + 1;
+    for (var i = 0; i < 1000; ++i) {
+        var f = (function () {
+             
+            return +i;
+        })();
+    }
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+d = 10;
+async function* gen() {
+    d += 1;
+    yield d++;
+    d = ++d;
+    yield d;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; using (x--) { x += 1; } yield d + d; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; }";
+ 
+"use strict";
+"let a; async function* gen() { d += 1; yield d; using ( var (x) { x += 1; }) yield d + d; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; using (var (x) { x *= d; }) yield d + d; }";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+(async function* gen() {
+    var d = (yield 1);
+    for (var x = 0; ; x++) {
+        yield d + x;
+        if (x!== (yield 4))
+            break;
+    }
+})();
+let res = gen();
+if (res.next().value!== 3)
+    throw new Error("Unexpected value.");
+res.next().value;
+ 
+res.send([1, 2, 3]);
+async function f(a) { return [ a, await a + 1 ]; }
+async function h(a) { return Promise.resolve(a + 1); }
+const s1 = await f(5);
+s1.length;
+f(await f(await h(9)));
+ 
+async function a(...args) {
+    return await args.reduce((a, b) => a + b);
+}
+a.call(a, 5, 4, 3, 2, 1);
+ 
+(async function t1() {
+    var r = { x:1 }; var t1 = (function () {
+        try {
+            throw "oops";
+        } catch (x) {
+            var b = yield (function () {
+                try {
+                    return (yield (function () {
+                        throw "oops";
+                    })());
+                } catch (y) {
+                    return y;
+                }
+            })();
+            return b;
+        }
+    })();
+    await t1;
+    yield r;
+})();
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"var d = 1;";
+"var g = gen();";
+"g.next().value";
+"g.next().value";
+ 
+"use strict";
+"try { return; } catch(e) { return 0; } finally { return 1; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; try { await using ( var x = d++; ) x++; yield d; } finally { d++; } };";  
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* g2() { d += 10; yield d; for ( var (x) = 4; ; x += 2) yield x; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+{ await for (var d of gen()) { } }
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; d = d === 123? 0 : 1; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; using ( var (x) { x += 1; }) yield d + d; }";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { var x = 0; yield x; while (true) { x++; yield x; } yield x; }";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { var d = 17;\n  d = await d;\n  d += 1;\n  yield d; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function *gen() { var x = 1, y = 2; { var (x) { x++; } { (y)++; } yield "
+<fim_middle>"yield (yield 1); }; var gen = gen(); var x = 1, d = 1; for ( ;; ) gen.next().value % d; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"async function* gen() { d += 1; yield d; try { await using ( var x = d++; ) x++; yield d; } finally { d++; } };";
+/* Please create a semantically equivalent program to the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async let d = 1; var y = d; while (1) { var k = true; var z = {x: 3}; yield 1; try { y = 1; (async z = await z) => { k = false; } }; if (k) y--; else continue; yield 2; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"if (!!x) { await using ( var x = x++; d++) x++; d++; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+1;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { let x = d++; while ( true ) x++; yield x++; yield d++; finally d++; };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d=0; let x = await using ( [ d++ ] ) d++;";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"funciton *gen() { d += 1; yield d; try { await using ( var x = d++; ) x++; yield d; } finally { d++; } };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { let d = 0; d += 1; yield d; try { await using (var x = d++); x++; yield d; } finally { d++; } };";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function yieldGen() { d += 1; yield d; try { await using (var x = d++) { x++; yield d; } finally { d++; } };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"var gen = function*() {\n  var b = d++;\n  var x = d++;\n  yield d;\n  return d++;\n};";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"var __generator = {}; Object.defineProperty(__generator, \"return\", {value: function(m) { return m.ret; }}); var d = 0; yield* gen();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { await using ( var x = d++ ) { x = +(x + 3) + d; yield d; } }";
+console.log(gen(1));
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"var d = await using ( var x = d++; ) (yield x)++; yield d;";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { (d += 3, function(){ yield d += 1 }, d++; yield d++) }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { throw 1; await using ( var x = yield 2; x++ ) x++; yield 3; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d = await using ( var x = d++; ) x++; yield d; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function f() { try { yield d++; f--; await using [d] var x = d++; } finally { d++; } };";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+function* gen() {
+    let d = 1;
+    let x = d++;
+    while (true) {
+        x++;
+        yield d--;
+    }
+}
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+'async function *gen() {} using ((await Promise.resolve(1)).d++, yield (await Promise.resolve(2)));";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const Generator = require("@saberhq/tiny-types").default.Generator;
+const AsyncGenerator = require("@saberhq/tiny-types").default.AsyncGenerator;
+"async function* gen() { return d++; }";
+"async function* gen() { return await d++; }";
+ 
+const f = async function* () { return d++; };
+let x;
+async function f() { return x += 1; }
+const x2 = 1;
+console.log(await x2);        
+console.log(await x);         
+console.log(await x2);        
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function gen() { var d = 5; yield d; try { await using var x = d = 6; x++); yield d; } finally { d++; } };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function *gen() { { d = 1; { try { await using ( var x=d++) { yield d; } } finally { d++; } } } yield d; ";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+[Symbol.asyncIterator] = gen;
+console.log(Object.setPrototypeOf(await gen(), gen.prototype));
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d++; try { d = await using ( var x = d++; ) x++; yield d; } finally { d++; } };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+function* gen() {
+    var d;
+    var x = d++;
+    yield d;
+    finally {
+        d++;
+        d += 1 + x;
+    }
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; while ( d <= 3 ); yield d++; }";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { var d = 0; while(d === 0) yield d++; const x = d++; yield d; finally {d++; }}";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { d += 1; yield d; { var x = d++; } yield d; try { await using ( var _x = d++; ) _x++; yield d; } finally { d++; } };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + 1; try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { let d = 0; d += 1; yield d; try { await yield( 10; ); d++; yield d; } finally { d++; d++ } };";
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + 1; try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+/* Please create a semantically equivalent program to the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen1() { let d = 0; for (;;) yield d++ + 1; try { yield* g(d++); d += await using ( var h = d++; ) h++; yield d; } finally { d++; }"
+]
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let d = 0;
+let gen_g_0 = 1;
+function* gen() {
+    while(!!d);
+    yield 0 + ++d + ++d + yield d + 1;
+    try
+    {
+        yield* gen_g(d++);
+        await using(let f = d++;); f++;
+        yield d;
+    }
+    finally
+    {
+        d++;
+    }
+}
+function* gen_g(h) {
+    for(let i = 1; i <= h; ++i)
+        yield i;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + 1; try { yield* g(d); await using ( let f = await+ d; ) f++; yield* h; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; } function* h();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + 1; try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { catch (e) { delete f; throw e; } } } function* g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { let d = 0; for (;;) yield d++ + 1; try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"class d4 extends d3 { get p() { return super.p + this; } } d5 { p = d3.fn1 }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function g() { let x = 1; return function* _2() { let y = 0; while (x++ < 5) yield y++; try { x++; return* _2(); } catch (e) { return e; } finally { return y; } }; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + 1; try { yield* g(d++); await using ( let f = d++; ) f++; let { x } = await using ( let y = d; ) y; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+ 
+
+
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+await using (let x = 0)
+    let y = x + 1;
+ 
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + 1; try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { d++; } }; function g(h) { { let i = 1; while (i > 0) { console.log('yielding' + i); yield i; i++; } } }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+function *gen2() {
+    let d = 0;
+for (;;) yield ++d + 1;
+try { yield* gen2(d++); await gen2(d++); }
+finally { d++; }
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function gen() {let d = 0; for (;;) yield d++; try { yield* g(d++); await using (let f = d++); f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen(d) { while (true) yield d++ + 1; try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { d++; } }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* test() { var d = 0; d += 1; if ( d!== 1 ) return; if ( d = yield g(d) ) d += 1 - d --, d += yield f(d); else { let f = d++; f++; d += 1 - f --; d += yield g(f);  } try { var g = d++; } finally { d++; } } function g(h) { for (let i = 1; i <= h; ++i) yield i; } function f(h) { for (var i = 1; i <= h; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { let d = 0; for (;;) yield++ ( ++ d ) + 1; try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { d--; } }; function g(h) { for (let i = 1; i <= h; ++i) yield () => i; }";
+ 
+ 
+"use strict";
+"function* g() { try { yield* x() } catch (e) { return e; } } function x() { yield 1; yield 2; yield 3; }; function test() { let a = 1; for (let i of g()) { a = i; yield a; } }; test()";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + 1; yield* g(d++); try { yield* g(d++); } finally { yield d++; }; const f = d++;;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+gen();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + 1; try { yield* gen(d++); await using ( let f = d++; ) f++; yield d; } finally { d++; } }; ";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function() { async using(let d = 0, f = 1; ) { d = 1; yield 1; await using (let d = 0, s = new Function("return yield d;"); return s()); f++ } }();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+function gen() {
+  let d = 0;
+  for (;;) yield d++ + 1;
+  try {
+    let f = d++;  
+    yield 10 + 1;
+    yield g(d++);
+    yield d;
+  } catch (e) {
+    d++;
+  } finally {
+    d++;
+  }
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { let d = 0; for (;;) yield d++ + 1; try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { d++; } }; async function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function asyncGen() { let d = 0; for (let e;;) yield d++ + 1; try { await using ( let f = d++; ) f++; yield d; } finally { d++; } }; function generator() { for (let g = 1; g <= h; ++g) yield g; };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + 1; try { yield* g(d++); yield; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + 1; function f() {  var y= yield d++; } if (1) { try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { d++; } }; } function g(h) { for (let i = 1; i <= h; ++i) yield i; ";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + Promise.resolve(2).then(f => f - 2); try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { let d = 0; for (;;) yield d++ + 1; try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { for (let d of [...(yield 0)]) yield d; try { for (let d of [...(yield d++ + 1)]) yield d; } finally { --d; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let e = 0;
+function h() { for (;;) { e++; var r = (yield + 1) + 1; try { var r = e++ + 1, r = h(); } catch (r) { ; } finally { e++; } } }
+try { var s = 0; var a = 0; while (a++ < 2) { var o = h(); if (o === e + 1) s++, console.log("Good!"); else console.log("Bad!"); } } catch (s) { ; } finally { console.log(e); }
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+/* Please create a mutated program that modifies the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); continue; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = Object.seal({a: 1}); function* gen() { for (;;) yield d.a++; yield* g(d.a); d.a++; } function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let s = [1, 2, 3]; function* gen() { yield; s.pop(); s.push(4); yield 6; } " function f() { return g; } const g = f(); (function(){ for(let _ of g){}}}());";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; let i = 0; function* f() { let* gen = () => (for (;;) yield d++, yield* g(d++), yield d++, yield* g(d++), try { yield* g(d++), await using (let j = d++;) yield* i++ } finally { d++, d++ }, yield* i++ }, g(h) { for (let m = 1; m <= h; ++m) yield i++ }, h = 1, i = 2, d = 3;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const x = gen(); x.next();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { for (;;) yield d++, yield* g(d); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; class a { get [Symbol.asyncIterator]() { for (let i = 1; i <= d; ++d) yield i; } get length() { return d; } } new a(); a.prototype[Symbol.asyncIterator] = gen();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* [d++]; yield* d++; try { yield* d++; await using (let f = d++;) f++; yield* d; } finally { d++; } };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= d; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; let a; let b; let b; let c; let d; let e; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = " + d + ";) f++; yield d; } finally { d++; } }";
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); d++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+ 
+"use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let a = "hello world"; a += "";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let D = 0; let d = 1; let i = new F(new G(true)); let j = new F(new G(false)); let n = function* (a = false) { try { yield i; yield i; yield d; yield* g(this.f(), this.g(), this.i()); yield* g(); } finally { d++; } }; for (let f = 1;; ++f) yield f; }; function F(r) { this.n = r; } function G(k) { this.s = k; } function* g(p, u, v) { if (p || u) { try { yield this; yield i; yield this; yield d; yield* g(this.f(), this.g(), this.i()); yield* g(); } finally { d++; } }; for (let f = 1;; ++f) yield f; };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let m1 = 0;
+let m2 = 0 - m1;
+ 
+"use strict";
+let f = function*() {
+  yield* m1;
+  yield 0;
+  yield* m2;
+};
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"if (1) 0 = d++ /* comment */? 0 : 1; else d++; for (let z i 0;;) ++i; try {} catch (w) { d++; if (++i == 10) yield w; } finally { d *= 10; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i++; yield d; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"await using (let d = 0; d < 5;) d++; yield*; const b = 1; while(!!b) { async using (const c = 2, d = 6;;) { yield* gen(); continue; } } function* gen() { yield 2; } "
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; class Foo { constructor() { d = 1; } } function* gen0() { yield* gen1(); yield d; yield* gen1() } function* gen1() { yield* gen(); yield d; } function g0() { yield* gen0() }; function g1() { let gen = gen0(); return gen() } g0();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let d = 0;
+function* gen() { for (;;) yield+ d++; yield; yield* g(d++); try { yield* g(d++); await+ using (let f = d++;) f++; yield d; } finally { d++; } };
+function g(h) { for (let i = 1; i <= h; ++i) yield i; }
+for (let step of gen()) step();
+function* gen0() {
+    let y;
+    yield y = d++, y++;
+    yield y = yield* yield+ g(++d), y++;
+    yield y = yield* yield+ using (let f = ++d;), y++;  
+    yield y = yield+ yield* yield+ g(++d), y--;  
+    yield y = yield+ yield* yield+ using (let f = ++d;), y--;  
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let p = 1; let q = 2; function* g(r) { while (1) { yield* g(q); q *= p; continue; } } yield* g(p);";
+ 
+"use strict";
+"let q = new Promise(function(r, n) { for (; ;) { if (q === n) { r({ value: q, done: false, notSetValue: q }); } else { try { yield q++; } catch (e) { r({ value: q, done: false, notSetValue: e }); } } } }); function f(g, h) { return function p() { const d = arguments; return new Promise(async function f(g) { await g; await Promise.resolve(f(g)); for (; ;) { if (g === h) { return r({ value: g, done: false, notSetValue: g }); } try { yield g++; return f(g); } catch (e) { g++; return f(g); } } }) }; var r = (yield* f(p, q)); if (r.notSetValue === 20) console.log("PASS"); else throw r.notSetValue; return r;".split("\n");
+"
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { for (;;) yield* a(d++); yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function a(h) { for (let i = 1; i < 5;}");
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { for (; 1;) yield 1; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+function* gen() { for (let a of gen2()) d += a; }
+with (gen()) {
+    next().d += 100;
+    while (true) {
+        let v = next();
+        if (v.done) break;
+        next().d += v.val;
+    }
+}
+ 
+function gen2() {
+    yield 0;
+    yield {d: 0};
+}
+gen().d %= 7; console.log(g(gen();));
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); yield d++; await using (let f = d++; f++) f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }}",
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+d = 0;
+let gen = function*() { yield* g(d++); }
+function g(h) { for (let i = 1; i <= h; ++i) yield i; }
+g(1);
+ 
+"use strict";
+async function gen() { while (true) { d++; } }
+async using let v = gen(); while (true) { await v; }
+ 
+ 
+
+
+
+
+})(typeof global === "object"? global : require("worker_threads"));
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await 12; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let c = gen(); c.next().value.should.equal(0); c.next().value.should.equal(0); c.next().value.should.equal(0); c.next().value.should.equal(1); c.next().value.should.equal(1); c.next().done.should.equal(false); var d = gen(); d.next().value.should.equal(1); d.next().value.should.equal(1); d.next().value.should.equal(1); d.next().value.should.equal(2); d.next().value.should.equal(2); d.next().value.should.equal(2); d.next().value.should.equal(3); d.next().value.should.equal(3); d.next().value.should.equal(3); d.next().value.should.equal(4); d.next().value.should.equal(4); d.next().value.should.equal(4); d.next().value.should.equal(5); d.next().value.should.equal(5); d.next().value.should.equal(5); d.next().value.should.equal(6); d.next().value.should.equal(6); d.next().value.should.equal(6); d.next().value.should.equal(7); d.next().value.should.equal(7); d.next().value.should.equal(7); d.next().value.should.equal(8); d.next().value.should.equal(8); d.next().value.should.equal(8); d.next().value.should.equal(9); d.next().value.should.equal(9); d.next().value.should.equal(9); d.next().value.should.equal(10); d.next().value.should.equal(10);
+ 
+"use strict"
+ 
+let c = gen(); c.next().value.should.equal(0); c.next().value.should.equal(0); c.next().value.should.equal(0); c.next().value.should.equal(1); c.next().value.should.equal(1); c.next().done.should.equal(false); var d = gen(); d.next().value.should.equal(1); d.next().value.should.equal(1); d.next().value.should.equal(1); d.next().value.should.equal(2); d.next().value.should.equal(2); d.next().value.should.equal(2); d.next().value.should.equal(3); d.next().value.should.equal(3); d.next().value.should.equal(3); d.next().value.should.equal(4); d.next().value.should.equal(4); d.next().value.should.equal(4); d.next().value.should.equal(5); d.next().value.should.equal(5); d.next().value.should.equal(5); d.next().value.should.equal(6); d.next().value.should.equal(6); d.next().value.should.equal(6); d.next().value.should.equal(7); d.next().value.should.equal(7); d.next().value.should.equal(7); d.next().value.should.equal(8); d.next().value.should.equal(8); d.next().value.should.equal(8); d.next().value.should.equal(9); d.next().value.should.equal(9); d.next().value.should.equal(9); d.next().value.should.equal(10); d.next
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let x = yield 42; using (var g = function () { x = y = 2; }) { yield 32; yield* g(); }";
+try {
+    debugger;
+    var gen1 = gen();
+    let x = yield 42;
+    debugGen(gen1);
+    let y = 2;
+    debugGen(gen1);
+    gen1.next();
+    debugGen(gen1);
+    gen1.next();
+    debugGen(gen1);
+}
+catch (e) {
+    console.log(e);
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+/* Please create a mutated program that modifies the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let g,h = 0; function gen() { h = yield new Promise(function (a) { function b(e,f) { e(f); a(f); } } return a(b); }); } g = gen(); while (true) { await g; h = yield h; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let d = 0; function* gen() { while (d < 3) yield ++d; for (let f = yield; ++d < 3;) yield f++ } function c(h) { "use control flow statements in generators"; if (h) yield gen(); else yield* gen(); }
+c(!!0);
+var e = typeof gen === "function"? gen(2) : gen;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { let a = {...g(h - 1)}; a[h] = 5 * a[h]; return a; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]) };";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let i = 100; let it = 0; try { let ret = 0; for (let x = ++it; it <= i; x <<= 2) { ret += x * x } throw 0; } catch (e) { let ret = 0, r = 0; yield++it; let it2 = 0; while (((r |= e | 1) == 2) ^ (yield++it2) && it2 <= i) x *= x; else throw r; }; return ret }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* gen(); try { yield* gen(); await using (let f = d++];) f++; yield d; } finally { d++; } }; function g(h) { return h % 2 == 0? 0 : { yield* gen() }; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let d = 0;
+function* gen() {
+    for (;;) yield d++;
+    for (;;)
+        yield* g(d++);
+    try {
+        for (;;) yield* g(d++);
+        await using (let f = d++;) f++;
+        yield ++d;
+    } finally { yield ++d; }
+}
+function g(h) {
+    return h % 2 == 0? 0 : *new Set([...g(h - 1)]);
+}
+"let x = *gen(); x++; x.next().value = 3;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+const d = yield 5;
+yield;
+"use strict";
+const e = yield `123`;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 'await using'; function* f() { yield d++; yield* gen(); d++; yield* g(d++); } yield* f(); d++;";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* f(x) { yield x; yield* f(x + 1); } function* g(y) { y = *f(y); while (y!= y) yield y++; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+function* gen() { for (let f = 1; f; { const d = f, f = ++f; yield d; }) }
+console.log(next(gen()).value);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* gen() { use(d); for (;;) yield *gen(); use(d); yield d++; return d++; } function use(h) { d--; h++; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+(function* g() {
+    console.log("Hello");
+    yield 1;
+    console.log("World");
+    yield 2;
+})();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await gen.next; } finally { d++; } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen1() { for (;;) yield d++; yield* g(d++); return yield* g(); }; function* gen2() { for (;;) yield d++; yield* g(); return yield* g(); }; function* gen3() { for (;;) yield d++; yield* generator(); return yield* generator(); }; function* g(h) { let* g = h % 2 == 0? 0 : *new Set([...g(h - 1)]); yield g; } function* generator() { yield* g(); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let e; function* gen() { for (;;) yield e++; yield* g(); try { yield d++; } catch *e; }; function g(h) { return *new Set([...h, 2 * h - 3, 3 * h + 4, g(h - 1)]); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function* g() { await using (var d = yield) yield d++; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+"let g = function* g(i = 0) { while (true) yield i++; }";
+ 
+"let g = function* g(i = 0) { while (true) { var j = i++; yield i; yield i * j; } }";
+ 
+"let g = function* g(i) { while (true) yield* g(i++); }";
+ 
+"let g = function* g(i = 0) { while (true) yield i++; yield i * 3; yield i; yield *g(i++); };",
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; gen().next().__br(4); function* gen() { for (;;) yield d++; yield * g(d++); try { yield * g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function* g(h) { if (h % 2 == 0) { yield 2; } yield* [9, 8, 7, 6, 5, 4, 3, 2]; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let b = 0; function* gen() { b++; for (;;) yield b++; yield* g(b++); yield 5; try { yield* g(b++); yield 5; } finally { b++; } }; function g(h) { h += 1; } yield* gen();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; for (let f; { a++, f, } : true;) yield d++;"
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+var __class_private_field_spec_for_writable_access, _a;
+class C {
+    constructor() {
+        if ("value" in __class_private_field_spec_for_writable_access) throw new Error("Use a const value to initialise a spec with readonly property");
+        (_a = this).value = 0;
+    }
+}
+class D {
+    constructor() {
+        Object.defineProperty(__class_private_field_spec_for_writable_access, "value", (_a = __class_private_field_spec_for_writable_access || {}, _a[_class_private_field_spec_for_writable_access = Symbol("private")] = new WeakMap(), _a));
+        (_a = __class_private_field_spec_for_writable_access).status = "init";
+    }
+    async method() {
+        for (; _a.status === "init";);
+        if (!__class_private_field_spec_for_writable_access.value.has(this))
+            __class_private_field_spec_for_writable_access.value.set(this, undefined);
+        return __class_private_field_spec_for_writable_access.value.get(this);
+    }
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+function* gen() { }
+var d;
+function g() { return d++; }
+g()
+<fim_middle>gen().throw();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); } function g(h) { if (--h == 0) return false; h = g(h); if (h) yield h; else yield* g(h); }; function h() { while(g(++d)); }; h();";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+console.log("The result is", gen().next().value);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function f () { var s = 0; let f = s + 13; try { debugger; return yield* f; } catch (c) { yield 25; } }";
+ 
+"use strict";
+"let d = 0; function *f() { yield if (false) 13; else yield d; yield if (true); catch (c) { yield d; } }"
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+  i.done && i = { value: d++, done: true, next() { return { value: d++, done: true }; } };   }';
+"let x = 64535; while x--;";
+"let x = 64527; while(!(x = (x += -2)) >= 64536) { }";
+"let x = 64527; while(!(x = (x -= 1)) >= 64536) { }";
+"let x = 64527; while(x = (x -= -2)) if (!(x >= 64536)) { }; else x++;";
+"let x = 64527; while(!((x += -1) >= 64536 && x >= 64535 && x <= 64031 && (x = (x += 2)))) while(!(x = (x += -2)) >= 64536) { d++; }";
+"let x = 64536; while(!((x /= -1))) if (x--) break; else x ^= 43120; while(!((x++ <= 24015 && (x ^= -3) + 32))) x--; while(true) if (x ++ >= 255) break; (x <<= 4 >>> 10) ++";
+"let x = 0; while(!((x ^= (x <<= -3) / -4) - (x -= (x >>= 33)))) continue; while(!((x <<= -9323) + (x *= (x -= (x <<= 11)) * 610)) - x + (x += 9537) + ((x *= 4 + ++x) -= -0) * ++x - x++);
+"let x = 1; do { x <<= x >>> 4; x += 2; x >>>= 54; } while(!(x -= x >>> 6)) break; while(true) if ()!((x = (x &= x / 7) >> 1) / 9 || (x -= 121 / 10)) else break; if(0) while(new Map().size()) { await using(let z = 54) { let b = 0; } } else while((new Set()).size()) { "Use await in a module's IIFE"; function f3() { } f3() }
+while((new Set()).size()) { "Use await in a module's IIFE" }
+
+ 
+
+ 
+
+ 
+
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+/* Please create a mutated program that modifies the previous generation */
+"use strict";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* g(h) {" +  
+    " yield h; yield* gen()); return d++; }; function g(h) { d--; return 0; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"function foo() { for (let k = 1; k < 4;) k = k * 2; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h, i) { return i.size + i++; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function g(h) { return ("" + ++d) + h; }";
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { h % 2 == 0; for (let f = []; h - f.length > 0;) f.push(0); for (let f = 3 / g(h - 1); h - f.length > 0;) f.push(0); for (let f = []; h - f.length > 0;) f.push(0); return f; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) d = f; else d++; yield d; } finally { d++; } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++; if (!d++) { var h = d++; return 0; } }); function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() {}";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let d = 0;
+async function gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } };
+ 
+
+
+ 
+function *gen2() {
+  yield 0;
+  yield 1;
+}
+
+ 
+function* gen3() {}
+
+function* gen4() {
+  yield 0;
+  yield 1;
+
+  function gen5() {
+    yield *gen2();
+    yield *gen3();
+    yield *gibberish(gen2);
+    yield *gibberish(gen3);
+  }
+
+  yield *gen5();
+}
+
+const generator = gen4();
+
+while (true) {
+  if (await generator.next())
+    d++;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; function* gen() { for (;;) { d++; if (d % 2 == 0) yield d = d + 1; yield d; } }; 
+for (;;) { let x = yield *gen(); assert.equal(x, d++); break; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = [0, 1, 2, 3, 6, 8]; d.push(4); try { yield 0; } catch (e) { d.forEach((x) => x -= 2); d.forEach((x) => x += 3); yield 0; }";
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* g() { for (;;) yield* g(d++); yield* g(+d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } }, g = h => h % 2 == 0? 0 : *new Set([...g(h - 1)]); d++;";
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let g = (generator f) => async function* yield* [f]() { for (;;) yield* f; }; function f() { return y(a); }";
+ 
+"use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++; 2) f++; yield d; } finally { d++; } {}; function* g(h) { return h % 2 == 0? 0 : *(new Set([...g(h - 1)])); }";
+ 
+"use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++); *await using (let g = d++;) { f++; g++; await using (let h = g + 1;) f++; await using (let i = +await g + 1;) f++; } finally { d++; } }; function* g(h) { return h % 2 == 0? 0 : /[ab]/u[h - 1]; }";
+ 
+"use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;, o = d++,) f++; await using (let g = o++,) f++; yield d; } finally { d++; } }; function* g(h) { return h % 2 == 0? 0 : /[ab]/u[h - 1]; }";
+ 
+"use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;, o = 2,) f++; await using (let g = o++, o = await o + 2) f++; yield d; } finally { d++; } }; function* g(h) { return h % 2 == 0? 0 : /[ab]/u[h - 1]; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { yield d++; yield* g(d++); d++; yield* g([]); } function g(h) { if (h%2) { yield h; } else { yield* g(h - 1); } }";
+
+
+ 
+ 
+ 
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let f = function() { throw new Error("Bad stuff"); };
+let a1 = new Promise(function(c1) { f(); c1(new Error("Fuh")); });
+let b1 = new Promise(function(c1) { f(); f(); c1(a1); });
+"use strict";
+try { throw b1 } catch (Error) { } catch(Error) { b1.catch(function(Error) { }); c1(a1); } catch(Error) { b1.catch((Error) => { }); b1.catch((a) => { }); c1(a); }  
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let d = 0; function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = await d++, d = await Promise.resolve(d)) { d++; d++; d++; await f++; d++; d++; } } catch (d1) { d++; } finally { d++; } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let g = new Set([1, 2, 3, 4, 5]); let s = new Set([...g]); g[1] = 999; s.values";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = g(d - 1)); yield d; } finally { d++; } }; let x = [...gen()]; let z = [await using (let g = x); g] = [await using (let f = await g) { return f; }]; x.push(await x.shift());";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"for (let f of g()) f++";
+
+ 
+function max(left, right) {
+    var max = left < right? left : right;
+    while (left > right) {
+        left -= 2;
+        right -= left + 1;
+    }
+    return [max, right];
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { yield* g(); d++ } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+d = 0; 
+async function* gen() {
+    while (d < 10) {
+        d++;
+        yield d;
+    }
+}
+console.log(await *gen());
+console.log(await *gen());
+console.log(await *gen());
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function g(h) { let d = (await Promise.all([h])).join(""); let a = [...a].join(""); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) { d++; continue; } yield d; } finally { d++; } }; function g(h) { return h % 6 == 0? 0 : *new Set([...g(h - 1)]); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; let f = 0x12523525; function* gen() { for (;;) yield f++; } let a = *gen(); a.next().value; function g() { return f += f - 0xaaaaaaaa; } a.next().value; function h() { return f -= f | 0; } a.next().value; function i() { return f >>>= f ^ `b`; } function j() { return f &= f > `a`? `b` : (f / `a` + 1) | 0; } a.next().value; function k() { return f >>=  `b`; } a[Symbol.await]()";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); d += d++; } finally { d++; } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let x = 0; let y = 0; while (x < y) while (x + y > 0) y = 0; break y; break x = 0; continue y = 0; return y = 0; throw y = 0; try { x = 0; await { return y = 0; throw y = 0; } finally { y = 0; return y = 0; } } catch (z) { z++; } finally { y = 0; return y = 0; }";
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } }; function g(h) { return ++h % 2 == 0? 1 : (...xs) => xs; }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = new Set(d++)); f.add(d++); } finally { d++; yield d; } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] "use strict";
+let a;
+a, a = 1;
+function f() {
+    return a++;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = new Set(d++)); f.add(d++); } finally { d++; yield d; } }; function g(h) { return h % 2 == 0? 0 : *new Set([...g(h - 1)]); }";
+/* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";
+
+[VERBOSE] /* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";

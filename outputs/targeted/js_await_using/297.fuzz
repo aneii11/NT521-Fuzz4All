@@ -1,0 +1,3 @@
+"use strict";
+async *asyncStuff() { while (await Promise.resolve()) yield }
+"class Foo { use(other) { await using (other) var otherv = 'hello'; await otherv; return 'world'; } }";

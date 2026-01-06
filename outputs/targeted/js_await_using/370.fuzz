@@ -1,0 +1,2 @@
+"use strict";
+"async function* foo(x) { var y = 1, z = yield x + y; return z + '' }";

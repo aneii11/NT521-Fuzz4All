@@ -1,0 +1,7 @@
+'use strict';
+function f() {
+    return [];
+}
+var foo = new f();
+Array.prototype.push.length;  
+foo.push(1, 2);  

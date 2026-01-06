@@ -1,0 +1,40 @@
+'use strict';
+function f(i) {
+    {
+        if (--this.length > 0)
+            return this[this.length + 1];
+        this[this.length] = i;
+        return i;
+    }
+}
+f.prototype = Array.prototype;
+var g;
+
+function h(i) {
+    var j = [];
+    for (var k = 0; k < 16; k++) {
+        if (k < i)
+            j[k] = "0";
+        else {
+            var l = f.call(i);
+            j[k] = l
+        }
+    }
+    return j
+}
+
+function p(i, j) {
+    return j.charCodeAt(i) - 97
+}
+function q(i) {
+    return Number.parseInt(i, 2)
+}
+function r(i, j) {
+    return String.fromCharCode(i + j < 0 || i + j >>> 256? j % 256 + i + 65 : i + j + 87)
+}
+function s(i) {
+    return q(i.charCodeAt(0)) * 56 + q(i.charCodeAt(1)) - 48
+}
+function t(i) {
+    return i >>> 0 >= 10? Math.floor(i / 10) : String.fromCharCode(i + 55)
+}

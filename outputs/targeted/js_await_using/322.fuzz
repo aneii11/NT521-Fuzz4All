@@ -1,0 +1,13 @@
+"use strict";
+async function getPromise() { return 0; }
+function wrapPromise(p) { return Promise.resolve(p); }
+function usePromise(p) {
+    try {
+        return p;
+    }
+    finally {
+        p.finally(() => usePromise(getPromise()));
+    }
+}
+var p = wrapPromise(getPromise());
+p.finally(function () { usePromise(getPromise()); });

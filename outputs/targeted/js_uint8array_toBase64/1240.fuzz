@@ -1,0 +1,19 @@
+"use strict";
+try {
+  const base64data = "Qkx6MjAyNjcwMjAxODg4NTgyMzQ=";
+  const data = Uint8Array.from(Buffer.from(base64data, "base64"), true);
+  const restored = new Uint8Array(data);
+  console.log(data.every((x) => x === '='));   
+  console.log(restored.every((x) => x === '='));   
+} catch (err) {
+  console.error("Error: ", err);
+}
+
+/* **Number base 10 helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Number.prototype.toBase10(options?)` | Returns the base‑10 exponent of a number. |
+| `Number.fromBase10(exponent, options?)` | Converts a base‑10 exponent to a number instance. |
+
+As expected, `NaN` and `-Number.MAX_SAFE_INTEGER` produce the same result.

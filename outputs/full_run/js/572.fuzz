@@ -1,0 +1,6 @@
+"use strict";
+let a = 3;
+let b = 4;
+const sumNumbers = n => parseInt(n.toFixed() * (a + b));
+const print = console.log; 
+print(sumNumbers(99999.9));

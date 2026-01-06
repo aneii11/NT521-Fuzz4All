@@ -1,0 +1,32 @@
+"use strict";
+<fim_middle>
+
+const b64url = (...args) => encode(...args, { alphabet: "base64url", pad: false });
+
+const decode = async (input,...args) => decode(...args, input, { alphabet: "base64url" });
+
+const encode = (input, options) => {
+  const { alphabet, pad, loose } = { pad: true, alphabet: "base64",...options || {} };
+
+  input = new Uint8Array(input);
+  if (! alphabet || alphabet === "base64") {
+    const byteLength = input.length;
+    const alphabetLength = [...alphabet].reduce(([sum, c]) => ({...sum, [c]: byteLength }), {}).length;
+    const stringLength = byteLength / alphabetLength / 4 * 3;
+    const encoded = new Uint8Array(stringLength);
+
+    const i = alphabetLength - 1;
+    let l = 0;
+    let a, b, c, d, e, f;
+    let b64_alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let out = 0;
+    let idx = 0;
+
+    while (l < byteLength) {
+      a = (input[l] >>> 2    ) & 0x3f;  
+      b = ((input[l] << 4 ) & 0xf0) - 64;  
+      c = ((input[l] << 2 ) & 0xc0) - 64;  
+      d = ((input[l] >>> 6  ) & 0x3f);  
+
+      e = (input[l+1] >>> 4) & 0x0f;  
+      f = ((input[l+1]

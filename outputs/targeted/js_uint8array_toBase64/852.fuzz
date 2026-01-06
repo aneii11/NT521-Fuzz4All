@@ -1,0 +1,15 @@
+"use strict";
+const data2 = new Uint8Array([5, 19, 2]);
+const b64 = data2.toBase64({ pad: false });  
+const back = Uint8Array.fromBase64("Zg==", { pad: false });  
+
+ 
+"use strict";
+const data2 = "12345";
+const b64 = data2.toBase64({ alphabet: "base64", pad: true });  
+const back = Uint8Array.fromBase64("14w==", { alphabet: "base64", pad: false });  
+
+ 
+/* ***TextEncoder/TextDecoder examples***
+TextEncoder - converts bytes to base64:
+const utf8 = String.fromCharCode(80);  

@@ -1,0 +1,13 @@
+'use strict';
+(function() {
+    (function() {
+        function f(i) {
+            return i + "" + i
+        }
+        {
+            var j = Object.create(undefined);
+            j.name = f(""),
+            console.log(j.name);
+        }
+    })();
+})();

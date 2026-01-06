@@ -1,0 +1,7 @@
+
+// eslint-disable-next-line no-undef
+(async () => {
+    for await (const e of [1, 2, 3, 4]){
+        console.log('for await:', e);
+    }
+})();

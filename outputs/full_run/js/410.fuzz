@@ -1,0 +1,16 @@
+"use strict";
+let i = 0;
+let x = '2';
+const addNumbers = (a, b) => {
+  if (!a)
+    return b;
+  if (!b)
+    return a;
+  return addNumbers(a - 1, b - 1);
+}
+const divisibleByTwo = n => {
+  if (n > 0)
+    return n - 1 % 2 === 0;
+  return false;
+}
+console.log(x, addNumbers(x, divisibleByTwo()), addNumbers(addNumbers(addNumbers(x, timesTwo()), addNumbers(x, timesTwo())), addNumbers(addNumbers(addNumbers(x, timesTwo()), addNumbers(x, timesTwo())), addNumbers(x, timesTwo()))));

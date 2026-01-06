@@ -1,0 +1,22 @@
+'use strict';
+function f()
+{
+  function g() {}
+  var arr = [];
+  Array.prototype.push.apply(arr, arguments);
+  eval("function t(){};t.prototype = Array.prototype")
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+ 
+'use strict';
+function f() {
+  function g() {}
+  var arr = [];
+  function h(){}
+  1234567[h] = "hi";
+  eval("function t(){};t.prototype = Array.prototype")
+}
+assertEquals(typeof t, 'object');
+f();

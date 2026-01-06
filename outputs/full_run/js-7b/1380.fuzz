@@ -1,0 +1,7 @@
+
+"use strict";
+var foo = {
+    bar: 1,
+};
+var obj31 = {...foo, zoo: 3 };
+console.log(obj31["bar"], obj31["zoo"]); // 1,3

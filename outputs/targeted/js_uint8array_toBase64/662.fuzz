@@ -1,0 +1,11 @@
+"use strict";
+const b64 = Uint8Array.prototype.toBase64({ pad: true });
+console.log(b64);
+```
+
+## Next steps
+ 
+- [Quickstart](quickstart.md) - Learn how to use Azure IoT DevKit 4.0 with Azure  IoT Studio.
+- [Device Explorer](device-explorer.md) - Explore, debug, and monitor IoT devices directly from the Chrome DevTools tools of your browser.
+- [Tutorials and samples](tutorials-and-samples.md) - Use the sample code and the tutorials to develop and deploy IoT devices to Azure IoT DevKit 4.0.
+- [FAQ](faq.md) - Frequently asked questions (FAQ) about the Device Explorer.

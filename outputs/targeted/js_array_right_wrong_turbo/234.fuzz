@@ -1,0 +1,11 @@
+'use strict';
+((function () {
+     
+    var result = f(10, [2, 45, 100, 3.2]);
+}).call(this));
+ 
+'use strict';
+((function () {
+     
+    var result = f();
+}).call(this));

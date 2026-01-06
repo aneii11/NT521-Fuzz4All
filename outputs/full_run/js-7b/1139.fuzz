@@ -1,0 +1,53 @@
+
+
+"use strict";
+
+class myClassA {
+  #privateField = "privateField";
+  publicField = "publicField";
+
+  constructor() {
+    console.log("Constructor");
+  }
+
+  #privateMethod = () => {
+    console.log("privateMethod");
+  }
+
+  test() {
+    this.#privateMethod();
+
+    console.log(this.#privateField);
+    console.log(this.publicField);
+  }
+}
+
+const instanceA = new myClassA();
+instanceA.test();
+
+class myClassB {
+  constructor() {
+    console.log("Constructor");
+  }
+
+  static staticField = "staticField";
+  static staticMethod = () => {
+    console.log("staticMethod");
+  }
+}
+
+//  instanceA.staticMethod();
+
+myClassB.staticMethod();
+
+myClassB.staticMethod();
+console.log(myClassB.staticField);
+
+class myGrandClassC{}
+class mySuperClassC extends myGrandClassC{}
+class myClassC extends mySuperClassC{}
+
+const obj = new myClassC()
+Object.isExtensible(obj) // false
+Object.isSealed(obj) // false
+Object.isFrozen(obj) // false

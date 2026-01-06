@@ -1,0 +1,7 @@
+"use strict";
+var a = 10;
+a += 2;
+var b = 17;
+b *= d;
+var c = a + b;
+console.log(a, b, c);

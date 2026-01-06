@@ -1,0 +1,31 @@
+'use strict';
+Array.prototype.pop || (Array.prototype.pop = function() {
+    var elts = this,
+      i = elts.length - 1,
+      ret;
+    if (--i < 0)
+        return undefined;
+    ret = elts[i];
+    elts.length = i;
+    return ret
+});
+ 
+'use strict';
+function f() {
+    return arguments;
+}
+f.length = 3;
+f[Symbol.iterator] = function() {
+    return {hasNext: true, value: 1};
+};
+var next = f[Symbol.iterator]().next() || {},
+      len = f.length;
+if (!next.done)
+    return;
+try {
+    f[Symbol.iterator]().next()
+} catch (err) {
+    return
+}
+if (typeof global!== 'undefined')
+    global.notImplemented = true;

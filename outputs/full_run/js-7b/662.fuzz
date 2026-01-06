@@ -1,0 +1,119 @@
+
+
+
+/* 
+let's create a script function that will be used as a filter callback in a map function.
+The function needs to be passed into a new map function and used as the callback for filtering the array below
+
+*/
+
+
+
+
+
+
+
+
+/*
+* Create a new Array below that contains all odd numbers from the numbersArray that are equal to or greater than 10.
+*
+* You can assign any variable name you like!
+*
+* For the given numbersArray return the created array.
+*
+*/
+
+
+
+const numbersArray = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+
+
+
+// const numbersArray = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+const oddArray = []
+
+let counter = 1;
+
+while(counter < numbersArray.length){
+    if (numbersArray[counter] % 2!== 0 && numbersArray[counter] >=10) {
+        oddArray.push(numbersArray[counter])
+    }
+    counter++;
+}
+console.log(oddArray);/*[11, 13, 15, 17, 19] */
+
+
+
+
+/*
+* Create a new Array below that contains all 1s
+*
+* For the given numbersArray return the created array.
+*
+* You can assign any variable name you like!
+*
+*/
+
+
+
+const numbersArray = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+const onesArray = []
+
+numbersArray.forEach(item => onesArray.push(1));
+console.log(onesArray);/*[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] */
+
+
+
+/*
+* Create a new Array below from the numbersArray using a for of loop.
+*
+*/
+
+const numbersArray = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+const newArray = [];
+const newArrayTwo = [];
+// console.log(numbersArray)
+
+
+for (let value of numbersArray){
+    if (value % 2!== 0){
+    //    newArray.push(value)
+       newArrayTwo.unshift(value)
+    }
+    else if (value === numbersArray[numbersArray.length-1]) {
+        break;
+    }
+}
+    console.log(newArray);
+    console.log(newArrayTwo);
+
+    
+
+
+
+// const numbersArray = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+const numbersArray = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+
+let newArray = [];
+let currentValue = numbersArray.shift()
+
+ //console.log(currentValue,'shift function result')
+
+while (currentValue < numbersArray.length && numbersArray.length){
+    // console.log(numbersArray)
+  
+    if (currentValue % 2!== 0){
+        // newArray.push(currentValue);
+        newArray.unshift(currentValue);
+    }
+    else {
+        break;   
+        
+    }
+     currentValue = numbersArray.shift()
+  
+    }
+    // console.log('numbersArray',numbersArray)
+    // console.log(newArray); 
+    console.log(newArray,newArray.length)
+

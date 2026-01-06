@@ -1,0 +1,10 @@
+"use strict";
+function pad(uint8Array, length, padding) {
+	for (let i = 0; uint8Array.byteLength <= length && pad; uint8Array.byteLength++, i++) {
+		uint8Array[i] = padding;
+	}
+}
+"use strict";
+function padToLength(uint8Array, length, padding) {
+	if (uint8Array.byteLength > 0) {
+		const required = Math.max(uint8Array.byteLength % length, length - (padding.length + 1 - uint8Array[uint8Array.byteLength - 1]

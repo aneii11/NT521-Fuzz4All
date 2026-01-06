@@ -1,0 +1,5 @@
+"use strict";
+const data = new Uint8Array();
+data[0] = 214;
+console.log(data.toBase64({ pad: false }));
+ 

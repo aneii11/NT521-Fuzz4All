@@ -1,0 +1,12 @@
+"use strict";
+const data5 = new Uint8Array([127, 123, 255, 220]);
+console.log(data5.toBase64({ alphabet: "base64" }));  
+console.log(data5.toBase64({ alphabet: "base64", pad: false }));  
+console.log(data5.toBase64({ pad: false, loose: true }));  
+console.log(data5.toBase64({ pad: false, alphabet: "base64", loose: true }));    
+console.log(data5.toBase64({ alphabet: "base64url", pad: false }));  
+console.log(data5.toBase64({ alphabet: "base64url", pad: false, loose: true }));    
+console.log(data5.toBase64({ alphabet: "base64url", loose: false }));  
+console.log(data5.toBase64({ pad: false, alphabet: "base64url", loose: false }));  
+console.log(data5.toBase64({ alphabet: "base64url", pad: false, loose: false }));  
+/* Please create a very short JavaScript program that uses Uint8Array.prototype.toBase64(), combined with other JS features (TextEncoder/TextDecoder

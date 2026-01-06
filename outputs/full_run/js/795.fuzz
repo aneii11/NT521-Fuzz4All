@@ -1,0 +1,15 @@
+"use strict";
+let z = "12";
+if (x === 1) {
+    z = false;
+}
+console.log(x);
+console.log(z);
+ 
+
+let a = 1;
+let b = 2;
+let x = x + "+";
+if (a + b < 3) {
+    x = x + "-";
+}

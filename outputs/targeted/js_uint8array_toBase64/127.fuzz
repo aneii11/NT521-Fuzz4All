@@ -1,0 +1,39 @@
+"use strict";
+
+
+ 
+const _alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+function toBase64(b, options) {
+  const pad = options!== undefined? options.pad : true;
+  const loose = options!== undefined? options.loose : false;
+  options = {
+    alphabet: options === undefined? "base64" : options,
+    pad: pad,
+    loose: loose
+  };
+  if (b!== null && typeof b === "object") {
+    if (b instanceof Uint8Array) {
+      const data = new DataView(b.buffer);
+      const i = data.byteLength;
+      const alphabet = options.alphabet;
+      const bytes = [];
+      let char = 0;
+      while (i > 0) {
+        i -= 1;
+        char = data.getUint8(i);
+        if (alphabet.indexOf(String.fromCharCode(char)) >= 0) {
+          bytes[bytes.length] = alphabet.charAt(char);
+        } else {
+          bytes[bytes.length] = alphabet.charAt(alphabet.indexOf(String.fromCharCode((char >> 2) & 0x3F), 64)) + alphabet.charAt(alphabet.indexOf(String.fromCharCode((char >> 4) & 0x3F), 64)) + alphabet.charAt(alphabet.indexOf(String.fromCharCode((char >> 6) & 0x3F), 64)) + alphabet.charAt(alphabet.indexOf(String.fromCharCode(char), 64));
+        }
+      }
+      return bytes.join("");
+    } else {
+      const alphas = [];
+      let bChar = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+      let i = 0;
+      const alphabet = options.alphabet;
+      const len = alphabet.length;
+      while (len > 0) {
+        len -= 1;
+        alphas[i] =

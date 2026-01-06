@@ -1,0 +1,2 @@
+"use strict";
+"async function* (g) { var a = 1; await g.next(); if (a > 0) yield g.next(1); else g.throw(2); }";

@@ -1,0 +1,31 @@
+"use strict";
+
+
+class U8aBase64 {
+     
+    toBase64(options) {
+        return this.bytesToBase64(this.bytes, {...DEFAULTS,...options });
+    }
+
+     
+    fromBase64(base64, options) {
+        return this.base64ToBytes(this.base64ToBytes(base64); {...DEFAULTS,...options });
+    }
+
+     
+     
+     
+
+     
+    bytesToBase64(bytes, options) {
+        return this.bytesToBytes2(bytes, options);
+    }
+
+     
+    base64ToBytes(bytes, options) {
+        return this.bytesToBytes3(bytes, options, this.bytesToBase64);
+    }
+
+    /**
+     * Converts bytes to Base64 URL bytes, accounting for options.
+     * @param {Uint8Array} bytes - An array of bytes to convert to their Base

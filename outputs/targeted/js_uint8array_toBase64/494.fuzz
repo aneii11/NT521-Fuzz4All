@@ -1,0 +1,12 @@
+"use strict";
+const bytes = new Uint8Array([0xdb, 0xFF]);
+bytes[1] = bytes[0] << 1 ^ 1;
+bytes[2] = bytes[1] << 1 ^ 0;
+bytes[3] = bytes[2] << 1 ^ 0;
+const encoded = bytes.toBase64("base64", { pad: "base71", alphabet: "base64" });
+console.log("Encoded: " + encoded);
+const bytes2 = Uint8Array.fromBase64(encoded, { pad: false });
+bytes2[1] = bytes2[0];
+console.log("To base64 with padding: " + bytes2.toBase64());
+const bytes3 = Uint8Array.fromBase64(encoded, { pad: "base71", alphabet: "base64", loose: false });
+console.log("To base64: " + Uint8Array.from(bytes3));

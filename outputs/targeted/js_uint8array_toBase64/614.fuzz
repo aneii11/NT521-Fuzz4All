@@ -1,0 +1,24 @@
+"use strict";
+let data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+data[7] = 101;
+const b64 = data.toBase64();
+"use strict";
+const dec = new TextDecoder();
+const enc = new TextEncoder();
+const encData = enc.encode(b64);
+const decData = dec.decode(encData);
+"use strict";
+const encData2 = new Uint8Array(encData.buffer);
+const b642 = encData2.toBase64().trim();
+"use strict";
+console.log(b642, dec.decode(encData2));  
+console.log(b642, dec.encode("hello!"));  
+"use strict";
+const urlB64 = data.toBase64("utf8");
+data[7] = 101;
+const back = data.toBase64("utf8", { alphabet: "base64url" });
+console.log(urlB64, back);  
+console.log(urlB64.slice(), back.slice());  
+"use strict

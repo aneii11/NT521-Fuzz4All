@@ -1,0 +1,68 @@
+"use strict";
+
+
+
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+
+class MyObject {
+    constructor(val) {
+        this._value = val
+    }
+
+    toString() {
+        return this._value;
+    }
+
+    toJSON() {
+        return {
+            value: this.toString()
+        };
+    }
+
+    set(newVal) {
+        this._value = newVal;
+    }
+}
+
+export const stringInstance = new MyObject("Hello");
+let stringInstanceClone;
+
+stringInstanceClone = stringInstance.toString();
+console.log(typeof stringInstanceClone);
+let stringClassInstanceClone = new MyObject(stringInstance.toString());
+console.log(typeof stringClassInstanceClone);
+console.log("Hello world");
+
+ 
+ 
+ 
+ 
+export function numberSum(arg1, arg2) {
+    return new Promise((resolve, reject) => {
+      console.warn(`Hello Promise!`);
+      setTimeout(() => {
+        resolve(arg1 + arg2);
+      }, 2000);
+    });
+}
+
+ 
+const logPromise = cb => new Promise(resolve => setTimeout(() => {
+  console.debug('I log! cb!', cb);
+  resolve(cb());
+}, 5000));
+
+numberSum(2, 3).then(r => {
+  console.log(r);
+});
+
+/**
+ * The solution below is based

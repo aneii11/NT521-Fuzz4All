@@ -1,0 +1,14 @@
+'use strict';
+console.log(Array.isArray.length);
+function notConsistent() {
+}
+console.log({
+    'length': Array.prototype.push.length
+});
+console.log(Array.isArray.length);
+(function () {
+    console.log({
+        'length': Array.prototype.push.length
+    });
+    console.log(Array.isArray.length);
+})();

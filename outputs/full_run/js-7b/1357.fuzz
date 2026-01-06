@@ -1,0 +1,22 @@
+
+
+// const a= 12;
+
+//// let b;
+// let c = 20;
+// console.log(b);
+
+// const d = a + c;
+// {
+//   const z = 10;
+//   z = 20;
+// //   console.log(z);
+// }
+// console.log(z);
+
+// const e = e=>{
+//   const g = 10;
+//   e= 20;
+//   console.log(g);
+// }
+// e(20);

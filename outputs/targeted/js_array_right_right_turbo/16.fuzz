@@ -1,0 +1,6 @@
+'use strict';
+
+
+function f(values) {
+    return Math.max(...values);
+}

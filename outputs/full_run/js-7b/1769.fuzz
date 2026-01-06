@@ -1,0 +1,10 @@
+
+
+ 
+ function isWellFormed(str) {
+    try {
+        return new RegExp(str).test(str);
+    } catch (e) {
+        return false;
+    }
+}

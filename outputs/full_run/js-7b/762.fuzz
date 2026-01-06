@@ -1,0 +1,11 @@
+
+  }
+  return message.channel.send(embed)
+}
+exports.conf = {
+  aliases: ['jsfeatures'],
+  cooldown: '10'
+}
+exports.help = {
+  name: 'jscachetest'
+}

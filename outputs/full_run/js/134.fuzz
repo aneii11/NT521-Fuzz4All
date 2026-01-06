@@ -1,0 +1,5 @@
+"use strict";
+let myObject = [];
+myObject["0"] = 0;
+myObject[result.a] = 0;
+console.log(myObject[result.a]);

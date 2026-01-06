@@ -1,0 +1,2 @@
+'use strict';
+var f = Array.prototype.pop.call(undefined);

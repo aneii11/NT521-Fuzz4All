@@ -1,0 +1,8 @@
+"use strict";
+const bytes = new Uint8Array("hello, world".split(""));
+const encodeBase64 = bytes.toBase64({ alphabet, pad: base64pad, loose: base64pad });
+console.log(encodeBase64);
+console.log(encodeBase64.charCodeAt(0));
+const encoded = encodeURIComponent(encodeBase64);
+console.log("Encoded: \"" + encoded + "\"");
+console.log("Decoded: " + decodeURIComponent(encoded));

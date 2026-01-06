@@ -1,0 +1,8 @@
+"use strict";
+let myObject = Object.create(null);
+myObject["a"] = Symbol();
+let myArray = [ ];
+myArray["a"] = Symbol();
+let result = Math.random();
+Object.assign(myArray.__proto__, result["a"]);
+console.log(myArray.__proto__);

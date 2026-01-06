@@ -1,0 +1,15 @@
+"use strict";
+let myObject2 = { x: Symbol() };
+myObject2.__proto__ = Symbol();  
+let myArray2 = ['x', 'y', 'z'];
+myArray2.__proto__ = Symbol();  
+let result2 = Math.random();
+myObject2.__proto__ = result2;
+console.log(myObject2.__proto__);  
+"use strict";
+let myObject3 = {};
+myObject3.x = Symbol();
+myObject3.__proto__ = Symbol();
+console.log(myObject3.__proto__ == myArray2.__proto__);  
+"use strict";
+Object.create(Symbol());  

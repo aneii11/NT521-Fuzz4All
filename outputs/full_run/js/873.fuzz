@@ -1,0 +1,16 @@
+"use strict";
+var a = {
+    x: 2,
+    _value: {
+        _x : 1
+    }
+};
+a._value._x += 2;  
+alert(a.x);  
+a.x = 3;
+alert(a.x);  
+a.x = 2;
+a.z.y = 2;
+alert(a.z);  
+
+ 

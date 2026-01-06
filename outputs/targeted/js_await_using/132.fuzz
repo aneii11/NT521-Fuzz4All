@@ -1,0 +1,2 @@
+"use strict";
+"using (const x = { x:1 })";

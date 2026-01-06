@@ -1,0 +1,17 @@
+"use strict";
+myParam = "Hello";
+myParam2 = "World";
+greetV8();  
+myParam = "World";
+myParam2 = "Hello";
+greetV8();  
+myParam = "World";
+myParam2 = undefined;
+greetV8();
+myParam = "Hello";
+myParam2 = undefined;
+greetV8();
+ 
+"use strict";
+console.log(greetV8());  
+module.exports = { greetV8 };

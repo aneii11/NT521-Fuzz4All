@@ -1,0 +1,6 @@
+"use strict";
+console.log("Hello");
+const x = 3;
+console.log("X");
+Object.defineProperty(x, "y", { value: 10});
+console.log("World");

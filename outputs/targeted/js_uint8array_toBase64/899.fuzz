@@ -1,0 +1,22 @@
+"use strict";
+const bytes5 = new Uint8Array([127, 123, 255, 220]);
+console.log(`"${bytes5.toBase64()}"`.replace(/=/g, ""));
+ 
+ 
+```
+
+**B. String to Base58**
+Base58 is a binary representation of cryptographic keys that can be used to authenticate transactions and message signing.
+
+In order to convert a string in to a key, Base58 follows a series of steps that is analogous to a number to key conversion.
+The conversion is carried out by a hash function that has a known constant time algorithm that cannot be predictably predict, and the key size is limited by the number of hash function outputs.
+The key is split into chunks as required, and the least significant byte of the remainder of the hash is stored in the next least significant byte.
+The length of bytes used to store each chunk is a constant and is the number of bytes that can be expected to be needed for the hash to calculate a key.
+If the remainder of the hash is not equal to zero, the key cannot be found.
+The leading zero byte enables you to read the key from left to right, and the trailing zero byte allows for the hash function to skip the last 6 bits.
+The key needs to be decoded into numeric values in base-58, after removing the leading zero byte.
+
+If you're unsure if a key is valid, you can check the checksum
+
+- Check the length of base58 bytes for base58 decoding
+- Check the sum of base58 bytes in the key

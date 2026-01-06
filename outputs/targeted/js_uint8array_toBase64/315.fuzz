@@ -1,0 +1,9 @@
+"use strict";
+function toBase64url() {  
+    var encoder = new TextEncoder();
+    var string = encoder.encode("Hello, world!!!");
+    var code = string.charCodeAt(3);
+    return String.fromCharCode(Math.floor(code / 6)); +
+    String.fromCharCode(63 - (Math.floor(code % 6) * 6));
+}
+ 

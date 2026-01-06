@@ -1,0 +1,23 @@
+"use strict";
+
+
+if (new Promise((resolve, reject) => {}).then) {
+    console.log("hello world!");
+}
+
+try {
+    (new Promise((resolve, reject) => {
+        const obj = {};
+        obj.ok = () => resolve(true);
+    })).ok();
+} catch(e) {
+    console.log(e);
+}
+
+const [value, done] = Promise.all([
+    new Promise(resolve => setTimeout(resolve, 100)),
+    (new Promise((resolve, reject) => setTimeout(resolve, new Promise((resolve, reject) => setTimeout(() => reject("This never happens"), 3000)))))
+]);
+
+console.log("Promise: ", value);
+console.log("Done:", done);  

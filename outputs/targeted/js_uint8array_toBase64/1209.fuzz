@@ -1,0 +1,20 @@
+"use strict";
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+let b64;
+try {
+  b64 = bytes.toBase64();
+} catch {
+  throw new Error("Error decoding base64");
+}
+ 
+const bytes2 = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const base64 = bytes2.toBase64({ base64url: true });  
+const d64 = Uint8Array.fromBase64(base64, { base64url: true });  
+
+"use strict";
+const url = bytes2.toBase64({ base64url: true, pad: false });  
+const d64 = Uint8Array.fromBase64(url, { base64url: true, pad: false });  
+
+"use strict";
+const ascii = bytes2.toBase64({ base64url: true, alphabet: "ascii" });  
+const d64 = Uint8Array.fromBase64(ascii, { base64url: true, alphabet: "ascii" });  

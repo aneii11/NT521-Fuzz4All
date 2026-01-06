@@ -1,0 +1,8 @@
+"use strict";
+var a = 2;
+var b = 3;
+var c = 1;
+(function() {
+    console.log(4, a += -1, typeof(4), b, c, [e, b][0], f * 2, d, a, g,...x);
+})();
+;

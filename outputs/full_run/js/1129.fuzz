@@ -1,0 +1,16 @@
+"use strict";
+console.log("Hello World");
+```
+We do not want to make the snippets above too vague. What about all the modern features one would expect from a regular script? Why would we write a snippet that would showcase all the modern features on one line? As a rule, do not write snippets like the following, while trying to create a program which can be evaluated by either V8 or a standard JavaScript engine like JavaScript or Node.js:
+```
+"use strict";
+console.log("Hello World");
+console.log(new Error("World"));
+var x = {};
+(function() {
+  console.log("This is not supposed to happen!");
+}).call(x);
+```
+The above snippet demonstrates that some of the modern features (class‑hierachy, getter/setter, regular loops, generator functions) should be used in scripts. Such snippets are usually written to be readable, and even then, not portable. This is not an excuse to do the above, but to make the snippets portable and self‑contained, and use modern JS features where practical.
+## Further Reading
+

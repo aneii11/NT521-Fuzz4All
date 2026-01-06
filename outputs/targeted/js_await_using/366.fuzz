@@ -1,0 +1,10 @@
+"use strict";
+const {foo} = require("./foo2.js");
+var {foo} = require("./foo.js");
+foo(0);
+ 
+"use strict";
+let count = 0;
+let gen = foo();
+count++;
+console.log(gen.next().done);

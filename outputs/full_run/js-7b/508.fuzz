@@ -1,0 +1,32 @@
+
+
+let a = [1, 2, 3];
+let [x, y,...list] = a;
+console.log(x, y, list);
+
+const obj = {
+  a,
+  b: "a",
+};
+
+const { a: A, b: B,...rest } = obj;
+console.log(A, B, rest);
+
+function sum(...args) {
+  let result = 0;
+  console.log(arguments);
+  for (let x of arguments) {
+    result += x;
+  }
+  return result;
+}
+
+console.log(sum(1, 2, 3, 4));
+
+console.log({ "foo?": "hello" });
+
+console.log({});
+
+console.log([1, 2, 3]);
+
+console.log(+1);

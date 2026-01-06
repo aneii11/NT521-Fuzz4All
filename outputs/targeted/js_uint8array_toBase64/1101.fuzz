@@ -1,0 +1,10 @@
+"use strict";
+const toBase64 = toBase64.bind(void 0, null);
+/* **String Methods**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `String.prototype.base64Encode(options?)` | Encodes the characters in the `this` `String`. |
+| `String.fromBase64(base64, options?)` | Creates a `String` from a Base64 string. |
+| `String.prototype.base64Decode(options?)` | Decodes the characters in the `this` `String`. |
+| `String.fromBase

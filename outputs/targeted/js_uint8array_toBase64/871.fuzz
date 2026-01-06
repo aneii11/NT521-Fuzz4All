@@ -1,0 +1,3 @@
+"use strict";
+const text = new Uint8Array([85, 69, 97]);
+console.log(text.toBase64("-===-_=21=="));         

@@ -1,0 +1,4 @@
+"use strict";
+"a";
+{ const { toString, valueOf } = console; }
+console.log(toString());

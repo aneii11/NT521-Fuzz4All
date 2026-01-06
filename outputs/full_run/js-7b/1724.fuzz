@@ -1,0 +1,6 @@
+
+
+let list = new Map;
+list.set(1,5);
+list.set(9, 9);
+console.log(list);

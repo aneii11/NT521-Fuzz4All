@@ -1,0 +1,22 @@
+"use strict";
+try {
+  const decoder = new TextDecoder();
+  const base64 = "3q2+7w==";
+  const bytes = Uint8Array.fromBase64(base64);
+  const str = decoder.decode(bytes);
+  console.log(str);                  
+  console.log(decoder.decode(bytes));  
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+"use strict";
+try {
+  const decoder = new TextDecoder();
+  const base64 = "3q2+7w==";
+  const bytes = Uint8Array.fromBase64(base64);
+  const str = decoder.decode(bytes);              
+  const data = new ArrayBuffer(1024 * 4);
+  const dv = new DataView(data);
+  const dest = dv.buffer;
+  bytes.copy(

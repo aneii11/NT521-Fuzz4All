@@ -1,0 +1,34 @@
+"use strict";
+
+
+ 
+const encoder = new TextEncoder();
+
+ 
+const decoder = new TextDecoder();
+
+ 
+ 
+ 
+const base64 = encoder.encode(data);
+
+ 
+ 
+const restored = decoder.decode(String.fromCharCode.apply(null, new Uint8Array(base64)))
+console.log(restored);  
+
+"use strict";
+
+ 
+const base64url = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+
+ 
+ 
+ 
+const data = new Uint8Array(32);  
+for (let bit = 0; bit < data.length*8; bit++) {
+	const value = Math.floor(bit/data.length) * (1 << bit % data.length);
+	data[bit % data.length] = value % 64? base64url.charAt(value) : 0;	
+}
+const base64 = encoder.encode(data);
+console.log(base64);  

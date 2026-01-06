@@ -1,0 +1,16 @@
+"use strict";
+const bytesArr = new Uint8Array([0xdb, 0xFF]);        const result = Object.defineProperty(bytesArr, "someProp", { value: 0xd1, enumerable: false, writable: false, valueOf() { return 0xf1; } });
+console.log(1);
+console.log(0);
+console.log(result.someProp);
+console.log(0);
+console.log(Object.keys(result).some((prop) => prop === "someProp" && result[prop] === 0xf1));
+ 
+"use strict";
+const b64 = Uint8Array.fromBase64("7Q==", { alphabet: "base64", pad: true }).toString();  
+const view = new DataView(b64.buffer, 4, 3); const result = bytesArr.set(view.getUint8(2) ^ view.getUint8(1));
+ 
+"use strict";
+const decoder = new TextDecoder("utf-8");
+const result2 = decoder.decode(new Uint8Array("eHl6Z2Z0aGVsbG93IiBhLHNhc3NpZ2xlcgo=", { alphabet: "base64url", pad: true }).buffer, { stream: true });
+/* It is also possible to use the decoder with `new TextDecoder().

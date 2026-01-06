@@ -1,0 +1,13 @@
+'use strict';
+ 
+(function(foo) { foo() }())();   
+(function(foo) {
+   foo(foo);  
+})();
+ 
+ 
+((foo) => { foo() })(foo);  
+(function(foo) { foo(); })();   
+ 
+ 
+var foo, bar = (function(foo) { foo() }, 42);

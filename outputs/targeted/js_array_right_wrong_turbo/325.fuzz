@@ -1,0 +1,9 @@
+'use strict';
+function getUniq(count) {
+    const map = new Map();
+    while (count-- > 0) {
+        map.set(1);
+    }
+    return map.get(0);
+}
+Array.prototype.push.length;

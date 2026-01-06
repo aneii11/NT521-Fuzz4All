@@ -1,0 +1,5 @@
+
+    var first=Number(string);
+    return first*7+second//?
+})();
+console.log(first,second);

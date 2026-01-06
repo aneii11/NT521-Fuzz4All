@@ -1,0 +1,15 @@
+"use strict";
+let n = 5;
+const s1 = String(n).padStart(3, "n");
+ 
+ 
+"use strict";
+const addNumbers = (x) => parseInt(a.toFixed() * Math.pow(x, 2)) + parseInt(b.toFixed() * c.toFixed()) + parseInt(c.toFixed() * e.toFixed());
+ 
+const print = console.log;
+console.log(addNumbers(n).toString());
+print(n);
+ 
+ 
+
+ 

@@ -1,0 +1,4 @@
+"use strict";
+"use strict";
+const fromBase64 = (s) => {};
+const toBase64 = new Uint8Array([0xde]);

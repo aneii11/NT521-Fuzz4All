@@ -1,0 +1,26 @@
+"use strict";
+
+
+function print(x) {
+  console.log(x);
+}
+
+print(3);
+print(+[]);
+print(Object.keys({}));
+print(/ab(c+)/gi.test("abc"));
+print(/ab(c+)/g.test("abc"));
+
+print("foo");
+print(function() { console.log.apply(console, arguments); });
+
+print(undefined);
+print(null);
+print("undefined");
+print(+Infinity);
+print(-Infinity);
+print(NaN);
+print([1]);
+print(-0);
+print(1/0);
+print((String(Math.PI) == "3.14159265" && /a/.check("a")));

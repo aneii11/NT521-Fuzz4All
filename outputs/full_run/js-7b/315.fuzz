@@ -1,0 +1,52 @@
+;
+
+describe("Tests", () => {
+  it("the tests", () => {
+    expect(isWellFormed).toBe(true);
+  });
+});
+
+//Solution:
+// function isWellFormed(string) {
+//  let str = string.trim();
+//  let braces = {};
+//  braces.left = '([{';
+//  braces.right = ')]}';
+//  for (let pos = 0; pos < str.length; pos++) {
+//    let c = str[pos];
+//    if (c == '[' || c == '{' || c == '(') {
+//      braces[c] = pos;
+//      if (c == '{' || c == '[') {
+//        pos++; // skip opening curly/bracket following paren/bracket.
+//      }
+//    } else {
+//      let leftCurly = braces['{'];
+//      if (c == '}') {
+//        if (leftCurly > pos) {
+//          // pos before start of pair of braces (skipping opening brace at same)
+//          return false;
+//        }
+//      }
+//      let leftSquare = braces['['];
+//      if (c == ']') {
+//        if (leftSquare > pos) {
+//          // pos before start of pair of braces (skipping opening brace at same)
+//          return false;
+//        }
+//      }
+//      let leftParen = braces['('];
+//      if (c == ')') {
+//        if (leftParen > pos) {
+//          // pos before start of pair of braces (skipping opening brace at same)
+//          return false;
+//        }
+//      }
+//      if (braces.left.indexOf(c) > -1) {
+//        braces.left = braces.left.replace(RegExp(c), '');
+//      } else if (braces.right.indexOf(c) > -1) {
+//        braces.right = braces.right.replace(RegExp(c), '');
+//      }
+//    }
+//  }
+//  return braces.left.length == 0 && braces.right.length == 0;
+// }

@@ -1,0 +1,46 @@
+
+
+// Write a method with given two array of integers.
+// Method should return -1 (number) if given arrays doesn't have 
+// sum in array, else return sum from array values of given array.
+
+const hasSumInArray = (arr1, arr2) => {
+    let sum = 0;
+    for (let i=0; i<arr2.length; i++) {
+        sum = sum + arr2[i];
+    }
+    for (let i=0; i<arr1.length; i++) {
+        const diff = arr1[i] - sum;
+        if (!arr2.includes(diff)) {
+            return arr1[i];
+        } 
+    }
+    return -1;
+};
+
+// Example
+// hasSumInArray([1,2,3,4], [10,9,8,7,6,5]) = -1
+// hasSumInArray([1,2,45,192,333], [52,52,666,9,1,1025]) = 849
+
+const arr1 = [1,2,3,4];
+const arr2 = [10,9,8,7,6,5]; 
+console.log(hasSumInArray(arr1, arr2));
+
+const withSumInArray = (arr1, arr2) => {
+    if (arr1.length!= arr2.length) 
+    return undefined;
+    for (let i=0; i<arr1.length; i++) {
+        const sum = arr1.reduce((a,b) => a+=b);
+        if (sum == arr2[i]) {
+            return arr1[i];
+        } else if (Math.abs(sum - arr2[i]) > 1) {
+            return undefined;
+        }
+    }
+    return -1;
+};
+
+console.log(withSumInArray(arr1, arr2));
+
+
+

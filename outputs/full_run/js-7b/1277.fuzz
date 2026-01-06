@@ -1,0 +1,6 @@
+
+
+
+const s = "Hello";
+s[1] = "Wor";
+console.log(s);

@@ -1,0 +1,16 @@
+"use strict";
+let x = "";
+switch (typeof x) {
+  case "number":
+    x = 1;
+    break;
+  case "string":
+    x = "";
+    break;
+  case "symbol":
+    x = Symbol("");
+    break;
+  case "boolean":
+    x = true;
+    break;
+}

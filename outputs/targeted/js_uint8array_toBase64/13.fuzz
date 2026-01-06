@@ -1,0 +1,24 @@
+"use strict";
+
+
+async function main() {
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
+
+  const data = encoder.encode("abc");
+  const base64 = data.toBase64();
+  const decoded = decoder.decode(base64);
+
+  console.log(data.length);        
+  console.log(data.byteLength);    
+  console.log(decoder.decode(data));  
+
+  console.group("Round-trip");
+  const slice = new Uint8Array(data);
+  const back = slice.toBase64();
+  const restored = decoder.decode(back);
+  console.log(data === restored);             
+  console.log(back.buffer === slice.buffer);  
+  console.groupEnd();
+}
+main();

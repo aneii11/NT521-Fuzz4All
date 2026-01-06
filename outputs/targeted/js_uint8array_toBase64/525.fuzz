@@ -1,0 +1,19 @@
+"use strict";
+const inPlace = true;
+const array = new Uint8Array([0xd8, 0xff]);
+const bytes8 = array.subarray(0, 2);
+if (inPlace) {
+    bytes8.set(array.subarray(2));
+} else {
+    bytes8.copyWithin(2);
+}
+console.log(array);
+console.log(1);
+ 
+const nBytes = 1024 * 128;
+const array = new Uint8Array(nBytes);
+for (let x = 0; x < nBytes; x++) {
+    array[x] = x;
+}
+console.log(array);
+console.log(1);

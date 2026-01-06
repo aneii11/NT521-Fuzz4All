@@ -1,0 +1,5 @@
+"use strict";
+"let d = 0; function f () { var s = 0; let f = s + 13; try { debugger; return yield* f; } catch (c) { yield 25; } }";
+ 
+"use strict";
+"let d = 0; function *f() { yield if (false) 13; else yield d; yield if (true); catch (c) { yield d; } }"

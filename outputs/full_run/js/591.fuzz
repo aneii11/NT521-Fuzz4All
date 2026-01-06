@@ -1,0 +1,7 @@
+"use strict";
+let a = "Hello";
+let b = "world";
+console.log(`${a} ${a}`);
+const s = "42";
+const bValue = b + s;
+console.log(bValue);

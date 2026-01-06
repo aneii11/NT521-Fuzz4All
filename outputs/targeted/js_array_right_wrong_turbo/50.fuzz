@@ -1,0 +1,5 @@
+'use strict';
+if (f("1", "2", "3", "4", "5", "6", "7", 34, 0))
+    document.write("Test passed");
+else
+    throw Error("Failed test");

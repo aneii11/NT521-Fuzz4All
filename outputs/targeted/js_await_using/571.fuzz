@@ -1,0 +1,2 @@
+"use strict";
+"function foo() { for (let k = 1; k < 4;) k = k * 2; }";

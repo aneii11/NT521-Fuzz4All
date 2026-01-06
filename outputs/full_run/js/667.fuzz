@@ -1,0 +1,3 @@
+"use strict";
+let y = 8;
+y *= 7;

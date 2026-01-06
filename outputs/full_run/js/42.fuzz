@@ -1,0 +1,30 @@
+"use strict";
+let myNumber = new Number(sum(5, 5));
+myNumber.__proto__ = 5;
+console.log(myNumber);
+ 
+"use strict";
+let value = 0;
+function myTask() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      value += 1;
+      resolve(value);
+    }, 0);
+  })
+}
+new Promise((resolve) => {
+  setTimeout(() => {
+    resolve(myTask());
+  }, 0);
+})
+.then((promiseResult) => {
+  myNumber.__proto__ = promiseResult;
+  console.log(value, myNumber);
+})
+.catch((error) => {
+  console.log(error);
+})
+.finally(() => {
+  console.log('Finally');
+})

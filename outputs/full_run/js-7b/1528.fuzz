@@ -1,0 +1,31 @@
+
+
+const name = "John";
+const lastName = "Doe";
+
+console.log(`${name} ${lastName}`);
+
+console.log(`${name}${lastName}`);
+
+console.log(`${false} ${!false}`)
+
+const arrayNames = [name, lastName, "Mary", "Peter"];
+const arrayEmails = ["<EMAIL>", "<EMAIL>", "<EMAIL>"];
+
+console.log(`${name[0]} ${lastName[0]} ${arrayEmails[2][5]}`);
+
+console.log(`${arrayEmails[0][arrayEmails[0].length-1]} ${arrayEmails[1].length-1+1} ${arrayEmails[2].substr(2, 2)}`);
+
+console.table({
+    Names: arrayNames,
+    Emails: arrayEmails
+})
+
+const objects = [{ firstname: "John",
+                 lastname: "Doe"
+               }, 
+               { Firstname: "Sarah",
+                 lastname: "Smith"
+               }]
+
+console.log(`The fullname is ${objects[0].firstname} ${objects[0].lastname}`);

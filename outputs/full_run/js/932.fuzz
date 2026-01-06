@@ -1,0 +1,21 @@
+"use strict";
+var a = 10;
+var y;
+var b = 17;
+var c = 3;
+var d, z;
+d = 2;
+z = 1;
+console.log(a);
+a++;
+console.log(y);
+ 
+"use strict";
+function f() {
+	return function(a) {
+		return a + 1;
+	};
+}
+var t = f();
+var r = t(2);
+console.log(r(3));

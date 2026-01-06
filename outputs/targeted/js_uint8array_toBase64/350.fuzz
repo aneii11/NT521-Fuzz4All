@@ -1,0 +1,20 @@
+"use strict";
+
+<fim_middle>
+
+const bytes = new Uint8Array([0xde, 0xad, 0xbe]);
+console.log(bytes.toBase64());  
+let str = "Hello, world!";
+let bytesStr = new TextEncoder().encode(str);
+let strB64 = bytesStr.toBase64();  
+let dec = new TextDecoder("utf-8");
+str = dec.decode(bytesStr);     
+console.log(str);       
+
+ 
+ 
+<fim_middle>
+ 
+
+ 
+```

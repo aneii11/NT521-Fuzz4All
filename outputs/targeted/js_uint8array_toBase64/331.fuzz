@@ -1,0 +1,8 @@
+"use strict";
+ 
+
+const data = "Hello, world!";
+const encoder = new TextEncoder();
+const string = encoder.encode(data);
+const bytes = new Uint8Array(string.buffer); 
+ 

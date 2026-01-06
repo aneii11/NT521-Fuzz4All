@@ -1,0 +1,4 @@
+"use strict";
+let x = y % 9;
+x = Math.ceil(x);
+console.log(`The current power of 9 is ${x}`);

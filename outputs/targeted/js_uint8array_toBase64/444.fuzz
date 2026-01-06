@@ -1,0 +1,9 @@
+"use strict";
+const text = "hello, world";
+let bytes = new TextEncoder().encode(text);
+console.log(bytes);
+let encodeBase64 = text.replace(/\s/g, "");
+console.log(encodeBase64);
+let encoded = Base64.encode(encodeBase64);
+console.log("Encoded: \"" + encoded + "\"");
+console.log("Decoded: " + decode(encodeBase64));

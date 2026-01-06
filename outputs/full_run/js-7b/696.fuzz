@@ -1,0 +1,105 @@
+
+
+// const arr = [1, 2, 3, 4, 5, 6, 7, 8];
+// const numsInAscendingOrder = arr.sort((a, b) => a - b);
+// const numsInDescendingOrder = arr.sort((a, b) => b - a);
+// console.log(numsInAscendingOrder);
+// console.log(numsInDescendingOrder);
+
+//   let string = "<NAME>";
+//   let strSplit = "Hello I'm Daniyal".split('');
+//   let numbSplit = "250.09".split('.');
+//   console.log(strSplit, numbSplit);
+//   console.log(strSplit.includes('H'));
+//   console.log(numbSplit.flat());
+//   console.log(numsInDescendingOrder.flatMap(el => [el, el]));
+
+// let str = 'daniyal';
+// let strS = [...str]; // spread operator
+// let [first,...rest] = strS;
+// console.log(first, rest);
+
+// const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+// const numbers = [];
+// for (let el of arr) {
+//   numbers.push(el);
+// }
+// console.log(numbers);
+
+// const arr = [1, 2, 3, 4, 5];
+
+// for (let [index, el] of arr.entries()) {
+//   console.log(`${index}: ${el}`);
+// };
+
+// const numbers = [1, 2, 3, 4, 5];
+// const numArray = [...numbers];
+// console.log(numArray);
+
+// let users = [];
+// for (let user = { firstName: 'Daniyal', lastName: 'Sammy'}; user.firstName;user.lastName, user.firstName) {
+//   users.push(user);
+// }
+// console.log(users);
+
+// let num1 = 123, num2 = '500';
+// if (num1 == num2) {
+//     console.log(`${num1} = ${num2}`);
+// } else {
+//     console.log(`${num1}!= ${num2}`);
+// }
+
+// let str = "01-01-2021";
+// let dateObj = new Date(str);
+// console.log(dateObj);
+
+// let str = '10';
+// let regex1 = /^[a-zA-Z]+$/;
+// let regex2 = /\d/;
+// console.log(regex1.test(str));
+// console.log(regex2.test(str));
+
+// const obj = {
+//   firstName: "Daniahelton",
+//   lastName: "Sammy",
+//   age: 19,
+//   skills: ['Nodejs', 'JSX', 'Express', 'MongoDB', 'React', 'Node']
+// };
+
+// for (let name of Object.keys(obj)) {
+//   if (name === 'firstName') {
+//     continue;
+//   } else if (name === 'lastName') {
+//     break;
+//   }
+//   console.log(name + ` - ${obj[name]}`);
+// }
+
+// console.log([...obj]);
+
+// new Promise(function () {
+//   console.log(1);
+//   Promise.resolve();
+//   console.log(2);
+// }); 
+
+// const promise1 = new Promise((resolve) => setTimeout(resolve, 2000));
+  
+// const promise2 = new Promise((resolve) => setTimeout(resolve, 1000));
+
+// Promise.race([promise1, promise2])
+//  .then(() => console.log('Done!'))
+//  .then(() => console.log('Done!'))
+//  .then(() => console.log('Done!'))
+//  .then(() => console.log('Done!'))
+
+
+// Promise.all([promise1, promise2])
+//  .then((values) => console.log("Done", values))
+
+// Promise.allSettled([promise1, promise2])
+//  .then((values) => console.log("Done", values))
+
+// let promise = new Promise(function (resolve) {
+//   resolve(1);
+//

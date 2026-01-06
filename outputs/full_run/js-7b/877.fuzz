@@ -1,0 +1,13 @@
+
+
+/*
+1)	Write a program to demonstrate the use of optional chaining (?.), nullish coalescing (??)
+*/
+console.log("1)	Write a program to demonstrate the use of optional chaining (?,??) ")
+
+const user = {
+    name: "<NAME>"
+};
+
+let userAddress = user?.address?.street;
+console.log(`${userAddress }`)

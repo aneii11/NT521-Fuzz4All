@@ -1,0 +1,14 @@
+"use strict";
+console.log("Original: " + bytes.buffer.byteLength + " bytes");
+const mod = bytes.map(byte => byte + 10);
+console.log("Bytes modified: " + mod.buffer.byteLength + " bytes");
+ 
+ 
+ 
+ 
+"use strict";
+let date = new Date("2016-12-23 11:59:45");
+console.log(date.isoDate() + " " + date.unixDate());
+
+let date = new Date("2016-12-23 12:00");
+console.log(date.iso

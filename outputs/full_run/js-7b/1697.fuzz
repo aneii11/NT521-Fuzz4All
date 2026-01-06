@@ -1,0 +1,85 @@
+
+  console.log("The value of myNum is : ", myNum);
+  myNum="Hello World";
+  console.log(myNum);
+  var myData = {
+    prop1: new Point(200, 100),
+    prop2: "another value",
+    prop3: {
+      subProp4: 300,
+      subProp5: {
+        subsubProp6: 400
+      }
+    }
+  };
+  var { prop2, prop3: { subProp4: sub4, subProp5: { subsubProp6: subsub6 } } } = myData;
+  console.log("From destructuring: ", prop3.subProp5.subsubProp6);
+  console.log("From destructuring: ", prop2);
+  console.log("From destructuring: ", sub4);
+  console.log("From destructuring: ", subsub6);
+  let [firsParam, secondParam] = myArr;// destructing array
+  console.log("First Element from destructing: ", firsParam);
+  console.log("Second Element from destructing: ", secondParam);
+  console.log("Size of first Element :", myArr.length);
+  console.log("The value is of second parameter: ", myArr[1]);
+  console.log("Value is false ", myArr2.includes("Ari"));
+  console.log("value of myBool", myBool);
+  function myFunction () {
+    console.log("Hello World");
+    var myStr= 'Hello';
+    myStr+= 'World';
+    myStr+= '!!';
+    console.log("Hello World from my function",myStr);
+  }
+  myFunction();
+  try {
+    console.log("First Try Block");
+  }  catch (error) {
+      console.log("Hello World ");
+    console.log("The value of error is:", error);
+    console.log("Hello", error.message);
+  } finally {
+    console.log("Hello finally block");
+    }
+  console.log("Hello World");
+  console.log(Object.values(myData));
+  /* console.log(new Set ( ["Bryon", "Sarah", "Blythe", "Jason", "William", "Jason"] ));
+   console.log(Math.sign(-11));
+   console.log(!myBool);
+   console.log('hi\u0001bye'.normalize('NFKC'));
+   console.log(String.raw`This\n\tis\r\tJS\n\nnew\rline`);
+   myVar++;
+   const firstName = 'Bryon';
+   const lastName = 'Chu';
+   const myName = `My name is ${firstName.toUpperCase()} ${lastName.toUpperCase()}!`;
+   console.log(firstName);
+   console.log(myName);
+   let myString = 'This is my String';
+*//*  console.log(myString.padStart(20, '_*'));
+    const name = 'Brianna';
+console.log(name.padStart(20, '<'));*/
+  const array1 = [1,2,5, 35];
+  const filtered = array1.filter(x =>{
+    return x<30
+  });
+  console.log("Filtered Value: ", filtered);
+  const array2 = [1,2,1,1,1,3,4,5,6,6,6,6,7,8,2,4,5,4,5,5,8,76,6,7,4,8,9,11,0,1,2,3,4,5,6,7,8,9,0,1,2,3,4,5,6,7,8,9,8,7,6,3,2,1,2];
+  const counted =  array2.reduce((accumulator, element) => {
+    const index = accumulator.findIndex( x => x===element);
+    if(index === -1){
+      return accumulator.concat(element);
+    }  else {
+      accumulator[index] += 1;
+      return accumulator;
+    }
+  }, []);
+  console.log(counted);
+  console.log(Math.pow(3, 4));
+}
+function myFunction2 () {
+  let myVar3 = 15;
+  const arr = [23, 6, "Hello", 7];
+  const arr1 = [23,'Ryan', 'Bryon', 7,{name:'John', age:7}];
+  arr1.forEach(obj=>console.log(obj));
+  for (let i = 6 ; i < 10 ; i++){
+    console.

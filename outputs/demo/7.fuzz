@@ -1,0 +1,111 @@
+#include <iostream>
+
+using namespace std;
+
+template <class T>
+void print(typename std::vector<T>::size_type index){
+    cout << index << " " ;
+}
+
+ 
+
+template <class T>
+typename std::vector<T>::size_type push_back(typename std::vector<T>::size_type index, T value){
+    typename std::vector<T>::size_type new_index = index + 1 ;
+    typename std::vector<T>::size_type old_index, old_size;
+    T temp ;
+    try{
+        old_index = index;
+        old_size = size();
+        new_index = size();
+        temp = value ;
+    }catch(int ex){
+        cout << ex << endl;
+    }
+    try{
+        cout << "size of vector is: " << size() << endl;
+        cout << "index of value: " << old_index << endl;
+        cout << "size of list of values: " << old_size << endl;
+        cout << "try to push back a " << value << endl;
+        return (vector.at(old_index)) = value;
+    }catch(int ex){
+        cout << ex << endl ;
+        value = value ;
+        new_index = size();
+    }
+    try{
+        cout << "size of vector is: " << size() << endl;
+        cout << "index of value: " << old_index << endl;
+        cout << "size of list of values: " << old_size << endl;
+        cout << "new index set to: " << new_index << endl;
+        return (vector.at(old_index)) = value;
+    }catch(int ex){
+        cout << ex << endl ;
+        value = value ;
+        new_index = index;
+    }
+    cout << "failed to set a backing to a value" << endl ;
+    push_back(new_index);
+    return (vector.at(new_index));
+}
+
+template <class T>
+typename std::vector<T>::size_type insert(typename std::vector<T>::size_type index, T value){
+    typename std::vector<T>::size_type new_index = index + 1;
+    typename std::vector<T>::size_type old_size;
+    T temp ;
+    old_size = size();
+    
+    try{
+        cout << "try to insert a " << value << " at " << index << endl ;
+        return (vector.at(old_index)) = value ;
+    }catch(int ex){
+        cout << ex << endl ;
+        value = value ;
+        new_index = size();
+    }
+    try{
+        cout << "size of vector is: " << size() << endl;
+        cout << "index of value: " << new_index << endl;
+        cout << "size of list of values: " << old_size << endl;
+        cout << "index of value changed to: " << index << endl;
+        return (vector.at(index)) = value ;
+    }catch(int ex){
+        cout << ex << endl ;
+        value = value ;
+        new_index = index;
+    }
+    cout << "failed to set a value in an index" << endl ;
+    insert(new_index);
+    return (vector.at(new_index));
+}
+
+template <class T>
+void erase(typename std::vector<T>::size_type from, typename std::vector<T>::size_type to ){
+    typename std::vector<T>::size_type old_size;
+    T temp ;
+
+    old_size = size();
+    if (from > to){
+        to = to - 1;
+        from = to + 1;
+    }
+    
+    
+    try{
+        cout << "try to erase a " << from << " " << to << " on " << size() << endl ;
+        return ;
+    }catch(int ex){
+        cout << ex << endl ;
+        
+         
+    }
+    try{
+        cout << "size of vector is: " << size() << endl;
+        cout << "index of value: " << old_index << endl;
+        cout << "size of list of values: " << old_size << endl;
+         
+        to = index;
+        from = 0;
+        bool done = false;
+        int

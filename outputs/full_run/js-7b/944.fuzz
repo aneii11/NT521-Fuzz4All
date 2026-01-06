@@ -1,0 +1,49 @@
+
+
+//ES6
+
+function fibonacci(n){
+    if(n <= 1){
+        return 1;
+    }
+return fibonacci(n-1) + fibonacci(n-2);
+}
+console.log(fibonacci(20));
+
+class Square{
+    constructor(side) {
+        this.side = side;
+    }
+
+    get area() {
+        return this.side * this.side;
+    }
+}
+
+//ES7
+Math.sign(6);
+Array.of(1,2,3,4,5);
+
+//ES8
+import add from '../function/add';
+add(1,2);
+
+class Car {
+    drive() {
+        console.log('vroom');
+    }
+}
+
+const mycar = Object.create(Car.prototype); 
+mycar.drive();
+
+console.log(mycar instanceof Car); 
+console.log(mycar instanceof Object); //true
+
+console.log(Object.is(NaN,'')); //true
+
+console.log(Object.setPrototypeOf({}, Array.prototype));
+console.log(Object.setPrototypeOf({}, 'xyz'));
+
+// console.log(_**_.*@.#_$#^#^#)
+

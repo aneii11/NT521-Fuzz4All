@@ -1,0 +1,7 @@
+"use strict";
+const test = new Uint8Array();
+test.copyWithin(1);
+test[1] = 0;
+test[2] = 1;
+test[1] = 128;
+console.log(test);

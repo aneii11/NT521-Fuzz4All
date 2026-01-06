@@ -1,0 +1,7 @@
+"use strict";
+let a = Math.PI / 4;
+let b = 2;
+a = (a + b) - 1;
+let c = 1;
+c = c | 0;
+let d = d ^ 0xffffffff;

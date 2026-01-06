@@ -1,0 +1,17 @@
+"use strict";
+try {
+	const dataView = new DataView(new Uint8Array([0xde, 0xad, 0xbe, 0xef]));
+	const dataSlice = dataView.getUint8(void 0, false, 1);
+	const arrayBuffer = fromBase64(toBase64(dataSlice));
+} catch (e) {
+	console.log(e.message);
+}
+ 
+ 
+"use strict";
+try {
+	let weakMap = new WeakMap();
+	weakMap.get(console);            
+	const wKey1 = WeakMap.keyFor(console);
+	const wKey2 = WeakMap.keyFor(console);
+	if (wKey1 === wKey2) {               

@@ -1,0 +1,22 @@
+'use strict';
+
+
+function f() {
+    let i = 0;
+    let arr = [1, 2, 3, 4, 5];
+    while (i < 40) {
+        i++;
+        console.log(arr.push(Array(2)));
+        if (arr[i][0] > 2) {
+            break;
+        }
+    }
+    return arr;
+}
+
+%PrepareFunctionForOptimization(f);
+console.log(f());
+console.log('After optimizing');
+%OptimizeFunctionOnNextCall(f);
+console.log(f());
+

@@ -1,0 +1,6 @@
+"use strict";
+const data = new Uint8Array([178, 198, 10, 28, 218, 121]);
+data.set([127, 128, 127, 128, 127, 128], 3);
+ 
+console.log(data);
+console.log(data.toBase64({ pad: false }));

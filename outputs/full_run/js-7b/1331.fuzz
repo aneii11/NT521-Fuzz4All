@@ -1,0 +1,141 @@
+
+  
+let [
+    {
+        "firstName": "<NAME>",
+        "lastName": "<NAME>",
+        "gender": "Female",
+        "salary": "$129.48",
+        "age": 25
+    },
+    {
+        "firstName": "<NAME>",
+        "lastName": "<NAME>",
+        "gender": "Female",
+        "salary": "$330.66",
+        "age": 23
+    },
+    {
+        "firstName": "<NAME>",
+        "lastName": "<NAME>",
+        "gender": "Female",
+        "salary": "$458.74",
+        "age": 26
+    }
+].sort((a,b)=>(a.salary<b.salary?1:(a.salary>b.salary?-1:0)));
+
+
+let [
+  ...sortedSalaries
+] = sorted.map(({salary}) => ({ salary }));
+
+
+
+[...sortedSalaries] = [[...sortedSalaries]];
+
+let sortedMap = new Map(sortedSalaries);
+
+
+
+function sort(xs, keyFunction) {
+  return [].concat(xs).sort(
+    (a, b) =>
+      (keyFunction(a) < keyFunction(b)? -1 : 1) *
+      (keyFunction(a) > keyFunction(b)? 1 : -1)
+  );
+}
+
+
+
+
+
+
+  [
+  {
+    key: a.lastname[0],
+    value: a,
+  } for a of arr
+]
+
+
+
+
+
+[
+  {
+    key: a.lastname[0],
+    value: {
+      firstname: a.firstname,
+      lastname: a.lastname,
+      age: a.yearsOld(),
+    },
+  } for a of arr
+]
+
+
+
+
+  // {
+  //   k: a.lastname,
+  //   v: {
+  //     age: a.yearsOld(),
+  //     firstname: a.firstname
+  //   }
+  //  }) => ({
+  //   key: a.lastname[0],
+  //   value: {
+  //     firstname: value.firstname,
+  //     lastname: value.lastname,
+  //     age: value.age,
+  //   },
+  // }) => {
+  //   key:
+  //   v: {
+  //     age:
+  //     firstname:
+  //   }
+  // }
+  // ];
+   
+
+
+
+[
+...sortedMap] = [
+  [..._.sortBy(..._.map(..._.groupBy(..._.map(x => x.indexOf('Female'))), v => v.length), val => -val)]
+  [[...sortedMap]] = [
+    [..._.map(val => [...val])]
+    [..._.forEach(..., a => a.sort())]
+
+
+
+
+
+
+
+    function sortBy(xs, keyFunction) {
+  return [].concat(xs).sort(
+    (a, b) =>
+      (keyFunction(a) < keyFunction(b)? -1 : 1) *
+      (keyFunction(a) > keyFunction(b)? 1 : -1)
+  );
+}
+
+
+
+[...sortedSalaries].sort((a, b) => (a.salary < b.salary? 1 : -1));
+
+
+
+        function sortBy(xs, keyFunction) {
+  return [].concat(xs).sort(
+    (a, b) =>
+      (keyFunction(a) < keyFunction(b)? -1 : 1) *
+      (keyFunction(a) > keyFunction(b)? 1 : -1)
+  );
+}
+
+module.exports = class Sort {
+    constructor() {
+        this._xs = [];
+    }

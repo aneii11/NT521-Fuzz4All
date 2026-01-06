@@ -1,0 +1,19 @@
+"use strict";
+const data4 = new Uint8Array([0x66, 0x6f, 0x72, 0x6d, 0x61, 0x74, 0x69, 0x6f, 0x6e]);
+console.log(data4.toBase64({ pad: false, alphabet: "base64" }));
+"use strict";
+ 
+const dv4 = new DataView(new Uint8Array([0x66, 0x6f, 0x72, 0x6d, 0x61, 0x74, 0x69, 0x6f, 0x6e].buffer));
+dv4.getUint8(0);  
+dv4.getUint16LE(0);  
+dv4.getUint8(4);  
+dv4.getUint16LE(4);  
+dv4.getUint8(8);  
+dv4.getUint16LE(8);  
+dv4.getUint8(12);  
+dv4.getUint16LE(12);  
+dv4.getUint8(16);  
+dv4.getUint16LE(16);  
+dv4.getUint8(20);  
+dv4.getUint16LE(20);  
+dv4.getUint

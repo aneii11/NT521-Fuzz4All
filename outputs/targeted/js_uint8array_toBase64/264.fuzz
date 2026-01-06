@@ -1,0 +1,14 @@
+"use strict";
+let z = "";
+function mutate() { 
+    z = new TextEncoder("utf-8").encode("Hello, world!");
+}
+mutate();
+console.log(z);  
+console.log(toBase64());   
+console.log(z[0]);         
+console.log(z[1]);         
+ 
+console.log(toBase64());   
+let x = toBase64();
+console.log(x instanceof Uint8Array? x : "not an Uint8Array");  

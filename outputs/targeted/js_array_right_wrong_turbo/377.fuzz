@@ -1,0 +1,21 @@
+'use strict';
+function notEnumerable(target, key, value) {
+  Object.defineProperty(target, key, {
+    enumerable: false,
+    configurable: true,
+    get: function get() {
+      var desc = Object.getOwnPropertyDescriptor(this, key);
+      return desc && desc.value;
+    },
+    set: function set(v) {
+      Object.defineProperty(this, key, {
+        value: value,
+        enumerable: false,
+        configurable: true
+      });
+    }
+  });
+}
+notEnumerable(Array.prototype, 'push', 0);
+notEnumerable(Array.prototype, 'length', 0);
+notEnumerable(Array.prototype,'shift', 0);

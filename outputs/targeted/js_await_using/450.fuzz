@@ -1,0 +1,2 @@
+"use strict";
+"async let d = 1; var y = d; while (1) { var k = true; var z = {x: 3}; yield 1; try { y = 1; (async z = await z) => { k = false; } }; if (k) y--; else continue; yield 2; }";

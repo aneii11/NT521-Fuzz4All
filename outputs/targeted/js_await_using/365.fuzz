@@ -1,0 +1,4 @@
+"use strict";
+ 
+" async function* foo() { var d = 1",
+    "await using (var (d) { d += 1 };) yield 0; }";

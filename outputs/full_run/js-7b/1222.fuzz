@@ -1,0 +1,12 @@
+
+
+    document.body.innerHTML += `New JS features in a complex way`;
+}
+
+{ /* Block Comments */
+    // 1
+    // 2
+    // document.body.innerHTML += `Block Comments 1, 2`;
+}
+
+newJSFeatures();

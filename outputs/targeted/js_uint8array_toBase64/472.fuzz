@@ -1,0 +1,18 @@
+"use strict";
+const bytes = new Uint8Array([0x80, 0xFF]);
+bytes[0] = bytes[0] >> 1 ^ -(bytes[0] >> 7 & 1);
+const encoded = bytes.toBase64();
+console.log("Encoded: \"" + encoded + "\"");
+console.log("Decoded: " + decodeURIComponent(encoded));
+/* **TypedArray Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `new Uint8Array(arrayLike)` | Creates a new `Uint8Array` from an `arrayLike`. |
+| `Uint8Array.from(arrayLike)` | Creates a new `Uint8Array` from an `arrayLike`. |
+| `Uint8Array.of(...values)` | Creates a new 1D `Uint8Array`, filled with `values`. |
+| `Uint8Array.prototype.set(index, value[, offset[, length]])` | Sets `value` at `index` in `this` in `index` + `offset` (0). |
+| `Uint8Array.prototype.set(arrayLike[, offset[, length]])` | Sets `arrayLike` in `this`, from `offset` (0) to `offset + length - 1` (not included). |
+| `Uint8Array.prototype[Symbol.set](index, value)` | Sets `value` at `this`, in `index` (0, 1,..., `length-1`). |
+| `Uint8Array.prototype[Symbol.set](arrayLike)` | Sets `arrayLike` in `this`, in `offset`. |
+| `Uint8Array.prototype[Symbol.

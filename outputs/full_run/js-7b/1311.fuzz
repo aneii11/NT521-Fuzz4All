@@ -1,0 +1,7 @@
+
+const newObj = {};
+// if (newObj?.foo?.bar) {   // this will prevent calling the?. operator, instead it will return undefined, and will evaluate the next statement
+
+// }
+
+// newObj?.foo = 3;       // it will not work because it cannot change the original object

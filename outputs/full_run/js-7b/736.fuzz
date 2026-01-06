@@ -1,0 +1,15 @@
+
+var arr = [1, 2, 3, 4, 6, 5];
+for (let i of arr) {
+    console.log(i);
+}
+// let j = 0;
+// const h = 0;
+// for (const item of arr) {
+//     arr.length = 10;
+//     //arr[j++] = 10;
+//     // arr.length = i * 3;
+//     console.log(i);
+//     console.log(item);
+// }
+//# sourceMappingURL=main.js.map

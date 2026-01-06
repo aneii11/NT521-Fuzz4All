@@ -1,0 +1,12 @@
+"use strict";
+let a = 1;
+let c = 3;
+if (!(++a == c)) throw new Error();
+console.log(1, a);
+ 
+"use strict";
+BigInt(13n) > BigInt(-1);
+ 
+() => {};
+ 
+() => {};

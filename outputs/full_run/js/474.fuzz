@@ -1,0 +1,7 @@
+"use strict";
+const multiplyTo6 = (number) => mulTo6Of(number, 0);
+const mulTo6Of = (num, n) =>
+  mulTo6Of(num % 6, ((num - n) & 1) + n);
+console.log(multiplyTo6(4));
+
+ 

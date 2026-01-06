@@ -1,0 +1,20 @@
+"use strict";
+ 
+function toBase64(uint8Array, options) {
+	options = options || { pad: "", looser: false };
+	const alphabet = options.alphabet || "base64";
+	const pad = options.pad || "=";
+	const array = Array.from(uint8Array);
+	const n = array.length * 0.75;  
+	 
+	const n34 = Math.ceil(n / 4);
+	const numPad = Array(n34 + 1).join(pad);
+	const n7 = n34 << 3;
+	const n7b = n7 + 2;  
+	const numPad7 = Array(n7b + 1).join(pad);
+	const buf = Buffer.alloc(n7b + numPad7.length + array.length);  
+	let offset = 0;
+	for (let i = 0; i < n34; i++) {
+		const x = Math.floor((n - i * 4) / 7);
+		const y = i * 4 + Math.floor((n - i * 4) % 7);
+		 

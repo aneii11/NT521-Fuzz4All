@@ -1,0 +1,2 @@
+"use strict";
+print([].concat(1, [2], [3]).map(String));

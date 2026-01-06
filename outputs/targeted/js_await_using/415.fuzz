@@ -1,0 +1,9 @@
+"use strict";
+a = 2;
+(async function* gen() {
+    await using (var (x) {
+        x += 1;
+    });
+    a += 1
+    yield a;
+})();

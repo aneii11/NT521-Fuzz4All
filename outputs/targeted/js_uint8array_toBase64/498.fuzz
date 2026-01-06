@@ -1,0 +1,17 @@
+"use strict";
+const bytes = new Uint8Array([0xdb, 0xFF]);
+bytes[0] |= 1 << 7;
+const encoded = bytes.toBase64({ alphabet: "base64url", pad: true });
+console.log("Encoded: " + encoded);
+const bytes2 = Uint8Array.fromBase64(encoded, { pad: false });
+const back = bytes3.slice(bytes.length)._write('AAA', 64);
+
+/* Using ES2019 Promises in JavaScript
+
+ES2019 defines a 'Promise' class, which is used for asynchronous operations through promises.
+The standard library provides Promise.resolve() and Promise.reject(), which create a promise for an object's resolve().
+Promises are a convenient way of using asynchronous code in JavaScript. The standard library also provides other useful Promise utilities such as Promise.race(), which can wait for several promises to resolve or reject together, including resolving in case of success, rejecting in case of a failed promise.
+
+For the sake of simplicity, we don’t implement Promises, but you can use async/await expressions instead.
+
+Please create a very short JavaScript program that uses the native Promise or Promise.

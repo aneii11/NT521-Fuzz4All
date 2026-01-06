@@ -1,0 +1,16 @@
+"use strict";
+try {
+  const decoder = new TextDecoder();
+  const data = decoder.decode(encoder.encode("This …is … a …test"));
+  console.log(data.every((x) => x === '='));   
+} catch (err) {
+  console.error("Error: ", err);
+}
+/*
+```
+
+- The `alphabet` options allows you to pass the character set used in the encoded string (`base64` and `base64url` by default, but can also be one of the other three) and/or to decode in such a way that it remains strictly Base64.
+- The optional `pad` option allows to pad the encoded string with zero or one equal ("="); characters to restore the original string.
+- The optional `loose` option allows to allow extra "padding" when decoding, and also to do any necessary conversion (from Base64 to string, etc.).
+- `Uint8Array.fromBase64()` creates a `Uint8Array` from a Base64 string.
+- The `alphabet` option

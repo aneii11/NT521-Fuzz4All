@@ -1,0 +1,27 @@
+"use strict";
+let y = "";
+
+ 
+const original = "6F6B547363";
+let str = "";
+
+y += original[0];
+str += original[0];
+y += original[1];
+str += original[1];
+y += original[2];
+str += original[2];
+y += original[3];
+str += original[3];
+y += original[4];
+str += original[4];
+y += original[5];
+str += original[5];
+y += original[6];
+str += original[6];
+y += original[7];
+str += original[7];
+
+ 
+console.log("Original:\n" + original);
+console.log("Modifed:\n" + str);

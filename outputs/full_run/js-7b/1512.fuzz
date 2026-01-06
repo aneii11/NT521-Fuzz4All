@@ -1,0 +1,10 @@
+
+
+var obj = { foo: 'bar' }
+obj.foo = 'baz'
+
+async function test() {
+    console.log('test', obj)
+    const {baz} = await fetch(`https://example.com/service`)
+    return baz
+}

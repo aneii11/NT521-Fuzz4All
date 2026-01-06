@@ -1,0 +1,17 @@
+
+
+//ES5
+var greetings = "Greetings";
+
+for (var i = 0; i < 5; i++) {
+  setTimeout(function () {
+    console.log(greetings + " " + i); //This will output 5 numbers: Greetings 1(in 2 seconds) Greetings 2(in 4 seconds) Greetings 3(in 6 seconds) Greetings 4(in 8 seconds)
+  }, i * 2e3); //2000 milliseconds (2 seconds)
+}
+
+//ES6
+const greetings = "Greetings";
+
+for (let i = 0; i < 5; i++) {
+  setTimeout(() => console.log(greetings + " " + i), i * 2e3);
+}

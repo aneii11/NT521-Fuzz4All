@@ -1,0 +1,2 @@
+"use strict";
+"var gen = function*() {\n  var b = d++;\n  var x = d++;\n  yield d;\n  return d++;\n};";

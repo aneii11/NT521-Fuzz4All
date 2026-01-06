@@ -1,0 +1,50 @@
+"use strict";
+class C {
+    m() {
+        a = 16;
+    }
+    m2(...args) {
+        if (args.length) {
+            a = args[0];
+        } else {
+            a = 1;
+        }
+    }
+    m3(...args) {
+        a = { x: [1, 2], y: { z: Number.POSITIVE_INFINITY } };
+        a = args[0];
+    }
+    m4(...args) {
+        a = "string";
+    }
+    m5(a, b) {
+        var c = {};
+        c = b;
+    }
+}
+var v1 = new C();
+v1.m();
+v1.m();
+v1.m2();
+v1.m2({ p: "q", r: "s", t: "a" });
+v1.m3({ d: "e" });
+v1.m4("f");
+v1.m5("g", "h");
+var v2 = v1;
+console.log(!v2.hasOwnProperty("m"));
+ 
+"use strict";
+function printResult() {
+    if (a === 10) {
+        print("All good!");
+        console.log("All good!");
+    } else {
+        print("This is wrong.");
+        console.log("This is wrong.");
+    }
+}
+printResult();
+a = 3;
+printResult();
+a = 8;
+printResult();

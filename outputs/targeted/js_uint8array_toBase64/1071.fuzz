@@ -1,0 +1,18 @@
+"use strict";
+function mod(int, m) {
+	const remainder = int % m;
+	int -= remainder;
+	while (int < 0) {
+		int += m;
+	}
+	return int;
+}
+"use strict";
+function modInverse(int, m) {
+	return mod(m, int);
+}
+"use strict";
+function encodeBase64Unicode(str) {
+	 
+	 
+	 

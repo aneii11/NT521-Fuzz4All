@@ -1,0 +1,8 @@
+"use strict";
+<fim_middle>const toBase64 = (uint8Array, options) => {
+	options = options || {};
+	const { alphabet = "base64", pad, loose, padEnd } = options;
+	const byteLength = byteLength(uint8Array);
+	options = options || {};
+	if (typeof base64!== "undefined") {
+		return toBase64(uint

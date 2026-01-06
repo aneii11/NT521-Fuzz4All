@@ -1,0 +1,2 @@
+"use strict";
+"let v = 1234; let l = () => {return 3 + v ++}(); v = 2345; await using (l()) throw 5;";

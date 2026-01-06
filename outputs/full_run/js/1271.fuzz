@@ -1,0 +1,6 @@
+"use strict";
+for (let i of ["x", "y"]) console.log(i);
+console.log("Hello");
+console.x = [];
+console.log("World");
+console.log("Hello");

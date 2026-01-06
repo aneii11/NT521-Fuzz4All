@@ -1,0 +1,18 @@
+"use strict";
+var bytes = new Uint8Array.from([0xdb, 0xFF]);
+bytes[1] = bytes.subarray(0)[0] ^ 1;
+bytes[2] = bytes[1] ^ bytes.subarray(1)[0];
+bytes[3] = bytes[2] ^ bytes.subarray(2)[0];
+const encoded = bytes.toBase64({ alphabet: "base64url", pad: true });
+console.log("'Encoded': " + encoded);
+console.log("'" + bytes.toBase64() + "': " + bytes3);
+console.log("'" + encoded + "': " + bytes2);
+/* **String Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `String.prototype.toBase64(options?)` | Returns a Base64 string representation of the string. |
+| `String.fromBase64(base64, options?)` | Creates a `String` from a Base64 string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set

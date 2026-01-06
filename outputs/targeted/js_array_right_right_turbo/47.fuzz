@@ -1,0 +1,7 @@
+'use strict';
+function f() {
+  return args[0];
+}
+var arr = [1];
+var args = [2, 3];
+arr.push.apply(arr, args);

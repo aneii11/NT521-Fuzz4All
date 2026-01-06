@@ -1,0 +1,14 @@
+"use strict";
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);            
+let b64 = []; bytes.forEach((b) => b64.push(b.toString(16).padStart(2, "0")));
+const back = Uint8Array.from(b64, (c, i) => parseInt(c, 16).toString(2));
+/* **Error handling**
+
+ * The `DataView` class is used to access binary buffers. In JavaScript, objects are not direct references to memory.
+ * If you have an object that you’d like to read or write from within the browser, the `DataView` class is a good fit; it offers a way to access and change binary data, as if it were a JavaScript array.
+ * It’s useful even for manipulating data received from a server over HTTP; in that case, it’s especially useful if you’re receiving data that you’d like to write to a file yourself, as binary data.
+ * If you create DataViews using the WebIDL spec, make sure you set the `byteOffset` property in the constructor. If this is not set, the buffer’s byte offsets are adjusted to maintain the WebIDL spec.
+ * When DataView objects are created, they must be initialized as a subclass of DataView.
+ * The `File` constructor can be used to create an empty DataView. However, it is not the first class in the filesystem API; see the `FileReader` and `URL` classes for more information.
+
+ * It’s useful to note that DataView objects contain two additional properties: `byteLength` and `byteOffset`. This is used to keep track of the endi

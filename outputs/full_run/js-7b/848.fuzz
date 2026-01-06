@@ -1,0 +1,16 @@
+
+
+let num = parseInt(prompt("Enter a number"));
+let sum = 0;
+
+/* Add all even numbers */
+
+for (number = 1; number <= num; number++)
+{
+    if(number % 2 == 0)
+    {
+        sum = sum + number;
+    }
+}
+
+document.getElementById("sum").innerHTML = sum;

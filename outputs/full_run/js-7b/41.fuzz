@@ -1,0 +1,22 @@
+}
+(
+    function () {
+     "use strict";
+     
+    let a;
+    if (Math.random() <= 0.5) {
+        a = { id: 0, value: 'foo' };
+    } else {
+        a = { id: 1, value: 'bar' };
+    }
+
+    const d = a;
+    if (d.id === 0) {
+     console.log('Hello foo');
+    } else {
+      console.log('Hello bar');
+    }
+    
+    }
+
+)();

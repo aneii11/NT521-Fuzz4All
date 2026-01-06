@@ -1,0 +1,19 @@
+
+
+let someObject = {
+
+    firstname: 'Ivo',
+    lastname: 'Markov',
+    age: 30,
+    friends: ['Tony', 'John', 'Mike'],
+    get fullname() {
+       return `${this.firstname} ${this.lastname}` 
+    }
+}
+
+// console.log(someObject.friends);
+
+someObject.friends.push('Bobby')
+// console.log(someObject.friends);
+
+console.log(someObject.fullname);

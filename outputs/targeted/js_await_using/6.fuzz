@@ -1,0 +1,12 @@
+"use strict";
+
+
+class Foo  
+    constructor(_a) {
+        _a.id = 1;
+    }
+
+    async getName() {
+        return "aName";
+    }
+}

@@ -1,0 +1,16 @@
+"use strict";
+console.log("Hello");
+console.x++;  
+console.x++;  
+console.log("World");
+console.log("Hello");
+console.x++;  
+console.log("World");
+console.log("Hello");
+console.x++;  
+console.log("World");
+ 
+"use strict";
+const array = new Int32Array(10);
+array[7] = 123;
+console.log(array[5]);

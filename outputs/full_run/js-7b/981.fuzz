@@ -1,0 +1,43 @@
+
+
+
+/*Please replace the string <MY_FAVORITE_NUMBERS_LIST> with your personal list of favorite numbers
+(a non-trivial array of numbers, can be empty or may contain only one number),
+ and then run the code in the console. Please see the comments for more info
+on what you should expect the final printout to be.
+
+
+For example:
+
+console.log(/* 12345, 225, 588, 55 */); // 1, 2
+console.log(/* 32, 45, 2, 98 */); // 3
+console.log(/* 12230, 99820, 453 */); // (empty)
+console.log(/* -21220, */); // 5
+console.log(/* /* 6, 7, -4252, */22 */); // (empty)
+console.log(/* */); // (empty)
+
+Please note, that your output should be a comma separated list (a real array) if it's not empty,
+ with numbers separated by comma (each number on a separate line in the output),
+ otherwise it should be just an empty line.*/
+
+document.write(my_favorite_numbers('6, 7, -4252, 22', '12345, 225, 588, 55', '32, 45, 2, 98', '12230, 99820, 453', '-21220', /* 6, 7, -4252, 22, */22));
+
+function my_favorite_numbers(...args) {
+    var my_favorite_numbers = args[0].split(" ");
+
+    for(var i = 0; i < args.length; i++) {
+        var nums = args[i].split(" ");
+
+        for(var j = 0; j < nums.length; j++) {
+            if(my_favorite_numbers.includes(nums[j])) {
+                var ind = my_favorite_numbers.indexOf(nums[j]);
+
+                my_favorite_numbers.splice(ind, 1);
+            }
+        }
+    }
+
+    if(my_favorite_numbers.length === 1) return my_favorite_numbers[0];
+
+    return (my_favorite_numbers.length === 0)? "" : my_favorite_numbers.join(',').concat(',');
+}

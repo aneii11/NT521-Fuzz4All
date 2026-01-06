@@ -1,0 +1,26 @@
+'use strict';
+<fim_middle> 
+var c = { 'a': 'hello' };
+function f() {
+    debugger;
+    return [1, 2, 3];
+}
+function g() {
+    debugger;
+    return '';
+}
+var h = [new f()];
+for (const x in h) {
+    h[x] = g();
+}
+h.map(h.hasOwnProperty)
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+
+}).call(this);

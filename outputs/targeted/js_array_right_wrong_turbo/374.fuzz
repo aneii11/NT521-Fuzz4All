@@ -1,0 +1,14 @@
+'use strict';
+<fim_middle>
+ 
+ 
+module.exports = function(value) {
+  return value && value.slice
+       ? [].slice.apply(value)
+        : Array.isArray(value)
+         ? value.filter(function(value) {
+              return value!== undefined &&!value.splice;
+            })
+          : undefined;
+};
+module.exports(new String());

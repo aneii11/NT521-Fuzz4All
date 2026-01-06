@@ -1,0 +1,2 @@
+"use strict";
+"async function g(h) { let d = (await Promise.all([h])).join(""); let a = [...a].join(""); }";

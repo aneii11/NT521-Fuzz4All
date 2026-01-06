@@ -1,0 +1,14 @@
+"use strict";
+<fim_middle>
+class MyArray {
+    constructor() {
+        this._bytes = new Uint8Array(20);
+    }
+    get length() {
+        return this._bytes.length;
+    }
+    get buffer() {
+        return this._bytes.buffer;
+    }
+}
+

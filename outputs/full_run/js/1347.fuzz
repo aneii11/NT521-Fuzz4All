@@ -1,0 +1,21 @@
+"use strict";
+console.log("World");
+console.log("Hello");
+console.x = [];
+console.x = [];
+console.log("Hello");
+ 
+"use strict";
+function f() {
+    console.x = [];
+    console.x = [];
+    console.log("Hello");
+    console.x = [];
+    console.x = [];
+}
+f();
+console.log("World");
+console.log("Hello");
+f();
+f();
+f();

@@ -1,0 +1,34 @@
+"use strict";
+let myObject2 = Object_create();
+myObject2.__proto__ = Math_random();
+let myArray2 = [];
+myArray2.__proto__ = Math_random();  
+let result2 = Object_create(Math_random());
+myObject2.__proto__ = result2;
+console.log(myObject2.__proto__);  
+"use strict";
+let myObject3 = Object_create(undefined, []);
+myObject3.__proto__ = Math_random();  
+let myArray3 = [];
+myArray3.__proto__ = Math_random();  
+let result3 = Math_random()[1];
+myObject3 = result3;
+myObject3.__proto__ = result3;
+console.log(myObject3);
+"use strict";
+let myObject4 = Object_create({
+  a: 123,
+  d: 456
+});
+myObject4 = Object_create(myObject4, {foo: 987, bar: 321});
+console.log(myObject4);  
+"use strict";
+let myObject5 = Object_create({}, myObject4);
+console.log(myObject5);  
+"use strict";
+myObject4 = ["hello", "world"];
+let myObject6 = Object_create(myObject4);
+myObject6.length = 0;
+let x = Object_create({}, myObject4);
+x.__proto__ = myObject4;
+console.log(myObject6); 

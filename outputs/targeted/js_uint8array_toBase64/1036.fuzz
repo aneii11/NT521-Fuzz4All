@@ -1,0 +1,8 @@
+"use strict";
+function toString(uint8Array, options) {
+	options = options || {};
+	return toBase64(uint8Array, Object.assign({ alphabet: "base64", pad: true, loose: false }, options));
+}
+function fromString(string, options) {
+	options = options || {};
+	return fromBase64(toBase64(new Uint8Array

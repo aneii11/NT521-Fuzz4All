@@ -1,0 +1,15 @@
+
+  //const a = this.store.get('a') || 'no a';
+  //const b = this.store.get('b') || 'no b';
+  //const c = this.store.get('c') || 'no c';
+  //await this.wait(2000);
+  //this.store.set('a', 'aaaa');
+  //this.store.set('b', 'bbbbb');
+  //this.store.set('c', 'ccccc');
+  //this.emit('log', a);
+  //this.emit('log', b);
+  //this.emit('log', c);
+  this.emit('end', 'Done');
+}
+ 
+export default run;

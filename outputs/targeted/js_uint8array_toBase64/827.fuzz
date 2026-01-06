@@ -1,0 +1,8 @@
+"use strict";
+const orig3 = new Uint8Array(1 + 10 * new Uint8Array([15]));
+orig3[orig3] = orig3 + 10 * orig3;
+console.log("\"");
+orig3.forEach(b => console.log(`${b.toString(16).padStart(2, "0")}:`));
+console.log("\"");
+orig3.toBase64({ pad: false, alphabet: "base64" });
+console.log("done");

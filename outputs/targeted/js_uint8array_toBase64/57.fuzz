@@ -1,0 +1,16 @@
+"use strict";
+
+
+import { uint8ArrayFromString } from "./utilities.js";
+
+const arrayBuffer = uint8ArrayFromString("hello");
+
+const encoder = new TextEncoder();
+console.log(encoder.encode(arrayBuffer));           
+console.log(encoder.encodeToASCII(arrayBuffer));  
+console.log(encoder.encodeInto(arrayBuffer, "0x47"));
+console.log(encoder.encodeInto("hello", arrayBuffer, "UTF-16LE"));
+ 
+ 
+ 
+ 

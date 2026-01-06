@@ -1,0 +1,8 @@
+"use strict";
+function test() {
+    var str = 'foo';
+    var s1 = str.split('foo');
+    var s2 = str.split('foo').join(`${s1}`).split('foo').join('') +'bar';
+    console.log(s2)
+}
+test();

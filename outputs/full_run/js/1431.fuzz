@@ -1,0 +1,25 @@
+"use strict";
+console.log("World");
+console.x = [];
+console.x[Symbol.iterator] = () => console.x.values();
+console.x[Symbol.iterator]();
+console.x = [];
+console.x[Symbol.asyncIterator] = () => ({
+    next: () => ({ done: false, value: Symbol.for("hello") })
+});
+console.x[Symbol.asyncIterator]();
+console.x = [];
+console.x.push(...["a", "b", "c"]);
+console.x = Symbol.for("hello");
+console.x;
+console.x;
+console.x = Symbol.for("hello");
+console.x;
+console.x = Symbol.for("hello");
+console.x;
+console.x = Symbol();
+console.x;
+console.x = Symbol();
+console.x;
+console.x = Symbol();
+console.x;

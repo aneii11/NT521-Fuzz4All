@@ -1,0 +1,5 @@
+"use strict";
+(async () => { 
+ 
+await using (v++ = 5) ++v)  
+})();

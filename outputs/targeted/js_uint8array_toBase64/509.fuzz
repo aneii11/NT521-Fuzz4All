@@ -1,0 +1,26 @@
+"use strict";
+for (const b of Uint8Array.from([1, 0])) {
+    console.log(b, b >> 16, b >>> 16, b << 16, b >>> 16 * 2);  
+}
+uint8arrays
+ 
+"use strict";
+const fetcher = new Promise((resolve) => {
+    fetch("https://api.github.com/users/goshaw")
+       .then((r) => r.json())
+       .then((json_data) => resolve(json_data))
+       .catch((error) => console.error(error));
+});
+fetcher.then((r) => console.log(JSON.stringify(r))).catch((error) => console.error(error));
+ 
+"use strict";
+async function fetcher() {
+    try {
+        const json_data = await fetch("https://api.github.com/users/goshaw").json();
+        console.log(json_data);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+fetcher().then(() => console.log("success!")).catch((e)

@@ -1,0 +1,13 @@
+"use strict";
+const print = (msg) => {
+    console.log(msg);
+}
+const print2 = (msg) => {
+    console.log(msg);
+}
+const print3 = (msg) => {
+    console.log(msg);
+}
+print2();
+print3();
+ 

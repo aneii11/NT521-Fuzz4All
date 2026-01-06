@@ -1,0 +1,21 @@
+"use strict";
+const bytes8 = new Uint8Array(-16);
+const bytes9 = Uint8Array(bytes8);
+console.log("bytes8.toString(): " + bytes8.toString());
+bytes8.set([1,45,123]);
+console.log("bytes8.toString(): " + bytes8.toString());
+bytes9[0] = 2;  
+console.log("bytes8.toString(): " + bytes8.toString());
+const strings = ["hello, world"];
+const enc = new TextEncoder();
+let data = enc.encode(strings[0]);
+let base64 = data.toBase64();
+console.log("Encoded: " + base64);
+data = enc.encode(strings[1]);
+base64 = data.toBase64();
+console.log("Encoded: " + base64);
+const restored = Uint8Array.fromBase64(base64);
+console.log("Decoded: " + restored.toString());
+console.log("Decoded: " + restored);
+console.log("Restored data (strings): " + restored.toString());
+console.log("

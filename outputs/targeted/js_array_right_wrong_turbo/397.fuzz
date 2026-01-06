@@ -1,0 +1,9 @@
+'use strict';
+(function () {
+    function f() {
+        return 1
+    }
+    Object.defineProperties(f, {
+        length: {}
+    })
+})();

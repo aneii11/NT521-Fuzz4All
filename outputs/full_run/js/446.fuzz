@@ -1,0 +1,26 @@
+"use strict";
+console.log(a);
+console.log(a);
+
+/* **Avoid abruptly halting with ** `console.log()`
+
+- Use `console.debug()` instead, if a message should be logged but only when it’s safe to do so.   
+- If you’re using the `debugger` statement, or a call to the `inspect` built‑in function, use a more verbose method like this: `console.log(dataToString(data), data)`.  
+- Ensure consistent output of `console.log().  
+- Limit the amount of debug logging: you may often want the output from a script to be limited to a few debug messages – in that case you may be better off with `console.log`.
+
+| Log Level | Description |
+|-----------|-------------|
+| `0` `debug` | Useful, verbose debugging. |
+| `1` `info` | Normal log of information. |
+| `2` `warn` | Useful, but unimportant warning message. |
+| `3` `error` | Unimportant message or error condition. |
+
+| Debugging Method | Description |
+|--------------------|----------------------|
+| `console.log()` | `console.log()` (like `console.log(() => { console.log('test'); })` | `console.debug()` (like `console.debug(() => console.log('test'));`) | `console.info()` (like `console.info(() => console.log('test'));`) | `console.warn()` (like `console.warn(() => console.log('test'));`) | `console.error()` (like `console.error(() => console.log('test'));`) | `console.time()` (like `console.time('test');`) | `console.timeEnd()` (like `console.timeEnd('test');`) | `console.group()` (like `console.group('test');`) | `console.groupEnd()` (like `console.groupEnd('test');`) |
+
+
+## 3. What’s Not Good About ECMAScript
+
+You’ve written a code snippet that’s not elegant and could probably be refactored to make it cleaner: _make sure we try to avoid that_!  

@@ -1,0 +1,77 @@
+
+
+    console.log("Hola Mundo");
+    let variable = 7;
+
+    var myvar = 'hola'.length;
+
+    var myvar2 = 'hola'?.length;
+    var myvar3 = 'hola'??'sin valor';
+
+    var a = 80;
+
+    a += 5;
+    a -= 2;
+
+    a %= 3;
+    a *= 10;
+    a /= 5;
+
+    a >>= 2;
+    a <<= 2;
+    a >>>= 2;
+
+    var e = 2 ** 3;
+
+    var p = 3 **.5;
+
+    var m = true || false;
+    var n = false || true;
+
+    var o = true && false;
+    var q = false && true;
+
+    var m = 0 || true;
+    var n = "0" || "a";
+
+    var o = 1 && 0;
+    var q = 0 && 1;
+
+    var m = 0?? true;
+    var n = "0"?? "a";
+
+    var o =!0;
+    var e =!false;
+    var r =!true;
+    var y =!!0;
+
+    let a_boolean = false;
+    if (a_boolean?.toString.call(a_boolean) == "Boolean") {
+      console.log("es un boolean");
+    } else {
+      console.log("no es un boolean");
+    }
+
+    let a_number = 25;
+    if (!a_number?.toString.call(a_number) == "Number") {
+      console.log("Es un número");
+    } else {
+      console.log("No es un número");
+      console.log(`El booleano de tu nivel está a la mitad porque es ${a_number % 2}`);
+    }
+
+    var s = "7";
+    var myString = String(s);
+
+    var s2 = "true";
+    if (!s2) {
+      console.log("False");
+    } else {
+      console.log("True");
+    }
+  }
+
+  return {
+    hola,
+  };
+}

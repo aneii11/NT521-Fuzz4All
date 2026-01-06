@@ -1,0 +1,5 @@
+"use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using (await 1) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";
+ 
+"use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff() { await using ([1,,2]) yield; } }; var foo = new Foo(); await foo.asyncStuff().next();";

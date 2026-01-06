@@ -1,0 +1,50 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+const addNumbers3 = (a, b, c) => addNumbers3(a, b, c, 0);
+const addNumbers3 = (a, b, c, i) => {
+  a = a * a
+  b = b + c - a*b + b*a
+  c = a
+  a = b
+  b = c
+  return a + b;
+}
+let start = true;
+const log = console.log
+if (start)
+  start = false;
+arr1 = [3, 4, 5, 6, 7];
+log(a, addNumbers3(a, b, c));
+let arr2 = [7, 5, 3];
+let arr3 = arr1.concat(arr2);
+ 
+let arr4
+"use strict";
+let a = 5;
+let b = 3;
+let c = 2;
+const addNumbers4 = (a, b, c) => addNumbers4(a, b, c, 0);
+const addNumbers4 = (a, b, c, i) => {
+  a = a * a
+  b = i === arr1? a * b : a + b
+  c = a
+  a = b
+  b = c
+  return a + b;
+}
+let start = true;
+const log = console.log
+if (start)
+  start = false;
+log(a, addNumbers4(a, b, c));
+let arr5 = [3, 4, 5, 6, 7];
+
+arr4 = arr1.concat(arr2);
+log(a, addNumbers4(a, b, c), arr4);
+let arr6
+"use strict";
+let a = 5;
+let b = 3;
+let c = 2;

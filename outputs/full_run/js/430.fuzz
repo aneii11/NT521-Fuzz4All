@@ -1,0 +1,11 @@
+"use strict";
+const addNumbers = (a, b) => `add ${a} and ${b} ${i++}`;
+const i = 0;
+console.log(`add ${x} and ${x} ${i}`);
+ 
+  > const double = (value) => { return value * 2; };
+  > const string = 'Example value: ';
+  > const example = string + double(string);
+  > ```
+
+- Each exported function that has no input-output parameters should have a description or

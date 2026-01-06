@@ -1,0 +1,26 @@
+"use strict";
+
+const a = new Uint8Array([115, 101, 115, 32, 119, 111, 114, 99, 101, 75, 105, 115, 115, 119, 97, 114, 116, 97]);
+const b = new Uint8Array([68, 117, 102, 102, 101, 114, 75, 105, 115, 110]);
+const c = new ArrayBuffer(10000);  
+const len = c.byteLength;
+const aData = new DataView(new ArrayBuffer(len));
+const bData = new DataView(new ArrayBuffer(len));
+aData.setUint8(0, 0, false);
+bData.setUint8(1288, 0, false);
+aData.setUint8(25583, 1, false);
+bData.setUint8(34607, 2, false);
+for (let i = 0; i < a.length; i++) {
+	aData.setUint8(i + i + 8, a[i]);
+}
+for (let i = 0; i < b.length; i++) {
+	bData.setUint8(i + i + 20, b[i]);
+}
+for (let i = 0; i < 40; i++) {
+	aData.setUint8(len - i, bData.getUint8(i));
+}
+for (let i = 0; i < 300; i++) {
+	bData.setUint8(len - 300 + i, aData.getUint8(i));
+}
+const options = {
+	alphabet: "base64

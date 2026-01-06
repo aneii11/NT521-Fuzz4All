@@ -1,0 +1,23 @@
+"use strict";
+/* A lot is known about `toBase64` method already (when we talk about binary data).
+As you can see, it returns a string, while `Uint8Array#toBase64()` returns a Uint8Array.
+It also accepts optional parameters, that could be used to configure its behavior.
+
+Let’s look at a simple example.
+
+1) Encode strings as text
+```
+class Utf8String {
+  constructor(utf8String) {
+    this.utf8 = utf8String;
+    this.length = utf8String.length;
+  }
+
+  get length() { return this.utf8.length; }
+  get codePoints() { return this.utf8.codePoints; }
+  get charCode() { return this.utf8.charCodeAt(0); }
+  get charCodeAt(i) { return this.utf8.charCodeAt(i); }
+  toString() { return this.utf8; }
+}
+const text = Utf8String.from("hello world");
+console.log(text);  

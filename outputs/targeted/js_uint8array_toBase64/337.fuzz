@@ -1,0 +1,11 @@
+"use strict";
+function fromBase64(input) {  
+	var decoder = new TextDecoder();
+
+	var bufferView = decoder.decode(input);
+	var startOffset = 0;
+	var endOffset = bufferView.length;
+	var byteString = "";
+	for (var i = startOffset ; i< endOffset; i++) {
+		byteString += String.fromCharCode(
+			bufferView.charCodeAt(i)

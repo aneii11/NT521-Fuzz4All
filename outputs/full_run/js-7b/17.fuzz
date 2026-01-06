@@ -1,0 +1,41 @@
+// with mutation & immutability concepts from chapter 18.
+/*
+window.addEventListener('load', (e) => {
+  const allGenes = [
+    'R',
+    'R',
+    'R',
+    'R',
+    'R',
+    'R',
+    'R',
+    'R',
+   's112-32',
+   's112-32',
+   's112-32',
+    'g566(W570)',
+    'g566(W570)',
+    'g566',
+    'g566',
+    'g566(W570)',
+    'g566(W570)',
+    'g566',
+    'g566',
+    'g566',
+    'g566',
+    'g566(W570)',
+    'g566(W570)',
+    'g566',
+    'g566',
+  ];
+  const mutations = { s: 'r', g: 'a' };
+  let i = 0;
+  setInterval(() => {
+    const start = Date.now();
+    const mGenes = allGenes.map((g) => g.replace(/[gr]/, mutations.s));
+    console.log(`Mutation loop iter ${i} took ${Date.now() - start} ms`);
+    console.log(mGenes);
+    i++;
+  }, 2000);
+});
+*/

@@ -1,0 +1,11 @@
+"use strict";
+ 
+"use strict";
+document.getElementById("inputImg").src = "../assets/me.jpeg";
+document.getElementById("saveImg").addEventListener("click", async function() {
+    const binaryData = new Uint8Array(await fetch("../assets/me.jpeg").then(res => res.arrayBuffer()));
+    const b64 = binaryData.toBase64({ padding: "ISO-8859-1" });
+    const aaa = document.getElementById("saveImg");
+    aaa.href = `data:image/jpeg;base64,${b64}`;
+    aaa.download = "me.jpeg";
+});

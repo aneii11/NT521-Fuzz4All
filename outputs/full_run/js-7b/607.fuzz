@@ -1,0 +1,80 @@
+
+
+    function multiply(a, b) {
+
+        return a * b;
+
+    }
+
+    let result = multiply(5, 6);
+
+    console.log(`Multiplying 5 and 6 = ${result}`);
+
+
+
+
+
+
+
+
+
+
+}
+
+// JS
+task("2_7", "JS", js, ["module_1", "module_2"]);
+
+// HTML
+task(
+    "2_8",
+    "HTML",
+    html,
+    [
+        "2_7"
+    ],
+    {
+        "text": "<h2>The HTML page with JS</h2><div id='js-text'>The JS is here</div>"
+    }
+);
+
+// CSS
+task(
+    "2_9",
+    "CSS",
+    css,
+    [
+        "module_1",
+        "module_2"
+    ],
+    {
+        "text": "<h2>The CSS page with JS</h2><div id='js-text-css'>CSS with JS</div>"
+    }
+);
+
+// PHP
+task(
+    "2_10",
+    "PHP",
+    php,
+    [
+        "module_1",
+        "module_2"
+    ],
+    {
+        "text": "<h2>The PHP page with JS</h2><div id='js-text-php'>PHP with JS</div>"
+    }
+);
+
+// Bash
+task(
+    "2_11",
+    "Bash",
+    bash,
+    [
+        "module_1",
+        "module_2"
+    ],
+    {
+        "text": "<h2>The Bash page with JS</h2><div id='js-text-bash'>Bash with JS</div>"
+    }
+);

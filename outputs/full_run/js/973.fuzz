@@ -1,0 +1,26 @@
+"use strict";
+a = BigInt("200");
+a = BigInt("100");
+console.log(a);
+ 
+"use strict";
+a = BigInt("1000");
+a = BigInt("2000");
+console.log(a);
+ 
+"use strict";
+var a = BigInt("1000");
+var b = BigInt("2000");
+var c = BigInt("3000");
+var d = BigInt("1");
+console.log(a + b);
+console.log(a + c);
+console.log(c + d);
+ 
+a = +a;
+b = +b;
+console.log(a + b);
+c = a * b;
+console.log(c + d);
+console.log(c + +c);
+console.log(a + +b + +c + +d);

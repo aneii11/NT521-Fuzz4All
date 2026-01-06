@@ -1,0 +1,30 @@
+"use strict";
+try {
+   
+  const encoded = [...new TextEncoder().encode("hello, world")];
+  encoded.push(0xd8);
+  encoded[1] = 99;
+  console.log("".concat(new Uint8Array(encoded).slice(1).toBase64()));
+  console.log(new TextDecoder().decode(Uint8Array.fromBase64("aHR0cDovL2Jhc3Bvbg==").slice(0, -1)));  
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+"use strict";
+try {
+   
+  const bytes = new Uint8Array([0xcd, 0xaf, 0x53, 0x45, 0x50]);
+  const buffer = bytes.buffer;
+  const view = new DataView(buffer);
+  const b64 = getB64(bytes);
+  console.log("".concat(b64, " [buffer/view]"));
+  console.log(".".concat(getBytes(buffer), " [buffer]"));
+  console.log(bytes.toString("utf-8"));  
+  console.log(buffer.slice(0, 2).toString(16));  
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+"use strict";
+try {
+ 

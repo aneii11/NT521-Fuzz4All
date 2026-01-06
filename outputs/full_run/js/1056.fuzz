@@ -1,0 +1,10 @@
+"use strict";
+
+
+console.log("Hello World!");
+
+console.log("Hello World! A comment!");  
+
+console.log("Hello\nWorld");
+
+return "Hello World!";

@@ -1,0 +1,7 @@
+
+
+//* Begin of tests
+const assert = require("assert");
+
+assert.strictEqual(typeof newFeature, "function");
+// End of tests */

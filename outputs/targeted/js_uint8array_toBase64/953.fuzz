@@ -1,0 +1,38 @@
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43]);
+const dataView = new DataView(data.buffer);
+const encoded = data.toBase64({
+  padding: {
+    pad: "strict",
+    encode: "URL-SAFE",
+  },
+});
+console.log(dataView.getUint8(0) + encoded);
+ 
+const { encode, decode } = new TextEncoder().encode("Hello world, World");
+
+for (const { encode } of [
+  { encode },
+  {
+    encode: "URL-SAFE",
+  },
+  {
+    encode: "URL-SAFE",
+    loose: false,
+  },
+  { encodePadding: "UTF-8" },
+  {
+    encode: "latin1",
+    alphabet: "xlat",
+  },
+]) {
+  console.log(encode({ alphabet: "xlat", fillWith: "=", padding: { encode: "URL-SAFE" }}));
+}
+ 
+
+/* **Typed Arrays**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `new Uint8Array(values)` | Constructor. Constructs a new `Uint8Array` with `values` as the buffer’s initial contents. |
+| `Uint8Array.of(values)` |

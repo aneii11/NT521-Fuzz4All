@@ -1,0 +1,38 @@
+"use strict";
+
+
+import { Uint8Array } from 'https://deno.land/std/wasm/buffer.ts';
+
+ 
+let bytes = new Uint8Array([1,2,3]);
+
+ 
+const b64 = Uint8Array.prototype.toBase64(1);  
+
+ 
+const dv = new DataView(bytes.buffer);
+const u = Uint8Array.prototype.toBase64(dv);  
+console.log(`DataView: ${JSON.stringify(u)}`);
+
+ 
+const u2 = decodeURIComponent(Array.from(b64).map(c => (c === "="? "A" : c).charCodeAt(0)).join(''));
+console.log(`String: ${u2}`);
+
+ 
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const input = 'foo=bar';
+const text = decoder.decode(encoder.encode(input));
+console.log(`Input: ${text}`);
+
+ 
+const b64url = Buffer.from(input).toString('base64');
+console.log(`Original: ${input}`);
+console.log(`URL: ${b64url}`);
+
+ 
+ 
+ 
+ 
+ 
+ 

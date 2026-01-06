@@ -1,0 +1,19 @@
+"use strict";
+  i.done && i = { value: d++, done: true, next() { return { value: d++, done: true }; } };   }';
+"let x = 64535; while x--;";
+"let x = 64527; while(!(x = (x += -2)) >= 64536) { }";
+"let x = 64527; while(!(x = (x -= 1)) >= 64536) { }";
+"let x = 64527; while(x = (x -= -2)) if (!(x >= 64536)) { }; else x++;";
+"let x = 64527; while(!((x += -1) >= 64536 && x >= 64535 && x <= 64031 && (x = (x += 2)))) while(!(x = (x += -2)) >= 64536) { d++; }";
+"let x = 64536; while(!((x /= -1))) if (x--) break; else x ^= 43120; while(!((x++ <= 24015 && (x ^= -3) + 32))) x--; while(true) if (x ++ >= 255) break; (x <<= 4 >>> 10) ++";
+"let x = 0; while(!((x ^= (x <<= -3) / -4) - (x -= (x >>= 33)))) continue; while(!((x <<= -9323) + (x *= (x -= (x <<= 11)) * 610)) - x + (x += 9537) + ((x *= 4 + ++x) -= -0) * ++x - x++);
+"let x = 1; do { x <<= x >>> 4; x += 2; x >>>= 54; } while(!(x -= x >>> 6)) break; while(true) if ()!((x = (x &= x / 7) >> 1) / 9 || (x -= 121 / 10)) else break; if(0) while(new Map().size()) { await using(let z = 54) { let b = 0; } } else while((new Set()).size()) { "Use await in a module's IIFE"; function f3() { } f3() }
+while((new Set()).size()) { "Use await in a module's IIFE" }
+
+ 
+
+ 
+
+ 
+
+ 

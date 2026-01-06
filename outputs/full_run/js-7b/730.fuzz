@@ -1,0 +1,218 @@
+
+
+const foo = true;
+const bar = undefined;
+const baz = NaN;
+
+{
+  const foo = "bar";
+  console.log(foo);
+}
+console.log(foo);
+console.log(bar);
+console.log(baz);
+
+class Parent {
+  // Fields
+  #foo = 1;
+  #readonly = 2;
+  // Private field
+  readonly #readonly2 = 3;
+
+  constructor(name) {
+    this.name = name;
+  }
+
+  // Static properties
+  static className = "Parent";
+
+  // Accessor properties
+  static get className2() {
+    return this._className2;
+  }
+
+  static set className2(name) {
+    this._className3 = name;
+  }
+
+  // Public properties
+  get className3() {
+    return this._className3;
+  }
+
+  set className3(name) {
+    this._className3 = name;
+  }
+
+  get className4() {
+    return this._className4;
+  }
+  set className4(name) {
+    this._className4 = name;
+  }
+
+  // Class methods
+  static classMethod() {
+    Parent.className2 = "New Parent";
+    return this.className3;
+  }
+
+  classMethod() {
+    Parent.className2 = "New Parent";
+    return this._className3;
+  }
+
+  // Private class methods
+  static _classMethod2() {}
+
+  _classMethod2() {}
+
+  // Class accessors
+  static get classGetter2() {
+    return Parent._classGetter2;
+  }
+
+  static set classGetter2(name) {
+    Parent._classGetter2 = name;
+  }
+
+  get classGetter2() {
+    return Parent.ClassGetter;
+  }
+
+  // Accessors
+  get setterGetter() {
+    return this._setterGetter;
+  }
+  set setterGetter(val) {
+    this._setterGetter = val;
+  }
+
+  static get classSetter2() {}
+
+  static set classSetter2(name) {
+    Parent.ClassSetter = name;
+  }
+
+  get getterSetter() {}
+  set getterSetter(name) {
+    Parent.getterSetter = name;
+  }
+
+  // Overriding
+  static get classStaticGetter() {
+    return {};
+  }
+
+  static _className2;
+  static _className3;
+  static _className4;
+  static getterSetter = "getterSetter";
+  get getter() {
+    return this.constructor._className3?? 1;
+  }
+  set setter(name) {
+    this._classMethod2 = name;
+  }
+
+  static get classStaticProp() {
+    return {};
+  }
+  // Static blocks
+  static {
+    Parent.#foo;
+    Parent.className2 = "Parent";
+    Parent.foo;
+    console.log("class static block" + Parent.className);
+  }
+  // Methods
+  foo() {}
+  static foo() {}
+  static #foo() {}
+  // Static accessors
+  static get getFoo() {
+    return {};
+  }
+  static set setFoo(name) {}
+
+  get helloName() {
+    const { name } = this;
+    return `Hello, ${name}!`;
+  }
+
+  helloName2() {
+    const name = "David!";
+    return `Hello, ${name}!`;
+  }
+
+  // Getters
+  get foo() {
+    return this.#foo;
+  }
+  static get bar() {}
+
+  static set bar(str) {
+    this.setFoo = str;
+    return true;
+  }
+
+  get baz() {
+    return;
+  }
+  static get getterSetter() {
+    return true;
+  }
+}
+
+class Child extends Parent {
+  constructor() {
+    super("Child");
+    this.#foo;
+  }
+
+  static #foo #constructor(a) {}
+
+  static #foo #foo;
+  #foo #foo2 = 2;
+
+  #bar = true;
+  #bar #bar;
+
+  static #foo #bar;
+  #foo #bar #bar3;
+
+  #foo #bar #bar4;
+
+  /**
+   * Method overriding
+   * static _className2
+   * _className2
+   * _className3
+   * _className4
+   * getterSetter
+   */
+
+  /**
+   * Method overriding
+   * static _classGetter2
+   * classGetter2
+   * classSetter2
+   */
+
+  static bar(str) {}
+
+  baz(str) {
+    const { name, className } = this;
+    Parent._classGetter2 = className;
+    const result = {
+      method: className,
+      staticMethod: this.#constructor.name,
+      getter: this.getterGetter,
+      setName: this.setterName,
+      setterGetter: this.setterGetter,
+      staticProp: this.#foo2,
+      staticProp2: this._classGetter2,
+      staticProp3: this.staticGetterSetter,
+      prop: this._className2,
+      propOverridden: this.className4,
+      nestedMethod:

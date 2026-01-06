@@ -1,0 +1,16 @@
+
+function test(){
+    let test = 3;
+    let test2 = 20;
+    let test3 = 7;
+    console.log(test++); // 3
+    // console.log(++test); //Uncaught SyntaxError: Invalid left-hand side in assignment
+    // console.log(test *= 10); //Uncaught SyntaxError: Invalid left-hand side in assignment
+    // console.log(test -= 3); //Uncaught SyntaxError: Invalid left-hand side in assignment
+    console.log(test++); // 4
+    let result = test - test2; // Uncaught TypeError: test is not a function
+    let result2 = (test + test2) / test3
+    // console.log(result, result2); //Uncaught TypeError: test is not a function
+    // test = test2 = test3 = result = result2 = undefined;
+    console.log(result, result2); // 2 - 12
+}

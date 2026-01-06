@@ -1,0 +1,21 @@
+"use strict";
+let data = new Uint8Array([
+  3, 4, 5, 9,    3, 5, 2, 10,   9, 8, 7, 4, 2, 4, 10, 15
+]);
+let sliced = data.slice(0, 17);
+return sliced;
+ 
+"use strict";
+"use strict";
+let data = Uint8Array.fromBase64("MTE=");
+console.log(data);
+ 
+"use strict";
+"use strict";
+let data = "a".repeat(95).charCodeAt(0);
+let b64 = "";
+for (let i = 0; i < data.length; i++) {
+  b64 += String.fromCharCode(data[i]);
+}
+data = b64;
+console.log(data);

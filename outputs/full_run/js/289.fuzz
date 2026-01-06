@@ -1,0 +1,34 @@
+"use strict";
+
+
+class Foo {}
+class Bar {}
+function* Fibonacci() {
+    return+ 0;
+    yield+ 1;
+    return+ 2;
+    yield+ 3;
+    return+ 5;
+    yield+ 8;
+    return+ 13;
+    yield+ 21
+    return+ 34;
+    yield+ 55
+    return+ 89
+}
+
+class Blubb {
+    constructor(x) {
+        this.x = x;
+    }
+}
+
+const myFoo = new Foo ();
+myFoo.bar = new Bar ();
+
+ 
+ 
+function* MyGenerator() {
+    yield* MyGenerator ();
+	return yield 6;
+}

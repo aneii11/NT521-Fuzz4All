@@ -1,0 +1,33 @@
+"use strict";
+let b64 = data.toBase64();
+b64[7]++;
+console.log();   
+console.log(b64);
+ 
+"use strict";
+const encoded = new TextEncoder().encode("Hello, world!");
+const data = new Uint8Array(encoded.length);
+window.crypto.getRandomValues(data);
+const encoded = data.toBase64();
+console.log();
+console.log(encoded);
+ 
+"use strict";
+const encoded = DataView.prototype.setUint8.apply(data.buffer, new Uint8Array([
+    68, 101, 118, 101, 102, 100, 100, 101,
+    100, 112, 100, 100, 100, 114, 97, 103,
+    63, 92
+]));
+const encoded2 = data.toBase64( );
+console.log();
+console.log(encoded);
+ 
+"use strict";
+ 
+const dataView = new DataView(new Buffer(`
+    dGVzdA==
+    `).buffer);
+console.log("Length", dataView.byteLength);
+const test = dataView.getUint8(2); 
+console.log("dataView[2]", test);  
+const b64 = dataView.toBase6

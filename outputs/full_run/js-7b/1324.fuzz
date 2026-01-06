@@ -1,0 +1,20 @@
+
+    let num1 = 5,
+        num2 = 5;
+    const sumValue = num1 + num2;
+    // console.log(sumValue);
+    num1 += 6; // num1 is 11
+    num2 += 7; // num2 is 12
+
+    if (sumValue === 20) {
+        console.log("True");
+    }
+
+    for (let i = 0; i <= 15; i++) {
+        const a = i + 1;
+        const b = i + 2 * i;
+        const sum = a + b;
+        // console.log(`${a} + ${b} = ${sum}`);
+    }
+    /********** ES2021 **********/
+});

@@ -1,0 +1,30 @@
+"use strict";
+let y = true;
+switch(typeof y) {
+  case "undefined":
+    console.log("Undefined");
+    y = true;
+    break;
+  case "number":
+    console.log("Numbers");
+    y = "bar";
+    break;
+  case "string":
+    console.log("Stings");
+    y = "bar";
+    y = "baz";
+    break;
+  case "boolean":
+    console.log("Booleans");
+    y = 1;
+    y = "bar";
+    break;
+  case "object":
+    console.log("Objects");
+    y = "bar";
+    y = 123;
+    y = { bar: "baz" };
+    console.log({ bar: "baz" });
+    y = Symbol();
+    break;
+}

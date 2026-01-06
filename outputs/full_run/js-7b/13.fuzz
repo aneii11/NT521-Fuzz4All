@@ -1,0 +1,8 @@
+
+/* eslint-disable new-cap */
+/* eslint-disable no-alert */
+
+let userInput = prompt('What is your name?');
+if (!userInput) userInput = 'Anonymous';
+
+alert(`Hello, ${userInput}!`);

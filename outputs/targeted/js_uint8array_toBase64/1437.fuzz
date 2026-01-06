@@ -1,0 +1,25 @@
+"use strict";
+try {
+   
+  const bytes = new Uint8Array();
+  
+   
+  const buffer = new TextEncoder().encode("49");
+  
+   
+  const encoded = bytes.from([buffer], { alphabet: "utf16" });
+  
+   
+  const rest = new Uint8Array(encoded.buffer);  
+  
+   
+  rest.set(encoded, 0);
+  
+   
+  console.log(rest);
+  
+   
+  console.log(rest.length);
+} catch (err) {
+  console.log(err);
+}

@@ -1,0 +1,2 @@
+"use strict";
+"async function* foo() { var i = 0; for await (var d of foo()) i++; }";

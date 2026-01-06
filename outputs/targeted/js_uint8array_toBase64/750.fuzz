@@ -1,0 +1,14 @@
+"use strict";
+console.log(
+    base64.encodeToArray(data, { alphabet: "base64url", pad: false })
+);
+ 
+ 
+
+const base64url = base64.encodeToArray(data);
+console.log(base64url[4]);                                   
+base64url[4] = 3;
+base64url[10] = 97;
+base64url[22] = 98;
+ 
+

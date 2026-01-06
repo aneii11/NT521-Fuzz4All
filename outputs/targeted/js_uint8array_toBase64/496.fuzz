@@ -1,0 +1,27 @@
+"use strict";
+bytes3
+ 
+"use strict";
+bytes3
+ 
+"use strict";
+bytes3
+/* **Uint8Array Buffer Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `bytes3.buffer` | Returns a `Uint8Array` instance representing the buffer portion of the instance. |
+| `buffer3.slice()` | Returns a `Uint8Array` instance representing a memory‑view of the buffer. The instance is `Uint8Array` and memory is shared. |
+
+These helpers provide lossless, efficient, and host‑agnostic methods to access binary data in JavaScript.
+
+**Typical usage**
+
+```javascript
+const bytes = new Uint8Array([0x01, 0x02]);
+const view = bytes.buffer
+view.length  
+view[0]  
+view[1]  
+
+const a = new Uint8Array([0x01, 0x02, 0x03, 

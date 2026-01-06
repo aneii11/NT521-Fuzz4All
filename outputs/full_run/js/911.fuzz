@@ -1,0 +1,6 @@
+"use strict";
+a = 10;
+b = 17;
+c = a;
+d = a;
+console.log(a, b, c, d);

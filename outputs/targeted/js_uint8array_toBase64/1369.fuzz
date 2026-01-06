@@ -1,0 +1,13 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from("こんにちは世界!".split(""));  
+  bytes.toBase64({ alphabet: "base32" });
+  console.log(bytes);
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+ 
+"use strict";
+try {
+  const binaryData = new Uint8Array([0xFF, 0xDB, 0x43, 0xFF, 0x53, 0x38, 0x38, 0xFF, 0x53, 0x82, 0x86, 0xC6, 0xDB,

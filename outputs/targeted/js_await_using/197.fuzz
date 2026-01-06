@@ -1,0 +1,2 @@
+"use strict";
+"using (let v = 0; v++;) v -= 1";

@@ -1,0 +1,10 @@
+"use strict";
+const uint8Arr = new Uint8Array([40, 255, 100]);
+const uint8Arr2 = new Uint8Array([97, 2, 125]);
+console.log(JSON.stringify(uint8Arr === uint8Arr2));  
+"use strict";
+ 
+ 
+ 
+ 
+ 

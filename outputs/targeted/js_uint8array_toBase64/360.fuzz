@@ -1,0 +1,32 @@
+"use strict";
+
+
+const input = Uint8Array.from([48, 105, 254, 130]);
+
+console.log(
+    'The binary representation of input (binary):',
+    console.table(
+        Array.from({ length: input.length })
+           .map((v, k) => [k, input[k]])
+    )
+);
+
+ 
+console.log(
+    'The UTF-8 representation of base64-encoded input:',
+    console.log(
+        Array.from(
+            new TextEncoder().encode(ArrayBuffer.from([49, 32, 105, 110, 97, 116, 97, 105, 110]))
+        ).map((v, k) => [k, encodeURIComponent(v)])
+    )
+);
+
+ 
+console.log(
+    'The binary representation of base64-url-encoded input:',
+    console.log(
+        Array.from(
+            new TextEncoder().encode("3c2721243c2721243c272124273e")
+        ).map((v, k) => [k, input[k]])
+    )
+);

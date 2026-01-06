@@ -1,0 +1,28 @@
+"use strict";
+
+
+ 
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+
+ 
+const text = encoder.encode("some base64-encoded text");
+const arr = new Uint8Array(text.length);
+for (let i = 0; i < text.length; i++) {
+  arr[i] = text.codePointAt(i);
+}
+
+ 
+const base64 = encoder.encode(arr.toString()).toString();
+console.log(`Base64 string = '${base64}'`);
+
+ 
+console.log("' = '" + decoder.decode(encoder.encode("=").toString()) + "'");
+
+ 
+console.log(decoder.decode(encoder.encode("  \t \r \n").toString()));
+
+ 
+const restored = new Uint8Array(decoder.decode(base64));
+console.log(decoder.decode(TextEncoder.encode(restored.toString())));
+ 

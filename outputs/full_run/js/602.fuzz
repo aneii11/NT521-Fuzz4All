@@ -1,0 +1,49 @@
+"use strict";
+<fim_middle>let a = "1.0";
+let b = "2.0";
+let c = -2.0;
+let d = -3.0;
+a = c;
+ 
+"use strict";
+let a = "1.0";
+let b = "2.0";
+let c = "3.0";
+print(c + b);
+"use strict";
+ 
+c = "new Number(3.0)";
+print(c + a);
+print(3+subNumber(4));
+ 
+"use strict";
+
+ 
+
+let x = 'x';
+ 
+
+function y(x) {
+    console.log("y:", x);
+}
+
+function f(x = 0) {
+    console.log(x);
+    console.log(y(x + 5));
+    console.log(y(x - 5));
+}
+
+f();
+
+ 
+
+let fn = (x) => (x, y) => {
+    print(x);
+    print(y);
+}
+const z = [1,2, 3, 4];
+fn(...z)
+
+
+function f(x, y, z) {
+    z

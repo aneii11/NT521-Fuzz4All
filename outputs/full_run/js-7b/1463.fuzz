@@ -1,0 +1,148 @@
+
+
+// let, const, nullish coalescing
+
+let n; // undefined
+n = 0; // 0
+n = undefined; // undefined
+n = null; // Null
+
+console.log(n);
+
+const a = 'foo';
+let b = 'bar';
+b = a;
+console.log(b);
+
+const aNull = null, aUndefined = undefined; // null, undefined
+
+const c = null?? 123; // 123
+console.log(c);
+
+let d = 0;
+d = d?? 123;
+console.log(d);
+
+let e = 0;
+e ||= 123;
+console.log(e);
+
+let fn = () => {};
+fn = fn?? () => {};
+console.log(fn);
+
+let aFn = new Function('return 42;');
+let bFn = aFn?? (() => {});
+console.log(bFn);
+
+/* Functions and Classes: Arrow functions*/
+
+let fn1 = () => {
+  return 42;
+};
+console.log(fn1());
+
+let fn2 = () => 42;
+console.log(fn2());
+
+let fn3 = async () => 42;
+let fn4 = async () => {
+  return 42;
+};
+console.log(fn3());
+console.log(fn4());
+
+let fn5 = async function () {
+  return 42;
+};
+console.log(fn5());
+
+let obj = {
+  fn: function () {
+    return this;
+  },
+};
+console.log(obj.fn());
+
+obj.fn = () => this;
+console.log(obj.fn());
+
+var obj5 = {
+  name: "Alex",
+  greet: function () {
+    return `Hi! My name is ${this.name}!`;
+  },
+};
+obj.fn = obj5.greet;
+console.log(obj.fn());
+
+var anotherObj = {
+  name: "Alex",
+  greet: function () {
+    return `Hi! My name is ${this.name}!`; // name Alex
+  },
+};
+obj.fn = anotherObj.greet;
+console.log(obj.fn()); // name Alex
+
+function Gentle() {
+  this.gentleSound = 'Purr!';
+}
+Gentle.prototype.getGentleSound = function () {
+  return this.gentleSound;
+};
+
+var myGentle = new Gentle();
+console.log(myGentle.getGentleSound());
+
+let myGentle2 = new Gentle();
+console.log(myGentle2.getGentleSound());
+
+Gentle.prototype.getGentleSound = function () {
+  return `BEEEEEEEEEET! ${this.gentleSound}`;
+};
+console.log(myGentle.getGentleSound());
+console.log(myGentle2.getGentleSound());
+
+const myGentle3 = {
+  gentleSound: 'Purr!',
+};
+delete myGentle3.gentleSound;
+console.log(myGentle3.gentleSound);
+
+let myGentle4 = {...myGentle3 };
+console.log(myGentle4.gentleSound);
+
+var obj6 = {
+  a: 2,
+};
+
+let obj7 = { b: 3 };
+
+let { b: c } = obj7;
+console.log(c);
+
+let { a: b, c: d } = { a: 1, b: 2, c: 3 };
+console.log(b);
+console.log(d);
+
+let { a: otherName,...others } = { a: 1, b: 2, c: 3 };
+console.log(otherName, others);
+
+let { a, b } = obj7;
+console.log(a);
+console.log(b);
+
+let { a, b } = {...obj7 };
+console.log(a);
+console.log(b);
+
+let { a: a2,...rest } = obj6;
+console.log(a2);
+console.log(rest);
+
+let { a,...rest } = obj6;
+console.log(a);
+console.log(rest);
+
+let { a } = { a: 2

@@ -1,0 +1,2 @@
+'use strict';
+(((new globalThis.Array).push.apply).call(new globalThis.Array(), void 0));

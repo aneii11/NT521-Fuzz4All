@@ -1,0 +1,7 @@
+"use strict";
+[1, 2, 3, 4].forEach(v => {
+    for (const [i, e] of v.entries()) {
+        v[i] += 1;
+         
+    }
+});

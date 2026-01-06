@@ -1,0 +1,14 @@
+"use strict";
+let myObject = {};
+const A = myObject.a = 1;
+let myArray = [];
+const B = myArray[1] = 2;
+let result = Math.random();
+myObject["" + result.a] = 0;
+console.log(myObject["" + result.a]);
+console.log(myArray["" + B]);
+ 
+
+  })
+  ]);
+ 

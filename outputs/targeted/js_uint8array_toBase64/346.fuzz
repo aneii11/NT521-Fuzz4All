@@ -1,0 +1,9 @@
+"use strict";
+function fromBase64() {  
+  var decoder = new TextDecoder();  
+  var base64String = prompt("Enter Base64 string: ","");  
+  var decoded      = decoder.decode(base64String);  
+  var bufferView   = Uint8Array.from(decoded);  
+  var byteString   = bufferView;  
+  if (bufferView.length % 4) {  
+    var paddingCount = 4 - (bufferView.length

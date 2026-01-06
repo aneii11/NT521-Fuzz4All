@@ -1,0 +1,11 @@
+
+const promise = new Promise(function (resolve, reject) {
+    resolve('promise resolved')
+})
+promise.then((result) => {
+    console.log(result)
+}, (err) => {
+     console.log(err)
+}, () => {
+    console.log('This will always execute in the end')
+})

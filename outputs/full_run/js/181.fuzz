@@ -1,0 +1,82 @@
+"use strict";
+let result8 = 0;
+function foo(param1) {
+    return param1 + 10;
+}
+if (0) {
+    let result9 = foo();
+}
+if (0) {
+    let result10 = foo;
+}
+if (0) {
+    let result11 = foo;
+}
+if (0) {
+    let result12 = foo;
+}
+if (0) {
+    let result13 = foo;
+}
+if (0) {
+    let result14 = foo;
+}
+if (0) {
+    let result15 = foo;
+}
+if (0) {
+    let result16 = foo;
+}
+if (0) {
+    let result17 = foo;
+}
+if (0) {
+    let result18 = foo;
+}
+if (0) {
+    let result19 = foo;
+}
+if (0) {
+    let result20 = foo;
+}
+if (0) {
+    let result21 = foo;
+}
+if (0) {
+    let result22 = foo;
+}
+if (0) {
+    let result23 = foo;
+}
+if (0) {
+    let result24 = foo;
+}
+if (0) {
+    result8 = 15 / 7;
+}
+if (0) {
+    result8 = 25 % 846;
+}
+if (0) {
+    result8 =!!37;
+}
+if (0) {
+    var result25 = 0;
+    for (let i = 0; i < 100000; i++) {
+        result25 += 1;
+    }
+    console.log(result25);
+}
+ 
+"use strict";
+var result26 = "foo";
+if (0) {
+    let a = 37 / 0;
+    let b = 37 * 0;
+    let c = 0 / 37;
+    let d = 0 * 37;
+    let e = 37 + 37;
+    let f = 37 - 37;
+    let g = 37 <= 37;
+    let h = 37 >= 37;
+    let

@@ -1,0 +1,45 @@
+"use strict";
+if (true)
+  let a = 3, b = 4, c = 5;
+(function(a,b,c){
+  let addNumbers = a =>
+    b * b * b +  
+    b +  
+    c  
+})(a, b, c);
+let start = true;
+const log = console.log
+if (start)
+  start = false;
+log(a, addNumbers(a, b, c));
+let arr2
+ 
+"use strict";
+if (true)
+  let a = 3, b = 4, c = 5;
+a +  
+    3 * 4 * 5 +  
+    5 * 4 - 1 ===   
+    5 > a;  
+let start = true;
+const log = console.log
+if (start)
+  start = false;
+log(a, b * b + c + 1, addNumbers(a, b, c) === e, a === b, arr1 === arr2)
+let arr3
+ 
+"use strict";
+let a = 3, b = 4, c = 5;
+ 
+(a = 5);
+ 
+let add1d = a => "12345" + a;
+log(a, addNumbers(a, b, c), add1d(a));
+let arr4
+ 
+"use strict";
+if (true)
+  let a = 1, b = 2, c = "a";
+  let addNumbers = a =>  
+    a * 10 + 1;  
+log(

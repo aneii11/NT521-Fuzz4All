@@ -1,0 +1,39 @@
+"use strict";
+
+ 
+
+(function() {
+	const decoder = new TextDecoder("big5");
+	const encoder = new TextEncoder();
+
+	function toBase64(data, options = {}) {
+		options = {
+			alphabet: "base64",
+			pad: true,
+			loose: false,
+			...options
+		};
+		const encoded = encoder.encode(`${encoder.decode(data)}==`);  
+		const chars = new Array(Math.floor(encoded.length / 2));  
+		let i = 0;
+		for (let j = 0; j < chars.length; j++) {
+			chars[j] = encoded.slice(i, i += 2);  
+		}  
+		chars = chars.join("");  
+		return chars;
+	};
+
+	function fromBase64(text, options = {}) {
+		options = {
+			alphabet: "base64",
+			pad: false,
+			loose: false,
+			...options
+		};
+		text = text.replace(/(^\s+|,\s*$)/g, "");  
+		const chars = text.split(",");  
+		let n = chars.length, x = "", i = -1;
+		while (++i < n) {
+			chars[i] = chars[i].trim();  
+			x = x + String.fromCharCode(parseInt(chars[i], 16));  
+			if (chars[i][0] === "+

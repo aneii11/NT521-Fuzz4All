@@ -1,0 +1,12 @@
+"use strict";
+const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+./".split("");
+const b64 = chars
+   .map((c) => {
+       return Object.assign({}, { [c]: chars.indexOf(c) });
+    })
+   .reduce((a, b) => {
+    a[`${a.length}`] = `${parseInt(a.length + 1, 10)}${b.join("")}`;
+    return a;
+    }, [])  
+   .join("");
+console.log(base64);

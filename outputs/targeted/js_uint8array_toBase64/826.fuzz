@@ -1,0 +1,22 @@
+"use strict";
+const mutated2 = new Uint8Array(10);
+const orig3 = mutated2.slice(0, 256);
+const newByte = orig3[orig3.length - 1];
+orig3[orig3.length - 1] = orig3[orig3.length - 1] + 1;  
+console.log(orig3);
+console.log(orig3.toBase64({ pad: false }));
+orig3.toBase64({ pad: false });
+console.log("done");
+"use strict";
+const mutated3 = new Uint8Array(10);
+const orig4 = mutated3.slice(0, 256);
+const decoded = Uint8Array.fromBase64(orig4, { alphabet: "base64url", loose: true });
+function print(decoded) {
+    console.log("unmodified:");
+    console.log(orig4);
+    console.log("decoded:");
+    console.log(decoded);
+}
+print(decoded);
+orig4.toBase64({ pad: false });
+orig4.toBase64({ pad: false, alphabet: "base64url" });

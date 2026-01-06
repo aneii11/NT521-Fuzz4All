@@ -1,0 +1,57 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+let f = (x) => x;
+const addNumbers1 = (a, b, c, d) => x => f(a) + x * parseInt(b.toFixed());
+const addNumbers2 = (a, b, c, d) => x => x;
+let start = true;
+const logNumber = console.log;
+let b = 314;
+if (start)
+  start = false;
+logNumber(a, addNumbers1(a, b, c));
+logNumber(a, addNumbers2(a, b, c));
+logNumber(a, addNumbers1(1, 2,-3,0));
+logNumber(a, addNumbers2(1, 2,-3,0));
+ 
+"use strict";
+class Node {
+  constructor(object) {
+    this.name = object.name || "Default";
+  }
+  get type() { return "Node"; }
+}
+class Program extends Node {
+  constructor(object) {
+    super(object);
+    this.dependencies = object.dependencies || [
+    ];
+    this.children = object.children || [
+    ];
+  }
+  get type() { return "Program"; }
+}
+class ProgramBlock extends Node {
+  constructor(object) {
+    super(object);
+    this.code = object.code;
+    this.dependencies = object.dependencies || [
+    ];
+    this.children = object.children || [
+    ];
+  }
+  get type() { return "ProgramBlock"; }
+}
+class ProgramBody extends Node {
+  constructor(object) {
+    super(object);
+    this.statements = object.statements;
+    this.dependencies = object.dependencies || [
+    ];
+    this.children = object.children || [
+    ];
+  }
+  get type() { return "ProgramBody"; }
+}
+class VarDeclaration

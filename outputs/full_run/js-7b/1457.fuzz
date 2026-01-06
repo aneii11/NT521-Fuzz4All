@@ -1,0 +1,69 @@
+
+
+//let and const keywords
+let a = 1;
+console.log(a);
+const b = 2;
+console.log(b);
+/* Logical operators
+ &&
+ &&=
+
+||
+  ||=
+
+??
+ ??=
+  
+  */
+
+//for loops
+
+for (let i = 1; i <= 10; i++) {
+  console.log(i);
+}
+
+// while loops
+while (a < 5) {
+  console.log(a);
+  a += 1;
+}
+// do while loops
+do {
+  console.log(a);
+  a += 1;
+} while (a < 5) ;
+// for of loops
+const arr2 = [1, 3, 5];
+for (const element of arr2) {
+  console.log(element);
+}
+//for in loops
+for (const key in arr2) {
+  console.log(arr2[key]);
+}
+// arrow functions
+const arrow_func = (first, second) => {
+  return first + second;
+};
+console.log(arrow_func(5, 6)); //11
+// classes
+class Car {
+  // constructor method
+  constructor(obj) {
+    this.make = obj.make;
+    this.model = obj.model;
+    this.year = obj.year;
+    this.price = obj.price;
+  }
+  newCarPrice() {
+    return this.price + 1000;
+  }
+}
+const carInstance = new Car({
+  make: "BMW",
+  model: "X5",
+  year: 2018,
+  price: 1600,
+});
+console.log(carInstance.newCarPrice()); //2600

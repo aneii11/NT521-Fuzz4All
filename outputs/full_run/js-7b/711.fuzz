@@ -1,0 +1,42 @@
+
+
+// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let#Example_var
+const a = 5;
+const b = a < 10;
+console.log("b =", b);
+console.log("a =", a);
+
+// http://2ality.com/2015/10/let-const.html
+// https://medium.freecodecamp.org/the-all-new-es6-features-you-need-to-know-45e68ce24939
+// https://javascript.info/let-const
+// https://medium.com/@bgoonz/let-vs-const-which-one-to-use-in-your-javascript-applications-dd6871f34b8f 
+// https://medium.com/@bgoonz/let-vs-const-60ce9a541b89
+const sum = a => b => a + b;
+ 
+let a = 1;
+ 
+if (true) {
+  a += 1;
+  //a = a + 1;  is also valid...
+  //let a = 1 is also valid
+  let b = 1;
+   
+  console.log(a);
+}
+console.log(a);
+ 
+let c = 2;
+if (true) {
+    
+  let c = 3;
+  let d = a;
+  let e = a + b + c + d;
+  let f = 10;
+   
+  console.log(c);
+   
+  console.log("e =",e);
+}
+console.log("f =",f);
+
+// https://tc39.es/ecma262/#sec-globaldeclarationinstancename

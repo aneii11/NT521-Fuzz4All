@@ -1,0 +1,5 @@
+"use strict";
+
+var value = 0;
+value++;
+console.log(value);

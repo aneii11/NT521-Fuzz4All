@@ -1,0 +1,6 @@
+#include <iostream>
+
+
+using namespace std;
+
+using name_space_1 = string::const_iterator;

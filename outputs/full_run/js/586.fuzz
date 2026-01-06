@@ -1,0 +1,51 @@
+"use strict";
+let a = "1.0";
+let b = "2.0";
+let c = "4.0";
+let d = "1, 2, 3";
+let e = "4, 5, 6";
+const addNumber = (x) => c + x;
+print(addNumber(d));
+console.log(2 + parseInt(a + b));
+console.log(parseInt(b + "0") + (a + b));
+print(parseInt("A" + c + "0"));
+print("!" + "X");
+console.log(parseInt(4 + 4 + a + "2"));
+console.log(parseInt("0" + "4") + a);
+ 
+ 
+ 
+ 
+ 
+let ab = a + b + c;
+let c = 2 + 3;
+let ab = a + b + 3;
+let a = [];
+let ab;
+let a = [];
+let d = 2 + 3;
+let ab;
+let a = [];
+let ab = a + 5;
+*/
+"use strict";
+let a = "1.0";
+let b = "2.0";
+let c = "4.0";
+let d = 1 + 2 + 3;
+let e = 4 + 5 + 6;
+ 
+let a;
+a += "!0";
+a = a;
+print(a + Math.sqrt(a));
+print(a - b + parseInt("0" + e));
+print(`${a + parseInt("5")}`);
+print(parseInt("4" + "5"));
+print(~~a);
+print(a * b);
+print(parseInt(parseInt(parseInt(parseInt(parseInt(parseInt("4.0" + a + "4.0" + b + "A1" + 1)))))));
+print("5" + a);
+print(!false);
+print("!" +!!a);
+print("23

@@ -1,0 +1,24 @@
+"use strict";
+console.log("World");
+console.x = 123456789;
+console.x = "abc";
+console.x = false;
+console.log( console.x);
+console.x;
+console.x;
+ 
+"use strict";
+console.time("V8 time");
+console.timeEnd("V8 time");
+console.log( "Starting V8 prompt!");
+console.time("JS time");
+console.log( 123);
+console.timeEnd("JS time");
+console.x = "abc";
+console.x;
+console.x;
+console.log( "V8 prompt end!");
+console.log( "JS prompt end!");
+console.log( 123);
+console.clear();
+*/

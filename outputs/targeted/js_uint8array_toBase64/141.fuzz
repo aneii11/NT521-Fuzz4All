@@ -1,0 +1,12 @@
+"use strict";
+
+
+const data1 = [1,2,3,4];
+const base641 = data1.toBase64();
+console.log(`Base64 for ${data1.length} bytes is ${base641}`);
+ 
+
+const dec = new TextDecoder();
+const data2 = dec.decode(atob("3q2+7w=="));
+console.log(data2);  
+ 

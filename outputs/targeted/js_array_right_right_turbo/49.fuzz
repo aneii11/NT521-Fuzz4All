@@ -1,0 +1,7 @@
+'use strict';
+function f() {
+
+}
+ 
+if (typeof reportCompare === 'function')
+  reportCompare(Error(expected), typeof f(), 'Object.prototype.f does not return a boolean or an object');

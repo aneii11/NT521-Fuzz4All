@@ -1,0 +1,7 @@
+'use strict';
+(function () {
+    console.log({ 'length': Array.prototype.push.length });
+}).call(this);
+((function () {
+    console.log({ 'length': Array.prototype.push.length });
+}).call(this));

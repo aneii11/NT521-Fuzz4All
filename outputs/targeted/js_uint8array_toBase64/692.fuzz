@@ -1,0 +1,13 @@
+"use strict";
+const b64 = new Uint8Array(
+    [5, 4, 7, 9, 2, 8, 4, 9, 8, 11, 4, 7, 14, 13, 12, 11, 14, 7, 3, 13, 8, 6, 14, 12, 5, 9, 0]
+).toBase64({ pad: true, alphabet: "base64" });
+console.log(b64);
+ 
+"use strict";
+const v = Uint8Array.from("\u{0123}\u{0321}\u{0263}\u{0264}\u{0265}\u{0063}\u{00c2}\u{012f}", { byteLength: 12 });  
+ 
+ 
+ 
+"use strict";
+const v = Uint8Array.from("\u{007F}\u{00

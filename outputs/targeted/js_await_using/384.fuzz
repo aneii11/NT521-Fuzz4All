@@ -1,0 +1,4 @@
+"use strict";
+"async function a() { await using (var a = 0 { await using (var a = a { d = 0; }) yield a; }) yield a + 1; }";
+ 
+;

@@ -1,0 +1,10 @@
+"use strict";
+const uint8Array = Uint8Array.from([2, 3, 4]);
+toBase64(uint8Array);
+const res2 = toBase64(uint8Array, { alphabet: "base64" });
+console.log(res2);  
+const res3 = toBase64(uint8Array, { alphabet: "base64url" });
+console.log(res3);  
+"use strict";
+function toArrayBuffer(uint8Array) {
+	const targetLength = uint8Array

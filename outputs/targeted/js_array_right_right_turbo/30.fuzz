@@ -1,0 +1,5 @@
+'use strict';
+function f() {
+  f();
+  Array.prototype.push.apply(arguments, arguments);
+}

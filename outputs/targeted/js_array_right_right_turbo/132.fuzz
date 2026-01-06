@@ -1,0 +1,9 @@
+'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    Array.prototype.push.call([obj]);
+  }
+  return obj;
+}
+ 
+f();

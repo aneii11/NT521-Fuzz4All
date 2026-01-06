@@ -1,0 +1,4 @@
+
+import { someFunction } from './1_modern-js-features.js'
+const testString = someFunction
+console.log(testString)

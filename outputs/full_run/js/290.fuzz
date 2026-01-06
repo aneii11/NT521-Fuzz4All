@@ -1,0 +1,16 @@
+"use strict";
+
+ );
+        console.log(cursor.getValue()  );
+        console.log(cursor.getMeta())   
+        console.log(cursor.hasMeta())  
+        console.log(cursor.delete())   
+        console.log(cursor.destroy());  
+        console.log(db.get('hello'));
+        console.log(db.get('hello').hasMeta());
+        console.log(bolt.destroy());
+    }).catch(err => console.log(`bolt.batch(). ${err}`));
+});
+``` */
+ 
+ 

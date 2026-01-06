@@ -1,0 +1,5 @@
+
+let myArr: Array<string> = ["a", "b", "c"];
+let a: string | string[] = "Hello";
+let b: string = myArr[0];
+console.log(b);

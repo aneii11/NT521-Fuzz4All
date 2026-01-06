@@ -1,0 +1,24 @@
+"use strict";
+let x = new BigInt(1);
+switch(typeof x) {
+  case "bigint":
+    console.log("BigInt");
+    x = BigInt(1);
+    break;
+  case "boolean":
+    console.log("Boolean");
+    x = 1n;
+    break;
+  case "number":
+    console.log("Number");
+    x = 1n;
+    break;
+  case "string":
+    console.log("String");
+    x = "";
+    break;
+  case "symbol":
+    console.log("Symbol");
+    x = Symbol();
+    break;
+}

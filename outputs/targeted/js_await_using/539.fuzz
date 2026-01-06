@@ -1,0 +1,17 @@
+"use strict";
+"let x = yield 42; using (var g = function () { x = y = 2; }) { yield 32; yield* g(); }";
+try {
+    debugger;
+    var gen1 = gen();
+    let x = yield 42;
+    debugGen(gen1);
+    let y = 2;
+    debugGen(gen1);
+    gen1.next();
+    debugGen(gen1);
+    gen1.next();
+    debugGen(gen1);
+}
+catch (e) {
+    console.log(e);
+}

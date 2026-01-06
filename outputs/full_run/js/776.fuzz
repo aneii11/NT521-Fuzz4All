@@ -1,0 +1,26 @@
+"use strict";
+let x = true;
+switch(typeof x) {
+  case "boolean":
+    true;
+    x = false;
+    x = "bar";
+    break;
+  case "number":
+    x = false;
+    x = "bar";
+    break;
+  case "string":
+    x = "";
+    x = "bar";
+    break;
+  case "symbol":
+    x = Symbol("bar");
+    x = Symbol.for("baz");
+    x = Symbol.keyFor("-");
+    break;
+  case "object":
+    x = {};
+    x = [];
+    break;
+}

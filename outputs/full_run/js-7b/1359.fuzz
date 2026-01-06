@@ -1,0 +1,51 @@
+
+
+
+
+// ES2022
+// let/const/class/nullish/private fields/modules
+
+
+// ES2021
+// string.matchAll, iterators, and, or,??=,?., numeric literals
+
+// ES2020
+// nullish coalescing (??)
+
+// ES2019 & ES2018
+// regex named/lookbehind groups
+// async iterable protocol (async iterator)/for-await-of
+
+// ES2017
+// string.concat/trim/pad/includes/repeat
+
+// ES2017
+// Array.includes
+
+// ES2016
+// let, nullish coalescing (??)
+
+// ES2015 & ES2014
+// arrow functions
+// object destructuring
+// spread (.../rest...)
+// default + named parameters
+
+// ES2014, ES2013
+// class
+// string search/replace
+// number.parse, number.from/to string
+
+// ES2013
+// block scoping
+// const
+// iterators
+
+// ES2012
+// generators.
+// let
+
+// ES5 & ES3
+// functions & objects
+// scope
+*/

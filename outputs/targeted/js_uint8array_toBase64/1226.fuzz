@@ -1,0 +1,19 @@
+"use strict";
+try {
+  const encoder = new TextEncoder();
+  const data = encoder.encode("This is a test");
+  const b64 = data.toBase64({ base64: "URL" });
+  const burl = b64.toBase64({ base64: true});
+  console.log(
+    data.equals(Uint8Array.from(burl, { alphabet: "utf-8", pad: true }))
+  );
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+const base64 = 'aGVsbG8gd29ybGQh';
+const bytes = Uint8Array.from(base64);
+const str = Uint8Array.from(base64, { alphabet: "utf8" });
+console.log(bytes.toString());  
+console.log(bytes.toString('utf8'));  
+console.

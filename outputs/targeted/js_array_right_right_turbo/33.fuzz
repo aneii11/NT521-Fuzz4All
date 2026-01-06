@@ -1,0 +1,18 @@
+'use strict';
+function f() {
+  return Array.prototype.push.apply(undefined, arguments);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply (undefined)');
+ 
+'use strict';
+function f() {
+  var arr = [];
+  var args = [].slice.call(arguments);
+  for (var i = 0; i < args.length; i++)
+    arr.push(args[i]);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');

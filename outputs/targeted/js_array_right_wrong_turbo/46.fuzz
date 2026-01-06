@@ -1,0 +1,19 @@
+'use strict';
+function array_0(arr) {
+    for (; arr.length > 0; arr.shift()) { }
+    return arr;
+}
+ 
+'use strict';
+function array_1() {
+    for (; true; )
+        empty();
+}
+
+ 
+ 
+console.assert(array_1() === undefined);
+
+ 
+ 
+ 

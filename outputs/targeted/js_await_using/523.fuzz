@@ -1,0 +1,10 @@
+"use strict";
+let m1 = 0;
+let m2 = 0 - m1;
+ 
+"use strict";
+let f = function*() {
+  yield* m1;
+  yield 0;
+  yield* m2;
+};

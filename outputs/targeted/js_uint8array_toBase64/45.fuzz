@@ -1,0 +1,9 @@
+"use strict";
+
+{
+  let bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+
+  let b64 = bytes.toBase64();
+
+  let decoded = Uint8Array.fromBase64(b64);
+}

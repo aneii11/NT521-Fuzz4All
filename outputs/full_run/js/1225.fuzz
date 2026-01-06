@@ -1,0 +1,6 @@
+"use strict";
+let x = Math.random();
+console["x"].push(x);
+console.log("World");
+
+ 

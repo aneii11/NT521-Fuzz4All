@@ -1,0 +1,10 @@
+"use strict";
+"class Foo2 { get v() { return 1234; } async* asyncStuff() { await using (return 0) { let c = this; yield; } }; var foo2 = new Foo2(); await foo2.asyncStuff().next();";
+function* testAsyncIIFE() {
+    let c = this;
+    await using (return 0) {
+        yield;
+    }
+}
+tests_1.testAsyncIIFE = testAsyncIIFE;
+ 

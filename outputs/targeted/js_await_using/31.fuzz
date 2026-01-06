@@ -1,0 +1,10 @@
+"use strict";
+
+class CyclicA {
+    async foo() {
+        await this.bar();
+    }
+    bar() {
+        return this;
+    }
+}

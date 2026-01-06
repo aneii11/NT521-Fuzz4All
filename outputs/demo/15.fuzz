@@ -1,0 +1,11 @@
+#include <iostream>
+
+#include <vector>
+
+class Hello
+{
+    public:
+        int f(int a);
+        std::vector<std::string> g(std::vector<std::string> a);
+
+};

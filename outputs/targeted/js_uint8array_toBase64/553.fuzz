@@ -1,0 +1,11 @@
+"use strict";
+const data8 = new Uint8Array([
+    0xde, 0xad, 0xbe, 0xef, 0xBA, 0xAD, 0xDE, 0xAD,
+    0xF0, 0xC0, 0xFE, 0xBA, 0xBE, 0xF0, 0xC0, 0xFE,
+]);
+console.log(binary + " " + data8.toBase64({ pad: false }));
+ 
+"use strict";
+const binaryData = new Uint8Array([2, 3, 7]);         
+const binary = binaryData.reduce((string, b) => string + b.toString(2), "");
+console.log(`${binary} = ${data8.toBase64({ alphabet:

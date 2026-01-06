@@ -1,0 +1,3 @@
+"use strict";
+a = NaN;
+console.log(a, addNumbers(a, a));

@@ -1,0 +1,9 @@
+"use strict";
+let data2 = new Uint8Array([
+  2, 3, 7, 7,     2, 3, 4, 9,   12,   4, 7, 5, 9,    8,
+  9, 0, 4, 0,     5, 2, 5, 4,   5, 2, 8, 7,    3, 2,
+]);
+console.log("Uint8Array.prototype.toBase64");
+console.log(data2.toBase64());
+console.log("String.fromCharCode.toString(16) +.concat(.repeat(.2, '\ufffd'))");
+console.log('"'.concat(String.fromCharCode.toString(16), ".concat(String.fromCharCode.toString(16).repeat(2, '\ufffd'))").replace(/\n/g

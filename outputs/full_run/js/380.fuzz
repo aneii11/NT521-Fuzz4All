@@ -1,0 +1,8 @@
+"use strict";
+let myBigNumber = 2n ** BigInt(2);
+const myArray = [1, 2, 3, 4];
+const fooGenerator = () => {
+  return `foo`;
+}
+console.log(fooGenerator());
+console.log([...fooGenerator(), 2n ** BigInt(4)]);

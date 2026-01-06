@@ -1,0 +1,7 @@
+"use strict";
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const encoded = encoder.encode("Hello World");
+const decoded = Uint8Array.from(encoded);
+console.log(decoder.decode(decoded));  

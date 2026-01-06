@@ -1,0 +1,117 @@
+
+
+let v2 = Math.pow(2, 2);
+console.log(v2);
+
+let v3 = 2 ** 2;
+console.log(v3);
+
+let f5 = (n) => {
+  return n;
+};
+
+f5.bind(1)(2)(3);
+let bind = f5.bind(1);
+bind(2)(3);
+
+let f6 = () => 0 * (console.log(b));
+console.log(b);
+let b = 3;
+f6();
+
+function f7(...args) {
+  console.log(args.slice(0));
+  return {
+    sum: args.reduce((a, b) => {
+      return a + b;
+    }),
+  };
+}
+
+console.log(f7(1, 2, 3));
+console.log(f7(4, 5, 6));
+
+function *f8() {
+  console.log(yield); // "foo"
+  console.log(yield); // "bar"
+  console.log(yield); // throws a reference error
+}
+function *f9() {
+  var it = f8();
+  console.log(it.next("foo"));
+  console.log(it.next("bar"));
+  return it.next("baz"); // throws a runtime error
+}
+function *f10() {
+  var it = f9();
+  try {
+    var result = it.next("foo");
+    var nextResult = it.return("bar");
+    var nextNextResult = it.throw("baz");
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+console.log(f10().next().value);
+
+let v11 = function () {
+};
+
+let v12 = async function () { };
+
+let v13 = await async function () {};
+
+let v14 = () => {
+};
+
+let v15 = async () => { };
+
+let v16 = await async () => { };
+
+let v17 = {};
+v17.f1 = {
+  c: {
+    d: function () {
+    },
+  },
+};
+
+let v18 = Object.values(v17);
+
+let v19 = Object.entries(v17);
+
+let v20 = new Array(1, 2, 3);
+let v21 = Array.from(v20, (elem) => elem * elem);
+
+let v22 = [1, 2, 3];
+let v23 = Array.prototype.every.call(v22, (elem) => elem < 4);
+let v24 = Array.prototype.some.call(v22, (elem) => elem < 4);
+let v25 = Array.prototype.forEach.call(v22, (elem) => console.log(v22.indexOf(elem), elem));
+let v26 = Array.prototype.map.call(v22, (elem) => elem * elem);
+let v27 = Array.prototype.filter.call(v22, (elem) => elem > 2);
+let v28 = Array.prototype.find.call(v22, (elem) => elem < 2);
+
+let v29 = new ArrayBuffer(24);
+
+let v30 = new SharedArrayBuffer(24);
+
+let v31 = Atomics.add(v30, 0, 1);
+
+let v32 = Atomics.wait(v30, 0, 0);
+
+let v33 = Atomics.load(v30, 0);
+
+let v34 = Atomics.notify(v30, 0, 1);
+
+let v35 = new DataView(v29);
+
+let v36 = new Error("Oops!"); // Oops!
+let v37 = new EvalError("Oops!"); // EvalError: Oops!
+let v38 = new RangeError("Oops!"); // RangeError: Oops!
+let v39 = new ReferenceError("Oops!"); // ReferenceError: Oops!
+let v40 = new SyntaxError("Oops!"); // SyntaxError: Oops!
+let v41 = new TypeError("Oops!"); // TypeError: Oops!
+let v42 = new URIError("Oops!"); // URIError: Oops!
+
+console.log(v34);
+

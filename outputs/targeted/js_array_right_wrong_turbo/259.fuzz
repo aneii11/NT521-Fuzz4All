@@ -1,0 +1,7 @@
+'use strict';
+console.log({
+    'length': 2
+});
+(function (a, b) {
+    console.log(String.prototype.substr.length);
+}('a', 'b'));

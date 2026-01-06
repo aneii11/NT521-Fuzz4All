@@ -1,0 +1,12 @@
+"use strict";
+const bytes = new Uint8Array([0x90, 0xFF]);
+bytes[1] = bytes[0] << 1 ^ 0;
+bytes[2] = bytes[3] << 1 ^ 0;
+bytes[3] = bytes[1] << 1 ^ 1;
+bytes[3] = bytes[0] << 1 ^ 0;
+const encoded76 = bytes.toBase64();
+console.log("Encoded76: " + encoded76);
+const bytes2 = Uint8Array.fromBase64(encoded76, { pad: false });
+const bytes3 = Uint8Array.fromBase64(encoded76, { pad: true });
+bytes2[1] = bytes2[0];
+const bytes4 = Uint8Array

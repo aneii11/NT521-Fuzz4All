@@ -1,0 +1,7 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from("デコード");
+  console.log(bytes.toBase64({ pad: true, alphabet: "base64", padZeroes: true }));
+} catch (err) {
+  console.error("Error", err);
+}

@@ -1,0 +1,8 @@
+"use strict";
+let a = "1.0";
+let b = "2.0";
+let c = "4.0";
+let d = "1, 2, 3";
+let e = "4, 5, 6";
+const addNumber = (x) => c + x;
+print(a + b + c + d + e + addNumber(d) + addNumber(e) + addNumber("b"));

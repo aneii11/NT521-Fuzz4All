@@ -1,0 +1,24 @@
+"use strict";
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.log("Hello");
+console.foo = function() {
+    var x = this.foo = ["World"];
+    return function(x) {
+        this.x.push(x);
+        this.x.push(x.toUpperCase());
+    };
+};
+console.foo().foo().foo().foo();
+console.x.forEach(function(x) {
+    return console.log(x);
+});

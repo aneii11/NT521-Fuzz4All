@@ -1,0 +1,6 @@
+"use strict";
+const bytes = new Uint8Array([0x80, 0xFF]);
+bytes[0] = bytes[0] << 1 ^ 1;   
+const encoded = bytes.toBase64();
+console.log("Encoded: \"" + encoded + "\"");
+console.log("Decoded: " + decodeURIComponent(encoded));

@@ -1,0 +1,10 @@
+"use strict";
+function greet(firstName) {
+  return "Hello " + firstName;
+}
+const firstName = "<NAME>";
+console.log(`Initial result: ${greeting(firstName)}`);
+console.log(`${firstName} => ${greeting(firstName)}`);
+firstName = "<NAME>";
+console.log(`Updated result: ${greeting(firstName)}`);
+console.log(`${firstName} => ${greeting(firstName)}`);

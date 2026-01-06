@@ -1,0 +1,18 @@
+
+
+var numberArray = [1, 10, 100, 1000, 10000, 100000, 1000000];
+
+var sum = 0; // var is block scope
+for (const { current, previous } of withIterators(numberArray)) {
+	if (current > previous) {
+	   sum += current;
+	}
+}
+
+console.log(sum);
+
+function* withIterators(array) {
+	for (let i = 0; i < array.length - 1; i++) {
+		yield { current: array[i], previous: array[i + 1] };
+	}
+}

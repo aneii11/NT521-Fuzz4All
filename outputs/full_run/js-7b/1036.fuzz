@@ -1,0 +1,24 @@
+
+
+'use strict';
+
+// ES7+ features: async functions, Object Spread (…)
+
+const promise = fetch('https://httpbin.org/json');
+
+async function main() {
+    const response = await promise;
+}
+
+main().catch(console.error);
+
+//ES10+ features: globalThis
+
+const foo = {
+    async function main() {
+        const response = await fetch(new URL(resource, location));
+    }
+};
+
+globalThis.alert('works?');
+

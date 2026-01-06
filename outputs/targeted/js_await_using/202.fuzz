@@ -1,0 +1,3 @@
+"use strict";
+"await using (let v = 1234;) /* Do not modify this */";
+ 

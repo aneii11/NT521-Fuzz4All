@@ -1,0 +1,7 @@
+'use strict';
+new function f(arguments) {
+  var x;
+  x %= 2;
+  %PrepareFunctionForOptimization(f);
+  f();
+};

@@ -1,0 +1,197 @@
+
+
+const arr1 = [1, 2, 3]
+
+function test(...args) {
+
+    let sum = 0;
+
+    args.forEach((item) => {
+
+        sum += item;
+    });
+
+    alert(`Sum: ${sum}`);
+}
+
+test(1,2);
+
+
+
+
+
+
+/*Write a function that finds if the passed word starts with the vowel "а" (case insensitive).
+If the passed word starts with "е" or "и", it still should return true if the letters in the word are "а", "о" or "ы" only.
+The letter "е" or "и" can be replaced with any vowel for testing.*/
+function checkVowel(word) {
+    
+    word = word.toLowerCase();
+    
+    const arr = word.split("");
+
+    for(word of arr) {
+
+        if (word === 'а' || word === 'у' || word === 'о' || word === 'ё' || word === 'и' ) {
+
+            return true;
+        }
+    }
+}
+/*let str = prompt('Write word');
+
+alert(checkVowel(str));*/
+
+
+/*Write a function that checks whether the number is odd or even (up to 0)*/
+function checkOdd(num) {
+    
+    if (num % 2 === 0) {
+
+        return true;
+    }
+    return false;
+}
+
+
+/*Write a function that returns an array containing all the keys (names) from the object.
+The order of the keys in the array does not matter.*/
+
+function objectToArray (object) {
+
+    let arr = [];
+
+    for (prop in object) {
+
+        arr.push(prop);
+    }
+
+    return arr;
+}
+
+
+
+
+
+
+const obj = {
+
+    name: "Peter",
+
+    surname: "Smith",
+
+    age: 24,
+
+    salary: 30000
+
+}
+
+
+/*Write a function that converts the following object into array containing only first name and last name (given name not needed, because surnames can be also given with a single letter).
+var obj = {
+  "name": "<NAME>",
+  "surname": "Smith",
+  "age": 24,
+  "isMale": true
+} */
+
+function objectToArray2 (object) {
+
+    
+
+    let arr = [];
+
+    for (prop in object) {
+
+        if(prop!== "name" && prop!== "surname") {
+
+            //arr.push(prop);
+        }
+        if (prop === "name") {
+        
+            arr.push(object[prop].split(" ")[1]);
+        }
+        if (prop === "surname") {
+
+            arr.push(object[prop].split(" ")[0]);
+        }
+
+    }
+
+    return arr;
+}
+
+
+/*Write a function that returns true if a string is passed or empty ("").
+Return false otherwise.*/
+
+function validString (str) {
+
+    if (str === "") {
+
+        return true;
+    }
+    return false;
+}
+
+
+
+/*Write a function which takes a number and reverses it as a string, then returns the number parsed to the number type.
+Example:
+  reverse(89) === 98
+
+var num = 89;
+console.log(num);
+// Output:
+// 98
+console.log(reverse(num)); */
+function reverse(num) {
+
+    let str = num.toString();
+
+    let reverseStr = '';
+
+    for(let i = str.length-1; i>=0; i--) {
+
+        reverseStr += str[i];
+    }
+
+    return Number(reverseStr);
+
+}
+
+/*Write a function which computes the factorial (n!) for a given parameter.
+var factorial = factorial;
+
+console.log(factorial(3));
+// Output:
+// 6
+console.log(factorial(4));
+// Output:
+// 24 */
+function factorial(num) {
+
+    let fact = 1;
+
+    for(let i=1; i<=num; i++) {
+
+        fact *= i;
+    }
+    return fact;
+}
+
+/*Write a function which computes n! / k! for a given two parameters n and k.
+var fraction = fraction;
+
+console.log(fraction(12, 2));
+// 6
+console.log(fraction(12, 3));
+// 4 */
+
+function fraction(n,k){
+
+    return factorial(n) / factorial(n - k);
+}
+
+/*Write a function which replaces characters passed to the function with their corresponding ASCII codes. 
+When receiving a string, return its characters with the corresponding ASCII code, when receiving a number return the

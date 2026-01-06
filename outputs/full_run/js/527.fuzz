@@ -1,0 +1,6 @@
+"use strict";
+let a = 9;
+let b = 3;
+let c = 2;
+let result = a + b*b*b + c;
+log(a, b, c, result);

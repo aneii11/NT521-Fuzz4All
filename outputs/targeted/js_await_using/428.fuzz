@@ -1,0 +1,2 @@
+"use strict";
+"async function* gen() { for (d = 1; d < 6; d+= 1) yield d; }";

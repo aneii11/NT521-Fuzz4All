@@ -1,0 +1,10 @@
+"use strict";
+ 
+ 
+ 
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const b64 = bytes.toBase64();           
+const back = Uint8Array.from(Uint8Array.of(b64));
+ 
+ 
+ 

@@ -1,0 +1,14 @@
+"use strict";
+const data8 = new Uint8Array([
+    0xde, 0xad, 0xbe, 0xef, 0xBA, 0xAD, 0xDE, 0xAD,
+    0xF0, 0xC0, 0xFE, 0xBA, 0xBE, 0xF0, 0xC0, 0xFE,
+]);
+console.log(data8.toBase64({ pad: false }, "<"));
+console.log(data8.toBase64({ pad: true }, "<"));
+const binaryData = data8.slice(0, 8);  
+console.log(Uint8Array.from(binaryData).map(b => (b & 0xFF).toString(16).padStart(2, "0")).join("\n"));
+const binary = data8.reduce((string, b) => string + b.toString(2), "");
+console.log("The equivalent JavaScript version here would be: \n" + binary);
+"use strict";
+
+const data8 = new Uint8

@@ -1,0 +1,37 @@
+"use strict";
+{
+    [Symbol.toPrimitive](format) {
+        return format === "string"? "Hello, " + world + "!": "Hello, world!";
+    }
+}
+const _1 = `Base64 test
+This is base64 encoded text`;
+const _2 = `Hello, world!`;
+function _3(code, encoding = "utf8") {
+    return base64.includes(code.toString(16).toUpperCase())? `${code}` : Buffer.from(code).toString(encoding);
+}
+[Symbol.toPrimitive](format) {
+    return format === "string"? toUTF8(_1) + _2 : _1 + _2;
+}
+function toUTF8(text) {
+    if (typeof text === "string")
+        text = text.replace(/\r/g, "").replace(/\n/g, "");
+    return Buffer.from(text, "binary").toString("utf8");
+}
+ 
+function toUint32(num) {
+    return num.toString(16);
+}
+function string() {
+    console.log(_1.toUint32());
+}
+if (true) {
+    console.log({
+        [Symbol.toPrimitive](format) {
+            return format === "string"? toUTF8(_1) + _2 : _1 + _2;
+        }
+    });
+    console.log("toUint32");
+    string();
+    const { length } = string;
+    console.

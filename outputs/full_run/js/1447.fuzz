@@ -1,0 +1,36 @@
+"use strict";
+console.x = [1, 2, 3];
+console.log("Array");
+console.x = {};  
+console.log("Object");
+console.x = Symbol();
+console.log("Symbol", "value is:" + Object.prototype.toString.apply(console.x));
+console.x = BigInt(150);
+console.log("BigInt", "value is:" + (console.x / 150n).toString());
+console.x = new Promise((res) => res(10n));
+console.log("Promise", "resolution value:" + console.x);
+console.x = new Set([1, 2, "foobar"]);
+console.log("Set", "value is:" + Array.from(console.x).join(", "));
+console.x = new Map([[1, 2], ["foo", "bar"]]);
+console.log("Map", "value is:" + Array.from(console.x).join(", "));
+console.x = new Intl.NumberFormat("de-DE");
+console.log("Intl NumberFormat");
+console.x = new Object();
+console.x.constructor;
+console.log("new Object", "value is:" + Array.from(console.x).join(", "));
+console.x = new Proxy({});  
+console.log("Proxy");
+console.x = new Map();
+console.x.set("foo", "bar");
+console.x.get("foo"); 
+console.x.has("foo");
+console.x.delete("foo");
+console.x.size;
+console.log("Map", "value is:" + Array.from(console.x).join(", "));
+ 
+ 
+"use strict";
+(function() {
+    var __assign = (this && this.__assign) || function () {
+        __assign = Object.assign || function(t) {
+            for (var s, i = 1, n = arguments.

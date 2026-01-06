@@ -1,0 +1,24 @@
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43]);
+console.log(data.toUTF8());
+"use strict";
+ 
+const buffer = new Uint8Array([0x0a, 0x0d, 0x0a, 0x0d]);
+console.log(buffer.toJSON());
+ 
+const ab = new ArrayBuffer(6);
+const view = new DataView(ab);
+view.setUint8(1, 0x0a);
+view.setUint8(2, 0x0a);
+view.setUint8(3, 0x0d);
+view.setUint8(4, 0x0d);
+ 
+const sb = new TextEncoder().encode("world");
+const ba = new Uint8Array(sb);
+ 
+const ab = new Array(9);
+for (let i = 0; i < 9; ++i) {
+    ab[i] = i;
+}
+console.log(ab);
+console.log(ab.every(i => i === 0));

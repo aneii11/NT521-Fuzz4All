@@ -1,0 +1,29 @@
+'use strict';
+Array.prototype.push;
+ 
+'use strict';
+Array.prototype.reduce;
+ 
+'use strict';
+Array.prototype.reduceRight;
+ 
+'use strict';
+Array.prototype.reverse;
+ 
+'use strict';
+Array.prototype.shift;
+ 
+'use strict';
+Array.prototype.sort;
+ 
+'use strict';
+Array.from;
+ 
+'use strict';
+function f() {};
+ 
+'use strict';
+[0].length;
+ 
+'use strict';
+[1].reverse();

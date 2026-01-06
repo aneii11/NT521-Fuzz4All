@@ -1,0 +1,8 @@
+
+
+let isMobile = false;
+if (navigator.maxTouchPoints > 0) {
+  isMobile = true;
+} else if (navigator.msMaxTouchPoints > 0) {
+  isMobile = true;
+}

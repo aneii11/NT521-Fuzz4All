@@ -1,0 +1,4 @@
+'use strict';
+function f2(p) {
+    return "function " + p + " ()\n{\n    return function ()\n  }";
+}

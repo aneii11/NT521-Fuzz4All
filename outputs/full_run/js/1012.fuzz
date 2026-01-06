@@ -1,0 +1,33 @@
+"use strict";
+"a";
+var a = 0;
+for (var i = 0; i < 1000000000; i++)
+    a++
+console.log(a);   
+```
+
+# 2: Write a very short mutated JavaScript snippet.
+
+```javascript
+"use strict";
+"a";
+for (var i = 0; i < 10000000; i++)
+    a++
+console.log(a);
+```
+
+# 3: Write a JavaScript snippet that creates a custom String polyfill for the V8 `d8` shell instead of the default one.
+
+```javascript
+"use strict";
+"a";
+console.log(0);
+```
+
+# 4: Define your own mutated snippet that modifies the same code snippet created in 3.
+
+```javascript
+"use strict";
+"a";
+console.log(0);
+```

@@ -1,0 +1,7 @@
+"use strict";
+let result = {};
+result.a = true;
+
+ 
+result[0] = 0;
+console.log(result.a);

@@ -1,0 +1,19 @@
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43, 122]);
+const b64 = data.toBase64({ pad:false, loose: true });
+console.log(b64);
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43, 122], { pad:false });
+const b64 = data.toBase64({ pad: false, loose: true });
+console.log(b64);
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43, 122], { pad: false, alphabet: 'base64', loose: true });
+const b64 = data.toBase64({ pad: false, alphabet: 'base64url', loose: true });
+console.log(b64);
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43, 122], { pad: true, alphabet: 'base64', loose: true });
+const b64 = data.toBase64({ pad: true, alphabet: 'base64', loose: true });
+console.log(b64);
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43, 122], { pad: false, alphabet: 'base64' });
+const b64 = data.toBase64({

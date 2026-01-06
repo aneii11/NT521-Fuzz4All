@@ -1,0 +1,21 @@
+
+
+{
+    // 1. Write a short JavaScript program to check if a given number is prime or not
+    
+    input = 11;
+    check(11);
+
+    function check (num){
+        if(num < 2) console.log(num +'is not prime');
+        for(let i = 2;i < num;i++){
+            if(num % i == 0){
+                console.log(num +'is not prime');
+                return;
+            }
+        }
+        console.log(num +'is prime');
+    }
+
+    
+}

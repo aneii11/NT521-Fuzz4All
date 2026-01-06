@@ -1,0 +1,18 @@
+"use strict";
+let myObject = [];
+let myArray = [1];
+Object.assign(myArray, {
+    __proto__: 2,
+    [Symbol.iterator]: function() {
+        return this
+    },
+});
+myObject.__proto__ = result;
+myObject[Symbol.asyncIterator] = function() {
+    return this
+};
+myObject[Symbol.iterator] = function() {
+    return this
+};
+console.log(myObject);
+console.log(myArray);

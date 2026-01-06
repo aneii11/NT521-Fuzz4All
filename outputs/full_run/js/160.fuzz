@@ -1,0 +1,13 @@
+"use strict";
+let resultA = 0;
+let resultB = 0;
+resultA = 0;
+resultB = 0;
+resultA = 72842;
+resultB = 12323;
+console.log(resultA + resultB);
+ 
+"use strict";
+let result = 97879;
+result = 72842;
+console.log(result);

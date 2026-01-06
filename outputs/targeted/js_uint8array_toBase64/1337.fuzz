@@ -1,0 +1,9 @@
+"use strict";
+console.log(String.fromCharCode(...Uint8Array.from(atob("3q2+7w=")).buffer));  
+console.log(atob(Uint8Array.from(new Uint8Array([[3]]).buffer).toBase64({ pad: true })));  
+console.log(atob(Uint8Array.from(new Uint8Array([[3]]).buffer).toBase64({ alphabet: "base64url" })));  
+console.log(atob(Uint8Array.from(new Uint8Array([[3]]).buffer).toBase64({ pad: false })));  
+console.log(atob(Uint8Array.from(new Uint8Array([[5]]).buffer).toBase64({ pad: true, alphabet: "base64url" })));  
+console.log(atob(Uint8Array.from(new Uint8Array([[5]]).buffer).toBase64({ alphabet: "base64url" })));  
+console.log(atob(Uint8Array.from(new Uint8Array([[0x00FF]]).buffer).toBase64({ pad: true })));  
+console.log(atob(Uint8Array.from(new Uint8Array([[0x00FF]]).buffer).toBase64({ alphabet: "base64url" })));  

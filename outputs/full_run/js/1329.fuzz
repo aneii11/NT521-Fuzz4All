@@ -1,0 +1,39 @@
+"use strict";
+const { valueOf } = Symbol();
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.log("World");
+console
+console.log("Hello");
+console
+const { valueOf } = Symbol();
+console.log("Hello");
+console
+console.log("Hello");
+console.log("Hello");
+console
+/* **Custom Prompts**
+
+- You can create your own, any interactive application as a result of this exercise.
+- Write strictly‑mode JavaScript which has no DOM or Node APIs.  
+- Aim for ≤ 30 lines that weave at least **two** of the modern ECMAScript features listed below.  
+- Output any value.
+
+| Feature | Typical Usage |
+|---------|---------------|
+| **Objects** | `Object.create` to create plain `Javascript` objects. |
+| **Function** | `Function.prototype` for prototypal inheritance (via `{prototype}`). |
+| **Generator** | Custom generator functions via `Symbol`. |
+| **Promises** | `Promise.resolve()` / `Promise.reject()` via `Promise.then()` and `Promise.catch()`. |
+| **Iterables** | `Symbol.iterator` or custom `get [Symbol.iterator]` implementations. |
+| **Iterators** | Custom `Symbol` iterators, `for...of` iteration, iterator.next(). |
+| **Prototypal inheritance** | `Object.create()` with any object or instance (via `{prototype}`). |
+| **Classes / inheritance** | `class extends` syntax, `super` / `super.function`, custom `__proto__` support, class hierarchies, private fields. |
+| **Destructuring** | Variable `let`‑bindings, with object spread notation. |
+| **Map / WeakMap** | `new Map()` / `new Map(...)` / `Map.keys()` / `Map.values()`. |
+| **Set / WeakSet** | `set` / `new Set()` / `new Set(...)` / `Set.values()`. |
+| **Weak

@@ -1,0 +1,2 @@
+"use strict";
+"using (let i = 0) { for(;;) { } }";

@@ -1,0 +1,49 @@
+
+
+
+/*
+// Exercise:
+
+You should define a class MyClass (or something else but not another function :D) which performs all the following actions:
+
+1. create a property `myVar` with value `My Variable`.
+
+2. create two methods `myFunc1` and `myFunc2` with the following content: 
+
+myFunc1:
+```js
+function myFunc1(){
+	// this keyword means current object
+	this.console.log(this.myVar);
+}
+```
+myFunc2:
+```js
+function myFunc2(){
+	// this keyword means current object
+	this.console.log(this._num2);
+}
+```
+You should add a new property `num1` to the object (value 1) and a new property `num2` to the object and assign the function to the property.
+
+*/
+
+"use strict";
+
+class MyClass {
+	myVar = 'My Variable';
+	myFunc1 = function(){
+		this.console.log(this.myVar);
+	};
+	myFunc2 = function(){
+		this.console.log(this._num2);
+	}
+	
+	num1 = 1;
+	num2 = function(){
+		this._num2 = 2;
+	};
+}
+
+console.log(new MyClass());
+

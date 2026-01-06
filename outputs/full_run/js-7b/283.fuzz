@@ -1,0 +1,16 @@
+
+
+import {
+    firstDigit,
+    largest3,
+    isPalindrome,
+    findSmallest,
+    replaceWords,
+} from "../index";
+console.log(firstDigit(11));
+console.log(firstDigit(-111));
+console.log(largest3([10, 5, 1000, 3, 99]));
+console.log(isPalindrome("lalala"));
+console.log(findSmallest([6, 1, 2, 3, 9]));
+
+console.log(replaceWords("He llo", "yo", "yeh"));

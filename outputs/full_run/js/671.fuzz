@@ -1,0 +1,54 @@
+"use strict";
+let z = 10;  
+let x = y + z;  
+let w = y + " " + z;  
+"use strict";
+let z = "z";
+let x = y + z;
+let w = y + z;
+"use strict";
+let bar, foo;
+bar = x = 10;  
+foo = x = "yo";  
+let bar = ++x = 7  
+foo = ++x = "ya";  
+"use strict";
+foo = { a: 1, b: 2 };
+foo = { b: 2 };
+Object.defineProperty(foo, "c", { value: 0 });
+foo.b;
+"use strict";
+const bar = "bar";
+bar = 'foo';
+let foo = { bar };
+foo.b;  
+"use strict";
+foo.b = 2;
+foo.b;
+"use strict";
+ 
+ 
+ 
+ 
+"use strict";
+ 
+ 
+ 
+ 
+ 
+"use strict";
+ 
+ 
+ 
+ 
+ 
+ 
+function create(value, key) {
+  const obj = Object.create(null);
+  obj[key] = value;
+  return obj;
+}
+const foo = create(42, 'foo'), bar = create(NaN, 'bar'),
+    value = { a: 1, b: 2 };
+const objectKeys = Object.keys(foo), numberKeys = numberKeys.map((x) => Number(+x));
+console.log(objectKeys,...numberKeys);  

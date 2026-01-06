@@ -1,0 +1,9 @@
+"use strict";
+var x, y;
+x = BigInt(NaN);
+ 
+"use strict";
+var x, y;
+x = BigInt(NaN);
+var a = BigInt("4");
+y = a.toString();

@@ -1,0 +1,32 @@
+'use strict';
+if (typeof Array.prototype.push == "undefined") {
+    (function() {
+        function f() {
+            var _a, _b,
+                i = -1;
+            do
+                _b = ((_b === null || _b === void 0? void 0 : _b.value) + 1) & 1,
+                _a = ((_b!== null && _b!== void 0? _b.value : void 0) + 1) & 1,
+            while (++i < 32)
+                Array.prototype.push.call((i << 1) | _a, i >> 1)
+        }
+        var g;
+        if (g = [][Symbol.iterator](),
+            g.next().done)
+            throw new TypeError();
+        var h = f();
+        %OptimizeFunctionOnNextCall(h);
+        for (var i = 0; ; ++i) {
+            var j = f();
+            var k = j.length;
+            if (k >> 2)
+                if (k == 3)
+                    TypeError();
+                else if (k == 7)
+                    break;
+                else if (k == 11)
+                    continue
+            }
+        }
+    })();
+}

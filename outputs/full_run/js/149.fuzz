@@ -1,0 +1,5 @@
+"use strict";
+function mutateResultTo3() {
+    if (result.a)
+        result2 = 0;
+}

@@ -1,0 +1,44 @@
+'use strict';
+
+ 
+
+ 
+Array.prototype.testA = 0;
+Array.prototype.testA++; console.log([].testA);
+
+[].foo();
+
+ 
+[].foo = 0;
+[].foo++; console.dir([].foo);
+ 
+ 
+function() { }.foo();
+
+ 
+function f() { console.log([].pop()); }
+f();
+ 
+ 
+[].foo();
+
+ 
+Array.prototype.pop = 0;
+Array.prototype.pop++; console.dir([].pop);
+ 
+ 
+[].foo();
+
+ 
+Array.prototype.pop = 0;
+Array.prototype.pop++; console.dir([].pop);
+ 
+ 
+function() { [].pop(); }.foo();
+
+ 
+f = function() { [].pop(); };
+console.log([].pop());
+f();
+console.log([].pop());
+[].foo();

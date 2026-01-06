@@ -1,0 +1,15 @@
+"use strict";
+let [a, b] = []
+let [c, d] = [];
+let arr1 = [1, 2, 3, 4, 5];
+let arr2 = [4, 4, 7, 9];
+log(a, b);
+log(a, arr2);
+log(arr2, arr2, a);
+log(arr1, arr1);
+log(arr2, arr2);
+log(arr2, arr2, arr1);
+log(arr1, arr1, arr2);
+log(arr1, arr1, arr1);
+log(arr1, arr1, arr2);
+log(arr1, arr

@@ -1,0 +1,9 @@
+"use strict";
+let x = {
+    [Symbol.toPrimitive](format) {
+        return format === "string"? `Hello, world!` : toBase64();
+    }
+};
+function toBase64() {
+    return x;
+}

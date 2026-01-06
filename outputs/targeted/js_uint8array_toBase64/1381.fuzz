@@ -1,0 +1,6 @@
+"use strict";
+const encoder = new TextEncoder();
+const bytes = encoder.encode("Hello world");
+const b64 = bytes.toBase64({ alphabet: "base62", pad: "no" });
+console.log(b64);
+console.log(bytes.length);

@@ -1,0 +1,29 @@
+"use strict";
+"use future syntax";
+console.log("\"Hello\"");
+console.log("\"World\"");
+function test() {
+	const x = [];
+	x.push("Hello");
+	x.push("World");
+}
+
+for (const x of test()) {
+	console.log(x);
+}
+```
+
+## Videos
+
+- [Functional Programming for JavaScript](https: 
+- [JavaScript: Pragmatics of Functional Programming](https: 
+- [Compiling JavaScript To V8](http: 
+- [Programming Functional JavaScript](https: 
+- [JavaScript – Cult of Functional Programming](https: 
+
+## Further Reading and Discussion
+
+- [V8‑Friendly JavaScript Prompts](https: 
+- [Building A Compiler At A Time 5: Functional Programming](https: 
+- [JavaScript Compilers (2nd Edition) – Lecture Notes](https: 
+

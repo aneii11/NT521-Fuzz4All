@@ -1,0 +1,29 @@
+
+
+// The global object
+console.log(this)
+
+// The __proto__ property of the global object
+console.log(this.__proto__)
+var obj = {
+    name: 'Nemo',
+}
+// Creating object for which to add proto
+let fakeProto = {}
+fakeProto.__proto__ = obj
+  /*
+   __proto__
+  .____proto_
+    |            Prototype (Object.create(null))
+    __|_____________
+     |_________|______________________
+   Name      |  Constructor | Property Name
+   "Nemo"              |.name = "Nemo"
+   "Hello"
+ */
+console.log(fakeProto.name)
+// Get inherited properties from other object (obj)
+console.log(fakeProto.__proto__.toString)
+console.log(fakeProto.__proto__.constructor)
+
+

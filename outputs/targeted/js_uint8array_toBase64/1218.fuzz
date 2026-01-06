@@ -1,0 +1,18 @@
+"use strict";
+let data = new TextEncoder().encode("This is a test");
+var slice = data.slice(0, 18);  
+let mod = new TextEncoder().encode("this is a longer base64string");
+var slice2 = mod.slice(0, 18);  
+let newarray = Uint8Array.concat(data, slice2);
+ 
+ 
+ 
+ 
+"use strict";
+try {
+  const data = new TextEncoder().encode("Hello World");
+  let s2r = data.toString();  
+  let ab = new ArrayBuffer(3);  
+  let b2r = data.buffer;
+  let b = data.slice(0, 3);  
+  let b2r = data.subarray(0

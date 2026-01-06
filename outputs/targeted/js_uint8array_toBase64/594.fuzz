@@ -1,0 +1,13 @@
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+ 
+const b64Url = data.toBase64({ alphabet: 'base64url'});
+"use strict";
+const dView = new DataView(data.buffer);
+const b64Url = dView.toBase64();
+"use strict";
+const base64 = Uint8Array.from([
+    22, 68, 117, 109, 101, 69, 114, 97], 'base64');
+const encoded = base64.toBase64();

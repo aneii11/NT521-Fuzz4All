@@ -1,0 +1,103 @@
+
+
+// const numbers = [10, 30, 23, 66, 48, 99, 13, 0, 3, 48, 60];
+// const names = ['John', 'Jane', 'Paul', 'Elijah'];
+
+// const [bestFirst, bestSecond,..., worst] = numbers;
+// console.log(best, second, worst);
+
+// const [oldestPersonFirst, oldestPersonSecond,..., oldestPersonLast] = names;
+// console.log(oldestPersonFirst, oldestPersonSecond, oldestPersonLast);
+
+// const [bigNumberFive, biggestNumberFive, smallestNumber,..., smallestNumberFive] = numbers;
+// console.log(bigNumberFive, biggestNumberFive, smallestNumber, smallestNumberFive);
+
+// const [bigName,..., smallName] = names;
+// console.log(bigName, smallName);
+
+// const bestFiveNumbers = numbers.slice(0, 5);
+// console.log(bestFiveNumbers);
+
+// const middleNumbers = numbers.slice(3, -2);
+// console.log(middleNumbers);
+
+// const lastThreeNames = names.slice(-3);
+// console.log(lastThreeNames);
+
+// const middleNames = names.slice(1, -1);
+// console.log(middleNames);
+
+// const firstTwoNumbers = numbers.slice(0, 2);
+// console.log(firstTwoNumbers);
+
+// const firstNames = names.slice(0, 2);
+// console.log(firstNames);
+
+let firstNumber = 10;
+let thirdNumber = 12;
+let fourthNumber = firstNumber + thirdNumber;
+let fifthNumber = thirdNumber + 30;
+
+console.log(fourthNumber, fifthNumber);
+
+let firstSum = 1400.2002 + 9000 * 8300;
+let secondSum = 11000 * 7000 + 1200.123e-10;
+
+console.log(firstSum, secondSum);
+
+let randomNumber = (0.5 * (1 + Math.random())).toFixed(4);
+let randomSum = 1000 + 50 * 50 - 23 * randomNumber;
+
+console.log(randomSum, randomNumber);
+
+let firstString = `hello`;
+let secondString = `world`;
+
+console.log(firstString + secondString);
+
+// console.log((firstString + (secondString.charAt(0) + secondString).substring(0, 3)
+// + secondString[secondString.length - 1]).toUpperCase());
+
+console.log(`${firstString.toLowerCase()} ${firstString.toUpperCase()}`);
+
+// console.log((`Hello` + ` ` + `world`).repeat(3));
+console.log(`${firstString.repeat(3)} ${secondString.repeat(5)}`);
+
+console.log(String.raw`back\ttabs`);
+
+let firstArray = [`hello`, `world`];
+let secondArray = [1, 2, 3, `one`, `two`, `three`];
+let thirdArray = [1, 12, 11, '11', `10`, `16`];
+
+console.log(...thirdArray);
+
+// console.log(`${firstArray[0] + firstArray[1]}`);
+// console.log(`${secondArray[0]}, ${secondArray[1]}, ${secondArray[2]}`);
+// console.log(`${secondArray.length}`);
+
+console.log(`the first item of the array is ${secondArray.at(0)}`);
+
+console.log(`the length of array is ${secondArray.length}`);
+
+console.log(secondArray);
+console.log(thirdArray);
+
+// console.log(firstArray, secondArray, thirdArray);
+
+let firstObject = {
+  isTrue: false,
+  arr: [1, 2, 3],
+  obj: {
+    a: true,
+  },
+  func() {
+    console.log('function');
+  },
+};
+
+for (const key in firstObject) {
+  console.log(`${key}: ${firstObject[key]}`);
+}
+
+let a = [1, 2, 3, 4, 5, 23, 1, 1];
+let b = [6, 7, 8

@@ -1,0 +1,18 @@
+"use strict";
+
+
+const toBase64 = (data, options) =>
+  new Promise((resolve, reject) =>
+    data
+     .buffer
+     .toString("base64")
+     .replace(/\+/g, "-")
+     .replace(/\ 
+     .replace(/=/g, "")
+     .padEnd(4 * parseInt(options.pad, 10), "=")
+     .startsWith("=")
+     ? resolve(data)
+      : reject(new Error(`${data.buffer} is not a valid base64 encoded string!`))
+  );
+
+export { toBase64 };

@@ -1,0 +1,5 @@
+"use strict";
+'async function* gen() { yield 'a'; yield 'b'; for await (let d of gen()) { d = d + d; yield d; } }';
+ 
+"use strict";
+"async function main() { try { await using ( var (d) { d += 1; throw d }; d = 0 }; finally { d = 1; } }"

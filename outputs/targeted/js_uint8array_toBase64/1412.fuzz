@@ -1,0 +1,12 @@
+"use strict";
+try {
+  const b64 = "ZGNob0Rlc3QtY29uZmlnYXNr";
+  const { byteLength } = b64;
+  console.log(byteLength, b64);
+  const { bytes } = b65.toBase64(b64);
+  console.log(b65.fromBase64(bytes));
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+

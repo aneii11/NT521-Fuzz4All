@@ -1,0 +1,9 @@
+"use strict";
+console.log(Object.is);
+ 
+console.log(/\b/.test(""));
+ 
+console.log(new String("abc"));
+"hello" + 1;
+"hello" + new String("1");
+ 

@@ -1,0 +1,28 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+data[5] = data[4];
+const b64 = data[4] === 65? "A" : data[4] === 66? "B" : data[4] === 67? "C" : data[4] === 68? "D" : data[4] === 69? "E" : data[4] === 70? "F" : "";
+console.log(b64);
+ 
+
+/* **DataView Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `DataView.prototype.toBase64()` | Returns a Base64 string representation. |
+| `DataView.fromBase64(base64)` | Creates a `DataView` from a Base64 string. |
+
+**Typical usage**
+
+ 
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const bigEndianData = new DataView(bytes.buffer, 3, bytes.byteLength - 3);
+const b64 = bigEndianData.toBase64();    
+
+ 
+const restored = DataView.fromBase64(b64);  
+
+ 
+const dataEncoder = new TextEncoder();
+const dataDecoder = new TextDecoder();
+const enc = dataEncoder.encode("hello,

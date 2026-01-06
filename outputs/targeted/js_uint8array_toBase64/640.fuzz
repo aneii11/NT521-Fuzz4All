@@ -1,0 +1,20 @@
+"use strict";
+const data2 = new Uint8Array([3, 7, 9, 11, 13]);
+const b64 = data2.toString("base64");
+console.log(b64);
+
+**Note:** the `alphabet` option is just an example, it can take any valid value, from `"base64"` to `"base64url"`, `"urlsafe"`, `"raw"`, `"url"` or `"utf8"`.
+
+The option can also be a function that returns a valid Base64 alphabet string.
+
+In the preceding examples, the `pad` option specifies whether the string will include padding characters (the `=` symbol in the encoded string) or if the string will be passed to `TextEncoder`. Note that this will be ignored when encoding data directly into a `Uint8Array`, so for that we need to choose a valid `alphabet`.
+
+For the `alphabet` option, only `"base64url"` is a _valid_ value, but `"base64"` is a _valid_ _value_. `"base64url"` and `"base64"` are considered equal.  This behavior might be changed in future versions.
+
+For the `pad` option, `"false"` means no padding characters are included; `"true"` means padding characters are included.
+
+For the `loose` option, `"false"` means that any whitespace characters are included; `"true"` means that the padding characters (if specified) are omitted when decoding a Base64 string.
+
+When the `alphabet` option is not specified, the default value “base64” is used.  This can be overriden in the options object for convenience.
+
+The last example shows that the Base64 algorithm may encode values from 0-255 up to 2

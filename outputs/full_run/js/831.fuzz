@@ -1,0 +1,5 @@
+"use strict";
+<fim_middle>console.log(Math.sin(1));
+console.log(Infinity);
+print(Error);
+ 

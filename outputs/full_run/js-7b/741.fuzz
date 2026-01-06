@@ -1,0 +1,60 @@
+ 
+// const firstName = "Tom", lastName = "Smith", age = 56;
+// const isMale = false;
+
+// console.log(firstName.length);
+// console.log(lastName.toUpperCase().slice(0, 4));
+// console.log(2021 - age);
+// console.log(`My name is ${firstName.toUpperCase()}.`);
+
+// let greeting = isMale? "Mr." : "Mrs.";
+// console.log(`${greeting} ${firstName} ${lastName} is ${2021 - age} years old.`);
+
+
+class Point {
+  constructor(x, y) {
+    this.x = x;
+    this.y = y;
+  }
+}
+
+let myPoint = new Point(100, 200);
+// console.log(Object.prototype);
+let myPoint2 = new Point(231, 78);
+// console.log(myPoint2);
+
+console.log(JSON.stringify(myPoint2));
+
+// let arr = [myPoint, myPoint2];
+// console.log(arr);
+// arr.forEach((value, i, arr) => {
+//   console.log("i:", i);
+//   console.log("arr:", arr);
+//   // console.log(value.x);
+// });
+// console.log(arr);
+
+
+class MyUser {
+  constructor(name, isActive, isLogged) {
+    this.name = name;
+    this.isActive = isActive;
+    this.isLogged = isLogged;
+  }
+
+  logIn() {
+    if (this.isLogged) return false;
+    this.isLogged = true;
+  }
+
+  logOut() {
+    if (!this.isLogged) return false;
+    this.isLogged = false;
+  }
+}
+
+let tom = new MyUser("Tom", true, true);
+console.log(tom.isActive);
+console.log(tom.logIn().isActive, tom.isActive);
+
+tom.logOut().isActive;

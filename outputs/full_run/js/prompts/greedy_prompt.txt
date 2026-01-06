@@ -1,0 +1,40 @@
+/* **JavaScript General Features (V8/d8‑friendly)**  
+
+*Goal:* Write tiny, self‑contained programs that mix several modern JS features to probe V8’s behavior.  
+*Constraints:*  
+- `"use strict";` at the top.  
+- No host APIs (`window`, `document`, Node `require`, `fs`, etc.).  
+- Use only standard language/runtime features: classes, modules, async/await, generators, proxies, iterators, TypedArrays, DataView, Map/Set/WeakMap/WeakSet, Symbols, BigInt, Reflect, Atomics/SharedArrayBuffer, regex, Intl.  
+- ≤ 30 lines, deterministic, no infinite loops.  
+- Output via `print(...)` or `console.log(...)` only.  
+
+*Typical feature mix:*  
+- **Classes & inheritance** with private fields (`#x`), static blocks.  
+- **Async** functions, async generators, `for await`, top‑level `await` in an async IIFE.  
+- **Proxies** with custom traps using `Reflect`.  
+- **Iteration protocols** (`[Symbol.iterator]`, `[Symbol.asyncIterator]`).  
+- **TypedArray/DataView** manipulation, buffer slicing, endianness.  
+- **Symbols** (well‑known like `Symbol.iterator`, `Symbol.toStringTag`, `Symbol.match`).  
+- **Map/Set/WeakMap/WeakSet** with object keys.  
+- **BigInt** mixed with Number, explicit conversions.  
+- **RegExp** with named groups and Unicode flags.  
+- **Intl** for minimal formatting/parsing.  
+
+*Example pattern:*  
+```js
+"use strict";
+class B { #v = 3n; get v() { return this.#v; } }
+class D extends B { static { this.k = 2; } }
+
+const buf = new ArrayBuffer(8);
+const dv = new DataView(buf);
+dv.setBigUint64(0, 42n, true);
+
+const proxy = new Proxy([1,2,3], {
+  get(t,p,r){ return p==='sum'?t.reduce((a,b)=>a+b,0):Reflect.get(t,p,r); }
+});
+
+(async () => {
+  async function* gen(x){ yield await */
+/* Please create a very short JavaScript program which uses modern JS features in a complex way */
+"use strict";

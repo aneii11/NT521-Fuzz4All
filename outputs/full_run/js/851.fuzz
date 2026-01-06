@@ -1,0 +1,8 @@
+"use strict";
+
+
+var x = function() {
+    return "x";
+};
+
+print(x);

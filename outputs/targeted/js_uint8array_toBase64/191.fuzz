@@ -1,0 +1,10 @@
+"use strict";
+function f2(a, b) {
+    const e = a;
+    a = b;
+    b = e;
+}
+ 
+ 
+console.log(toBase64(new Uint8Array([2, 8])));
+console.log(toBase64(new Uint8Array([2])));

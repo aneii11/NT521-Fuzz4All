@@ -1,0 +1,22 @@
+"use strict";
+
+
+let data = [128, 127, -1, 255];
+
+console.log(data);  
+
+ 
+console.log(data.toBase64());  
+
+ 
+console.log(data.toBase64({ alphabet: "base64url", pad: false }));  
+console.log(data.toBase64({ alphabet: "base64url", pad: true }));  
+
+ 
+data.fill(0);
+console.log(data);  
+```
+
+---
+
+For a full list of ES2021 features, see the ["New Features" tab](/js/new-features).

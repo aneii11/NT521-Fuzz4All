@@ -1,0 +1,9 @@
+
+
+    let sum = 0;
+    let square = arr => arr.map(x => x * x);
+    let squaredArr = square(arr1);
+    for(let i = 0; i < squaredArr.length; i++) {
+        sum += squaredArr[i];
+    }
+    console.log(sum);

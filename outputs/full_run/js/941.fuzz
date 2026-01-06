@@ -1,0 +1,4 @@
+"use strict";
+var c = 3;
+"use" + "strict";
+console.log("OK, this should NOT generate an error.");

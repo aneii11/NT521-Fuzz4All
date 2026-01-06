@@ -1,0 +1,135 @@
+
+    // Your code here
+
+    console.log(`Amazing`);
+}
+
+/* 1.  	Given this object
+const carParts = {
+	transmission: 'automatic',
+	color:'silver',
+	speed: 200,
+	hasEngine: false,
+	go: function() { console.log('Go forward!'); },
+	stop() { console.log('Stop'); }
+};
+
+2.  Write code which will result in:
+{
+	transmission: 'automatic',
+	color:'silver',
+	speed: 150
+}
+*/
+
+const goCarParts = () => {
+    const carParts = {
+        transmission: 'automatic',
+        color:'silver',
+        speed: 200,
+        hasEngine: false,
+        go: function() { console.log('Go forward!'); },
+        stop() { console.log('Stop'); }
+    };
+    
+    carParts.speed = 150;
+    console.log(carParts);
+    
+}
+
+goCarParts();
+
+/*
+1.  	With Object.keys create a loop that goes through all keys - and prints them with their values
+2.  	Use a new Object.fromEntries method to print this object as a new object with the same properties - and the values of the second object
+*/
+const goObjects = () => {
+
+    console.log('');
+
+    //1
+    const myObject = {
+        3: "3",
+        4: "4",
+        5: "5"
+    };
+    Object.entries(myObject).forEach(([ name, value ]) => {
+        console.log(`(${ name }, ${ value })`);
+    });
+
+    //2
+    const myObject2 = {
+        3: "3",
+        4: "4",
+        5: "5"
+    };
+    const myNewObject = Object.fromEntries(Object.entries(myObject2));
+    console.log('');
+    console.log(myNewObject);
+
+}
+
+goObjects();
+
+// ==================
+
+// /*
+// 1.  	Use Object.fromEntries to create a new object
+//     with a new number as a key and a new number
+//     multiplied by 3 as a value, except if
+//     the number was in multiples of 3 and 6 use
+//     a different number as a value
+// 2.  	With Object.keys() print all keys on the
+//     screen as they appear
+// */
+
+/*
+class Car {
+    constructor(brand, model, year) {
+        this.brand = brand;
+        this.model = model;
+        this.year = year;
+        this.speed = 0;
+    }
+    speedUp() {
+        this.speed += 10;
+        console.log(`SPEED UP! speed -> ${this.speed}`);
+    }
+    applyBrakes() {
+        this.speed -= 5;
+        console.log(`STOP!\nspeed -> ${this.speed}`);
+    }
+}
+
+const auto = Object.fromEntries(Object.keys(carParts).map( key => [ `make-${key}`, new Car(carParts[ key ].brand, carParts[key].model, carParts[ key ].year) ] ));
+
+const speed = ( speed => {
+    function applySpeed(speed) {
+        speedFunction( Object.fromEntries( Object.entries(( carParts ) => {
+            const makeCar = this;
+            Object.entries(carParts).map( ( { key, value } ) => {
+                console.log(makeCar[ key ]);
+            });
+        }) ) );
+    }
+});
+
+console.log(Object.entries(carParts).forEach( ( { key, value } ) ));
+*/
+
+/* 
+    Use String.prototype.padStart to add "000" to the string "10".
+    Use String.prototype.padEnd to add "Z" to the string "1".
+    Use String.trimLeft to remove all leading "0"s from "0008".
+    Use String.padEnd to add "Z" to the end of "5" to make it equal to "000005"
+    Use String.padStart to add "000" to "1"- make it equal "001"
+    Use String.prototype.padEnd to make the string "123" equal to "12345678".
+    Use String.prototype.padEnd to make the numbers from 1000 to 11123 equal to "1000100110111223"
+*/
+
+const goString = () => {
+
+    console.log('');
+
+    //1
+    const myObj

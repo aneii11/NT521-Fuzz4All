@@ -1,0 +1,2 @@
+"use strict";
+"let g = new Set([1, 2, 3, 4, 5]); let s = new Set([...g]); g[1] = 999; s.values";

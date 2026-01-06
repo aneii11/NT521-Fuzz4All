@@ -1,0 +1,29 @@
+"use strict";
+let x = "1";
+switch(typeof(x)) {
+  case "boolean":
+    console.log("Boolean");
+    x = 1;
+    break;
+  case "number":
+    console.log("Number");
+    x = 1;
+    break;
+  case "string":
+    console.log("String");
+    x = "";
+    break;
+  case "symbol":
+    console.log("Symbol");
+    x = Symbol("bar");
+    break;
+}
+ 
+"use strict";
+let times = 1e9;
+let x;
+while (times--) {
+  x = 1 + new Number(Math.random() - Math.random());
+  if (x.toString() === "Infinity") break;  
+  console.log(x);
+}

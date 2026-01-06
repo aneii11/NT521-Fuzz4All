@@ -1,0 +1,30 @@
+"use strict";
+
+ 
+function remove_newline(arr) {
+  return new Uint8Array([...arr].map((b) => b.toString()).join(""));
+}
+
+try {
+  const encoder = new TextEncoder();
+  const data = encoder.encode("\nThis is a test data");
+  const b64 = data.toBase64();
+  const b64clean = remove_newline(b64.split("\n")[1].split("=")[1].split("\n")[0]);
+  console.log(b64clean);  
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+"use strict";
+try {
+  const encoder = new TextEncoder();
+  const data = encoder.encode("hello, world");
+  const ba = encoder.encode("base64 encoded string");
+
+  const ab = encoder.encode(ba);
+  const b64 = ab.toBase64({ alphabet: "base64" });
+  console.log(b64);  
+} catch (err) {
+  console.error("Error: ", err);
+}
+/* In the below example, you must have one source string to encode and one destination string. Convert the source string to a destination string using URL encoding and convert the destination string to a destination string using URL encoding and then output the result to the console

@@ -1,0 +1,27 @@
+"use strict";
+function toBase64() {  
+    var encoder = new TextEncoder();
+    var string = encoder.encode("Hello, world!!!");
+    var i = 3;
+    var code = string.charCodeAt(i) << 6;
+    i++;
+    code += string.charCodeAt(i) >> 0;
+    i++;
+    return String.fromCharCode(code / 36) +
+    String.fromCharCode((code & 63) << 2) +
+    String.fromCharCode((code & 31) << 4) +
+    String.fromCharCode((code & 127) << 6) +
+    String.fromCharCode((code >>> 18) << 8) +
+    (code >>> 26 << 10) +
+    '===';
+}
+ 
+ 
+/* The text above shows how to convert an ArrayBuffer into a Base64url string with a little effort.
+
+Here’s a more interesting task, which requires that you use two different techniques for data encoding/decoding:
+
+- To save space in a binary file, use a compact encoding (Base64 or Base64url) when encoding data that is already encoded in a way that minimizes whitespace and non‑standard padding (such as UTF‑8 with BOM).
+- To retrieve data that has been encoded before, deduce the encoding that produced that output. To do this, you can use Base64url and then decode the Base64url to determine the encoding at the start of the buffer.
+
+It would be quite difficult to use a single technique to encode and then use a different technique

@@ -1,0 +1,112 @@
+
+
+// let
+'use strict';
+let a, b = 5, c = "hi";
+console.log(a,b,c);  // null 5 hi
+console.log("--------");
+a = 10;
+b = 20;
+c = "bye";
+console.log(a,b,c);  // 10 20 bye
+console.log("--------");
+console.log(a,b,c);  // 10 20 bye
+// console.log((a??= 10), b); // SyntaxError: Illegal use of assignment operator
+
+// const
+'use strict';
+const obj = {
+  a: 10,
+  b: 20,
+  c: "hi"
+};
+// obj.b = 30;     // SyntaxError: Assignment to constant variable.
+console.log("---------");
+// const obj = {
+//   a: 10,
+//   b: 20,
+//   c: "hi",
+//   b: 30
+// }; // SyntaxError: Identifier 'b' has already been declared
+console.log("---------");
+console.log(obj);  // { a: 10, b: 20, c: 'hi' }
+
+// optional chaining (?.) & nullish coalescing (??)
+'use strict';
+const obj = {
+  a: 10,
+  b: 20,
+  c: "hi"
+};
+const arr = [10, 20, 30];
+console.log("---------");
+console.log(obj.c?.toString(), arr?.[10]); // hi, undefined
+console.log("---------");
+console.log(obj.c?? "", arr?.[15]?? "not set"); // hi, not set
+console.log("---------");
+console.log(obj?.[0]?? "not set"); //  not set   (obj?.[10]??? "not set")
+
+// logical assignment (&&=, ||=, ??=)
+'use strict';
+let a = "", b = 0;
+console.log(a, b); // "", 0
+console.log("---------");
+a??= "hello";
+b ||= 10;
+console.log(a, b);  // "hello", 10
+console.log("---------");
+a? a += " world" : a += "!"
+console.log(a); // "hello world!"
+console.log("---------");
+a? a += " world" && (a += "!") : a += "!";
+console.log(a); // "hello world!"
+console.log("---------");
+let greeting;
+greeting??= "hello"; 
+greeting ||= "world"; 
+greeting += "!";
+console.log(greeting); // "world!" 
+
+// numeric separators
+'use strict';
+const t1 = 100_000;
+const t2 = 10_000_000;
+console.log(t1, t2); // 100000 100000000
+
+// functions & classes
+'use strict';
+const sum = (a, b) => {
+  return a + b;
+};
+console.log(sum(5, 9)); // 14
+console.log("---------");
+const sumArrow = (a, b) => {
+  return a + b;
+};
+console.log(sumArrow(5, 9)); // 14
+console.log("---------");
+// function * gen() {
+//   yield 5;
+// }
+// console.log(typeof gen()); // object
+// console.log("---------");
+// const g = gen();
+// console.log(typeof g); // object
+// function * gen() {
+//   while (true) {
+//     yield 5;
+//   }
+// }
+// console.log(typeof gen()); // object
+// console.log("---------");
+// const g = gen();
+// console.log(typeof g); // object
+// console.log("---------");
+// console.log(g.next()); // { value: 5, done: false }
+// function * gen() {
+//   console.log('---1---');
+//   yield* [1,2,3]
+//   console.log('---2---');
+// }
+// function * gen2() {
+//  

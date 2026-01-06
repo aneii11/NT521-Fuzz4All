@@ -1,0 +1,5 @@
+"use strict";
+const myComplexNumber = 1
+  
+console.log(99);
+console.log(myComplexNumber + myComplexNumber);

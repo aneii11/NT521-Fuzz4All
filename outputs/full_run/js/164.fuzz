@@ -1,0 +1,6 @@
+"use strict";
+try {
+    new Int32Array(new ArrayBuffer(1));
+} catch (e) {
+    console.log("Exception thrown: " + e);
+}

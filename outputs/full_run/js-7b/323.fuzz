@@ -1,0 +1,59 @@
+
+
+/* 1.Write code with variables, constants and operators: let name='Alex'; const greetings = 'Hello everybody'; const sum = 1/0; Write a program that reads numbers from stdin and prints sum of all numbers and theirs squares (a^2+b^2) if num is even, num^2 otherwise.*/
+let num1, num2, sum, squared;
+let evenOrOdd;
+
+
+
+num1 = 2; num2 = 1;
+evenOrOdd = 'even';
+if (!evenOrOdd) evenOrOdd=`${num1}^2`;
+else evenOrOdd=`${num1}^2 + ${num2}^2`;
+
+sum = num1 + num2;
+squared = sum ** 2;
+console.log(evenOrOdd);
+
+/* 2.Write a program that reads an array of numbers N and returns the sum of its elements.*/
+
+let numbers = [1,2,3];
+let sum = numbers.reduce((acc, el) => acc + el,0);
+
+
+/* 3.Print the sum of squares of numbers that are multiples of each other and the number as the product of all non-divisible numbers.*/
+let sumOfSquares = numbers.map((el) => el**2).reduce((acc,el) => acc + el,0);
+
+/** 4.Create an array [0,1, 2, 3, 4] and find every pair of consecutive elements in it.*/
+let pairsArray = [];
+pairsArray.push(numbers[0]);
+pairsArray.push(numbers[1]);
+pairsArray.push(numbers[2]);
+pairsArray.push(numbers[3]);
+pairsArray.push(numbers[4]);
+pairsArray.push(numbers[1] + numbers[2]);
+pairsArray.push(numbers[2] + numbers[3]);
+pairsArray.push(numbers[3] + numbers[4]);
+pairsArray.push(numbers[4] + numbers[1]);
+pairsArray.push(numbers[5]);
+pairsArray.push(numbers[6]);
+pairsArray.push(numbers[1] + numbers[6]);
+pairsArray.push(numbers[2] + numbers[6]);
+pairsArray.push(numbers[6] + numbers[7]);
+pairsArray.push(numbers[6] + numbers[5]);
+pairsArray.push(numbers[7]);
+pairsArray.push(numbers[6] + numbers[3]);
+
+console.log(pairsArray);
+
+
+/*
+5.Print all values except the min and the max, if they exist. Find the first maximum. Find the first maximum in a rotated sorted array where max is not necessarily a first element.
+Write a program that finds all the prime numbers between 2 and a given number.
+
+Write a program that uses promises to read multiple files concurrently and find the length of its longest.
+
+Consider numbers with 8 digits. Divide them by any number with the same number of digits. Write a function which checks that the product of digits of a number equals to the number itself.
+ */
+
+/* Bonus: Write a function which takes a string and checks it for permutations*/

@@ -1,0 +1,9 @@
+"use strict";
+function fromBase64(base64, options) {
+	let { alphabet, pad, loose } = Object.assign({
+		alphabet: "base64",
+		pad: true,
+		loose: false
+	}, options);
+	return fromUint8Array(btoa(base64), options).map((byte) => String.fromCharCode(byte));
+}

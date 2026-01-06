@@ -1,0 +1,54 @@
+"use strict";
+let array = ["a", "b", "c"];
+let object = { 0: "a", 1: "b", 2: "c" }; 
+array[0] = "A"; 
+print(object[1]);
+object[2] = "d";
+print(object[2]);
+let x = undefined;
+let y = '';
+let z = null;
+print(x);
+print(y);
+print(z);
+y = 'z';
+print(x);
+print(y);
+print(z);
+ 
+ 
+ 
+/*
+**JavaScript in the wild**
+
+For example, let’s assume that you are searching for a way to get the current IP address or URL of a webpage.
+One way to search for the URL is with a combination of regular expressions:
+```
+const ipRegex = /\b(https?:\/\/|[\\\/])([^\\\/]+)/gm;
+let pageString = loadPage("https://www.wikipedia.org");
+ 
+```
+As we can see, this could be tedious and inefficient. Maybe you already had a script that could automatically do this, and it didn’t work. But as <NAME> said:
+
+```
+You might have noticed that it is better to use an alternative, more effective way
+to look up a URL. In case you are really concerned, you can use "location"
+objects. Let’s do so:
+
+ 
+[..].match(ipRegex).forEach((ip) => location.href = ip);
+```
+
+(And, to save time, the exact line numbers are included for convenience and to prevent ambiguity.)
+
+Your task to create a program that is a drop-in replacement for the regular expression we’ve already used.
+
+It is perfectly acceptable to search for other ways to get your IP address.
+One nice bonus of the use of regular expressions is that they can be reused. For example, if you wanted to do the following, create a function that does it!
+
+```
+[..]
+[..]
+[..]
+function getCurrentIP() {
+ 

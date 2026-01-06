@@ -1,0 +1,43 @@
+"use strict";
+console.log(Symbol.iterator)
+ 
+"use strict";
+let result = "Hello world";
+{
+  let s = `Hello ${result}`;  
+  console.log(s);
+}
+ 
+"use strict";
+let result = "Hello world";
+`Hello ${result}`
+result = `${result} hello`
+ 
+ 
+let myObject = {
+  myString : 'I am myString',
+  myFunction : function(){
+    var a = 2;
+    let result = `Hello ${myString} ${a}`;
+    console.log(result);
+     
+  }
+};
+myObject.myFunction();
+ 
+ 
+let myObject = {
+  myString : 'Hello',
+  myFunction : function(){
+    var a = 2;
+    let result = 'Hello '+myString+' '+a;
+    console.log(result);
+    console.log(result.toString())   
+    console.log(typeof result)   
+  }
+};
+myObject.myFunction();
+/* Example 4
+class MyClass {
+  constructor() {
+    this.a

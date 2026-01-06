@@ -1,0 +1,88 @@
+
+
+console.log("ES6+ in nodejs ")
+
+const str1 = `Hello, world!`          // Template string
+const str2 = `Hello, ${name} `          // Named placeholders {name}
+
+console.log(str1, str2)
+
+const obj2 = { // using destructuring and spread operator to make new object with name and email
+  ...{name: "<NAME>", email: "<EMAIL>"},
+   city: "Berlin",
+   country: "Germany"
+}
+console.log(obj2)
+
+const obj3 = {...obj2, street: "Warsaw"}    // Spreading objects
+console.log(obj3)
+
+function getAge(birthday) {       // Functions
+  birthday = new Date(birthday)
+  const currentDate = new Date()
+  const ageDifMs = currentDate - birthday.getTime()
+  const ageDate = new Date(ageDifMs)
+  return Math.abs(ageDate.getUTCFullYear() - 1970)
+}
+
+console.log(getAge("Jun 1 2017"))
+
+try { //try catch to handle any error
+    throw new TypeError()
+} catch (err) {
+    console.dir(err, { colors: true })
+}
+
+const str3 = "Hello 🇬🇧🏽, World 🇧🇷🏽."                     // Unicode
+console.log(str3)
+
+console.log([..."🦄"].map(x => x + "")) // Map iteration using generator method
+
+console.log(`Hello ${'🦄'}! ${"🎁".padStart(1)} `)          // String methods
+
+console.log([...new Set([1, 2, 3, 3, 4, 5])], [{a: 1}, {a: 2}, {a:2, b: 3}, {a: 1, b: 3}].groupBy("a")) // Set GroupBy.
+
+console.log([...new Map], [...new WeakMap])
+
+class Student1 { // Simple Class with methods
+    school = "Berlin State University"
+    #grade = 4;                 // Private Field
+    constructor(name) {
+        this.name = name
+
+    }
+    get schoolName() {             // Public access to Private Field (using Getter and Setter)
+        return this.#grade * 10
+    }
+    set #schoolName(value) {
+        this.#grade = value / 10        
+    }
+    setFullName() {
+         this.fName = "Sebastian"
+         this.lName = "Bianchi"
+    }
+    get fullName() {
+        return this.fName + this.lName
+    }
+    sayHello () {
+        return `Hi my name is ${this.name}`;
+    }
+}
+
+// console.assert(Object.entries(new Student1("Sebastian")).length === 0, "Failed 2") // Class.
+
+console.assert(typeof Student1.fromJSON === "function", "Failed 3") // Class Method.
+
+const str4 = JSON.stringify(new Student1("Sebastian"))
+const obj4 = JSON.parse(str4, (k, v) => {
+    if (k === "school") {
+        return new Student1(v)      // Deserialization Object.
+    }
+    return v           // return same object
+})
+console.log(obj4.sayHello())
+
+obj4.getFullName()
+const str5 = "https://github.com/sebastiansbianchi/js-modules-examples/"
+const url = new URL(str5)
+console.log(url)

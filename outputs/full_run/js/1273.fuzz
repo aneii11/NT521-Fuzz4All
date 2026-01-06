@@ -1,0 +1,13 @@
+"use strict";
+console.log("Hello");
+console.log("X");
+console.x = new Proxy({ "length": "World" }, { "has": (target, key) => {
+    return "World"; 
+} });
+console.log("World");
+console.log("Hello");
+console.x = new Proxy({ "length": "World" }, { "has": (target, key) => {
+    return "World"; 
+} });
+console.log("World");
+console.

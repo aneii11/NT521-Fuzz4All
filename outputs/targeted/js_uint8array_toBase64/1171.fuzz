@@ -1,0 +1,4 @@
+"use strict";
+const arr = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+arr.toString();
+"use strict";

@@ -1,0 +1,29 @@
+/* **Goal**  
+Create very small (<30 lines), host‑independent JS programs that run with V8’s `d8` shell.  
+Use them to explore edge‑case engine behaviour by mixing several modern language features.
+
+**Design rules**
+
+1. **Strict mode** – start file with `"use strict";`.  
+2. **No host APIs** – avoid `window`, `document`, Node’s `require()`/`fs`, etc.  
+3. **Portability** – rely only on standard language constructs (classes, async/await, generators, proxies, iterators, TypedArrays, maps/sets, symbols, BigInt, Reflect, regex, Intl, etc.).  
+4. **Self‑contained** – everything needed is within the program; only one output call (`print()` or `console.log()`) is used.  
+5. **Deterministic** – no infinite loops or unbounded recursion.
+
+**Feature mix examples**
+
+| Feature | Typical pattern in a compact program |
+|---------|--------------------------------------|
+| **Classes** | `class A { #x = 5; get x(){return this.#x;} }` |
+| **Inheritance & static block** | `class D extends B{ static{this.k=2;} }` |
+| **Async/await** | `(async()=>{ await somePromise; })();` |
+| **Async generators** | `async function* g(){ yield await foo; }` |
+| **Top‑level await** | In an async IIFE or `for await` loop. |
+| **Proxies** | `{ get(target, prop){ if(prop==='sum') return target.reduce((a,b)=>a+b,0); return Reflect.get(...); }}` |
+| **Iteration protocols** | Custom `[Symbol.iterator]` or `[Symbol.asyncIterator]` methods. |
+| **TypedArrays/DataView** | `new ArrayBuffer(8); const dv = new DataView(buf); dv.setBigUint64(0,42n,true);` |
+| **Weak* collections** | `const wm = new WeakMap();` |
+| **Symbols** | `Symbol.iterator`, `Symbol.match`, `Symbol.toStringTag`. |
+| **BigInt + Number** | Mixing `42n` */
+/* Please create a very short JavaScript program which uses modern JS features in a complex way */
+"use strict";

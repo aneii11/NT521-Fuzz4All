@@ -1,0 +1,29 @@
+'use strict';
+(function () {
+    var __obj, __spread, __obj;
+    ;
+}).call(this);
+ 
+(function (_a) {
+    var p = _a.p;
+    p;
+}).apply(this, [1]);
+ 
+(function (_a) {
+    var p, q = _a.q, a = _a.a;
+    p + q + a;
+}).apply(this, [1]);
+ 
+(function (v) {
+    var __obj;
+    return __obj = function () {
+        function f() {
+            return _classCallCheck(this, f);
+        }
+        f.prototype.toString = function () {
+            return 'Object';
+        };
+        return f;
+    }(), __obj.prototype.v = v, __obj;
+})(42);
+ 

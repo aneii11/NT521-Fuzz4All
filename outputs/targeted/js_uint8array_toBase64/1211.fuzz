@@ -1,0 +1,13 @@
+"use strict";
+try {
+  const data = new TextEncoder().encode("This is a test");
+  let str = Uint8Array.from(data).toBase64();
+  let base64urlEncode = str.toBase64({ base64: false, base64url: true });
+  var bytes = Uint8Array.from(data).buffer;
+  var url = base64urlEncode.buffer;
+  var decoded = bytes;
+  decoded = URLSearchParams.from(Uint8Array.from(data).toBase64({ base64: false, base64url: true }));
+  console.log(decoded);
+} catch (err) {
+  console.error("Error: ", err);
+}

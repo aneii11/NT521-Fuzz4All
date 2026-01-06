@@ -1,0 +1,26 @@
+"use strict";
+let a = 2,
+  addNumbers = (a, b) => a + addNumbersOf(a, b);  
+console.log(a, addNumbers(a, a));  
+console.log(typeof a, typeof addNumbers);
+ 
+"use strict";
+ 
+let obj = {
+  name: "John",
+  [Symbol.iterator]: function() {
+    let next = () => {
+      if(this.name === "John")
+        return {value: "John", done:!this.morePeople};
+      else if(this.name === "Joe")
+        return {value: "Joe", done:!this.morePeople};
+      else
+        return {value: false, done: false};
+    }
+    this.morePeople = true;
+    return next.bind(this);
+  },
+  toJSON: function() { return this.name; },
+  toString: function() { return this.name; }
+}
+console.log(obj.next(), obj.next());

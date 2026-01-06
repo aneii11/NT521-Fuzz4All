@@ -1,0 +1,32 @@
+"use strict";
+console.log('Please create a semantically equivalent program to the previous generation. Do not simply use Uint8Array.prototype.toBase64(), but also try adding base64, btoa, or URL encoding.');
+/** **Error Handling:**
+
+- It’s critical for us to understand that JavaScript, and its underlying system, behave differently from a user’s browser‑based environment.
+- To make this clear, we want to illustrate an example of handling a JavaScript exception:
+
+**First**, we create a `Promise` that, if rejected, catches (eats) the exception and prints an error message.
+```js
+const p = new Promise((resolve, reject) => {
+   
+   
+  throw new Error("I got a rejected promise");
+  resolve("I resolved!");
+});
+
+p.catch(error => console.log(`Oops, the promise rejected!${error}`));
+`Oops, the promise rejected! Error: I got a rejected promise`
+ 
+**Now**, we create a `Promise` that, if rejected, prints an error message.
+```js
+const p = new Promise((resolve, reject) => {
+  reject(new Error("I got a rejected promise"));
+  resolve("I resolved!");
+});
+
+p.catch(error => console.log(`Oops, the promise rejected!${error}`));
+`Oops, the promise rejected! Error: I got a rejected promise`
+
+**Because the above promise rejects and gets displayed, we need to make sure we don’t use the exception object here.**
+
+JavaScript exceptions have fields such as `message`

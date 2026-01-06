@@ -1,0 +1,14 @@
+"use strict";
+data = new Uint8Array([1, 2, 4, 7, 1, 2, 3, 4, 7, 3, 3, 2, 3, 2, 1, 23, 1, 2, 2]);
+ 
+ 
+const base64 = data.toBase64({ pad: false });     
+console.log(base64);
+ 
+data = base64.toUint8Array({ alphabet: "base64", pad: false });
+console.log(data.toString());
+ 
+for (let i = 0; i < 44; i++) {
+  data[i] = 17 - (data[i] + 65) % 25;
+}
+ 

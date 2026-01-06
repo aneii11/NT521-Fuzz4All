@@ -1,0 +1,33 @@
+"use strict";
+try {
+  const b64 = "A128";
+  const rest = Uint8Array.fromBase64(b64, { alphabet: "a128" });  
+  console.log(rest);
+} catch (err) {
+  console.log("Error", err);
+}
+```
+
+<br/>
+</div>
+
+<h2 id="uint32array">
+**Uint32Array**: Unsigned Int32 Array
+</h2>
+
+A `Uint32Array` is a subclass of `Uint8Array` that stores 32 bits as an 8-byte element.
+The standard in JavaScript does not provide APIs to access or manipulate `Uint32Array` objects.
+Instead, all data is accessed and manipulated using the `DataView` class API.
+
+<img class="border" src="../../../assets/imgs/01.png" alt="" />
+
+Unlike `Uint16Array` and `Uint8Array`, which can store 16-bit values, `Uint32Array` stores 32 bits.
+
+<br/>
+
+```js
+"use strict";
+try {
+  const bytes = new Uint32Array();
+  bytes[1] = 3 + 20000 + 200000;  
+  const str = bytes.toString("hex");         

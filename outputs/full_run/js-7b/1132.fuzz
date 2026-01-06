@@ -1,0 +1,32 @@
+
+
+
+
+
+/*
+
+Task
+
+Write a JavaScript program to print "Hello" according to the given conditions
+
+- Print only if age is greater than or equal 18
+- Print "no" if age is less than 18
+- Print "no" if name value is empty ("" or null or undefined)
+
+Sample Output
+
+Hello, John
+Welome, John
+Helo, John
+*/
+
+
+
+//Write your code here
+if (age >= 18 && name!== null && name!== undefined) {
+  console.log(`Hello, ${name}`);
+} else if (age < 18){
+    console.log("Welome, ${name}");
+} else {
+    console.log("helo, ${name}");
+}

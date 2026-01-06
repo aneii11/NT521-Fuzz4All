@@ -1,0 +1,28 @@
+"use strict";
+
+const s = 'foo';
+const b = false;
+const c = null;
+const d = undefined;
+const e = [];
+const f = {};
+const g = 'baz';
+const h = 'abc';
+const i = Symbol('abc');
+const j = [];
+const k = {};
+const l = new Int8Array([1, 2, 3]);    
+const m = BigInt(1);
+const n = 1;
+const o = (function () {   })();
+const p = {
+	foo: 1,
+	bar: 'baz',
+	baz: () => 'quux'
+};
+const q = new Int8Array();
+const r = new (Int16Array)(1);
+const s1 = new Int32Array([1, 2]);    
+const t = new BigInt(1234);
+const u = /abc.+/;
+ 

@@ -1,0 +1,5 @@
+"use strict";
+
+console.log("base64-polyfill");
+ 
+ 

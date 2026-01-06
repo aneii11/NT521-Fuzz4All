@@ -1,0 +1,104 @@
+"use strict";
+
+"a";
+```
+
+```js
+function test_noSideEffect()
+{
+}
+test_noSideEffect(() => 0);
+```
+
+```js
+function test_useStrict()
+{
+  "use strict";
+}
+test_useStrict(() => 0);
+```
+
+```js
+function test_useAsync()
+{
+  async function test ()
+  {
+    await new Promise((resolve) => {
+      setTimeout(resolve, 150);
+    });
+    console.error("End");
+  }
+  try
+  {
+    test();
+  }
+  catch (e) { }
+}
+test_useAsync();
+```
+
+```js
+function test_proxyMethods() {
+  const proxy = new Proxy({ foo:1 }, {
+    get: function (proxy, prop) {
+      return 2 * prop;
+    }
+  });
+  console.log(proxy.foo);  
+}
+test_proxyMethods();
+```
+
+```js
+function test_proxyGetterGetter() {
+  const proxy = new Proxy({ foo:1 }, {
+    get: function () {
+      return 2;
+    }
+  });
+  console.log("foo" in proxy);  
+  console.log(proxy.foo);   
+}
+test_proxyGetterGetter();
+```
+
+```js
+const ProxyTest = function ProxyTest(initValue)
+{
+  this._v = initValue || 0;
+};
+ProxyTest.prototype.foo = "foo";
+ProxyTest.prototype.setFoo = function (value) { this._v = value; };
+ProxyTest.prototype.getValue = function () { return this._v; };
+ProxyTest.prototype.increaseValue = function () { this._v++; };
+ProxyTest.prototype.reset = function () { this._v = 0; };
+const x = new ProxyTest(10);
+console.log(x.increaseValue());  
+console.log(x._v);           
+console.log(x.getValue());  
+console.log(x.__proto__?.foo);  
+```
+
+```js
+function test_symbol()
+{
+  "use strict";
+  const symbol = Symbol();
+  function f() {
+    console.log(symbol);
+  }
+  f();
+  Symbol.for("foo");
+}
+test_symbol();
+```
+
+```js
+const {
+  Symbol,
+} = this;
+(async () =>
+{
+  const s = Symbol();
+  console.log(s);
+  console.log(s + 1

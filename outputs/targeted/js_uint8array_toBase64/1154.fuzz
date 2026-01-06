@@ -1,0 +1,5 @@
+"use strict";
+console.log('Original data:', back.toBase64());
+console.log('Modifed data:', (back).fill(back[0]).toBase64());
+
+

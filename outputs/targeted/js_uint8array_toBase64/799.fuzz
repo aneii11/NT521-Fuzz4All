@@ -1,0 +1,28 @@
+"use strict";
+"use unsafe";
+/* **ArrayBuffer Base64 URL Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint8Array.prototype.toBase64URL(options?)` | Returns a Base64 URL string representation of the byte array. |
+| `Uint8Array.fromBase64URL(base64url, options?)` | Creates a `Uint8Array` from a Base64 URL string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` or `"base64url"` – selects the character set.  
+- `pad`: `true` (default) or `false` – include or omit padding (`=`).  
+- `encode`, `pad` and `strict` (boolean) – values passed to `URL.createObjectURL()`.
+
+**Typical usage**
+
+ 
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const urlb64 = bytes.toBase64URL();            
+
+ 
+const decoded = Uint8Array.fromBase64URL("e/2+0w==");  
+
+ 
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+const data = enc.encode("hello, world");
+const base64url = data.toBase64URL({

@@ -1,0 +1,17 @@
+"use strict";
+ 
+const text = prompt("Enter some plain text:");
+if (!text || text == "") return;  
+const data = new Uint8Array(text);
+
+ 
+const buf = new DataView(data.buffer);
+const encoder = new TextEncoder();
+const encData = encoder.encode(text);
+const view = new DataView(encData.buffer);
+console.log("Encoded text as UTF-16BE is ", encData);   
+
+ 
+view[0] = 236; view[1] = 138; view[2] = 70; view[3] = 57; view[4] = 49; view[5] = 33;
+view[6] = 20; view[7] = 255; view[8] = 219; view[9] = 54;
+const decData = view.setUint8(10, 236).setUint8(11, 138).setUint8(12

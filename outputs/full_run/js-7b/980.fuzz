@@ -1,0 +1,55 @@
+
+
+// let user = ({
+//     name: 'JuanPablo', //name: ''
+//     bio: '',
+//     email: '<EMAIL>', //email: ''
+//     socialMedia: 'https://www.instagram.com/juangr._/', //socialMedia: 'URL'
+// } //User
+
+// )
+// console.log(user.name);
+
+// user.age = 30;
+// console.log(user.age);
+
+// const isAuthenticated = false;
+// const isAdmin = false;
+// console.log(isAuthenticated || isAdmin);
+
+
+// let user = {
+//     name: 'JuanPablo', //name: ''
+//     bio: '',
+//     email: '<EMAIL>', //email: ''
+//     socialMedia: 'https://www.instagram.com/juangr._/', //socialMedia: 'URL'
+//     bio() {
+//         //return 'Hello,  '
+//         return this.bio;
+//     },
+// };
+// console.log(user.bio);
+
+
+// class Calculator {
+//     constructor(age) {
+//         this.age = age;
+//     }
+
+//     age() {
+//         // return this.age;
+//         let calc = {
+//             age: this.age
+//         } 
+//         return calc
+//     }
+// }
+
+// let calc2 = new Calculator(new Date().getYear());
+// console.log(calc2.age());
+// console.log(calc2.age().age);
+
+
+
+
+

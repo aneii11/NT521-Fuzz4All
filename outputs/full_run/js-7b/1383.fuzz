@@ -1,0 +1,12 @@
+
+    let x= [
+      ['a','b'],
+      ['c','d']
+    ]
+    var [ [, z] ] = x;
+    console.log(z);
+}catch(e) {
+    throw e;
+  }
+}
+module.export=func;

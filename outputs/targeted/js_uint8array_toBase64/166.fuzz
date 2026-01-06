@@ -1,0 +1,16 @@
+"use strict";
+```
+
+The "base64" encoding alphabet consists of 60 distinct ASCII characters whose decimal values are the number of bits per character multiplied by 65. A character that does not require padding (zero or one) is encoded as the uppercase letter "Q". Base64 is similar to the base64 URL encoding scheme, where the only difference is that it omits lowercase letters "A" and "B" or padding.
+
+To convert data to base64/base64url, you can use a [TextEncoder](https: 
+
+In some cases, the only way to use the text to Base64 conversion is to encode it as a [btoa()](https: 
+
+For example, to convert any ASCII hexadecimal character, or a string of alphanumeric characters to base64 or base64url format:
+
+```javascript
+const btoa = window.btoa;
+
+console.log(btoa("hello"), btoa("hello\n"), btoa(" \u0000 \u0001"));
+ 

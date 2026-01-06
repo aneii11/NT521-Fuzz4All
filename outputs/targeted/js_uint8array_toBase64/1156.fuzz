@@ -1,0 +1,7 @@
+"use strict";
+ 
+const b64 = bytes.toBase64();           
+const b64 = Uint8Array.fromBase64(b64, {  
+                    alphabet: "base64url",
+                    pad: false});
+"use strict";

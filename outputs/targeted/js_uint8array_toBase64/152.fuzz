@@ -1,0 +1,25 @@
+"use strict";
+
+
+ 
+
+ 
+ 
+
+ 
+const { readFileSync } = require('fs');
+const mainFile = readFileSync('main.json', 'utf8');
+
+ 
+const data = JSON.parse(mainFile);
+
+ 
+data.b64 = Array.from(new Uint8Array(JSON.stringify(data))).map(c => c.toString(16).padStart(2, "0")).join("");
+
+ 
+const json = JSON.stringify(data, null, 2);
+const jsonEncoded = Array.from(new Uint8Array(new TextEncoder().encode(json))).map(c => c.toString(16).padStart(2, "0")).join("");
+const file = 'out.json';
+writeFileSync(file, jsonEncoded, 'utf8');
+console.log(`Wrote ${file} - ${jsonEncoded}`)  
+ 

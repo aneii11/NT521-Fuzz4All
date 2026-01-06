@@ -1,0 +1,14 @@
+"use strict";
+
+
+let person = {
+    name: "John",
+    age: 42,
+    say: () => {
+        console.log("Hello there!", this.name);
+    }
+};
+ 
+ 
+ 
+ 

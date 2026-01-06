@@ -1,0 +1,40 @@
+"use strict";
+ 
+let x = 17;
+console.log(x);
+x = 6;
+console.log(x);
+let y = 16;
+console.log(y);
+y = x;
+ 
+"use strict";
+ 
+ 
+console.log(x);
+let y = 15.999999999999999999;
+y = 14;
+console.log(y);
+ 
+"use strict";
+ 
+console.log(x);
+ 
+"use strict";
+for (let i of new Set([1, 2, 3, 4, 5])) {
+  console.log(i);
+}
+console.log();
+ 
+ 
+"use strict";
+console.table(new Set([4]));
+/* **Note**  
+Here’s a very small example with several calls:
+
+```js
+const s1 = new Set([1, 2, 3]);
+const s2 = new Set([4]);
+
+console.log([...s1,...s2]);
+console.

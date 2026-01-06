@@ -1,0 +1,23 @@
+"use strict";
+console.log("☆☆☆☆");
+ 
+"use strict";
+const promptInput = () => ("" + parseInt(prompt()));
+console.log(promptInput() + promptInput());
+ 
+"use strict";
+const promptHex = () => ("" + parseInt(prompt().slice(2), 16));
+console.log(promptHex() + promptHex());
+ 
+"use strict";
+const removeSpace = str => str.replace(/[^"]+/g, "");
+console.log(removeSpace("some  word   with   spaces"));
+/*
+The **JSON.parse()/JSON.stringify()** functions are not part of the V8 JavaScript runtime, nor of the DOM, but come as part of the built-in [`console`](https://developer.mozilla.org/en-US/docs/Web/API/console) API. Use them to write and read a JSON. The results should be equal to `["Hello", "World"]`.
+
+The **Object.assign(destination, source)** function is already in the V8 JavaScript runtime, so simply use it to shallow copy the input object (with `Object.assign({ a: 1 }, { a: 2 }) === { a: 2 }` as the result).
+*/
+"use strict";
+const objectAssign = (d,...s) => Object.assign(Object.assign({}, d),...s);
+console.log("Object.assign({ a: 1 }, { a: 2 }) == Object.assign({ a: 2 }, { a: 1 }) && " +
+          "Object.assign({}, { a: 2 }) == Object.assign({ a: 2 }, { a: 1 })");

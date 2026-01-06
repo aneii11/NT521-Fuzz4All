@@ -1,0 +1,10 @@
+'use strict';
+let i = 1; var arr = [];
+while (true) {
+  if (++i < (2? 3 : 4)) {
+    arr[0] = null;
+  }
+  else {
+    break;
+  }
+}

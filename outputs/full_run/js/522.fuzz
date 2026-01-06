@@ -1,0 +1,28 @@
+"use strict";
+let a = 10;
+let b = 20;
+let c = 30;
+let d = new Date();
+do {
+  do {
+    do {
+      do {
+        do {
+          log(c, d.toString());
+        } while (c < 30);
+      } while (c + d < 60);
+    } while (c + d + 5 < 100);
+  } while (c + d > 100);
+} while (c + d + 5 > 120);
+
+```
+
+## See Also
+
+- [JavaScript in JS](https: 
+- [JavaScript in Node.js](https: 
+- [V8 JavaScript features comparison](https: 
+- [ECMAScript](https: 
+- [ECMAScript: The language specification](https: 
+- [ECMAScript proposals](https: 
+- [ECMAScript 6.0 (part 1) - the source itself](https: 

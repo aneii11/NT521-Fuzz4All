@@ -1,0 +1,7 @@
+
+
+let firstN = 1;
+let secondN = 2;
+let thirdN = 3;
+let lastN = firstN + secondN + thirdN;
+console.log(lastN);

@@ -1,0 +1,9 @@
+"use strict";
+console.log({ x: [] });
+console.x = [];
+console.log({ x: [] });
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];

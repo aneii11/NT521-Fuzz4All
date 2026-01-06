@@ -1,0 +1,21 @@
+"use strict";
+let a = 2;
+const addNumbers = (a, b) =>
+a + addNumbersOf(a, b, 0);
+const addNumbersOf = (a, b, i) => {
+  if (!a)
+    return b;
+console.log(a, addNumbers(a, b));
+ 
+ 
+"use strict";
+let b = [1, 2];
+const iterate = () => (function* () {
+  for (const y of b) {
+    yield y;
+  }
+})();
+let xs = [1, 2];
+let iter = iterate();
+console.log(next(iter));   
+console.log(next(iter()));  

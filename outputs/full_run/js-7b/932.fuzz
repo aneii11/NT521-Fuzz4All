@@ -1,0 +1,54 @@
+
+    
+    var myVar = [];
+
+    for (var i = 0; i < 4; i++) {
+        myVar[i] = [i,i**2];
+    };
+    console.log(myVar);
+    let myVar2 = [[],[]];
+    for (let i = 4; i < 8; i++) {
+        myVar2[i - 4][0] = i;
+        myVar2[i - 4][1] = i ** 3;
+    };
+    console.log(myVar2);
+
+    for (let i = 0; i < myVar2[0].length; i++) {
+        console.log(i);
+    }
+
+    let myArray = new Array(3);
+    console.log(myArray);
+    let x = 0;
+    while (x <= 1.5 * 5) {
+        console.log(x);
+        console.log(`${(x + 12) / (Math.PI + 25)}`);
+        x += 0.75;
+    }
+
+    function myFunction() {
+        console.log('My function code.')
+    };
+
+    myFunction2()
+    function myFunction2() {
+        console.log('My second function code.')
+    };
+
+    {
+        let a = 12;
+        console.log(a);
+        {
+            let a = 0;
+            console.log(a);
+            let b = 45;
+            console.log(b);
+            {
+                let b = 6.78;
+                console.log(b);
+                console.log(a);
+            }
+            console.log(b);
+        }
+        console.log(a);
+    };

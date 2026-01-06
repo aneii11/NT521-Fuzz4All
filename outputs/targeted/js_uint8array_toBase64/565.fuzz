@@ -1,0 +1,14 @@
+"use strict";
+const data8 = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const b64 = data8.toBase64({ pad: true, alphabet: 'base64' });
+console.log(b64);
+ 
+const dec = new TextDecoder().decode(b64);
+console.log(b64);
+ 
+const decB64 = new TextDecoder('utf-8', { ignoreBOM: true }).decode(b64);
+console.log(b64);
+ 
+const decC = new TextDecoder().decode(b64, { asInt64: true });
+console.log(b64);
+ 

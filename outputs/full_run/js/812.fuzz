@@ -1,0 +1,19 @@
+"use strict";
+
+ 
+
+var obj = {
+    add: function(x, y) {
+        return x+y;
+    },
+    sub: function(x, y) {
+        return x-y;
+    },
+    mul: async function(x, y) {
+        return x*y;
+    }
+};
+
+ 
+console.log(obj.sub(5,4));
+```

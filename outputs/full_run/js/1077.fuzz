@@ -1,0 +1,61 @@
+"use strict";
+
+
+ 
+var s3 = async () => {
+    var promise1 = new Promise(function(resolve, reject) {
+         
+         
+         
+         
+        reject();
+    });
+    return await promise1;
+}
+
+var s4 ='moo'+ await s3();   
+                            
+console.log(s4);   
+
+ 
+var s5 ='moo'+ (async () => { await new Promise(function(resolve, reject){}) });
+                      
+                      
+console.log(s5);   
+
+ 
+var s6 ='moo'+ new Promise(function(resolve, reject) {  
+                            var obj = { then: function(callback) {
+                                callback(function(val) {
+                                    reject('yay!');
+                                });
+                            } };
+                             
+                             
+                             
+                            resolve(obj);
+                        });
+console.log(s6);   
+
+ 
+var s7 ='moo'+ Promise.resolve(new Promise(function(resolve, reject) {
+                             
+                             
+                             
+                             
+                            reject('yay!');
+                        })).catch(function (msg) {
+                            console.log(msg);   
+                        });
+console.log(s7);   
+
+ 
+var a1 = [1, 2, 3];
+var a2 = {a: 1, b: 2};
+var a3 = new Proxy(a1, {get: function(_, key){return 'xyz';}});
+var i = Symbol();
+var r = Symbol();
+var s = Symbol();
+var a4 = Object.entries(a1).map(function([key, val]) {return {[i]: key, [r]: val}}).toPromise();
+
+console.log(await a4);  

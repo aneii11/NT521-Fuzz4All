@@ -1,0 +1,8 @@
+"use strict";
+try {
+  const bytes = new Uint8Array([0x00, 0x00, 0xFF, 0x00]);  
+  bytes.toBase64();
+  console.log(bytes.length);
+} catch (err) {
+  console.log("Error", err);
+}

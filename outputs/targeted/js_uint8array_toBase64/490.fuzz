@@ -1,0 +1,19 @@
+"use strict";
+const bytes = new Uint8Array([0xdb, 0xFF]);
+bytes[1] = bytes[0] << 1 ^ 1;
+bytes[2] = bytes[1] << 1 ^ 0;
+bytes[3] = bytes[2] << 1 ^ 0;
+const base64 = bytes.toBase64({ pad: true, alphabet: "base64" });
+console.log("Encoded: " + base64);
+const decoded = Uint8Array.fromBase64(base64, { loose: true, alphabet: "base64" });
+console.log("Decoded: " + new TextDecoder().decode(decoded.buffer));
+
+/**
+
+The next set of exercises will show you how to:
+- Create `Int8Array`, `Uint8Array`, and `Uint8ClampedArray` typed sequences.
+- Use typed arrays with `TypedArray.prototype.slice` and `TypedArray.prototype.set` methods.
+
+You will have to create your solutions at least 50% of the time.
+
+You will have to run the provided code in the browser on a modern browser whose support for typed arrays is known.

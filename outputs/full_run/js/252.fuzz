@@ -1,0 +1,13 @@
+"use strict";
+let result = Math.random();
+while (result) {
+  let i = 0;
+  while (result) {
+    i++;
+    result = Math.random();
+  }
+  console.log(++i, result);
+}
+console.log(0, result);
+ 
+ 

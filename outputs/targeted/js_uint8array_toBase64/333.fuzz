@@ -1,0 +1,8 @@
+"use strict";
+/*
+var encoder = new TextEncoder();
+var charSet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+var base64String = "";
+for (var i=0; i<12; i += 3) {
+    var char1 = charSet.charCodeAt(i);
+    var char2 = charSet.charCodeAt(i

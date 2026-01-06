@@ -1,0 +1,8 @@
+"use strict";
+var a = 1;
+var b = 4;
+var c = 2;
+b = 44;
+console.log(5, typeof(b), 6);
+var s1 = 5;
+console.log(typeof(s1.toString()), s1.toString());

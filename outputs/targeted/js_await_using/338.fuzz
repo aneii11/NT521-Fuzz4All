@@ -1,0 +1,15 @@
+"use strict";
+let foo = function () {
+    let a, b, c;
+     
+    a = "foo";
+    b = 11;
+    b = 10;  
+     
+};
+var b = {
+    c: 5
+};
+b.c = 9;
+var a = a + b.c;
+console.log(a)

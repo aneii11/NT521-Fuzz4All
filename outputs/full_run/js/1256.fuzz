@@ -1,0 +1,55 @@
+"use strict";
+"function" == typeof (console) && (console.x = new Map);
+console.log("Hello");
+console.log("X");
+console.log(console.x);
+console.log("X");
+console.x = new Weakmap;
+console.log("X");
+console.log("X");
+console.log(console.x);
+console.x = [];
+console.log("World");
+console.log("Hello");
+console.log("X");
+console.x = [];
+console.log("World");
+console.log("Hello");
+console.x = [];
+console.log("World");
+console.log("Hello");
+console.x = [];
+console.log("World");
+console.log("Hello");
+console.x = [];
+console.log("World");
+console.log("Hello");
+console.x = [];
+console.log("World");
+console.log("Hello");
+console.x = [];
+console.log("World");
+ 
+ 
+ 
+ 
+ 
+"use strict";
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.x = [];
+console.log("World");
+console.log("Hello");
+console.x = [];
+console.log("World");
+console.log("Hello");
+console.

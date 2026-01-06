@@ -1,0 +1,20 @@
+"use strict";
+ 
+const bytes = new Uint8Array([0x48, 0x65, 0x6c, 0x6c, 0x6f]);  
+const b64 = bytes.toBase64();           
+console.log(b64);
+const decode = atob(b64);
+const restored = [0x48, 0x65, 0x6c, 0x6c, 0x6f].map(ord => String.fromCodePoint(decode.charCodeAt(ord)));
+console.log(restored);
+
+ 
+const decoded = atob(b64);
+const restored = bytes.map(ch => String.fromCodePoint(decoded.indexOf(ch)));  
+
+ 
+const data = atob("7z+");
+const encoded = "7z+";
+console.log(data.substring(0, encoded.length) == encoded);  
+const decode = atob;
+const encode = atob;
+console.log(decode("7z+") == data);  

@@ -1,0 +1,31 @@
+// which displays either a desktop UI or a mobile UI depending on the screen size.
+
+if (document.body.clientWidth < 575) {
+  document
+   .querySelector('.desktop-menu')
+   .classList.toggle('show');
+}
+
+window.addEventListener(
+ 'resize',
+  throttle(100, () => {
+    if (document.body.clientWidth < 575) {
+      document.querySelector('.desktop-menu').classList.toggle('show');
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.querySelector('.desktop-menu').classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+  })
+);
+
+// Please write a program which generates a list 
+// of unique values in an array given as the argument to the function 
+// and returns a sorted array of unique values in the same order
+// as in the original array.
+
+const unqiue = array => [
+ ...new Set(array),
+];
+
+console.log(unqiue([null, 0, undefined, 1, null, '']));

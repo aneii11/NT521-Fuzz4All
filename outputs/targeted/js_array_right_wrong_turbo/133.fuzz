@@ -1,0 +1,71 @@
+'use strict';
+var g = 'g', h = 'h';
+ 
+console.log(f1());
+ 
+f1();
+ 
+var x = f1();
+ 
+'use strict';
+var g = 'g';
+h = g;
+g = 'a';
+ 
+x = g + h;
+ 
+'use strict';
+new String(f1());
+ 
+x = f1();
+ 
+'use strict';
+'use strict';
+new Array(f1());
+ 
+x = f1();
+ 
+'use strict';
+'use strict';
+Array(f1());
+ 
+var x;
+x = f1();
+x = 'x';
+x = 1;
+ 
+x = x - f1();
+ 
+x = f1() + parseInt(x, 10);
+ 
+x = -5;
+'use strict';
+x = new Function('return 3 + 5');
+x();
+x = x + 3;
+'use strict';
+x = x + (3.5);
+ 
+x = (x, y);
+'use strict';
+var a = 1;
+var b = 2;
+x = x + +a - +b;
+ 
+x = 0;
+'use strict';
+x = Math.pow(10, 5);
+'use strict';
+var x = typeof x + 'x';
+'use strict';
+x = Math.sin;
+'use strict';
+ 
+x = Math.exp(x);
+'use strict';
+x = Math.LN10E;
+'use strict';
+x = Math.LN2;
+'use strict';
+x = Math.LOG10E;
+x += Math.LOG10E

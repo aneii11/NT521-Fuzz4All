@@ -1,0 +1,7 @@
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+data[7]++;     
+const b64 = data.toBase64();
+ 

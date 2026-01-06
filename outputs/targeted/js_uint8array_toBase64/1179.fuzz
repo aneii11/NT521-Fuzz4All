@@ -1,0 +1,20 @@
+"use strict";
+const original = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+let result = original.toJSON();
+result.byteLength = 0;    
+"use strict";
+/* **Uint16LE & Uint16BE**
+
+`Uint16LE` represents a one‑byte unsorted array of unsigned short integers: two bytes for the high‑order and one‑byte for the low‑order element.
+
+`Uint16BE` represents a one‑byte unsorted array of unsigned short integers: the high‑order of two bytes, then the low‑order of one‑byte.
+
+All elements have the property named byteOffset for specifying the offset within an original `Uint8Array` (starting at 0) within a buffer of that length.
+
+Each element has the property named `BYTES_PER_ELEMENT` for specifying how many bytes it has. For example, two elements are 4 bytes. The element named `BYTES_PER_ELEMENT` for the buffer is equal to `1`.
+
+`Uint16LE` is a subclass of the `DataView` class.
+
+`Uint16LE` supports byte and bit extraction (as `Int16`).
+
+Unlike normal binary array types, there is no standard for which bytes are the low-order of two elements of a pair of `Uint16LE` elements. For example, bytes 0, 1, 2, and 3 together are all between the low-order and high-order bytes

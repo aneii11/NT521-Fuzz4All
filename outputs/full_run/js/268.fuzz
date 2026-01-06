@@ -1,0 +1,8 @@
+"use strict";
+
+var a = new Promise(function (resolve, reject) {
+    setTimeout(function () {
+        return reject("error");
+    });
+});
+console.log(a);

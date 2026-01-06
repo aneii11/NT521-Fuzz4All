@@ -1,0 +1,7 @@
+
+
+/*Object.values: */
+
+let aaa, bbb, ccc;
+({ aaa: aaa, bbb: bbb, ccc: ccc } = { aaa: 1, ccc: 3 });
+console.log(aaa, bbb, ccc);

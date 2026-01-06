@@ -1,0 +1,2 @@
+"use strict";
+"let d=0; let x = await using ( [ d++ ] ) d++;";

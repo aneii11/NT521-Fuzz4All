@@ -1,0 +1,27 @@
+"use strict";
+
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const b64 = bytes.toBase64();
+const restored = Uint8Array.fromBase64(b64);
+
+console.log(restored);
+ 
+
+ 
+const data = encoder.encode("hello, world");
+const base64 = data.toBase64();
+console.log(base64);
+ 
+
+ 
+const restoredB64 = Uint8Array.fromBase64("SGVsbG8sIFdvcmxkIQ==", {
+  alphabet: "utf-8",
+  pad: false,
+});
+const utf8 = restoredB64.join("");
+console.log(utf8);
+ 

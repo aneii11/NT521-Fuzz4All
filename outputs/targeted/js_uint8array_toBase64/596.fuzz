@@ -1,0 +1,20 @@
+"use strict";
+
+
+ 
+data = "f8U03i0d9".repeat(8).split("").map(b => b * 128);
+
+const dataView = new (window.DataView || Dataview)([...data], {
+  byteLength: 16 * 8,
+  byteOffset: 0,
+});
+const b64Url = dataView.getBigInt64('byteOffset');
+
+ 
+"use strict";
+
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+
+const b64 = data.toBase64({ alphabet: 'base64', pad: false });

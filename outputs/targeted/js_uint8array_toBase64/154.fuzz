@@ -1,0 +1,13 @@
+"use strict";
+
+ 
+"use strict";
+let encoded = URLSearchParams.prototype.encode.apply(location);
+console.table(encoded);
+ 
+"use strict";
+ 
+"use strict";
+ 
+"use strict";
+const base64 = "SGVsbG8gd29

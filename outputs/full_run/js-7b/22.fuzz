@@ -1,0 +1,90 @@
+// using the proposed features of JavaScript in an appropriate way.
+
+// The measurement should return acceleration values of all vehicles
+// detected on a vehicle network that has a number of vehicles given in the argument.
+// The acceleration value is the result of an average over the last few seconds of the
+// calculated acceleration. When calculating the average, apply a weighting which makes
+// the value of the vehicle the more important as long as it remains stable for 6 seconds
+// or more. Assume a vehicle remains stable when the magnitude of its change value is
+// less than 0.2. The magnitude of this change value is in the range of -1 to +1. To avoid
+// errors set the weight to 0 when the vehicles have not been stable for more than 6 seconds.
+
+// Please also test the program with large number of vehicles (above 1000).
+
+// To make the acceleration measurement work, create a module that exports a function.
+
+// When called with a number of vehicles, the function should return an object with two
+// properties:
+// - totalSpeedPerSecond: The total speed of all vehicles in seconds. (Note: The speed
+//   must be greater than zero.)
+// - averageAccelerationPerSecond: The total acceleration over the last few
+//   seconds, measured in seconds per second. (Note: There may not be any speed
+//   data.)
+// For example, when called with 1000 vehicles the output would be:
+
+// { totalSpeedPerSecond: 1000, averageAccelerationPerSecond: 0.005 }
+
+(() => {
+  const vehicles = Number(readline());
+
+  const accelerationValues = [];
+  let firstRun = true;
+  let stableVehiclesCount = 0;
+  let totalSpeed = 0;
+  let stableSpeed = 0;
+
+  /* This is where your code comes in. Replace this comment
+     with your own code. */
+  /*** Start ***/
+  for (let accelerationMeasurementIndex = 0; accelerationMeasurementIndex < vehicles; accelerationMeasurementIndex++) {
+    const accelerate = readline().split(", ").map(Number);
+    accelerationValues.push(accelerate);
+
+    // this is the part that we need to solve.
+    // to calculate the result we have to consider the last 6 speed points which we store in the accelerationValues array
+    // the points are created as an array of 6 pairs representing x,y points in the format - [x0, y0, x1, y1, x2, y2]
+    let lastSpeedValues = [];
+    // this for loop runs from the end of the array to the start
+    for (let arrayIndex = accelerationValues.length - 1; arrayIndex >= 0; arrayIndex--) {
+      // console.log("running for-loop accelerationMeasurementIndex");
+      const accelerationPair = accelerationValues[arrayIndex];
+      {
+        const previousSpeedValue = lastSpeedValues[2];
+        lastSpeedValues = [
+         ...lastSpeedValues,
+          previousSpeedValue,
+          accelerationPair[0],
+          accelerationPair[1],
+        ];
+      }
+
+      // to find average value in the speedPoints array we need to average every value for y, and then
+      // sum the average values for x.
+      {
+        const averageX = [...lastSpeedValues]
+         .filter((item, index) => index % 2 === 0) // since every point index is odd i.e, 0, 2, 4
+         .reduce((acc, val, index) => {
+            return (acc += val);
+          });
+        console.log({ averageX });
+        const averageY = lastSpeedValues.filter((item, index) => index % 2!== 0).reduce((acc, val, index) => {
+          return (acc += val);
+        });
+        console.log({ averageY });
+        // now the final result for an speed point
+        const finalResult = [averageX, averageY];
+        console.log({ finalResult });
+        const xDiff = Math.abs(finalResult[0] - finalResult[2]);
+        const yDiff = Math.abs(finalResult[1] - finalResult[3]);
+        console.log({ xDiff, yDiff });
+        const distance = Math.sqrt(Math.pow(xDiff, 2) + Math.pow(yDiff, 2));
+        console.log({ distance });
+        if (distance > 2) {
+          lastSpeedValues = [];
+        }
+      }
+
+      // lastly, let's add the current speed in the totalSpeed
+      const currentSpeed = lastSpeedValues
+       .filter((item, index) => index % 2 === 0) // since every point index is odd i.e, 0, 2, 4
+       .reduce((acc, val, index)

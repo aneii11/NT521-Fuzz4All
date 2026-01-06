@@ -1,0 +1,4 @@
+"use strict";
+const c = 5;
+addNumbers(c, c - 5 - 3);
+console.log(c);

@@ -1,0 +1,9 @@
+"use strict";
+
+(async function(a) {
+    console.log(1);
+    await;  
+    console.log(4);
+    await;  
+});
+console.log(6);

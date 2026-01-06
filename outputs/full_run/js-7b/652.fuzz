@@ -1,0 +1,9 @@
+
+
+const foo = { x: 1 };
+
+(foo)?.y;
+
+const foo = undefined;
+
+foo?? 10;

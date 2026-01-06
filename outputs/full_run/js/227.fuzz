@@ -1,0 +1,8 @@
+"use strict";
+let result = undefined;
+if (result === undefined) {
+}
+else {
+    result = 0;
+}
+console.log(result);

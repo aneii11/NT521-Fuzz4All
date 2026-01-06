@@ -1,0 +1,2 @@
+"use strict";
+"function f() { throw 1234; } await using (await f()) { return 23456; }";

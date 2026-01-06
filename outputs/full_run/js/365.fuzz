@@ -1,0 +1,13 @@
+"use strict";
+let myNumber = 2;
+const myString = 'Hello, World!';
+myObject.foo = "string is not allowed, please use Symbol";
+const addOne = num => {
+  myNumber = num + myNumber;
+  return `I added 1: ${myNumber}`;
+}
+console.log(addOne(1));
+console.log(addOne(2));
+console.log(addOne("2") + addOne(3) + addOne(5));
+const myRegex = /(?=.*[a-e])/i;
+console.log(myRegex.test("Hello"));

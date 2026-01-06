@@ -1,0 +1,39 @@
+"use strict";
+"use strict";
+console.x = [];
+console.log("World");
+console
+ 
+console.assert("false");
+console.assert(78);
+console.assert(Infinity == Infinity);
+console.assert(Symbol.iterator in Symbol);
+console.assert(!(78 in window));
+console.assert((1==1),(2==2));
+console.assert((78 >= 78),true);
+console.assert(Symbol(78) === Symbol(78));
+console.assert(2%12 == 0);
+console.assert(/ab|cd/.test("abcd"));
+console.assert(isNaN(0/4));
+console.assert(/a?/.test(""));
+console.assert(/a/.test("a"), true);
+console.assert(/a/.test(""), true);
+console.assert(/a./.test("a"), true);
+console.assert(/./.test("a"), true);
+console.assert(Symbol() === Symbol());
+console.assert(typeof Symbol.iterator === "function", Symbol.iterator in Symbol);
+console.assert(parseInt("0b10", 2) === 8);
+console.assert(parseInt("0b100110", 2) === 62);
+console.assert(Symbol((77 === 77)));
+console.assert(BigInt(100) == BigInt("100n"));
+console.assert(BigInt("100n") === BigInt("100n"), true);
+console.assert(BigInt(10)==BigInt(10));
+console.assert(/ab/.test("abab",""), true);
+console.assert(/ab/.test("abcd",""), false);
+console.assert(/ab/.test("accdcd",""), true);
+console.assert(/ab/.test("accdcd",""), true);
+console.assert(/ab/.test("",""), false);
+console.assert(Math.pow("a",3)==Math.pow(10,3));
+console.assert(Math.ceil("16").toString() === "17");
+console
+/** A typical way for dealing with

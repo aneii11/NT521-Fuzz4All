@@ -1,0 +1,6 @@
+'use strict';
+_d3ArrayPush.push(_)(_d3ArrayPush.length)('length');
+_d3ArrayPush(1e308)(1e308).map(function () { });
+(function () {
+    _d3ArrayPush(1e308).map(function () { });
+}).call(this);

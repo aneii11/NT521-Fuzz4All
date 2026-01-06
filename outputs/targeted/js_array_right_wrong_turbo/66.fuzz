@@ -1,0 +1,6 @@
+'use strict';
+if (function() {
+    return a % arguments[0](arguments[1])
+}(2, 3)) {
+    throw new Error("Not yet implemented: " + arguments);
+}

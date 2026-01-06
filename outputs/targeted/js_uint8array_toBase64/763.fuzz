@@ -1,0 +1,14 @@
+"use strict";
+let data = new Uint8Array([
+  3, 4, 7, 9,    5, 2, 8, 4, 9, 8, 3, 2, 4, 9, 8, 10,   35,    5, 4, 8, 4, 7,    10,
+]);
+const length = data.length;
+data[length] = 255;
+console.log(data.toBase64());
+/* **TextEncoder**
+
+| Method | Signature | Parameters | Purpose |
+|--------|-----------|------------|---------|
+| `textEncoder.encode(value)` | Returns the `TextEncoder` instance with a specific encoding. | `string or Uint8Array` | If `value` is a `TextEncoder` or a string, it is returned, otherwise `null` is returned. See `encodings` for more information. |
+| `textEncoder.encodeInto(value, view)` | Encodes `value` to a `DataView` and stores the result in `view`. | `string or Uint8Array` | The `view` must have enough space to hold the encoded data. Any space in the `view` before the first character after the encoding/decoding is written will be overwritten. You can access this data with `view.getUint16(byteOffset)`. |
+| `textEncoder.get潠性

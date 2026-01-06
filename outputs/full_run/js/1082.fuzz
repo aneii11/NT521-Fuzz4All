@@ -1,0 +1,6 @@
+"use strict";
+new Array(10).map((v) => { console.log(v); })
+ 
+"use strict";
+new Array(10).map((v) => { console.log(v); return v});
+```

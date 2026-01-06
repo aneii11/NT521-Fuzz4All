@@ -1,0 +1,7 @@
+"use strict";
+try {
+  const enc = new TextEncoder();
+  console.log(enc.encode("\ud9c4 ").repeat(6));  
+} catch (err) {
+  console.error("Error: ", err);
+}

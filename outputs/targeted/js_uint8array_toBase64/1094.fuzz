@@ -1,0 +1,13 @@
+"use strict";
+class Uint8Array {
+	constructor(buffer, byteOffset, byteLength) {
+		Object.defineProperties(this, {
+			buffer: {value: buffer},
+			byteLength: {value: byteLength},
+			byteOffset: {value: byteOffset}
+		});
+	}
+	toBase64(options = {}) { return toBase64(this, options); }
+	static fromBase64(base64, options = {}) {
+		const Uint8ArrayBuffer = Uint8Array.prototype.buffer;
+		const buffer = new Uint8ArrayBuffer(base64.length * Uint8

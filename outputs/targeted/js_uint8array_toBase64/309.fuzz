@@ -1,0 +1,18 @@
+"use strict";
+function toBase64() {
+    var encoder = new TextEncoder();
+    var string = encoder.encode("Hello, world!!!");
+    var array = new Uint8Array(string.length);
+    array.set(string);
+    return array.toString("base64");
+}
+function toBase64Url() {
+    var encoder = new TextEncoder();
+    var string = encoder.encode("¡Hola, mundo!");
+    var array = new Uint8Array(string.length);
+    array.set(string);
+    var charCode = array.getUint8(array.length - 1);
+    return charCode.toString(36);
+}
+console.log(new Uint8Array(toBase64()).toBase64());  
+console.log(new Uint8Array(toBase64Url()).toBase64());  

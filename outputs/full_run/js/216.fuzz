@@ -1,0 +1,7 @@
+"use strict";
+let result = 1 + Math.random();
+if (result > 1) {
+}
+else {
+    result = NaN;
+}

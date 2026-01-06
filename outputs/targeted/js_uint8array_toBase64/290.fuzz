@@ -1,0 +1,16 @@
+"use strict";
+function toBase64() {  
+    var encoder = new TextEncoder();
+    var string = encoder.encode("Hello, world!!!");
+}
+ 
+
+"use strict";
+function toBase64Url() {
+    var encoder = new TextEncoder();
+    var string = encoder.encode("¡Hola, mundo!");
+    var charCode = string.getUint8(4);
+    return charCode.toString(36);
+}
+ 
+

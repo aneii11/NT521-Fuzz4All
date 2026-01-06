@@ -1,0 +1,3 @@
+"use strict";
+var e = new String("hello");
+console.log("hello", e);

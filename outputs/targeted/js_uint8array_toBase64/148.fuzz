@@ -1,0 +1,17 @@
+"use strict";
+
+
+ 
+
+ 
+const encoder = new TextEncoder({ encoding: "utf-8" });
+const decoder = new TextDecoder({ encoding: "utf-8" });
+
+/* **Unicode Base64 Encoder/Decoder**
+
+Note the "nonprintable" characters `%u000F`–`%u001F` (0x1F is the control code for the ASCII “NUL” character, represented in Base64 as `AQ==`). If a string contains such characters, they should be encoded as `"UrlEncoded"`.
+
+The `alphabet` parameter specifies what characters to include in the encoded output; it accepts the following values:
+- `"base64"` (default) or `"base64url"` – this is the most permissive standard: no padding, but no URL encoding.
+- `"urlsafe"` – encode only alphabetic characters; the least-significant bits have the most predictable predictability.
+- `"reserved"` – encode only alphabetic characters, but the

@@ -1,0 +1,22 @@
+"use strict";
+try {
+  console.log(Uint8Array.of(0xff).toBase64());
+} catch (err) {
+  console.error("Error: ", err);
+}
+try {
+  console.log(Uint8Array.of(0xff).toBase64({ pad: true, alphabet: "base64url" }));
+} catch (err) {
+  console.error("Error: ", err);
+}
+/** Uint8Array Helpers
+
+**Array Helpers**  
+- `Uint8Array.prototype.from()` – copies the contents of another `Uint8Array`, if the source is a View.  
+- `Uint8Array.prototype.toArray()` – creates a full array copy.
+
+**Byte Helpers**  
+- `Uint8Array.prototype.get()` – returns a byte.  
+- `Uint8Array.prototype.set(value, byte)` – inserts a byte into the given index.  
+- `Uint8Array.prototype.byteLength()` – returns the number of bytes in this `Uint8Array` object. Note that it may return `NaN` (zero-length), if the byte array is too small for the requested byte size.
+- `Uint8Array.prototype.bytes()` – returns a [`Buffer`](https: 

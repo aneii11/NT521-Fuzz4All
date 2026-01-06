@@ -1,0 +1,18 @@
+'use strict';
+var j = function() {
+    function a(b) {
+        this.x = 0;
+        this.y = 0;
+        "value" in this? this.value++ : (this.value = 0,
+            this.y = this,
+            this.x = b);
+        b && (this.y.x = this.value++ << 15)
+    }
+    a.prototype.toString = function() {
+        return "{" + this.x + "}"
+    };
+    return a
+}();
+j();
+j();
+ 

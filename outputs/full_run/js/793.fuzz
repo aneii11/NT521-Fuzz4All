@@ -1,0 +1,7 @@
+"use strict";
+const Symbol = (typeof Symbol === "function"? Symbol : {for: Symbol.for});
+const x = Symbol();
+ 
+for (x in Object) break;
+'use strict' is very specific to the first use, and therefore could be safely omitted.
+*/

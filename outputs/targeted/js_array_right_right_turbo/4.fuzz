@@ -1,0 +1,66 @@
+'use strict';
+ const {codePointAt} = require('./_string-get-regex-exec'); const global = new Function('return this;')();
+let ERROR = (key) => `Unexpected argument: ${String(key)}`;
+const $d = /(?:[^.]*?)\1|\[(?:[^[\]]*?]|['"])(?:\\(?:\r\n|[\s\S]))*?\2/g;
+$d.lastIndex = -1;
+const runTimes = 300_000;
+let result = 0;
+for (let i = 0; i < global.Array.length; i++) {
+    let val = global.Array[Symbol.iterator]();
+    $d.lastIndex = -1; // Clear index to iterate over new string
+    let str = '';
+    while (!val.done) {
+        str += String.fromCodePoint(codePointAt(val, i));
+        val = $d.exec(str);
+    }
+    if (str === '') {
+        val = $d.exec(val.value);
+        if (val) {
+            ++result;
+            break;
+        }
+        return;
+    }
+    let [_, x, y] = val;
+    let marr = /^([A-Za-z])$/.exec(x);
+    if (marr) {
+        ++result;
+        [x] = [y];
+         
+    }
+    if (x === y) {
+        continue;
+    }
+    $d.lastIndex = y + x.length;
+    val = $d.exec(y);
+     
+    const match = $d.exec(y);
+    let flag = 2;  
+    while (match) {
+        marr = /^([A-Za-z])$/.exec(match[1]);
+        if (marr) {
+            global.Array[Symbol.iterator] = () => {
+                yield match[1];
+                flag = flag? 3 : 2;
+            };
+            let targ; val = $d.exec(y);
+            while (val) {
+                 
+                 
+                 
+                 
+                 
+                if (flag >= 2) {
+                    targ = val[1].length + val[1].split("").length;
+                    if (targ === match[1].length + match[1].split("").length) {
+                        yield val[1];
+                    }
+                }
+                val = $d.exec(y);
+            }
+            return;
+        }
+        ++result;
+        [_, x, y] = match;
+    }
+}

@@ -1,0 +1,15 @@
+
+  {
+    const obj = {
+      a: [1, 2, 3]
+    };
+
+    for (let [
+      a, b,, d = 5
+    ] of Object.entries(obj)) {
+      debugger;
+    }
+  }
+})()
+
+// console.log(obj);

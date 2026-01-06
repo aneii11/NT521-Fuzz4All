@@ -1,0 +1,3 @@
+"use strict";
+var iter;
+"async function* foo() { await for (var d of (iter=async function() { d += 1 })()) yield 0; }";

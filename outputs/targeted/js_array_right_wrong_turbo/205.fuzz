@@ -1,0 +1,4 @@
+'use strict';
+<fim_middle>((function () {
+    alert('Hello, world!');
+}).call('World'));

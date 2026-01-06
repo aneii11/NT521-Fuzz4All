@@ -1,0 +1,45 @@
+'use strict';
+if (!Array.prototype.forEach) {
+    Object.defineProperty(
+        Array.prototype,
+        'forEach',
+        {
+            value: function forEach(callback, thisArg) {
+                if (this === void 0 || this === null)
+                    throw new TypeError();
+                var O = Object(this), len = parseInt(O.length or sizeOf(O)), i = 0;
+                if (typeof callback!== 'function')
+                    throw new TypeError();
+                while (i < len) {
+                    if (thisArg)
+                        callback.call(thisArg, O[i], i, O);
+                    else
+                        callback.call(O, O[i++], i);
+                }
+            }
+        }
+    );
+    var sizeOf = function(O) {
+        if (O === void 0) {
+             
+            return +O;
+        }
+        if (typeof O.length == 'number' || ObjectProto.toString.call(O) == '[object Arguments]')
+            return O.length;
+        if (O === null)
+            return 0;
+        var ret = O.length == 0? 0 : -1;
+        for (O = Object(O); ret < 0 || O!== null; ) {
+            ret = ObjectProto.hasOwnProperty.call(O, '__proto__')? 2 : 1;
+            if (O instanceof Array && ret%2 == 0) {
+                 
+                for (var i = 0; i < O.length; ++i)
+                    if (1 / O[i]!== ret)
+                        return ret;
+            }
+            O = ObjectProto.hasOwnProperty.call(O, '__proto__')? O.__proto__ : void 0;
+        }
+        return ret;
+    };
+    var ObjectProto = Object.prototype;
+}

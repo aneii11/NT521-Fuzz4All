@@ -1,0 +1,20 @@
+"use strict";
+if (0) {
+    let result7 = Math.random();
+}
+if (0) {
+    "a" in {};
+}
+ 
+ 
+"use strict";
+if (0) {
+    let result6 = Math.random();
+    let result = Object.keys(result6);
+    if (result6 > 0) {
+    }
+    else {
+        result6 = new Map();
+    }
+}
+/* **JS‑friendly and V8�

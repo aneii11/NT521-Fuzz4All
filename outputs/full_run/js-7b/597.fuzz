@@ -1,0 +1,26 @@
+
+
+    function newFunction(param = "yo") {
+      return param;
+    }
+    constMultiply = (a, b) => a * b;
+    let multiply = (a, b) => a * b;
+    function newFunction2 ( name=()=>"Anonymous"){
+     return `Hi, I am ${name}`;
+    }
+let myStr = "John ";
+let myNum = 34;
+console.log(multiply(2,11));
+console.log(newFunction);
+
+/* const h1 = document.createElement("h1")
+h1.textContent = newFunction2();
+const div1 = document.createElement("div")
+div1.className = "box";
+div1.appendChild(h1)
+const mainDiv = document.getElementById("main");
+mainDiv.replaceChildren();
+maindiv.appendChild(div1) */
+let p1 = document.createElement("p");
+p1.textContent = multiply(2,2);
+document.body.appendChild(p1);

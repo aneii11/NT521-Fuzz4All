@@ -1,0 +1,6 @@
+'use strict';
+%PrepareFunctionForOptimization(f);
+f();
+%OptimizeFunctionOnNextCall(f);
+ 
+f();

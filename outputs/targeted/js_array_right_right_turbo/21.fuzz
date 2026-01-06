@@ -1,0 +1,11 @@
+'use strict';
+
+function f(a, b, f, i) {
+  a.foo[i] = 2 + i;
+  if ("bar" in a) a.foo[i] += 3;
+  if ("quz" in a) {
+    if (f) a[f]++;
+    else a["quz"]++;
+  }
+  return a;
+}

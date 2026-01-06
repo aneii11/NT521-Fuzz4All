@@ -1,0 +1,24 @@
+'use strict';
+function f() {
+  this['a'] = 'b';
+  this['b'] = true;
+  this['c'] = undefined;
+  delete this['b'];
+  Object.defineProperty(this, 'a', { get: function() { return 'd'; }, enumerable: true, configurable: true });
+  Object.defineProperty(this, 'b', { get: function() { return true; }, enumerable: true, configurable: true });
+  this.f();
+  return this.f();
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Object.defineProperty');
+expected = [];
+actual = '';
+if (Object.keys)
+  expected = ('b' in {})? ['a', 'b', 'c', 'f'] : [];
+actual = Object.keys(undefined).concat(Object.keys(null)).concat(Object.keys(false)).concat(Object.keys({ a: 'b' })).sort();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Object.keys');
+expected = 2000;
+actual = f();
+if (typeof reportCompare === 'function') reportCompare(expected, actual, 'f');

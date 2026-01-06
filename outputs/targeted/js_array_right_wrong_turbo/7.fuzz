@@ -1,0 +1,20 @@
+'use strict';
+
+
+var log = console.log.bind(console);
+function f() {}
+'arg1 arg2'.split(' ').map(function (a) { f(); }).pop();
+'arg1 arg2'.split(' ').forEach(function (a) { f(); });
+'arg1 arg2'.split(' ').reduce(function (a, b) { f(); return a + b; }, '');
+'arg1 arg2'.split(' ').find(function () { f(); });
+'arg1 arg2'.split(' ').reduce(function (a, b, i) { f(); return a * b + i; }, 1);
+'arg1 arg2'.split(' ').map(function (a, b) { f(); return a + b; });
+function s() { f(); }
+'arg1 arg2'.split(' ').map(function () { s(); });   
+'arg1 arg2'.split(' ').map(function () { f(); });   
+'arg1 arg2'.split(' ').map(function (a, b) { s(); });   
+'arg1 arg2'.split(' ').map(function (a, b) { f(); });   
+'arg1 arg2'.split(' ').map(function (a) { if (a === 'b') for (var i = 0; i < 25; ++i) f(); return a; });   
+var callCount; function f(x) { callCount++; f(x + '-new'); }
+f('base');
+log('new iterations 1/4:'+ callCount);

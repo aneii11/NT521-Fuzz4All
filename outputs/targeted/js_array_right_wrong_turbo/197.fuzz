@@ -1,0 +1,18 @@
+'use strict';
+(function () {
+})();
+function f(arg1) {
+    var x = [1, 2, 3];
+    if (x.push(arg1)) {
+        x.push(4);
+        assert.equals(Array.prototype.push.length, 5, 'length');
+    }
+}
+f(4);
+function g() {
+    [0].foo("hello");
+}
+function h() {
+    Array.prototype.apply.apply(console.log, this, []);
+}
+ 

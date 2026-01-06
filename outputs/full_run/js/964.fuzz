@@ -1,0 +1,4 @@
+"use strict";
+a = 20; 
+a = 14; 
+console.log(a);

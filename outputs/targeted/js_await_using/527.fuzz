@@ -1,0 +1,2 @@
+"use strict";
+"let d = 0; class Foo { constructor() { d = 1; } } function* gen0() { yield* gen1(); yield d; yield* gen1() } function* gen1() { yield* gen(); yield d; } function g0() { yield* gen0() }; function g1() { let gen = gen0(); return gen() } g0();

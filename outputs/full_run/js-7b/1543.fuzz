@@ -1,0 +1,84 @@
+
+
+/*** EXAMPLES ***/
+/*
+//Variables & Operators:
+const a = 10;
+let b = 20;        
+let c;
+c = 25;
+
+debugger;
+
+console.log(a + b); //30
+console.log(a - b); // -10
+console.log(++c); //26
+console.log(a += b); //a=30; c=26;
+console.log(--c); //25
+console.log(c -= b); //b=20; c=25
+console.log(a + "" + b); //1020
+
+console.log(a?? b) //10
+console.log(b?? a) //20
+console.log(a**b); //1000000
+
+// String & Templates
+const name = "Tom";
+console.log(`Hello my name is ${name}`);
+const result = "John".repeat(3);
+console.log(result)
+
+// ES6 class inheritance
+class Person {
+    constructor(name, age){
+        this.name = name;
+        this.age = age;     
+    }
+    //instance methods
+    greet(){
+        console.log(`Hello my name is ${this.name}`);
+
+    }
+}
+
+// ES6 Class methods
+let person1 = new Person("John", 25);
+
+person1.greet();
+
+
+console.log(person1['name'])
+//console.log(person1.email);
+
+/*
+class Person {
+    constructor(name, age) {
+      this.name = name;
+      this.age = age;
+    }
+  
+    greet() {
+      return `Hello my name is ${this.name}`;
+    }
+  
+    static greet() {
+      return 'Hello, I am just a static method!';
+    }
+  
+  }
+  
+  const person1 = new Person('John', 25);
+  console.log(Person.greet());
+  console.log(person1.greet());
+*/
+
+
+//ES6 Modules
+// import { a, b } from "./a.js";
+ //console.log(a);
+ // console.log(b);
+ 
+ /* export {a,b } from "./a"; */
+ 
+ //console.log(a);
+ //console.log(b);

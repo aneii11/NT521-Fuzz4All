@@ -1,0 +1,9 @@
+"use strict";
+try {
+  const encoder = new TextEncoder();
+  const data = encoder.encode("This …is … a …test");
+  const b64 = data.toBase64();  
+  console.log(b64.every((x) => x === "="));  
+} catch (err) {
+  console.error("Error: ", err);
+}

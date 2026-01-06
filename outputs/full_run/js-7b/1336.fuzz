@@ -1,0 +1,119 @@
+
+
+/*
+Syntax: ES2024
+	let myArray = myArray?.[myDynamicIndex]?? myDefaultValueIfNullish
+// or
+{
+	let x = (y?.)?.()
+	// same as
+	let x = undefined
+	if (y!== undefined) {
+	const x = y()
+	}
+}
+// or
+{
+let x = void(y?.()?? null) // same as return y?.()?? null;
+// or
+let x = a?.[this.name]?? null;
+}
+	let x = (y?? 2) * (z = y ** 2)
+// or
+	let x = () => y || 2;
+// or
+	let result = a?.b().c = a.b(c);
+
+Syntax: ES11 (class)
+class Rectangle {
+constructor(height, width) {
+	this.height = height
+	this.width = width
+	}
+get area() {
+	return this.calcArea() // call to an instance method to get calculated result.
+	}
+set area(x) { this.calcArea(x) } // calls an instance method.
+calcArea() { return this.height * this.width } // no self assignment allowed.
+}
+	class Rectangle {
+	constructor(height,width) {
+		[this.height, this.width] = [height, width]
+		}
+	}
+*/
+
+/*
+Syntax: ES2023
+	const a = [1, 3, 4]
+	const b = [true, 2, 3]
+	console.log(new Set([...a,...b].filter(x=>x>2)))
+// or
+	import { all } from 'bluebird' // bluebird is included
+	await all([fetchUser(1), fetchUser(2)])
+	// same as
+	Promise.all(fetchUser(1), fetchUser(2))
+
+Syntax: ES2022
+	(async() => { 
+		let a = await b
+		while (a) {
+		yield a
+		} 
+		let { b } = await c 
+		}
+   )()
+
+Syntax: ES2021
+	let a = [1,2,3,{b: 4, c: 5}]
+	let {d: [e,f]} = a
+	Object.fromEntries(['a','b'].map(x=>[x,[4,'a'].concat(...'c')])).a.filter(x=>x==4)
+// or
+	(async() =>{ 
+		for await(const data of iterator()) { 
+		console.log(data) 
+		} 
+	})()
+	class Foo {
+	* [Symbol.asyncIterator]() { 
+		yield* this._fetchData() 
+		} 
+	}
+
+Syntax: ES2021(map,set)
+	new Set([1,3,5].map(x=>x>1)) // [true, true, false]
+
+Syntax: Promise
+	Promise.race([fetchUser(2), fetchUser(3)])
+	Promise.race([new Promise(resolve=>setTimeout(resolve, 3000)), Promise.resolve('resolved')])
+	new Promise((resolve, reject)=>resolve(fetchUser(1)))
+	new Promise((resolve, reject)=>{
+		resolve('hello world')
+		reject('oops')
+		})
+	new Promise(async(resolve, reject)=>{
+		resolve(await fetchUser(1))
+		throw(reject('oops'))
+		})
+	Promise.resolve(1).then(x=>x)
+	let p = Promise.resolve(1).then(x=>x+9)
+	p.then(x => Promise.resolve(x))
+	Promise.resolve(2).then(x => x, err => 0)
+
+	let p = new Promise((res, rej) => {
+		res(1)
+	  })
+	let p1 = Promise.resolve()
+	let p2 = Promise.reject()
+	Promise.race([p1.catch(ignore=>1), p, p2.catch(ignore=>2)])
+// or
+	Promise.race([p1, p2]).catch(ignore=>1)
+
+Syntax: fetch
+	fetch('http://example.com')
+	fetch('http://example.com', {
+		method: 'POST'
+		, body: JSON.stringify({a: 1})
+		})
+	fetch('http://example.com', {
+	

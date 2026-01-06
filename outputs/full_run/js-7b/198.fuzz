@@ -1,0 +1,30 @@
+
+'use strict';
+{
+    let name1 = document.getElementById('name1').innerText,
+        name2 = document.getElementById('name2').innerText,
+        name3 = document.getElementById('name3').innerText,
+        names = [name1,name2,name3],
+        newNames = [];
+
+        function getName() {
+            return names.shift();
+        }
+        function getNewName() {
+            return newNames.shift();
+        }
+        function printName() {
+            console.log(`Old Name is: ${getName()}`);
+            console.log(`New Name is: ${getNewName()}`);
+        }
+    
+    printName();
+}
+
+    
+
+    
+
+
+
+    

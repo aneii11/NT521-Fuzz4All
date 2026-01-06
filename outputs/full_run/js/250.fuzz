@@ -1,0 +1,5 @@
+"use strict";
+result = Math.random();
+if (!result) result = 0;
+result = Math.random();
+console.log(2, result);

@@ -1,0 +1,23 @@
+"use strict";
+const bytes = new Uint8Array("hello, world".split(""));
+const encoded = bytes.toBase64({ alphabet: "base64", pad: false });
+console.log("Encoded: \"" + encoded + "\"");
+const decoded = bytes.toBase64({ alphabet: "base64", pad: false, loose: true });
+console.log("Decoded: " + decoded);
+ 
+const data = new TextEncoder().encode("hello, world");
+const text = data.toString();
+const url = data.toBase64({ alphabet: "lower" });
+const lower = Uint8Array.from(url, { alphabet: "lower", pad: false, loose: false });
+console.log("text = " + text);
+console.log("");
+console.log("url = " + url);
+console.log("");
+console.log("lower = " + lower);
+/* **Uint8Array Conversions**
+
+| Method     | Signature | Purpose                                                                                          |
+|------------|-----------|--------------------------------------------------------------------------------------------------|
+| `DataView.prototype.getUint8(bytePos)` | `val = bytes.getUint8(bytePos)`                                                                  | Gives a value of 8‑bit unsigned integer for a given index in the array.              |
+| `DataView.prototype.getUint32(bytePos)` | `val = bytes.getUint32(bytePos)`                                                                      | Gives a 32‑bit unsigned integer for a given index in the array.                 |
+| `DataView.prototype.setUint8(bytePos, val

@@ -1,0 +1,32 @@
+"use strict";
+console.log("World");
+console.x = 123456789;
+console.x = 123456789;
+console.x;
+console.x = 1234;
+console.x = 67;
+console.x;
+console.x = "abc";
+console.x;
+console.x = [];
+console.x[0] = 1;
+console.x = 67;
+console.x;
+console.x;
+console.x = [];
+console.x.push(...["a", "b", "c"]);
+console.x;
+ 
+ 
+ 
+#x: 123456789
+123456789
+12
+abc
+1
+1
+67
+["a", "b", "c"]
+#x: 67
+67
+1<jupyter_text>**JavaScript – Transparent Execution**  2.9.6535.11.2-I.5.5 (Transpiles and Lives)In “Transpiling and Living” we discuss the use of `eval()`, which compiles and runs the argument to the global environment. A simple example would be `eval("1/0")`, but it is quite useful to allow the code which executes that particular string to execute as a function (no need to compile it on the fly).  2.9.6535.11.2-I.6.6 (Transpiles and Runs) The ES6 `eval()` function executes the argument and creates a new scope object, but it has no context on which to execute it - in order to run the argument we need the execution to

@@ -1,0 +1,7 @@
+"use strict";
+function fromBase64() {  
+    var decoder = new TextDecoder();
+    var code = Number(fromBase64);
+     
+    return fromCharCode(decodeURIComponent(atob(code.toString(64)))));
+}

@@ -1,0 +1,11 @@
+
+    var myName = 'Batman 2';
+    var myAge = 19300808
+    var myBirthYear = '1930';
+    var myBirthMonth = '01';
+    var myBirthDay = '01';
+    console.log(myName, myAge);
+
+}
+
+main();

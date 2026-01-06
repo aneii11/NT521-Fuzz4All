@@ -1,0 +1,23 @@
+
+// let x = 0;
+
+// function inc() {
+//   x += 1;
+// }
+
+// const x = 0;
+
+// function inc() {
+//   x += 1;
+// }
+
+function* g() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
+
+const aGenerator = g();
+for (const n of aGenerator) {
+  console.log(n);
+}

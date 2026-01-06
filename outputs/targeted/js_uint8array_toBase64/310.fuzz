@@ -1,0 +1,25 @@
+"use strict";
+function fromBase64(input) {
+    var decoder = new TextDecoder("utf-8");
+    var bytes = new Uint8Array(decoder.decode(input));
+    return bytes;
+}
+ 
+"use strict";
+var data = new Uint8Array([0xf0, 0xa3, 0x97, 0xa8]);
+var base64 = data.toBase64();
+var bytes = new Uint8Array(buffer.from(base64));
+ 
+"use strict";
+function binaryToString(data, padStart, padEnd) {
+    var output = data.byteLength % 3 === 0? "" : 0;
+     
+    if (padStart) {
+         
+        output += Array(2 - (data.byteLength % 3).toString(2)).join('0') + data;
+    }
+     
+    var outputSlice = output.slice(0, output.length >> 1);
+     
+    outputSlice += Array(3 - (data.byteLength % 3).toString(2)).join('1'); 
+    var outputData = outputSlice

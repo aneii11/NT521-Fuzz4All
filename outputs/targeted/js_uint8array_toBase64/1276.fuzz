@@ -1,0 +1,21 @@
+"use strict";
+"use strict";  
+try {
+  class UintBase64 {
+    static toBase64(bytes, options) {
+       
+      const view = new DataView(Array.prototype.slice.call(bytes, 0), 0, bytes.length >>> 1);
+      let chunk;
+      const out = [];
+      while (view.byteLength > 0) {
+        chunk = Uint8Array.of(Byte.from(view.getUint8(0) >> 2), Byte.from((view.getUint8(0) & 3) << 4 | view.getUint8(1) >> 4),
+          Byte.from((view.getUint8(1) & 15) << 2 | view.getUint8(2) >> 6),
+          Byte.from(view.getUint8(2) & 63));
+        out.push(chunk.toBase64(options));
+      }
+      return Base64.fromCharCode(...out);
+    }
+    static fromBase64(base64, options) {
+       
+      const bytes = (options && options.outsize)
+       ?

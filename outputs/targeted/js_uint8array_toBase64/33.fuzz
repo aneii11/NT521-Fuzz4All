@@ -1,0 +1,12 @@
+"use strict";
+
+
+const bytes = new Uint8Array([0xde, 0xad]);     
+const b64 = bytes.toBase64();                 
+
+ 
+const byte2 = 0x61  
+const b8 = [119];
+const b64d = [...b64, byte2.toString(16).padStart(2, "0")].join(""),  
+const bytes2 = Uint8Array.from(b8, b64.length-b64.length);  
+const b64df = bytes2.toBase64();                                 

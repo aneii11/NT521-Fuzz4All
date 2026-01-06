@@ -1,0 +1,2 @@
+"use strict";
+<fim_middle>console.log("Let's do a bit more work with the Uint8Array.prototype.");

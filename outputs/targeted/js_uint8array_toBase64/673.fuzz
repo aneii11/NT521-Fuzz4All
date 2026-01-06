@@ -1,0 +1,5 @@
+"use strict";
+const data1 = new Uint8Array([3, 7, 9, 11, 13]);
+data1[4]++;
+const data2 = new Uint8Array(b64, { pad: true });
+console.log(data2.buffer);

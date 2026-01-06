@@ -1,0 +1,27 @@
+"use strict";
+
+
+var bytes = new Int8Array([0x70, 0x72, 0x65, 0x73, 0x73, 0x65, 0x72, 0x66, 0x65, 0x72, 0x6e]);
+
+ 
+console.log(bytes.toBase64());  
+console.log(bytes.toBase64({alphabet: "base64", pad: false}));  
+
+ 
+const text = "aGVsbG93";
+console.log(text.repeat(4));  
+const encoder = new TextEncoder();
+const resultText = encoder.encode(text).toString("base64");
+console.log(resultText);  
+const decoder = new TextDecoder("utf-8");
+const resultByte = decoder.decode(resultText);
+console.log(resultByte);  
+
+ 
+const ab = new ArrayBuffer(bytes.byteLength);
+const buffer = new Uint8Array(ab);
+buffer.set(bytes);
+const str = buffer.toBase64({alphabet: "none", pad: true});
+console.log(str);  
+console.log(buffer);  
+console.log(Uint8Array.from(buffer));  

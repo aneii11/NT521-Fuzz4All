@@ -1,0 +1,13 @@
+"use strict";
+
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+
+ 
+console.log(encoder.encode("0123456789"));
+
+ 
+const view = Uint8Array.from([0x01, 0x02, 0x03, 0x04]);
+const b64 = view.toBase64();
+console.log(decoder.decode(b64));

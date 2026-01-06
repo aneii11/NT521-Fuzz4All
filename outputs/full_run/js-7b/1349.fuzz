@@ -1,0 +1,17 @@
+
+
+/*Write this program such that, when it's run in node, it outputs:
+
+'Node!'.
+*/
+
+// let answer = "Node!"
+
+// if (typeof globalThis === "object") {
+//     globalThis.output = answer
+// }
+// else {
+//     global.output = answer
+// }
+console.log('Node!')
+

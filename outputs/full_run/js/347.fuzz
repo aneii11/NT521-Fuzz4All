@@ -1,0 +1,9 @@
+"use strict";
+const initialDate = new Date(1560000000000); 
+console.log(new Date());
+const result = initialDate.getTime();
+console.log(`Before change: ${result}\n`);
+const mutResult = result + 100;
+result = mutResult + 10; 
+console.log(`After change: ${result}\n`);
+ 

@@ -1,0 +1,6 @@
+"use strict";
+function* gen() { }
+var d;
+function g() { return d++; }
+g()
+<fim_middle>gen().throw();

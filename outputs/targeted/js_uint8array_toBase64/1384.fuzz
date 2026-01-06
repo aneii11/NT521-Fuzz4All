@@ -1,0 +1,13 @@
+"use strict";
+const binary = "01111111111111111111111111111111";  
+const base64 = btoa(binary);  
+const b64u = Uint8Array.from(binary);  
+console.log(b64u.length);
+console.log(b64u.length === 22);
+console.log(b64u[0] >>> 0 === 0x61);    
+console.log(b64u[1] >>> 0 === 0x75);    
+console.log(`1. ${b64u[2]} = ${(16*(b64u[2]+1))}`);
+console.log(`2. ${b64u[3]} = ${(64*b64u[3]+1)`);
+console.log();
+console.log("2.b=16,c=2*16+1,d=64+1,e=0x"+b64u[5].toString(16));
+console.log("3.b=16,c=1,d=0,e=

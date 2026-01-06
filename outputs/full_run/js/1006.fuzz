@@ -1,0 +1,2 @@
+"use strict";
+let a = true; let b = false; a = a && b; console.log(a);

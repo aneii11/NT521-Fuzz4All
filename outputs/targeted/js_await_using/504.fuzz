@@ -1,0 +1,2 @@
+"use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + Promise.resolve(2).then(f => f - 2); try { yield* g(d++); await using ( let f = d++; ) f++; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";

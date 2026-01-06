@@ -1,0 +1,35 @@
+"use strict";
+
+
+print(Object.keys({}));
+
+Object.defineProperties({}, {
+  a: { value: 1 },
+  b: { value: () => 1 }
+}["".match(/d/g)]);
+
+let bj = {};
+bj["".match(/d/g)[0]] = 1;
+print(bj.a);
+print(bj.b);
+
+class D {
+  constructor(x) {
+    this.x = x || Date.now();
+  }
+}
+
+try {
+  print(new D().x);
+} catch (e) {
+  print(!!e);
+
+}
+
+print(!!BigInt);
+try {
+  print(BigInt("1e21"));
+} catch (e) {
+  print(!!e);
+}
+print(BigInt.asIntN);

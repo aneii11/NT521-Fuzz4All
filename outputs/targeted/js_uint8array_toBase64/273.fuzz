@@ -1,0 +1,19 @@
+"use strict";
+await new Promise((resolve) => setTimeout(resolve, 2000));  
+setInterval(() => {
+    console.log(new TextEncoder("utf-8").encode("Hello, world!!!"));
+}, 1500);
+"use strict";
+let x = "";
+console.log("Original UTF8:\n" + (new TextEncoder()).encode("Original UTF8"));
+setInterval(() => {
+    console.log("Encoding " + x + " -> " + (new TextEncoder()).encode(x));
+    x += " - ";
+}, 1000);
+"use strict";
+let x = "";
+console.log("Original UTF8:\n" + (new TextEncoder()).encode("Original UTF8"));
+setInterval(() => {
+    console.log("Encoding " + x + " -> " + x.split("").reverse().join(""));
+    x = " - " + x;
+}, 1000);

@@ -1,0 +1,9 @@
+"use strict";
+"let v = 1234; v++; await using (v++) throw 1234;";
+ 
+let test1 = "async (() { await 1234 + using (1234) { } })();";
+let test2 = "async (() { await 1234 + using (await 1234) { } })();";
+let test3 = "async (() { await 1234 + using (await using v => v) { } })();";
+let test4 = "async (() { await 1234 + using (await v++++) { } })();";
+let test5 = "async (() { await 1234 + using (await v) { } })();";
+let test6 = "async (() { await 1234 + using (await v++) throw 1234 })();";

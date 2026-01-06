@@ -1,0 +1,10 @@
+"use strict";
+function toBase64(text) {
+	const encoded = new TextEncoder().encode(text);
+	let encodedLength = encoded.length, length = alphabet.length,
+		n = encodedLength,
+		result = "",
+		i, j, c,
+		b = new Uint8Array(length);
+	while(n--) {
+		i = alphabet.charCodeAt(b[

@@ -1,0 +1,20 @@
+'use strict';
+function f() {
+  function splice() {
+    function new_arguments() {
+      var new_array = new Array(arguments.length);
+      while (arguments.length--) {
+        new_array[arguments[arguments.length]] = arguments[arguments.length];
+      }
+      return new_array;
+    }
+    var arguments_ = new_arguments(arguments);
+    return arguments[0] === undefined? arguments : (arguments[0] + '').split(',').map(function(x) {
+      return parseInt(x) || 0;
+    });
+  }
+  return splice;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice (arguments)');

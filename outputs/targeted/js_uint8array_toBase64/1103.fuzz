@@ -1,0 +1,22 @@
+"use strict";
+const data = {
+	name: "<NAME>",
+	friends: [{
+		name: "<NAME>",
+		age: 42
+	}, {
+		name: "<NAME>",
+		age: 34
+	}, {
+		name: "<NAME>",
+		age: 45
+	}, {
+		name: "<NAME>",
+		age: 21
+	}, {
+		name: "Kathy",
+		age: 2
+	}]
+};
+ 
+let output = toBase64(new Uint8Array([50, 55, 58,

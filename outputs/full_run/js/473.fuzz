@@ -1,0 +1,36 @@
+"use strict";
+let x = 2;
+const divisibleBy = (n, p) => {
+  let count = 0;
+  while (x % n === 0) {
+    x = x / n;
+    count++;
+  }
+  console.log(n, "is divisible by", p, count, (x >= p)? "times" : "at most", p - count);
+}
+divisibleBy(6, 2);
+divisibleBy(2, 3);
+divisibleBy(3, 2);
+divisibleBy(4, 3);
+divisibleBy(11, 7);
+divisibleBy(91, 7);
+ 
+"use strict";
+let n = 6; let p = 3; while (n % p === 0)
+	n = n / p; console.log(n, "is divisible by", p, p - n);
+divisibleBy(4, p);
+divisibleBy(2, p * (p + 1));
+/* **V8‑friendly JavaScript Prompts**
+ *
+ * *Write strictly‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).*\
+ * Aim for ≤ 30 lines that weave at least **three** of the modern ECMAScript features listed below.*\
+ * Output only a single value via `print()` or `console.log()` (if available).*\
+ * Ensure deterministic, finite execution (no infinite loops or unbounded recursion).
+ *
+ * | Feature | Typical Usage |
+ * |---------|---------------|
+ * | **Classes / inheritance** | Class hierarchies, private fields (`#x`), static blocks, getters/setters. |
+ * | **Async/await** | `async function`, `await`, `for await` with async generators. |
+ * | **Generators / iterators** | Custom `[Symbol.iterator]` or `[Symbol.asyncIterator]` implementations. |
+ * | **Proxies** | Trap object/array accesses via `Reflect`, adding dynamic behaviour. |
+ * | **TypedArrays / DataView** | Manipulate binary data;

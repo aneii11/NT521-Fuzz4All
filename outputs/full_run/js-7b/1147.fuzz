@@ -1,0 +1,48 @@
+
+let name = "Eliabeth"
+let familyName = "Scheidan"
+let fullName = name + " " + familyName
+console.log(fullName)
+
+// console.log(String.raw`Hi\nHow are you?`)
+
+// let arr = [1, 2, { name: { first: 'John', last: 'Smith' } }]
+
+// console.log(arr[2].name.first)
+
+// let str = '13137787'
+// console.log(str.charAt(1))
+
+// arr.forEach(item => {
+//     if (typeof item === 'object') {
+//         console.log(Object.entries(item))
+//     } else {
+//         console.log(item)
+//     }
+// })
+// console.log(Object.keys(arr[2]))
+// console.log(Object.values(arr[2]))
+// console.log(arr.join(' '))
+
+// console.log(25 ** 0.5)
+
+// let person
+// console.log(person?.name)
+
+let text = "   <div>Hello, my name is <NAME>!</div>"
+// console.log(text.trimStart())
+// console.log(text.trimEnd())
+
+// text = 'abcde'
+// let regex = new RegExp('a.*.e', 'g')
+// console.log(regex)
+// text = text.replaceAll(/(?<=\w)(?= )/g, 'X')
+// console.log(text)
+// console.log(text.trimStart())
+
+// console.log(Object.is(0, -0))
+
+// console.log({ x: [1, 2, 3] }.x?.[0])
+
+// let aNumber = Infinity
+// console.log(Number.isNaN(aNumber))

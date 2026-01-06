@@ -1,0 +1,7 @@
+"use strict";
+(function* g() {
+    console.log("Hello");
+    yield 1;
+    console.log("World");
+    yield 2;
+})();

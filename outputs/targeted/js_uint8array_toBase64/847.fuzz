@@ -1,0 +1,13 @@
+"use strict";
+const str = "Hello";
+const text = new TextEncoder().encode(str);
+const base64 = text.toString("base64");
+console.log(base64);   
+ 
+"use strict";
+const encoder = new TextEncoder();
+let bytes = encoder.encode("0123456789+/");
+for (var i = 0; i < bytes.length; i += 16) {
+  var chunk = bytes.subarray(i, i + 32);
+  console.log(encoder.encode(chunk).toString());
+}

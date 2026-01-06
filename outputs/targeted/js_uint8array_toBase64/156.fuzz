@@ -1,0 +1,9 @@
+"use strict";
+
+
+const dec1 = Uint8Array.fromBase64("<KEY>");
+const dec2 = Uint8Array.fromBase64("eyJpZCI6IkpXVCIsInR5cCI6IkpXVCIsImNhbGxiYWNrSWQiOiI4ODI5MTM1YzFhOGRlNWU4ZjNkOWU1Y2E2YTVjZGUifQ==", { pad: false });
+console.log(dec1.length);   
+console.log(dec2.length);   
+console.log(dec1);         
+console.log(dec2);         

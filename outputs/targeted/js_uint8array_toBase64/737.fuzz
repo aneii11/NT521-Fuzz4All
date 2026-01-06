@@ -1,0 +1,20 @@
+"use strict";
+let data = new Uint8Array([3, 4, 7, 9, 5, 2, 8, 4, 9, 8, 3, 2, 4, 9, 8, 10, 11, 4, 7, 5, 9, 8]);
+const buffer = new ArrayBuffer(length * 4);
+new DataView(buffer).setUint32(length, length);
+new DataView(buffer, 0, length)
+
+/** Array.prototype.fill()
+
+```js
+let arr = [3, 4];
+Array.prototype.fill.apply(arr, [0]);       
+Array.prototype.fill.apply(arr, [6, 45]);   
+Array.prototype.fill.apply(arr, [6, 45, 45]);  
+```
+
+You can apply `fill()` to arrays and objects.
+
+```js
+let obj = {foo: 'FOO', bar: 'BAR'};
+Array.prototype.fill.apply

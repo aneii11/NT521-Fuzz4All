@@ -1,0 +1,17 @@
+"use strict";
+try {
+	const bytes = Uint8Array.from(-96, "utf8"); 	 
+	Uint8Array.fromBase64(bytes.toString("base64"));
+} catch (e) {
+	console.log(e.message);
+	console.log(e instanceof TypeError);
+	console.log(e instanceof RangeError);
+}
+function fromBase64(base64) {
+	const str = base64;
+	const dataView = new DataView(str.length);	
+	for(let i = 0; i < str.length; i++) {
+		dataView[i] = parseInt(str.charAt(i), 65536);
+	}
+	return (UInt8Array.from(dataView, "utf8"));
+}

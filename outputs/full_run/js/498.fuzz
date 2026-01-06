@@ -1,0 +1,20 @@
+"use strict";
+let b = 1 / 2;
+let c = Math.PI;
+let x = 2;
+let y = -2;
+let sum = x * 2 + b * 4 + y + c;
+let num = 1;
+while (num < 6)
+  sum = sum + sum;
+let a = 1 + Math.cos(sum);
+num--;
+do
+  a = a + 3;
+while(--num);
+ 
+ 
+ 
+ 
+ 
+ 

@@ -1,0 +1,6 @@
+"use strict";
+let sum2 = function (a, b) {
+  while (true) a = new Number(a);
+}
+let myNumber = new Number(sum2(5, 5));
+console.log(myNumber);

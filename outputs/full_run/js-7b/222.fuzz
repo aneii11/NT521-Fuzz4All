@@ -1,0 +1,13 @@
+}
+
+//let age:number = 24;
+//let city:string = 'Koprinka';
+//let year:boolean = true;
+
+//console.log(typeof(age) +''+ typeof(year));
+
+const a:string|number = '5';
+const b:number|boolean = 5;
+const c:number|boolean|string = 5;
+
+let d:boolean|undefined;

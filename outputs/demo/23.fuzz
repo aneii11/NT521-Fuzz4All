@@ -1,0 +1,31 @@
+#include <iostream>
+
+
+#include "vector.h"
+
+class Square {
+public:
+	Square (int size)
+	{
+		data_ = new int[1+2*size];
+		auto data_end = data_ + 1 + 2*size;
+
+		for (auto&& elm: create_vector(data_end))
+		{
+			elm = size;
+		}
+		initialize();
+	}
+	void initialize()
+	{
+		for (auto elm: create_vector(data_))
+			elm = 1;
+	}
+	int* data()
+	{
+		return const_cast<int*>(data_);
+	}
+
+private:
+	int* data_;
+};

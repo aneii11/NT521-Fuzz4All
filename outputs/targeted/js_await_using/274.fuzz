@@ -1,0 +1,4 @@
+"use strict";
+"class Foo { async* asyncStuff() { await using (throw 1234) yield } }; var foo = new Foo(); await foo.asyncStuff().next();";
+module.exports = "DONE";
+ 

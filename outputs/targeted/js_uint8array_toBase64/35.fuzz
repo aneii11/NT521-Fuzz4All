@@ -1,0 +1,22 @@
+"use strict";
+
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+
+const utf8str = "foo bar";
+const utf8array = encoder.encode(utf8str);
+
+ 
+const encoded = utf8array.toString("base64");
+console.log("utf8str", utf8str);
+console.log("base64", encoded);
+ 
+
+ 
+const charset = "ASCII";
+const encodedUtf8 = decoder.decode(utf8array, charset);
+console.log("utf8str", utf8str);
+console.log("utf8", encodedUtf8);
+ 
+```

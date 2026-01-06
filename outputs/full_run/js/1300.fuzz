@@ -1,0 +1,82 @@
+"use strict";
+let a = Symbol.for("a");
+let b = Symbol.for("b");
+let c = Symbol.for("c");
+let d = Symbol.for("d");
+let e = Symbol.for("e");
+let f = Symbol.for("f");
+let g = Symbol.for("g");
+let h = Symbol.for("h");
+let i = Symbol.for("i");
+
+
+function b() {
+  console.log("0");
+}
+function a(o) {
+  console.log("1 " + a);
+  g();
+}
+function c(o) {
+  g();
+
+  console.log("3");
+}
+function d(o) {
+  console.log("0 " + d);
+  c(o);
+  return true;
+}
+function b(o) {
+  c(4);
+  return true;
+}
+function a1(o) {
+  console.log("1 " + a(o));
+
+  return true;
+}
+
+
+function a(o = { p: 0 }) {
+  g();
+  console.log("2 " + e);
+  f();
+  console.x = [];
+  console.log("0");
+  return true;
+}
+
+function b(o = { p: 0 }) {
+  return true;
+}
+function c(o = { p: 0 }) {
+  console.log("1 " + a(o));
+  return true;
+}
+function d(o = { p: 0 }) {
+  console.x = [];
+  console.log("0");
+  return true;
+}
+function e(o = { p: 0 }) {
+  console.log("0 " + e);
+  d(o);
+  return true;
+}
+function f(o = { p: 0 }) {
+  console.log("1 " + a(o));
+  return true;
+}
+
+function g(o = { p: 0 }) {
+  console.log("1 " + e);
+  f(o);
+  return true;
+}
+function h(o = { p: 0 }) {
+  console.x = [];
+  console.log("0");
+  return true;
+}
+function i

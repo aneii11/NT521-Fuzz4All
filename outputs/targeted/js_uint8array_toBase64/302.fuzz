@@ -1,0 +1,4 @@
+"use strict";
+const utf8Encoder = new TextEncoder();
+const b64 = utf8Encoder.encode("Hello, world!!!");
+console.log(b64[0]);  

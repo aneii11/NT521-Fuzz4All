@@ -1,0 +1,5 @@
+'use strict';
+var mut0, mut1;
+var array = [123];
+for(var i = 0; i < 123;)
+    mut0 = +([1, i++].join(array)), mut1 = Math[f(i)];

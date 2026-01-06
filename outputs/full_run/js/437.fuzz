@@ -1,0 +1,11 @@
+"use strict";
+const fib = (fibonacci) => {
+  if (typeof fibonacci!== "number")
+    throw new Error("Argument must be a number");
+  if (fibonacci <= 1)
+    return fibonacci;
+  fibonacci = fib(fibonacci - 1) + fib(fibonacci - 2);
+  return fibonacci;
+};
+const fibonacci = fib(30) + fib(29);
+console.log(fibonacci - 1);

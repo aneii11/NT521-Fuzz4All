@@ -1,0 +1,16 @@
+"use strict";
+const decoded = Uint8Array.fromBase64(b64Url, { alphabet: 'base64url', loose: true });
+/* **TypedArray**
+
+The `TypedArray` interface extends the `ArrayBuffer` interface by providing a set of new, more efficient built-in, concrete types for handling typed arrays. These include:
+
+* Big-endian integers, `Int8` in the `Int8Array` type `[Int8]`
+* Big-endian floats, `Float32` in the `Float32Array` type `[Float32]`
+* Big-endian doubles, `Float64` in the `Float64Array` type `[Float64]`
+* Big-endian 16-bit integers, `Int16` in the `Int16Array` type `[Int16]`
+* Big-endian 8-bit integers, `Int8` in the `Int8Array` type `[Int8]`
+* Small-endian integers, `Int16` in the `Int16Array` type `[Int16]`
+* Big-endian integers with two's‑complement representation, `Uint8` in the `Uint8Array` type `[Uint8]`
+* Big-endian 16-bit integers with two's‑complement representation, `Uint16` in the `Uint16Array` type `[Uint16]`
+* Big-endian 32-bit integers with two's‑complement representation, `Uint32` in the `Uint32Array` type `[Uint32]`
+* Big‑endian 64-bit integers with two's‑complement representation, `Uint8` in the `Uint8Array

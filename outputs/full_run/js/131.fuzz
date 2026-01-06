@@ -1,0 +1,8 @@
+"use strict";
+let myObject = new Map(["a", 0]);
+console.log(myObject["a"]);
+ 
+"use strict";
+let myObject = {};
+let result = [myObject, Math.random()].shift();
+console.log(result.a);

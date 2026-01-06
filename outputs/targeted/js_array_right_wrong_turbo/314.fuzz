@@ -1,0 +1,5 @@
+'use strict';
+function isDone() {
+    return false;
+}
+Array.prototype.push.length;

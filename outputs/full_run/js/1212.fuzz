@@ -1,0 +1,14 @@
+"use strict";
+const x = "Hello";
+console.log(x);
+console.log(Symbol.iterator);
+x += " X";
+console.log(x);
+console.log(Reflect.construct(Class, []););
+ 
+x += " World";
+console.log(Math.sign(x));
+ 
+console.log(Reflect.map(new Map([["a", 1], ["b", 2], ["c", 3]]), (value, key) => `${key}`);
+```
+

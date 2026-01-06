@@ -1,0 +1,9 @@
+"use strict";
+let a = "1.0";
+let b = "2.0";
+let c = "4.0";
+let d = "1, 2, 3";
+const addNumber = (x) => +c + x;
+const print = console.log; 
+print(addNumber(d));
+console.log(2 + (a + b));

@@ -1,0 +1,8 @@
+'use strict';
+(function f() {
+  for (var i = 0x8000; i < 0x4000; i += 0x1000) {
+    g();
+  }
+  "a"[...Array(0x1000)].constructor;
+})();
+ 

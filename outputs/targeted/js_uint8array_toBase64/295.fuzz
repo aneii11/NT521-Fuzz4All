@@ -1,0 +1,9 @@
+"use strict";
+(function () {
+    try {
+        let result = document.getElementById("output").innerHTML;
+    }
+    catch(err) {
+        console.error("failed.");
+    }
+})()

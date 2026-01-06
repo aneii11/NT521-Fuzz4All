@@ -1,0 +1,2 @@
+
+for (let i of Array.from({length:1000000})) {}

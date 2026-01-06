@@ -1,0 +1,6 @@
+"use strict";
+ 
+function toBase64url(b64) {  
+  let alphabet = b64 === undefined? "base64url" : b64.alphabet;
+  if (alphabet === "base64url") {  
+    return b64? b64.toBase64() : '

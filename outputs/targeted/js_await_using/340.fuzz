@@ -1,0 +1,2 @@
+"use strict";
+"async function foo() {} let x = await foo(); foo(x);";

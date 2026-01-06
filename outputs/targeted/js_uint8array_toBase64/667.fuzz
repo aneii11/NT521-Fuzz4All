@@ -1,0 +1,5 @@
+"use strict";
+const data2 = new DataView([3, 7, 9, 11, 13]);
+data2.setUint32(4, 4);
+const b64 = data2.getBigUint64("be", 8);
+console.log(b64);

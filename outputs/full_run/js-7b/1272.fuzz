@@ -1,0 +1,8 @@
+
+
+const a = ['apple', 'bananas', 'pineapple', 'grapes','melon', 'carrot']
+
+const b = a.filter(fruit => fruit.length >= 6)
+b.push('watermelon')
+b.shift()
+console.log(a) // [ 'pineapple','melon', 'carrot', 'watermelon' ]

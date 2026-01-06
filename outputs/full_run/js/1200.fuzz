@@ -1,0 +1,4 @@
+"use strict";
+let x = print("Hello");
+print(1);
+let y = print("World");

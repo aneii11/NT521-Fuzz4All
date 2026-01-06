@@ -1,0 +1,13 @@
+"use strict";
+
+let input = new Uint8Array([1, 2, 3, 4, 5]);
+input[0] = 9;
+
+const b64 = toBase64(input);
+const dec = Uint8Array.fromBase64(b64);
+const buffer = new Uint8Array(dec);
+buffer[0] = 10;
+console.log(buffer.equals(input));  
+
+/** *Browsers-only Example*
+ * When writing apps for the Web, you're limited to data supported by web browsers by default, but you can [use the

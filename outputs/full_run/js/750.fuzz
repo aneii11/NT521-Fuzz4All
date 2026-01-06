@@ -1,0 +1,21 @@
+"use strict";
+let x = 12345678910;  
+let y = undefined;  
+let z = undefined;  
+"use strict";
+ 
+let a = Symbol();
+let b = Symbol();
+ 
+"use strict";
+let a = Symbol();
+let x = Symbol();
+let y = Symbol();
+let z = Symbol();
+let e = Symbol();
+a === x;  
+a === y;  
+a === z;  
+x === e;  
+a === b;  
+Symbol.for("test") === a;  

@@ -1,0 +1,7 @@
+"use strict";
+ 
+const unchanged = Uint8Array.from([0x00]);
+const modified = Uint8Array.from([0x01]);
+ 
+Uint8Array.prototype["modify"] = () => modified;
+module.exports = { unchanged, modified };

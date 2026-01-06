@@ -1,0 +1,39 @@
+"use strict";
+
+
+const a = [2,6];  
+
+const b = [...a];  
+
+a[1]++;  
+
+const base64 = a.toBase64();
+console.log(a);  
+console.log(base64);  
+
+a = Uint8Array.fromBase64(base64);
+console.log(a);  
+
+const b64 = b.toBase64();
+console.log(b64);  
+
+const a64 = new Uint8Array([-1, 1]);  
+console.log(a64);  
+a64.toBase64();  
+
+a = a.toBase64({ alphabet: "01" });
+console.log(a);  
+
+console.log(base64); 
+console.log(a);  
+
+base64 = Uint8Array.fromBase64("Q3=");  
+console.log(a);  
+
+console.log(base64);  
+
+async function main() {
+	const data = new Uint8Array([...new Array(12345).keys()].map(n => ~~(Math.random() * 256)));
+	const base64 = data.toBase64();
+	const restored = Uint8Array.fromBase64(base64);
+	console.log(restored);  

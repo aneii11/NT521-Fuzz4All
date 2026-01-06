@@ -1,0 +1,15 @@
+"use strict";
+
+
+async function getSomeInfo() {
+ 
+  const info = {};
+  info.hello = "world";
+  info.there = "is";
+  info.today = "today";
+  return info;
+}
+
+const info = await getSomeInfo();
+
+console.log(info);

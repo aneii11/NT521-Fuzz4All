@@ -1,0 +1,11 @@
+"use strict";
+delete x;
+x = 0;
+ 
+ 
+ 
+ 
+"use strict";
+print(x);
+print(50);
+ 

@@ -1,0 +1,24 @@
+"use strict";
+console.log("World");
+console.log.apply(console, [1, 2, 3]);
+console.log.apply(console, ["Hello", "World"]);
+console.log.apply(console, {
+  x: 0,
+  y: 1,
+  z: function(){
+    console.log.apply(console, arguments);
+  }
+});
+console.x;
+console.x.push("d");
+console.x;
+console.x.push(10 + "e");
+console.x;
+console.x.push(..."foo");
+console.x;
+console.x.push(...{
+  foo: "foo"
+}, "bar", {});
+console.x;
+console.x.push(..."foo", 10 + "e");
+console.x;

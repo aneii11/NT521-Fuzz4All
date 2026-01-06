@@ -1,0 +1,37 @@
+"use strict";
+function __classPrivateInitialize(receiver, privateMap) {
+    if (!privateMap.has(receiver)) {
+        throw new TypeError("attempted to initialize private field on non-instance");
+    }
+}
+function __classPrivate field(receiver, privateMap) {
+    if (!privateMap.has(receiver)) privateMap.set(receiver, {});
+    return privateMap.get(receiver);
+}
+console.log(field({a: 1}, new Map()));
+console.x;
+console.x = {a: 1}; 
+console.x;
+let instance = {a:1}; 
+instance = {a:1}; 
+console.log(field({a: 1}, new Map()));
+console.x;
+field({a: 1}, new Map()).a;
+console.log("World");
+/* **V8‑friendly JavaScript Prompts**
+
+- Write strictly‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+- Aim for ≤ 30 lines that weave at least **three** of the modern ECMAScript features listed below.  
+- Output only a single value via `print()` or `console.log()` (if available).  
+- Ensure deterministic, finite execution (no infinite loops or unbounded recursion).
+
+| Feature | Typical Usage |
+|---------|---------------|
+| **Classes / inheritance** | Class hierarchies, private fields (`#x`), static blocks, getters/setters. |
+| **Async/await** | `async function`, `await`, `for await` with async generators. |
+| **Generators / iterators** | Custom `[Symbol.iterator]` or `[Symbol.asyncIterator]` implementations. |
+| **Proxies** | Trap object/array accesses via `Reflect`, adding dynamic behaviour. |
+| **TypedArrays / DataView** | Manipulate binary data; slicing, endianness, BigInt support. |
+| **Maps / WeakMaps** | Key–value stores, custom object hashing behaviour. |
+| **Symbols** | Well‑known symbols (`Symbol.iterator`, etc.) or custom symbols. |
+| **

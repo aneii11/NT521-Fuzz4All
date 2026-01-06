@@ -1,0 +1,10 @@
+"use strict";
+const x = false;
+(function() {
+  "foo"; x = (function() {
+    const {a} = x;
+    return {
+      "a"
+    };
+  })();
+})();

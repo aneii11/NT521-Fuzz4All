@@ -1,0 +1,38 @@
+
+
+    var x = {
+        a: "hello",
+        b: "hi",
+        c: "there"
+      },
+      a = x?.a?? "",
+      b = x?.["a"]?? "default",
+      c = x?.c?? "",
+      d = x?.["c"]?? "default",
+      e = x?.c?.["d"]?? "",
+      f = x?.["c"]?.["d"]?? "",
+      g = x?.c?.["d"]?? {};
+
+    // console.log("Testing JS Object features!");
+    let greeting = "Hello";
+    let greeter = ([name], {
+        prefix = "",
+        suffix = "!!"
+    } = {}) =>
+        `${prefix}${name.toUpperCase()}${suffix}` + greeting;
+    let greeter1 = ([name]) => name.toUpperCase();
+    console.log(greeter("Ashish", {
+        prefix: "hey"
+    })); // 'heyAshish!!'
+
+
+
+
+    // console.log(greeting); // 'Hello'
+
+    // console.log(greeter("Ashish")); // 'Ashish!!'
+    // console.log(greeter("Ashish", {
+    // prefix: 'hey'
+    // })); // 'heyAshish!!'
+    console.dir(g);
+    console.log(f);

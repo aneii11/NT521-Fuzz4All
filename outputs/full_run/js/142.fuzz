@@ -1,0 +1,61 @@
+"use strict";
+let arr = ["a", "b", "c", "d"];
+var obj = {
+    a: function (){
+        arr.unshift(0);
+    }
+};
+for (let i = 0; i < arr.length; i++) {
+    obj[arr[i]] = function () {
+        let sliced = [...arr.slice(i + 1, arr.length)];
+        let key = arr[i];
+        let result = 0;
+        for (let e = 0; e < sliced.length; e++) {
+            if (sliced[e] === key) {
+                result++;
+                i = arr.length + 1;
+                break;
+            }
+        }
+        result2 = result;
+    };
+}
+obj.a();
+console.log(result2);
+ 
+"use strict";
+let x = 0;  
+var obj = { foo: 42 };
+ 
+setImmediate(function() {
+    obj.foo = 1337;
+});  
+console.log(obj.foo);
+ 
+"use strict";
+let fname = "/etc/fstab";
+var input = readFile(fname, "utf-8");
+parseFile(input, "/tmp");
+ 
+readInput("/etc/fstab");
+ 
+JSON.parse("{'a':1}");
+ 
+var arr = split("1, 2, 3");
+ 
+var arr = split("1, 2, 3", ", ");
+ 
+var obj = reconstitute({ a: 1, b: 2 });
+ 
+"use strict";
+Dialog.showTextInputDialog("What is your name?", { prompt: "Input", defaultText: "<NAME>" });
+function readFile(filename, encoding) {
+    if (encoding === undefined)
+        encoding = "utf8";
+    let str = "";
+    readInput(filename, function(buf) {
+        str = buf.toString(encoding);
+    });
+    return str;
+}
+function

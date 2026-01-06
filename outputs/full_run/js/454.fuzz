@@ -1,0 +1,13 @@
+"use strict";
+let a = 2;
+console.log(a);
+let addNumbers = (a, b) => a + addNumbersOf(a, b, 0);
+console.log(addNumbers(a, a));
+ 
+"use strict";
+ 
+document.querySelector('#myTagId').click();  
+ 
+document.write("<button id=\"myTagId\" onclick=\"myHandler()\">Click me</button>");  
+ 
+console.log(a);

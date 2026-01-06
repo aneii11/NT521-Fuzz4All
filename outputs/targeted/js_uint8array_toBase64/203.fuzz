@@ -1,0 +1,6 @@
+"use strict";
+"use asm";
+var buffer = new Int8Array(128);
+var b64 = toBase64(buffer);
+var dec = new TextDecoder();
+dec.decode(atob(b64));

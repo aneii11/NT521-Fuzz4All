@@ -1,0 +1,41 @@
+
+
+
+  console.log("2");
+
+  console.log(x); //?
+
+  /*
+  const answer = "42 37";
+
+  if (answer) {
+    console.log(answer * 7); //?
+  }
+  */
+};
+// function *gen() {
+//   yield 123;
+//   yield * [456, "test"];
+//   yield {
+//     a: "b"
+//   };
+//   console.log(yield * ["foo", "bar"])
+// }
+async function fib() {
+  var result = [];
+  result[0] = 0;
+  result[1] = 1;
+  var index = 0;
+
+  while(index<10000){
+    result[index+2] = result[index] + result[index + 1];
+    index++;
+  }
+  console.log(result[index+2])
+}
+fib();
+//var g = gen();
+//g.next();
+//g.next().value;
+
+//g.next().value.b;

@@ -1,0 +1,164 @@
+
+
+//variables and const
+let a = 1;
+
+a = 0;
+
+console.log('a = ', a);
+
+const b = 2;
+console.log('b = ', b);
+//variables and const
+
+//function and classes
+function multiply (a,b) {
+    return a * b;
+}
+
+const m = multiply(2,3);
+
+console.log('m = ', m);
+
+class Car {}
+
+class Ferrari extends Car {
+    speed = false;
+}
+
+const ferrari = new Ferrari();
+
+const { speed } = ferrari;
+
+console.log(speed);
+//function and classes
+
+//strings and templates
+const str =  'Hello world!';
+
+const result = str.replaceAll('Hello', 'Hi');
+
+console.log(result);
+
+const result1 = str.padStart(10);
+
+console.log(result1);
+
+const result2 = str.padEnd(15);
+
+console.log(result2);
+
+const result3 = str.trimStart();
+
+console.log(result3);
+
+const result4 = str.trimEnd();
+
+console.log(result4);
+
+const result5 = str.startsWith('Hello');
+console.log(result5);
+
+const result6 = str.endsWith('world');
+console.log(result6);
+
+
+const result7 = `
+    hello,
+    I'm a multiline
+    ${'string'}`;
+console.log(result7);
+
+const result8 = `a${1999}b`;
+console.log(result8);
+
+const result9 = `
+    ${'a'}b
+        cc
+    dd`;
+console.log(result9);
+
+const result10 = `1`;
+const result11 = `
+    2
+`;
+console.log(result10.repeat(3));
+console.log(result11.repeat(3));
+//strings and templates
+
+//objects and arrays
+const objA = {};
+objA['x'] = 'dog';
+objA['y'] = 'cat';
+objA['z'] = 'rat';
+
+const z = objA.z;
+
+objA.z = 'bat';
+
+console.log(objA, z);
+console.log(objA['z']);
+
+console.log(objA['h']);
+objA['h'] = 'doggy';
+console.log(objA);
+
+
+const arr1 = ['apple', 'cat', 'goat'];
+
+const arr2 = [ 'I love',...arr1,'fish!'];
+
+console.log(arr2);
+
+let [first,...rest] = arr2;
+
+console.log(arr2);
+
+const obj2 = {};
+
+obj2['a'] = '1';
+obj2['b'] = '2';
+obj2['c'] = '3';
+
+const arr3 = [[], [... obj2.values() ]];
+
+console.log(arr3);
+
+const arr4 = [...arr2, arr3, [2,3,5,1], obj2];
+
+console.log(arr4);
+
+const result12 = Array.from(Array(5).keys(), (v,i) => 5*i);
+console.log(result12);
+
+const arr5 = [0,1,2];
+
+arr5.push(3);
+console.log(arr5);
+
+arr5.push(35);
+console.log(arr5);
+
+const result13 = [1, false, true, undefined, null, NaN, 'x', [2,3]];
+
+result13.forEach((v,i) => {
+    const result14 = Number(v);
+    if (Number.isNaN(result14)) {
+        console.log(result14);
+    } else {
+        console.log(result14*2);
+    }
+});
+
+const result15 = [1, false, true, undefined, null, NaN, 'x', [2,3]];
+
+result15.forEach((v,i) => {
+    const result16 =!v;
+    console.log(result16);
+});
+
+const result17 = [...arr3, 1, false, true, undefined, null, NaN, 'x', [2,3]];
+
+result17.forEach((v,i) => {
+    const result18 = String(v);
+    console.log(

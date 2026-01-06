@@ -1,0 +1,10 @@
+"use strict";
+let __x = new Proxy({"a":"a"}, {"foo":function (target, name, descriptor) {
+  if (descriptor.configurable)
+    throw new TypeError("Can't set frozen descriptor");
+  descriptor.value = target["a"];
+  return descriptor;
+}});
+let value = __x.foo();
+console.log(value);
+ 

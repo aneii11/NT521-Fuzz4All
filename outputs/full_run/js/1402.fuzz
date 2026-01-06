@@ -1,0 +1,27 @@
+"use strict";
+console.log("World");
+console.x -= 1;
+console.x += 2;
+console.x *= 0;
+console.x /= -2;
+console.x  
+console.x %= 0;
+console.x **= 1;
+console.x <<= 1;
+console.x >>= 1;
+console.x &= 0;
+console.x ^= 2;
+console.x |= 0;
+console.x ^= 0;
+console.x <<= 1;
+console.x >>>= 1;
+console.x >>= 1;
+console.x >>>= 1;
+console.x = true;
+console.x = false;
+console.x = NaN;
+console.x = Infinity;
+console.x = 1;
+ 
+ 
+ 

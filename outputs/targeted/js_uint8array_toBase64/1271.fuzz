@@ -1,0 +1,26 @@
+"use strict";
+try {
+  console.log(Uint8Array.of(1, 2, 4, 8, 16, 32).toBase64({ padding: "no" }));
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+"use strict";
+try {
+  const data = Uint8Array.from([1, 2, 3]);
+  console.log(Uint8Array.for(data));
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+"use strict";
+try {
+  const data = Uint8Array.from([1, 2, 3]);
+  console.log(Uint8Array.from(data));
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+"use strict";
+try {
+  const data = Uint8

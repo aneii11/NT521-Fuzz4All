@@ -1,0 +1,27 @@
+"use strict";
+
+console.log("Hello world!");
+console.log(1);
+console.log(1e1);
+console.log([1]);
+console.log([1,2]);
+console.log([1,2].map(x=>x+1));
+console.log(()=>0);
+console.log(()=>1);
+console.log({});
+console.log(Symbol());
+console.log(Symbol());
+console.log(new Intl.Collator(undefined, undefined));
+console.log(true);
+console.log("");
+console.log(false, "");
+console.log(()=>{});
+console.log(()=>null);
+console.log(()=>{});
+console.log(()=>{});
+console.log(()=>{});
+console.log(()=>{});
+console.log(()=>{});
+console.log(()=>{});
+console.log(()=>{});
+console.log(()=>{});

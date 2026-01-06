@@ -1,0 +1,16 @@
+"use strict";
+/*
+You are given a byte array of length `numLines` filled with `false`. The task is to fill in the same byte array in reverse order: for the ith element, `start + i` is the index of the value `false` in the array.
+
+All numbers in the input are between 0 and 255, and are unique, and are positive. Make sure any integer value in the range needs to be treated as an integer.
+
+For example:
+
+- If `numLines === 4`, then the `data` variable will be:
+  - true for numbers 0 to 3 as well as all 16-bit value ranges (0x0000 to 0xffff).
+  - true for 14-bit and 18-bit value ranges (0x00000000 to 0xfffffffe).
+- If `numLines === 5`, then the `data` variable will be:
+  - true for numbers 4 to 11 as well as all 14-bit value ranges (0x00000000 to 0xffffffff).
+  - true for 13-bit and 17-bit value ranges (0x000000000000 to 0xffffffffffff).
+
+Finally, you have the task of writing a function which accepts the `numLines` and the `data` variables, and returns the reversing array:

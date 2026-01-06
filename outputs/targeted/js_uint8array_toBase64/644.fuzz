@@ -1,0 +1,17 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+data[4]++;
+const b64 = data.slice(0, data.byteLength).toString("base64");
+console.log(b64);
+ 
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+data[4]++;
+const b64 = data.slice(0, data.byteLength).toBase64();
+console.log(b64);
+ 
+"use strict";
+console.log(data.toBase64());
+ 
+"use strict";
+console.log(data.slice(0, data.byteLength).toBase64());

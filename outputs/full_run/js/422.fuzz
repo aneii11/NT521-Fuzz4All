@@ -1,0 +1,13 @@
+"use strict";
+let i = 0;
+let x = 2;
+const addNumbers = (a, b) => {
+  let result = 0;
+  while (!a)
+    result = b, a = 0, b = 0;
+  while (!b)
+    result += addNumbersOf(a, b, i++), a = 0, b = 0;
+  return a + addNumbersOf(a, b, i);
+}
+console.log(x, addNumbers(x, x));
+console.log(x, addNumbers(2 ** 31 + 2 ** 31 - 2 ** 31 + 2 ** 31 - 2 ** 31, 2 ** 31 + 2 ** 31));

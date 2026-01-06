@@ -1,0 +1,9 @@
+"use strict";
+const original = new Uint8Array([
+  3, 4, 7, 9,    5, 2, 8, 4, 9, 8, 3, 2, 4, 9, 8, 10,   5,     4, 8, 4, 7
+]);
+const result = original.slice(5, 257);
+
+ 
+original[0] = result.reduce((val, curr, index) => (result[index] + (val * 2)) % 65, 0);
+console.log(original.toBase64());

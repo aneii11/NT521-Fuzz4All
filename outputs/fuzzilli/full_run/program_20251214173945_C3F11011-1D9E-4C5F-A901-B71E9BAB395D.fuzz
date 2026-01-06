@@ -1,0 +1,1 @@
+Promise[Symbol.species] = WeakSet;

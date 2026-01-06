@@ -1,0 +1,24 @@
+"use strict";
+<fim_middle>
+
+ 
+console.log("Your program should work on both Node and the browser!\n\n");
+console.log("Note: The base64 alphabet is defined here and does not depend on the browser (in case of Chrome or Firefox)");
+
+let bytes = Uint8Array.from([195, 83, 187, 243]);
+let base64 = bytes.toBase64();
+console.log("Original: " + base64);   
+let restoredBytes = Uint8Array.fromBase64(base64);
+console.log("Restored: " + restoredBytes);   
+
+let text = "Hello, world!";  
+let base64 = text.encodeToBase64();
+console.log("Original: " + base64);
+let restored = text.decodeFromBase64(base64);
+console.log("Restored: " + restored);
+
+let utf8 = "こんにちは";
+let base64 = utf8.encodeToBase64();
+console.log("Original: " + base64);
+let restored = utf8.decodeFromBase64(base64);
+console.log("Restored: " + restored);

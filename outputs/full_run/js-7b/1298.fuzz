@@ -1,0 +1,117 @@
+
+
+// const a = 1
+// const b = 2
+// const c = 3
+
+// let d = a + b
+// d = b + a
+// d += a + b
+// d++
+
+// console.log(d)
+
+// true && false
+// true && true
+// true || false
+// true || true
+
+// let myStr = ''
+// if (myStr.length) {
+//   // if true
+//   console.log('true')
+// } else {
+//   // if false
+//   console.log('false')
+// }
+
+// true? console.log('true') : console.log('false')
+// new URL('https://myurl.com/get?id=123#top')
+// console.log(location.search.substr(1)); // id=123
+// console.log(location.hash.substr(1)); // top
+
+// async function foo() {
+//   // console.log('123')
+//   return 'foo'
+//   // return Promise.reject('error')
+
+// }
+
+// foo()
+//  .then((v) => v + 'bar')
+//  .then((v) => v + 'xxx')
+//  .then((v) => console.log(v))
+
+// foo().then((v) => v + 'bar').then(console.log)
+
+// console.log('123')
+<fim_middle>
+
+// Promise.resolve('foo')
+//  .then((v) => v + 'bar')
+//  .then((v) => v + 'xxx')
+//  .then((v) => console.log(v))
+
+// let isOdd = (n) => n % 2 == 1;
+
+// let result = [1, 2, 3, 4, 5].map(n => (isOdd(n)? `${n} is odd` : `${n} is even`))
+// console.log(result)
+
+// var result = [1, 2, 3, 4, 5].map(
+//   n => (isOdd(n)? `${n} is odd` : `${n} is even`)
+// );
+// console.log(result)
+
+// console.log([].concat(result))
+// console.log(Object.assign([], result))
+
+// console.log([0,...result])
+// console.log([...[],...result])
+// console.log([0, ...[],...result])
+
+// var items = [0, 1, 2];
+// var other = items.splice(0, 2, 9)
+
+// console.log(other)
+// console.log(items)
+
+// const obj = { a: 1, b: 2, c: 3, d: 4, e: 5 }
+
+// let k = Object.keys(obj)
+// console.log(k)
+
+// let a = k.map(v => obj[v])
+// console.log(a)
+
+// let v = k.map(v => ({ [v]: obj[v] }))
+// console.log(v)
+
+// let o = Object.fromEntries(v)
+// console.log(o)
+
+// function func() {
+//   console.log('111')
+// }
+// func('aaa')
+// func()
+// func(111)
+
+// document.querySelectorAll('a').forEach(el => el.style.fontStyle = 'italic')
+
+// document.querySelectorAll('a')
+//  .forEach.call(document.querySelectorAll('a'), (el) => el.style.fontStyle = 'italic')
+
+// const map = new Map([[1, 2], [2, 3]])
+// for (let [k1, v1] of map) {
+//   console.log(k1, v1)
+// }
+'use strict'
+{
+  const sum = (a, b) => a + b
+
+ 'return 1'
+
+  const result = sum(1, 2)
+
+  console.log(result)
+}

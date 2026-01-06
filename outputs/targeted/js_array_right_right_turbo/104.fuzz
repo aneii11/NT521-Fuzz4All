@@ -1,0 +1,9 @@
+'use strict';
+function f() {
+  var arr2 = [1, 2];
+  arr2[0] = arr2;
+  arr2.splice(1, 1);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');

@@ -1,0 +1,12 @@
+"use strict";
+try {
+  const data = new Uint8Array(9);
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  const text =decoder.decode(data, { stream: true });
+  console.log(data.every((x) => x === '='));  
+  console.log(text.every((x) => x === '='));   
+} catch (err) {
+  console.error("Error: ", err);
+}
+"use strict";
+ 

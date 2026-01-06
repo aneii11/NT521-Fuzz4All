@@ -1,0 +1,6 @@
+'use strict';
+
+
+var a2 = [];
+var b2 = [10, 10];
+var c2 = [];

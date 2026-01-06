@@ -1,0 +1,7 @@
+"use strict";
+const data0 = new Uint8Array([1, 0]);
+const data1 = new Uint8Array([0, 1]);
+const data2 = new Uint8Array([2, 9]);
+console.log(data0.concat([0, 0, 0]).toBase64({ alphabet: "base", pad: true }));
+ 
+ 

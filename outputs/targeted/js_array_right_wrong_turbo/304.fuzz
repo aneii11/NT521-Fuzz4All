@@ -1,0 +1,38 @@
+'use strict';
+function d(x) {
+ 
+}
+ 
+'use strict';
+function f(o2) {
+    this._uninitialized || d(o2);
+}
+ 
+a = 2;
+f.call({});
+ 
+'use strict';
+function a() {
+}
+var p = { b: { c: 3 } };
+a.prototype.x = 2;
+(a.prototype as any).x = 4;
+((a({ x: 5 })).x = 6).x = 7;  
+a({ x: 8, y: undefined });
+((a(x)).x = 2, x);
+
+a.prototype.x = 2;
+((function(x) { x.x = 3; }) as any).x = 4;
+
+var i;
+for(i = 0; i < 3; ++i) {
+    a.prototype.x = 2;
+    ((function(x) { x.x = 3; }) as any).x = 4;
+}
+
+ 
+*/
+<fim_middle>function o() {
+    (true || (false || (a() || x == undefined)? (f() || x))? x : false) || y() || z();
+}
+(new o);

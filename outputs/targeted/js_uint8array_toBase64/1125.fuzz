@@ -1,0 +1,12 @@
+"use strict";
+var original = `abc`;
+var encoded = original.toBase64();  
+var decoded = encoded.toBase64();  
+
+ 
+const alphabet = "ABCDEFGH";
+const original = "Hello, world";
+const encoded = original.toBase64({ alphabet: alphabet, pad: false });
+const decoded = encoded.toBase64({ alphabet: alphabet, loose: false });
+console.log(original);  
+console.log(decoded);  

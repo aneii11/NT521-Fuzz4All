@@ -1,0 +1,40 @@
+"use strict";
+console.log(a, b);
+a = 19;  
+console.log(a, b);
+ 
+ 
+"use strict";
+
+ 
+console.log("Hello World!", "HELLO WORLD!", "Hello World!", "Hello", "HELLO");
+console.log("Hello World", "Hello world", "Hello World");
+console.log("Hello", "hello", "Hello", "hello");
+console.log("Hello!", "world!", "world");
+console.log("Hello", ", world", "world");
+console.log("Hello", "world", "World");
+console.log("Hello World!", "hello world");  
+console.log("Hello World, Hello World!");  
+ 
+console.log("hello world");  
+ 
+console.log("Hello", "world", "Hello World!");
+console.log("Hello", "world", "Hello World!", "world");
+
+ 
+console.log({ a: "Hello", b: { c: ["there"] } });  
+console.log({ a: "Hello", b: { c: "there" } });  
+console.log({ a: "Hello", "b": { c: "there" } });  
+console.log({ a: "Hello", b: {} });  
+console.log({ a: "Hello", b: "there" });  
+console.log({ a: "Hello" });  
+console.log({ b: { c: "there" } });  
+console.log({ b: "there" });  
+console.log({ b: { c: "there" }, a: "there" });  
+console.log({ b: { c: "there" }, c: "there" });  
+console.log({ b: { c: "there" }, a: 123 });  
+ 
+console.log("[not a] class");
+console.log("I am not an object");
+ 
+console.log({a: "Hello", [Symbol.toStringTag]: "Hello", b: {

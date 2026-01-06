@@ -1,0 +1,35 @@
+"use strict";
+d = 3;
+console.log(a, b, c, d);
+ 
+"use strict";
+var e = 250;
+var f = 5432;
+Console.log(a, b, c, d, e, f);
+ 
+ 
+"use strict";
+a = 1;
+b = 9;
+c = 32;
+d = 89;
+e = 5432;
+f = 8563;
+console.log(a, b, c, d, e, f);
+ 
+ 
+"use strict";
+process.stderr.write("\n");
+process.stderr.write("The next character is:");
+process.stderr.write("\n");
+var a = process.stdin.read();
+var b = process.stdin.read();
+var c = process.stdin.read();
+var d = process.stdin.read();
+var e = process.stdin.read();
+console.log("a\t", a);
+console.log("b\t", b);
+console.log("c\t", c);
+console.log("d\t", d);
+console.log("e\t", e);
+"use strict";

@@ -1,0 +1,9 @@
+"use strict";
+console.log("Hello");
+console.log([
+   true, false,
+ 0, 0,
+]);
+console.log(
+(new TypeError()).stack
+);

@@ -1,0 +1,25 @@
+
+
+// JavaScript OOP Principles
+// Create and extend JavaScript objects and classes
+// Use object prototypes when creating classes (use.prototype)
+// Create objects using new operator
+// Classes with inheritance
+// Private/public fields
+// Static blocks and Static properties
+// Accessor properties
+// Private methods and fields
+// Symbol Properties
+// Regular Expressions (RegEx)
+// Smarter RegExp: lookbehind, named groups, backreferences, zero-width assertions, positive/negative lookahead, unicode escapes.
+// ECMAScript Modules
+// Create ES Modules
+
+// Programming Principles
+// DRY vs. WET
+// Program for the purpose of being read
+// Functions: do work and have no side effects
+// Variables: do not change values
+// Procedures are statements
+// Don't repeat yourself
+// Write code with comments

@@ -1,0 +1,4 @@
+
+//console.log(Date.now());
+let sNumber1 = BigInt(42);
+console.log(sNumber1);

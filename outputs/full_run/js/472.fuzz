@@ -1,0 +1,11 @@
+"use strict";
+let a = 2,
+    x,
+    y,
+    z;
+let addNumbersBy = (a, f, b) => a + f(b);
+let addNumbersByAAndY = (a, f) => addNumbersBy(a, f, y);
+addNumbersByAAndY(a, addNumbersBy(a, (b) => 2, y))
+ 
+ 
+ 

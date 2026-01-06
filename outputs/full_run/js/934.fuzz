@@ -1,0 +1,10 @@
+"use strict";
+var a = 10;
+var f = 5;
+var g = () => a = a + 5;
+var h = () => b = b + f;
+g();
+h();
+a;
+ 
+ 

@@ -1,0 +1,2 @@
+/* Implement function f() that uses Array methods. Phase1: correct warm-up (stable numeric arrays), then %PrepareFunctionForOptimization(f); warm-up calls; %OptimizeFunctionOnNextCall(f); Phase2: optimized call also correct usage. Print observable result; avoid infinite loops; keep <= 40 lines. */
+'use strict';

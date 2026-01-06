@@ -1,0 +1,27 @@
+
+// console.log((typeof v)['name']);
+
+console.log('a'.replaceAll('b', 'c'));
+
+async function test() {
+  return new Promise((resolve, reject) => {
+    try {resolve()}
+    catch(err) {reject(err)}
+    return resolve()
+  });
+}
+
+function *gen() {
+  yield [1,2,3,4,5,6];
+}
+test()
+ .then(() => {
+    for (element of gen()){
+      console.log(element);
+    }
+  })
+ .catch(
+    console.error)
+
+console.log([new Map(), Symbol('symbol'), true].groupBy('getType'));
+

@@ -1,0 +1,57 @@
+"use strict";
+var y_2 = "1.0";
+y_2 = "2.0";
+ 
+"use strict";
+var y_3;
+(function(y_3_1) {
+    y_3_1["eatingHormone"] = true;
+    var a_2 = [
+        [1, "water"],
+        [1, "water"],
+        [1, "water"],
+        [2, "eggs"],
+        [7.6, "milk"],
+    ];
+})(y_3 || (y_3 = {}));
+"use strict";
+var y_3;
+Object.defineProperty(y_3, "foo", { value: "bar", enumerable: true });
+"use strict";
+'use strict';
+var y_5;
+(y_5.foo = y_3);
+ 
+"use strict";
+'use strict';
+var x = 'bar';
+ 
+ 
+'use strict';
+var z = 'baz';
+ 
+'use strict';
+var y_8;
+(y_8.bar = function (x) {
+    if (x < 1) {
+        throw new Error("Invalid number");
+    }
+    var y_8 = 1;
+});
+'use strict';
+var z = function (x) {
+    return x + 'a';
+};
+'use strict';
+var a = function (x) { return x + 'b'; };
+ 
+'use strict';
+var a_3 = function (x) {
+    if (x < 1) {
+        throw new Error("Invalid number");
+    }
+    var x_1 = 1;
+};
+'use strict';
+var x_2 = function () { return 'foobara'; };
+/* Please

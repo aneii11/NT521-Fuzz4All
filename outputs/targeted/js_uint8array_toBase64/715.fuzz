@@ -1,0 +1,4 @@
+"use strict";
+let bytes = new Uint8Array(JSON.parse('["de", "ad"];'));
+bytes[1] += 10;
+console.log(bytes.toJSON());

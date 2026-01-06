@@ -1,0 +1,15 @@
+"use strict";
+ 
+const data3 = new Uint8Array([1, 0, 3, 9]);
+data3.toString("base64", { pad: true });
+ 
+"use strict";
+ 
+const data = new Uint8Array([1, 0, 3, 9]);
+data.toString("base64", { alphabet: "base64" });
+const base64url = data.toString("base64", { alphabet: "base64url" });
+console.log(base64url, data.toString("base64Url"));
+ 
+"use strict";
+const data3 = new Uint8Array([1, 0, 3, 9]);
+console.log(data3.toString("base64", { pad: true }));

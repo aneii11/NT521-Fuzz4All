@@ -1,0 +1,6 @@
+'use strict';
+((function (_18, _19) {
+}).call(this, function () {
+    var _ = document.body.appendChild(document.createElement('div'));
+    return 100;
+}));

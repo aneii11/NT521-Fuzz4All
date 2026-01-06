@@ -1,0 +1,3 @@
+"use strict";
+if (!new String("hello").match(/[b-d]/)) {
+}

@@ -1,0 +1,19 @@
+"use strict";
+let str = "Hello, world";
+let enc = new TextEncoder();
+let bytes = enc.encode(str);
+const b64 = bytes.toBase64();
+bytes.toString();               
+console.log(b64);               
+bytes = Uint8Array.fromBase64(b64);     
+bytes.toString();               
+let dec = new TextDecoder();
+console.log(dec.decode(bytes));  
+const decB64 = Uint8Array.fromBase64(b64, { alphabet: "base64url", loose: true });
+console.log(dec.decode(decB64));  
+```
+
+
+***
+
+Copyright © 2020-present, <NAME>. All rights reserved. [MIT License](./mit-license)

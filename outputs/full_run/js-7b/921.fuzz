@@ -1,0 +1,13 @@
+
+
+var myObject = {
+    property: [{
+        sub: [{
+            property: 2,
+            prop2: [{ test: 3 }]
+        }]
+    }, 3]
+}
+
+const result = myObject.property[0]['sub'][0]['prop2'][0]?.test;
+/*result: 3*/

@@ -1,0 +1,7 @@
+"use strict";
+let sum = function (a, b) {
+  return a + b;
+}
+let x = { a: 1, b: 2 };
+let a = sum(x.a, x.b);
+console.log(a);

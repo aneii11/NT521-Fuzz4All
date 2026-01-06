@@ -1,0 +1,7 @@
+"use strict";
+var a = 1;
+var b = 4;
+var c = 2;
+b = 44;
+console.log(a, b, c);
+console.log(4, typeof(b));

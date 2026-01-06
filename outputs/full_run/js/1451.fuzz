@@ -1,0 +1,16 @@
+"use strict";
+"undefined"!== console.x;
+console.log("Hello");
+console.log("World");
+console.x = undefined;
+console.x = [];
+console.x[0] = 1;
+console.x.push(...["a", "b", "c"]);
+console.log("Hello");
+console.log("World");
+console.x = [];
+console.x[0] = 1; 
+console.x.push(...["a", "b", "c"]); 
+console.x;
+ 
+ 

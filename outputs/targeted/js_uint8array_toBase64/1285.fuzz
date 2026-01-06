@@ -1,0 +1,15 @@
+"use strict";
+try {
+   
+  const Uint8Array = self.Uint8Array;
+  const b64 = Uint8Array.prototype.toBase64.call(this);
+  const base64 = Uint8Array.fromBase64.call(this, b64);
+
+   
+  const urlB64 = Uint8Array.prototype.toBase64.call(this, { alphabet: "base64url", pad: false });
+  const back = Uint8Array.fromBase64.call(this, urlB64, { alphabet: "base64url", loose: true });
+
+  console.log(back.slice(0, 32));
+} catch (err) {
+  console.error("Error: ", err);
+}

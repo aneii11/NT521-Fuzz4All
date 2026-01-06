@@ -1,0 +1,15 @@
+"use strict";
+
+var myModule = (function () {
+    var value = "";
+    console.info(`Inside myModule.js: ${value}`);
+    try {
+        await (new Promise((resolve, reject) => (new Promise(resolve)).then(resolve)));
+        value = `after Promise.resolve(${value})`;
+    }
+    catch (error) {
+        value = `after Promise.reject ${error}`;
+    }
+    console.info(`After awaiting Promise.resolve(${value})`);
+    return value;
+});

@@ -1,0 +1,122 @@
+
+{
+  /**
+   *  # Task 2 - Travelling around the world
+   *  * Create a 6-numner list with numbers from 1 to 100
+   *  * Create a function, which find all the numbers:
+   *
+   *    * divisible by 7
+   *    * divisible by 5
+   *    * palindrome
+   *  ** Print the list of all the numbers divisible by 7, divisible by 5 and palindrome, sorted in increasing order.
+   *  ** Print the number of numbers palindrome
+   */
+}
+/* Modern JavaScript Features (ES6–ES2024)
+** Map
+** Set
+* Symbol
+** Promise
+** Object
+** Arrow Functions
+** Destructuring
+* Object.fromEntries (ES2021)
+* Array.prototype.includes (ES2020)
+** Array Methods
+** Array.prototype.flat (ES2015)
+  ** Array.prototype.flatMap (ES2019)
+** Array.prototype.findLast (ES210?)
+** Array.prototype.findLastIndex (ES210?)
+** Array.prototype.toReversed ()
+** Array.prototype.toSorted (ES2015)
+  ** Array.prototype.toSpliced ()
+** Array.prototype.with ()
+* Object Methods
+  * Object.values (ES2017)
+  * Object.entries (ES9?)
+  * Object.values, Object.entries, Map::entries
+  * Object.fromEntries (ES2021)
+  * Object.hasOwn (ES2017)
+* Map
+** Map
+* WeakMap
+* WeakSet
+* WeakRef
+* FinalizationRegistry
+* Typed Arrays
+  * Int8Array
+  ** Uint8Array
+  ** Uint8ClampedArray
+** Typed Arrays
+  ** Int16Array
+  ** Uint16Array
+** Typed Arrays
+  ** Int32Array
+  ** Uint32Array
+** Typed Arrays
+  ** Float32Array
+  ** Float64Array
+* Math
+  *  Math.trunc
+  *  Math.cbrt
+  ** Math.trunc
+  ** Math.sqrt
+  ** Math.hypot
+  ** Math.imul
+  ** Math.sign
+  ** Math.fround
+* Symbols
+** Symbols
+  * Symbol as Object Keys
+  ** Symbol.match
+  ** Symbol.search
+  ** Symbol.replace
+  ** Symbol.split
+  ** Symbol.iterator
+  ** Symbol.asyncIterator
+* Proxy
+  *  Proxy object (ES6)
+* Math.imul (ES2015)
+  *  Math.gcd
+* Math.sign (ES2015)
+* Math.fround (ES2015)
+
+** Modules (Import/Export)
+** Classes, Inheritance (Class)
+  ** class
+  ** class + this
+  ** class + static
+  ** class + private
+  ** super
+  ** super.constructor
+  ** this.static
+
+** Top Level Await
+
+** Iteration: for...of, iterators, iteration protocols
+** Functions & Classes: generator (function*), async/await, async generators
+
+** Error Handling (Error.prototype.code, Error.prototype.message)
+
+** Atomics
+*  Atomics.wait, waitAsync
+*  Atomics.wake
+*  Atomics.compareExchange
+*  Atomics.add
+*  Atomics.and
+*  Atomics.exchange
+*  Atomics.isLockFree
+*  Atomics.load
+*  Atomics.or
+*  Atomics.store
+*  Atomics.sub
+*  Atomics.xor
+**  SharedArrayBuffer
+  * SharedArrayBuffer::constructor
+  * SharedArrayBuffer::byteLength
+  * SharedArrayBuffer::slice
+**  Transfering Data
+**  Concurrency
+**  Memory Management
+**  Sources
+**  References */

@@ -1,0 +1,32 @@
+"use strict";
+
+
+const { dataView } = require("std/data-view");
+const { promisify } = require("util");
+
+const toBase64 = promisify(self.Base64ArrayBuffer.prototype.toBase64);
+
+let encoded = toBase64(new Uint8Array([0xde, 0xad, 0xbe, 0xef]));
+console.assert(encoded === "3q2+7w==", "Decoding and encoding");
+
+let encodedView = dataView.create({ bytes: new Uint8Array([0xde, 0xad, 0xbe, 0xef]) });
+encoded = encodedView.toBase64();
+console.assert(encoded === "3q2+7w==", "Decoding view and encoding");
+
+for (let c of ["="]) {
+  encoded = toBase64(new Uint8Array([c.charCodeAt(0)], 0, 1));
+  console.assert(encoded, `"${c}" base64-encoded`, c);
+  encoded = toBase64(new Uint8Array([1], 1, 0));
+  console.assert(encoded, `01${c} base64-encoded`, c);
+  encoded = toBase64(new Uint8Array([c.charCodeAt(0)], 0, 1)).replace(/./g, "=");
+  console.assert(encoded, `"${c}" encoded`, c);
+  encoded = new Uint8Array([c.charCodeAt(0)]).toBase64(true);
+  console.assert(encoded, `"${c}" encoded with padded pad characters`, c);
+  encoded = toBase64(new Uint8Array([1], 1, 1));
+  console.assert(encoded, `11${c} base64-encoded`, c);
+}
+
+ 
+"use strict";
+const { isASCII } = require("std/unicode");
+ 

@@ -1,0 +1,12 @@
+"use strict";
+let i = 0;
+let x = 2;
+const addNumbers = (a, b) => addNumbersOf(a, b, i++);
+const addNumbersOf = (a, b, i) => {
+  if (!a)
+    return b;
+  if (!b)
+    return a;
+  return a + addNumbersOf(b - 1, b - 1, i + 1);
+}
+console.log(x, addNumbers(x, x));

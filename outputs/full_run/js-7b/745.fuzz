@@ -1,0 +1,106 @@
+
+
+const url = new URL('https://google.com')
+url.searchParams.append('key', 'value')
+
+const url2 = new URL('https://google.com')
+url2.searchParams.set('key', 'value')
+
+const params = new URLSearchParams('?key=1&key=2')
+const key = params.getAll('key')
+
+const urlWithBase = new URL('a/b/c.txt', 'https://example.com')
+const filePath = urlWithBase.pathname
+
+// 1.5 - New JS Features (ES2020)
+const num = Number.isFinite(1) // true
+
+const arr = [0, 0, 0, 1, 2, 3]
+const newArr = arr.flatMap(i => [i, i])
+
+// 1.5 - Async/Await
+// const asyncFunc = async () => {
+
+// }
+
+// async function f() {
+//   return await Promise.resolve('foo');
+// }
+
+// 1.5 - Optional chaining (?.)
+const obj = {
+  first: '1',
+  second: null,
+}
+const prop = obj.first?.length + obj?.second?.length //1
+
+// 1.5 - nullish coalescing (??)
+const value = 0 || 'fallback value' // "fallback value"
+
+// 1.5 - Logical assignment (&&=, ||=)
+let str = ''
+str &&= 'not empty' // 'not empty'
+str ||= 'added str' // 'added str'
+str // 'not empty'
+
+// 1.5 - Nested destructuring/spread
+const obj1 = {
+  foo: {
+    bar: 10,
+  },
+}
+const obj2 = {
+  foo: {
+    bar: 20,
+    baz: 30,
+  },
+}
+const [o3] = [obj1] // { foo: { bar: 10 } }
+const { foo: {...o4 } } = obj1 // { bar: 10 }
+const { o5,...o6 } = {...obj1 } // { o5: { bar: 10 }, bar: undefined }
+const {...obj7 } = {...obj1,...obj2,...{ o7: 100 } } // { bar: 10, o7: 100, baz: 30 }
+
+// 1.5 - Numeric separators (1_000_000)
+const value = 1_000_000_000_000_000
+
+// 1.5 - Global This
+const value = globalThis.navigator.userAgent
+
+// 1.5 - Promise.any
+// const promiseOne = new Promise(resolve => {
+//   setTimeout(() => resolve(), 2000)
+// })
+// const promiseTwo = axios.get('https://google.com')
+// Promise.any([promiseOne, promiseTwo])
+//  .then(handleResult)
+//  .catch(handleError)
+
+export {
+  url,
+  url2,
+  params,
+  key,
+  urlWithBase,
+  filePath,
+  num,
+  arr,
+  newArr,
+  // asyncFunc,
+  // f,
+  obj,
+  prop,
+  value,
+  str,
+  obj1,
+  obj2,
+  o3,
+  o4,
+  o5,
+  o6,
+  obj7,
+  value,
+  value,
+  globalThis,
+  // promiseOne,
+  // promiseTwo,
+}

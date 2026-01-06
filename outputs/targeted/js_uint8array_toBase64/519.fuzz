@@ -1,0 +1,20 @@
+"use strict";
+const bytes8 = new Uint8Array([0xdb, 0xFF]);
+console.log(0);
+let byte = bytes8[1] ^= 1;;
+let byte_1 = ~byte;
+let x = byte + byte_1;
+console.log(1);
+console.log(bytes8.toBase64({ alphabet: "base58" }));
+/* **HTML5 Binary File Data Transfer:**
+
+Based on the filetype value ​​for a file named hello‑world.txt, display a button to download any data in that file.
+
+(Hint: Use the File API to retrieve the value of the file. How?)
+
+(Hint: Use the File API to open the file. How?)
+
+Example response:
+
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./css/styles.css"><link rel="icon" type="image/x-icon" href="./images/favicon-32x32.png"><title>Download file &#128271;</title></head><body><div class="header"><span class="info">Download file: </span>&quot;<a href="./hello-world.txt">hello‑world.txt</a>&quot;</div><div class="contents"><a href="./hello-world.txt">Click to download this file</a></div><div class="download-link"><a target="_blank" href="./hello-world.txt"><img src="./images/download.svg"></a></div>
+<script

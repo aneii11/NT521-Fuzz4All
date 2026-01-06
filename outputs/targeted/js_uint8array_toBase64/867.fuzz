@@ -1,0 +1,38 @@
+"use strict";
+
+const data4 = new Uint8Array([1, 0, 3, 9]);
+const b64 = data4.toBase64({ alphabet: "base64url", pad: true });
+console.log(b64);
+ 
+"use strict";
+var __read = (this && this.__read) || function (o, n) {
+    var m = typeof Symbol === "function" && o[Symbol.iterator];
+    if (!m) return o;
+    var i = m.call(o), r, ar = [], e;
+    try {
+        while ((n === void 0 || n-- > 0) &&!(r = i.next()).done) ar.push(r.value);
+    }
+    catch (error) { e = { error: error }; }
+    finally {
+        try {
+            if (r &&!r.done && (m = i["return"])) m.call(i);
+        }
+        finally { if (e) throw e.error; }
+    }
+    return ar;
+};
+var arrayBufferConcat_1 = require("../common/arrayBufferConcat");
+function arrayBufferRepeat(buffer, count) {
+    const newBuffer = new ArrayBuffer(buffer.byteLength * count);
+    const view = new Uint8Array(newBuffer);
+    for (let i = 0; i < count; i++) {
+        view.set(buffer, i * buffer.byteLength, 0);
+    }
+    return newBuffer;
+}
+exports.arrayBufferRepeat = arrayBufferRepeat;
+function extractDataBuffer(chunk, pos = 0, maxLength = Infinity) {
+     
+    const remaining = chunk.byteLength - pos;
+    if (remaining <= 0)
+        return

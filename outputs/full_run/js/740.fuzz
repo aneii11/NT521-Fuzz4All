@@ -1,0 +1,14 @@
+"use strict";
+let x = true;
+switch(typeof x) {
+  case "null":
+    console.log("Numbers/Strings/Booleans/Symbols");
+    x = "bar";
+    break;
+  case "object":
+    console.log("Numbers/Strings/Booleans/Objects/Symbol");
+    x = "bar";
+    x = { bar: "baz" };
+    x = Symbol();
+    break;
+}

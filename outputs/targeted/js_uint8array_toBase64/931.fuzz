@@ -1,0 +1,13 @@
+"use strict";
+const data2 = new Uint8Array([245, 131, 196, 43]);
+const urlEncoded3 = data2.toBase64();
+console.log(urlEncoded3);
+const res = Uint8Array.fromBase64(urlEncoded3, { alphabet: "base64url", loose: true });
+console.log(res);
+res[6] = 77;
+console.log(res);
+res[0] = 47;
+console.log(res);
+res[7] = 77;
+console.log(res);
+"use strict";

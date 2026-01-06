@@ -1,0 +1,2 @@
+"use strict";
+"let obj = { d: 0 }; async function* gen1() { const (x) => (using (var (y) => (y += 1;))) yield obj.d + obj.d; }";

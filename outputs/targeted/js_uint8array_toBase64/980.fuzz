@@ -1,0 +1,16 @@
+"use strict";
+const data = new Uint8Array();
+data.set([178, 198, 10, 28, 218, 121]);
+console.log(data.toBase64({ pad: false }));
+ 
+ 
+ 
+const data2 = Uint8Array.fromBase64(data.toBase64({ pad: false }), { alphabet: "base64encode" });
+console.log(data2);
+ 
+ 
+
+console.log("=" * 65.25);
+ 
+ , 25);
+dv.setUint8(3  ,

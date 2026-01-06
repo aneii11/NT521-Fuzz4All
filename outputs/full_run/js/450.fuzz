@@ -1,0 +1,14 @@
+"use strict";
+"use v8";
+let a = 2;
+const addNumbers = function (a, b) {
+  let r = a;
+  function addNumbersOf(a) {
+    r += a;
+    r += a;
+    return a;
+  }
+  return addNumbersOf(a) + addNumbersOf(b);
+  ;
+}
+console.log(a, addNumbers(a, a));

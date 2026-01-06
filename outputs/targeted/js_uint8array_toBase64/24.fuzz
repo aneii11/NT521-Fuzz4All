@@ -1,0 +1,49 @@
+"use strict";
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+const div = document.querySelector("div");
+const txtIn = document.querySelector("input");
+const txtOut = document.querySelector("#output");
+const btn = document.querySelector("button");
+
+function setup() {
+  txtIn.value = "Lorem ipsum dolor sit amet";
+}
+
+function encode() {
+  const array = new Uint8Array(txtIn.value.length);
+  for (let i = 0; i < txtIn.value.length; i++) {
+    array[i] = txtIn.value.charCodeAt(i);
+  }
+  const en = new TextEncoder();
+  const b64 = en.encode(array);
+  const out = document.getElementById("output");
+  const pre = document.createElement("pre");
+  try {
+    pre.textContent = b64.toString();
+  } catch (e) {
+    pre.textContent = "(error)";
+    out.appendChild(pre);
+    return;
+  }
+  out.appendChild(pre);
+}
+
+function decode() {
+  const en = new TextDecoder();
+  const i64a = new Uint8Array(txtIn.value.length);
+  const b64 = txtIn.value.replace(/[^A-Za-z0-9\+\/]/g, "");
+  for (let i = 0; i < b64.length; i++) {
+    i64a[i] = (b64.charCodeAt(i) & 0x3f) << ((i % 4) * 2);
+  }
+  const base64a = en.decode(i64a);
+  const out

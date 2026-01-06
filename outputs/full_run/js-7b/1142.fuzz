@@ -1,0 +1,25 @@
+
+
+function test(){
+    // let firstName, lastName, fullName;
+        // firstName = 'Evelin';
+        // lastName = 'Rudenko';
+        // fullName = `${firstName} ${lastName}`;
+
+        const [firstName, lastName] = ['Evelin', 'Rudenko'];
+        const fullName = [firstName,'', lastName].join('');
+
+        console.log(firstName, lastName, fullName);
+
+        const obj = {
+            firstName: 'Evelin',
+            lastName: 'Rudenko',
+            get fullName() {
+                return `${this.firstName} ${this.lastName}`;
+            }
+        };
+
+        console.log(obj.fullName);
+}
+
+test();

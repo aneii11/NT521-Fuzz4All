@@ -1,0 +1,56 @@
+"use strict";
+
+let y = true;
+y = "foo";
+ 
+document.write(y);
+document.write(x);
+x === y;
+ 
+for (let i = 0; i < 1000000; i++) {
+  var x = Math.random();
+  var y = x * Math.random();
+}
+i++  
+ 
+ 
+ 
+ 
+ 
+ 
+let i = 2
+Number.MAX_SAFE_INTEGER = 3;
+let s = i.toString();
+
+return i === 3;
+i;
+let s = Number(i + "3");
+ 
+s;
+let str1 = "0123456789";
+let str2 = str1.repeat(2);
+str1;
+str2;
+let str3 = `01${"23456789"}`;
+let str4 = `0123${"456789"}`;
+str3;
+str4;
+let str5 = "abcdef0123456789";
+let str6 = str5.split("e");
+str5;
+str6;
+let str7 = "abcdef0123456789.";
+let str8 = str7.split("e");
+str7;
+str8;
+let str9 = "123456789e25";
+let arr1 = str9.split("e");
+str9;
+arr1;
+let arr2 = ["1e25", "1e+25"].map(v => v + "e");
+str9;
+arr2;  
+ 
+ 
+ 
+ 

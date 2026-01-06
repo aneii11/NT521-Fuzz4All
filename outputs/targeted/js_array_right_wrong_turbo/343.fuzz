@@ -1,0 +1,28 @@
+'use strict';
+function foo() {
+}
+function foo() {
+}
+function foo() {
+}
+function foo() {
+}
+function foo() {
+    return [ foo ];
+}
+function foo() {
+    return [ foo ];
+}
+function foo() {
+    return [ foo ];
+}
+function foo() {
+    return [ foo ];
+}
+function foo() {
+    return [ foo ];
+}
+function foo() {
+    return [ foo ];
+}
+(new Function("a", "b", "[a]", "[b]").call([])["foo"]());

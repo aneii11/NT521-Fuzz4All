@@ -1,0 +1,31 @@
+"use strict";
+let mutated = undefined;
+if (Number.isNaN(Math.random())) {
+    mutated = 23;
+}
+else {
+    mutated = 100;
+    mutated += Math.random();
+}
+console.log(mutated);
+ 
+"use strict";
+function test() {
+    if (Number.isNaN(Math.random())) {
+        return 23;
+    }
+    else {
+        return 100;
+    }
+}
+function test2() {
+    if (Math.random().a) {
+        return 23;
+    }
+    else {
+        return 100;
+    }
+}
+console.log(test());
+ 
+  

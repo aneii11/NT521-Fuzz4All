@@ -1,0 +1,37 @@
+
+    function createProgram() {
+      let s = `
+(async function () {
+  const o = {
+    prop1: 'value1',
+    prop2: {
+      subprop1: value1,
+      prop3: {
+        prop4: 'value4',
+      },
+    }
+  }, arr = [1, 2, 3], x = {y: 'z'}, o1, o2, o3, o4, o5;
+  let n = 2, s1 = 'abc';
+  try {
+    for (const i of arr) {
+      let s2 = async () => await fn2(o4, arr);
+      await fn(arr);
+    }
+  } catch (err) {
+
+  } finally {
+    await fn1(arr);
+  }
+  try {
+    await fn3(s1);
+  } catch (err) {
+    throw err;
+  } finally {
+
+  }
+})();
+`;
+    }
+
+    createProgram();
+  }

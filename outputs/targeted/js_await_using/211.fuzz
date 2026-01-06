@@ -1,0 +1,8 @@
+"use strict";
+let v = 131234;
+let x = 7309;
+await using (v) {
+    v = x++;
+    x++
+}
+console.log(v);

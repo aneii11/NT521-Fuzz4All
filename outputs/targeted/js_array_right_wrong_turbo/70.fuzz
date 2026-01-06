@@ -1,0 +1,19 @@
+'use strict';
+if (true)
+    Array.prototype.push.apply(true, [], []),
+        true;
+ 
+true && (function() {})
+ 
+;
+var x;
+function f(f = ()=>{}){}
+f()
+function f(f =) {}
+f
+ 
+function f(f = ) {}
+f
+ 
+function f(f = ()=>{})
+    {

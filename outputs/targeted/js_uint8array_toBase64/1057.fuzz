@@ -1,0 +1,4 @@
+"use strict";
+function toBase64(uint8Array, options) {
+    return [uint8Array[0].toString(16), uint8Array[1].toString(16), uint8Array[2].toString(16), uint8Array[3].toString(16), uint8Array[4].toString(16), uint8Array[5].toString(16), uint8Array[6].toString(16), uint8Array[7].toString(16)].join('').replace(/([\d\r\u0080-\u00FF])/g, 'A-Z').replace(/([\d\r\u0080-\u00FF])/g, 'a-z').replace(/=/g, '').replace(/\ 
+}

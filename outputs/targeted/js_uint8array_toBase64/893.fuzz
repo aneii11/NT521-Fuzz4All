@@ -1,0 +1,30 @@
+"use strict";
+const data6 = new Uint8Array([25, 247, 243, 247, 128, 126, 191, 190, 220]);
+console.log(data6.toBase64({alphabet: "base64", pad: true}));
+"use strict";
+var base64 = new Uint8Array.fromBase64("Q==");
+console.log(base64);
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

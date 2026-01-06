@@ -1,0 +1,16 @@
+"use strict";
+"const b = { prop1: '1', prop2: '2', prop3: '3' };
+async using (b) {
+    b.prop1.toUpperCase();
+    b.prop2.toUpperCase();
+    b.prop3 = { prop4: '4' };
+    b.prop3.prop4.toUpperCase();
+}
+b.prop3.prop4 = { prop5: '5' };
+await b.prop3.prop4.propertyIsEnumerable('prop5'); // This will throw a SyntaxError
+const a = {};
+await a.propertyIsEnumerable('propertyIsEnumerable'); // This will not throw an Error
+"using (const a = 1234) { a.hasOwnProperty('hasOwnProperty'); }" // This should throw an error
+"using (const a = 1234) { a.propertyIsEnumerable('propertyIsEnumerable'); }" // This should throw an error
+"var x = Symbol('x'); const a = { [x]: 'test' }; let b = a.x; b = a[x];" // This will return an object containing 1 element (the symbol of what symbol gets assigned)
+"function x() { return x; } using (const b = 1234) { async using (x) { b = a; let t = await b.toUpperCase(); b = 2345; } } b = undefined; return a; }"

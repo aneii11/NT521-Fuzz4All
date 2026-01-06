@@ -1,0 +1,27 @@
+"use strict";
+try {
+  const bytes = new Uint8Array(16,256);
+  bytes.set(1, 256);
+  bytes.set(15, 4);
+  bytes.set(32, 16);
+  console.log(bytes.toBase64({ alphabet: "base64url", pad: false }));  
+} catch (err) {
+  console.log("Error", err);
+}
+try {
+  const b64 = btoa(unescape("%"));
+  const rest = Uint8Array.fromBase64(b64, { alphabet: "base64url" });  
+  console.log(rest[0], rest[1], rest[2]);
+} catch (err) {
+  console.log("Error", err);
+}
+/* **Node.js**
+
+```ts
+ 
+
+import * as zlib from "zlib";
+
+class Base64 extends zlib.Zlib {
+
+  private readonly ascii = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz01

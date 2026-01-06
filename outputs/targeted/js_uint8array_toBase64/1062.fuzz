@@ -1,0 +1,32 @@
+"use strict";
+function fromBase64(base64String, options) {
+	if (typeof base64String!=='string') {
+		throw new TypeError('Expected a base64 string.');
+	}
+	const hasOptions =!!options;
+	const hasLoose =!!options && Boolean(options.loose);
+	const bab = getBufferByteArrays(base64String);
+	const raw = [], out = [];
+	for (const ba of bab) {
+		raw.push(...ba);
+	}
+	for (let i = 0; i < raw.length; i += 3) {
+		const chunk = {};
+		chunk.__low = +(raw[i] >> 2);
+		chunk.__mid = ((raw[i] & 0x3) << 4)
+			| (raw[i + 1] >> 4);
+		chunk.__hi = ((raw[i + 1] & 0xf) << 2)
+			| (raw[i + 2] >> 6);
+		chunk.__lo = raw[i + 2] & 0x3f;
+		chunk.raw = ba;
+		out.push(Object.assign({}, chunk));
+	}
+	let rawPadding = '';
+	let idxPadding = 0;
+	for (let i = raw.length % 3; i > 0; i--) {
+		rawPadding += '=';
+		++idxPadding;
+	}
+	let outPadding = '';
+	let idxOutPadding = 0;
+	if (!hasLoose)

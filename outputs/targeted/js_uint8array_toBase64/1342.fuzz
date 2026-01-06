@@ -1,0 +1,30 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from("こんにちは世界!".split(""));
+  bytes.unshift(0xaa, 0xbb, 0xcc);
+  console.log(bytes.toBase64({ alphabet: "base62", pad: true }));
+} catch (err) {
+  console.error("Error", err);
+}
+ 
+ 
+"use strict";
+try {
+  const base64 = "3q2+7w==";
+  const array = Uint8Array.fromBase64(base64, { alphabet: "base62" });
+  console.log(array.toBuffer());   
+} catch (err) { 
+  console.error("Error", err);
+}
+"use strict";
+try {
+  const base64 = "3q2+7w==";
+  const array = Uint8Array.from({ alphabet: "base62", pad: false }, base64);
+  console.log(array.toBuffer());   
+} catch (err) {
+  console.error("Error", err);
+}
+ 
+
+/* Please create an app that automatically modifies the previous generation, combining JS and HTML features (JS, DataView, HTML templates), leveraging: 
+- a TextEncoder instance

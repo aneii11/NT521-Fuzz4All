@@ -1,0 +1,11 @@
+"use strict";
+const mutated2 = [...mutated.slice(0, 10)], added = mutated.slice(20);
+mutated2.push(...added);
+console.log(added.toBase64({ pad: false }));
+
+ 
+"use strict";
+console.log(Math.random());
+ 
+const mutated3 = [...mutated.slice(0, 10), mutated[0]++], orig5 = mutated3.slice(20);
+console.log(orig5.toBase64());

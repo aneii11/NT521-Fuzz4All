@@ -1,0 +1,37 @@
+"use strict";
+let myObjectA = {};
+myObjectA.__proto__ = {value: 1};
+let myObjectB = myObjectA;  
+let myArrayA = [];
+myArrayA.__proto__ = {value: 2};
+let myArrayB = myArrayA;  
+let myBoolean = false;
+let myNumber = 2;
+let result = Math.random();  
+let resultA = myNumber === result? 'true' : 'false';  
+let resultB = result == myNumber;  
+let resultC = 0;
+for (let value of [resultA, resultB, resultC]);  
+console.log(value);  
+console.log(resultA);  
+console.log(resultB);  
+console.log(resultC); 
+ 
+"use strict";
+let result = Math.random();  
+let resultA = 1 === result? 'true' : 'false';
+let resultB = result == 1;
+let resultC = `true` == 1? 1: 0;
+console.log(resultA);  
+console.log(resultB);  
+console.log(resultC);
+console.log(1 === 1);  
+console.log(1 == 1);  
+ 
+"use strict";
+let result = Math.random();  
+let resultA = 1 === result? 'true' : 'false';
+let resultB = result == 1;
+let resultC = `true` == 1? 1: 0;
+console.log(resultA === 1, resultB === 1, resultC === 1);
+console.log(1 === 1);  

@@ -1,0 +1,15 @@
+"use strict";
+let num = "7";
+let numString = "" + num;
+let str = numString.slice(0, num.length);
+
+let num2 = "3";
+while (true) {
+  let num3 = "5";
+  if (num3!=num) {
+    num2 += "5";
+    if (num2 == num3)
+      break;
+  }
+}
+log("After while loop: " + num2);

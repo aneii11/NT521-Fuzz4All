@@ -1,0 +1,17 @@
+"use strict";
+let data = new Uint8Array([
+  3, 4, 7, 9,    5, 2, 8, 4, 9, 8, 3, 2, 4, 9, 8, 10,   35,    5, 4, 8, 4, 7,    10,
+]);
+data.set([data[5], length, data[length]]);    
+console.log(data.toBase64());
+"use strict";
+"abc".repeat(10000).trim().map(c => c + String.fromCodePoint(4294967296));    
+"abc".repeat(1000000000).map(c => c + String.fromCodePoint(65535));    
+"abc".repeat(Infinity).trim().map(c => c + String.fromCodePoint(4294967295));    
+"abc".repeat(Infinity).trim().map(c => c + String.fromCodePoint(65536));    
+let array = "Hello, world";
+const string = 'hola world';
+const codePoints = new Uint16Array(
+  [...String.fromCodePoint(...array),...String.fromCodePoint(...string)],
+);
+const codePointLength = array.length

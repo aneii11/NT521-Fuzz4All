@@ -1,0 +1,34 @@
+"use strict";
+let x = 2;
+const timesTwo = n => {
+  if (n > 0)
+    return timesTwo(n - 1);
+  return n;
+}
+conlet addNumbers = a => {
+  if (!a)
+    return 0;
+  if (!n)
+    return 0;
+  return addNumbers(a - 1) + addNumbers(a - 2);
+}
+console.log(x, addNumbers(x, timesTwo()), addNumbers(addNumbers(addNumbers(x, timesTwo()), addNumbers(x, timesTwo())), addNumbers(addNumbers(addNumbers(x, timesTwo()), addNumbers(x, timesTwo())), addNumbers(x, timesTwo())))));
+
+ 
+
+ 
+
+console.log('Hello World!');
+ 
+
+"use strict";
+
+var num1 = 19404;
+var num2 = 967867144;
+var result = Math.random() * (num2 + 1) - (num1 + 1) + 1;
+console.log(result);
+
+num1 = 10;
+num2 = 14;
+result = (Math.pow(num1, num2)-1) / (num1-1) * (num1+1);
+console.log(result);

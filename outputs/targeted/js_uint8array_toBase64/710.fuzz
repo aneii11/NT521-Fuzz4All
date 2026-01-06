@@ -1,0 +1,17 @@
+"use strict";
+const data = new Uint8Array([3, 1, 2, 3, 5, 8, 1, 2, 3, 8, 9, 2, 8, 11, 13, 17, 19]);
+let pos = data[5];             
+console.log(data[pos]);        
+data[pos] = 8;                
+pos = data[6];                
+console.log(pos);                
+console.log(data[5]);             
+data[pos] = 25;              
+console.log(data[24]);            
+console.log(data[5]);             
+ 
+const numItems = 6;
+const total = 10;
+const items = new Uint8Array(20 + numItems * 64);  
+ 
+for (let idx = 0; idx < numItems; idx++) {

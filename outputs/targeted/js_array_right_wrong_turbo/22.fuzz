@@ -1,0 +1,12 @@
+'use strict';
+
+
+var BUGNUMBER = 1621844;
+var summary = 'Object.getOwnPropertyDescriptor(obj, prop) throws if obj===null and prop is defined';
+
+ 
+TEST_EXPECTED = summary;
+test();
+
+ 
+ 

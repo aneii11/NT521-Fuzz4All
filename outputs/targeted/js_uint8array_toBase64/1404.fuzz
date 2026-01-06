@@ -1,0 +1,9 @@
+"use strict";
+try {
+  const b64 = "R3JhZ2luYW0=";
+  const rest = Uint8Array.fromBase64(b64);    
+  console.log(rest[0], rest[1], rest[2]);
+  console.log(rest[0], rest[1], rest[2], rest[3]);
+} catch (err) {
+  console.log(err);
+}

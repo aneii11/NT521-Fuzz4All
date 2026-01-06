@@ -1,0 +1,18 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+let d = 4;
+let e = 6;
+let f = 2;
+d = e + c;
+e = addNumbers(d);
+if (e > 30) {
+  console.log(e);
+}
+print(a);
+print(b);
+print(c);
+print(d);
+print(e);
+print(f);

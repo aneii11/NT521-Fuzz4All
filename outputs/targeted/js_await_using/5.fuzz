@@ -1,0 +1,148 @@
+"use strict";
+
+(function (e) {
+    if (typeof module == "object" && typeof module.exports == "object") {
+        var t = e(require, exports);
+        t!== undefined && (module.exports = t);
+    }
+    else if (typeof define == "function" && define.amd) {
+        define(["require", "exports", "@google-cloud/node-spanner/bigtable", "@google-cloud/node-spanner/spanner", "@google-cloud/node-spanner/common", "@google-cloud/node-spanner/object-url"], e);
+    }
+}(function (t, e) {
+    function i(n) {
+        return function() {
+            return void 0 === n || null === n? Promise.resolve() : n.apply(this, arguments);
+        };
+    }
+    var n = t(t);
+    i.wrapError = n.wrapError.bind(n);
+    var o = t.createCommonjsModule(function (t, e) {
+        e.__esModule =!0;
+        var i = t.exports = {};
+        t.extend = function(t) {
+            Object.keys(t).forEach(function(e) {
+                i[e] = t[e];
+            });
+        };
+    });
+    o.spanner = {
+        session: require("./session"),
+        util: require("./util"),
+        Client: t.Bigtable.v1.BigtableClient,
+        InstanceAdminClient: t.InstanceAdminClient,
+        DatabaseClient: t.DatabaseAdminClient
+    };
+    t.bigtable = {
+        Connections: o.spanner.util.Connection,
+        Table: t.v1.Table,
+        BucketOptions: t.BucketOptions,
+        Row: t.Row
+    };
+    e.exports = t;
+}));
+(function(module, exports) {
+'use strict';
+
+const {
+    extend,
+} = t;
+const {
+    DatabaseQuery,
+} = n;
+const {
+    SpannerOptions,
+} = p;
+const {
+    BigtableOptions,
+} = o;
+const {
+    common,
+} = i;
+const {
+    ObjectURL,
+} = q;
+
+class BigTableService {
+
+    _spanner = null;
+    options = null;
+
+    constructor(spanner, options) {
+        this._spanner = spanner;
+        this.options = extend({}, BigTableOptions.DEFAULT, options || {});
+    }
+
+    async listTables({
+        parent,
+        pageToken = null,
+        pageSize = 1000,
+        filter
+    } = {}) {
+        const {
+            instanceAdminClient
+        } = this._spanner;
+
+        const db = await instanceAdminClient.createDatabase({
+            parent,
+            databaseId: common.databaseId(),
+        });
+
+        const query = new DatabaseQuery({
+            parent,
+            pageToken,
+            pageSize,
+            filter,
+        });
+
+        return this._exec(db, query, async db => {
+            const {
+                data: {
+                    tables,
+                    nextPageToken
+                }
+            } = await db.listTables({
+                filter: `kind="TABLE" AND projectId="${common.projectId().replace(/'/g, "\\'")}"`,
+                pageSize,
+                pageToken
+            });
+
+            if (tables.length > 0) {
+                await Promise.all(tables.map(table => this._exec(db, table, async table => {
+                    table.selfLink = table.name;
+                })), {race: true});
+
+                await Promise.all(TablesList.chunk({
+                    tables,
+                    nextPageToken,
+                    options: this.options
+                }));
+            }
+
+            return nextPageToken;
+        });
+    }
+}
+extend(BigTableService.prototype, common.retryable.methods({
+    createChild() {
+        throw new Error("use listTables for creating child BigTables");
+    },
+}));
+extend(BigTableService.prototype, common.promisifyAllMethodsOf({
+    BigTableClient: SpannerClient,
+    InstanceAdminClient: SpannerAdminClient,
+    DatabaseAdminClient: SpannerDatabaseAdminClient,
+}));
+BigTableService.prototype.createChild = () => null;
+const TablesList = require("../tables-list");
+const {
+    SpannerClient,
+} = require("./client");
+const {
+    SpannerAdminClient,
+} = require("./admin");
+const {
+    SpannerDatabaseAdminClient,
+} = require("./database-admin");
+
+module.exports = BigTableService;
+}).call(this,require("_process"))

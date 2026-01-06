@@ -1,0 +1,16 @@
+"use strict";
+try {
+  const bytes = new Uint8Array(10, 5);
+  bytes.set(0xFF, 50);
+  bytes.toBase64({ pad: false });  
+  console.log(bytes.length);
+} catch (err) {
+  console.log("Error", err);
+}
+try {
+  const b64 = "R29vZ2xlLmNvbS5sZWFzc2lmaWMtdG9rZW4=";
+  const rest = Uint8Array.fromBase64(b64, { pad: false });  
+  console.log(rest);
+} catch (err) {
+  console.log("Error", err);
+}

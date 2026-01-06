@@ -1,0 +1,11 @@
+"use strict";
+let x = 2, s = "";
+function plusOne(n) { return new Set().add(n + 1); }
+function print(n) {
+  console.log(n, "=", plusOne(plusOne(plusOne(n))));
+  s += String.fromCharCode(n);
+}
+print(0)
+print(1)
+print(2)
+console.log(s);  

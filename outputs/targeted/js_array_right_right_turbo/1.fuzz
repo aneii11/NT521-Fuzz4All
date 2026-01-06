@@ -1,0 +1,22 @@
+'use strict';
+
+var N = 40;
+var n = 0;
+function f() {
+    console.log(new Promise(function (resolve) {
+        var array = [];
+        for (var i = 0; i <= N; i++) {
+            array[i] = 'foo';
+        }
+        array[i] = 'bar';
+        resolve(array);
+    }).then(function (res) {
+        for (var i = 0; i <= N; i++) {
+            if (res[i] === 'foo') {
+                n++;
+            }
+        }
+    }));
+}
+f();
+ 

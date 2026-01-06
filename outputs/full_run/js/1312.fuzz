@@ -1,0 +1,37 @@
+"use strict";
+console.x = [];
+console.log("World");
+console.log("Hello");
+function world_hello(a) {
+    console.x = [];
+    console.x[0] = a
+    console.log("hello" + a)
+    return;
+}
+console.log("World");
+console.log("Hello");
+world_hello("World");
+console.x = [];
+console.log("World");
+console.log("Hello");
+world_hello(0);
+console.x = [];
+console.log("World");
+console.log("Hello");
+world_hello(1);
+console.x = [];
+console.log("World");
+console.log("Hello");
+world_hello("World")
+console.x = [];
+console.log("World");
+console.log("Hello");
+world_hello("Hello");
+console.x = [];
+console.log("World");
+console.log("Hello");
+console.log(world_hello(2));
+console.x = [];
+console.log("World");
+console.log("Hello");
+console.log(world_hello("Hello"))

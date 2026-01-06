@@ -1,0 +1,18 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from("こんにちは世界!".split(""));
+  bytes.pop();
+  console.log(new TextDecoder().decode(Uint8Array.fromBase64(bytes.toBase64())));  
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+"use strict";
+try {
+  const buff = new Int8Array([1, 2, 3]);
+  buff[1] = 0;
+  console.log(String.fromCharCode(...new Uint8Array(buff.toBase64({ pad: false, alphabet: "base64url" }))));  
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 

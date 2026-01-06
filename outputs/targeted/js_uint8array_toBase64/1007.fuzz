@@ -1,0 +1,43 @@
+"use strict";
+
+
+ 
+
+ 
+function toBase64(bytes) {
+    let bufferSize = -1;
+    return new Promise((resolve, reject) => encoder.encode(bytes, (err, data) => {
+         
+        if (err) {
+            reject(err);
+            return;
+        }
+        bufferSize = data.byteLength;
+        resolve(convert.encode(data));  
+    }));
+}
+
+function toBase64url(bytes) {
+    let bufferSize = -1;
+    bytes = Uint8Array.from(bytes);
+    return new Promise((resolve, reject) => converter.encode(bytes, { alphabet: "base64url", pad: false }, (err, data) => {
+         
+        if (err) {
+            reject(err);
+            return;
+        }
+        bufferSize = data.byteLength;
+        resolve(convert.encode(data));
+    }));
+}
+
+const encoder = new TextEncoder();
+const converter = new TextEncoder({ fatal: true });
+const buffer = converter.encode("Hello");  
+const dataView = new DataView(buffer);   
+const bytes = toBase64(dataView.buffer);  
+const bytes2 = toBase64(dataView.buffer, { alphabet: "url" });  
+const bytes3 = toBase64url(buffer);  
+const bytes4 = toBase64url(buffer, { alphabet: "url" });  
+
+console.log(encoder.encode("Hello"));

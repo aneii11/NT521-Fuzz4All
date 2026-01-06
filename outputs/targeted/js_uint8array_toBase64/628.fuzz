@@ -1,0 +1,32 @@
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+ 
+data[7]++;
+ 
+"use strict";
+const data = new Uint8Array([
+    23, 82, 117, 111, 102, 97, 114,  "b"
+]);
+const b97 = data.toBase64("a");  
+
+"use strict";
+const s1 = "H\u00e3o";
+const str = s1.replace("\n" , "");
+const str = s1.replace("\n\t", "");
+const str = s1.replace("\n\t", "");
+const str = s1.replace("\n","");
+const str = s1.replace("\n","");
+"use strict";
+const s1 = "Hello";
+const str = s1.replace("\n","");
+
+"use strict";
+const x = "hello,world";
+ 
+let first = x.charCodeAt(0);  
+let second = x.charCodeAt(0);  
+first === second;            
+ 
+first = x.charCodeAt(3);  

@@ -1,0 +1,27 @@
+"use strict";
+const bytes = "3q2+7w==";
+ 
+"use strict";
+const bytes = "3q2+7w==";
+ 
+"use strict";
+const bytes = "3q2+7w==";  
+
+exports.read = () => {
+  /* **ArrayBuffer Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `ArrayBuffer.prototype.toBase64(options?)` | Returns a Base64 string representation of the byte array. |
+| `ArrayBuffer.fromBase64(base64, options?)` | Creates a `ArrayBuffer` from a Base64 string. |
+
+**Options**:  
+- `"alphabet": "base64"` (default) or `"base64url"` – selects the character set.  
+- `"pad": "true"` (default) or `"false"` – include or omit padding (`=`).  
+- `"loose": "false"` (default) or `"true"` – allow whitespace or non‑standard padding when decoding.
+
+**Typical usage**
+
+ 
+const ab = new ArrayBuffer(18);
+new Uint8Array([65, 

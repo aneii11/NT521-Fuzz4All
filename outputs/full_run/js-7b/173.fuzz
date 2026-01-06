@@ -1,0 +1,5 @@
+
+
+let vartest= 0
+console.log(vartest)
+vartest-- 

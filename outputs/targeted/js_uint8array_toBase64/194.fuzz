@@ -1,0 +1,10 @@
+"use strict";
+var base64;
+(function(dataView) {
+    base64 = toBase64;
+    var decoder = new TextDecoder();
+    var encoder = new TextEncoder();
+    var encoderView = new DataView(encoder.encode("hell"));
+    var urlB64 = base64(encoderView, { alphabet: "base64url", pad: false });
+    console.log(decoder.decode(base64(encoderView, { alphabet: "base64url", loose: true })));
+})(DataView.prototype);

@@ -1,0 +1,3 @@
+"use strict";
+ 
+"var v = 1234;", void eval("function f() { eval('var v = 5678'); }");

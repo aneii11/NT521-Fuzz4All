@@ -1,0 +1,15 @@
+"use strict";
+
+const t = "a string to be encoded in Base64";
+
+const textEncoder = new TextEncoder();
+const bytes = textEncoder.encode(t);
+
+const base64 = bytes.toBase64();                 
+const restored = Uint8Array.fromBase64(base64);  
+
+const utf16 = Uint16Array.from([0x68, 0x65, 0x6c, 0x6c, 0x6f]);
+const restoredText = restored.toString();  
+
+console.log(restoredText, "is equal to", t);  
+console.log(restoredText);  

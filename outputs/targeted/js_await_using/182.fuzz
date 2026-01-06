@@ -1,0 +1,2 @@
+"use strict";
+"let v = 1234; (let v = 4567;)"

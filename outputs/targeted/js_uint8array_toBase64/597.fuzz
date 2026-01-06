@@ -1,0 +1,23 @@
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+const encodeText = 'encodeString';
+const decodeText = 'decodeString';
+Object.defineProperty(encodeText, 'length', { value: 12, writable: true });
+Object.defineProperty(decodeText, 'length', { value: 12, writable: true });
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const encoded = encoder.encode(encodeText);
+const decoded = decoder.decode(buffer);
+const aTextEncoder = new TextEncoder({ stream: false });
+const aTextDecoder = new TextDecoder({ stream: false });
+const aText = 'another';
+const aArray = new Uint8Array([1,2,3]);
+aArray.set(aText);
+assert.deepEqual(aTextEncoder.encode(aText), aArray);     
+assert.deepEqual(aTextDecoder.decode(aArray), aText);   
+assert.deepEqual(encoded, encoder.encode(encodeText));     
+ 
+ 
+/* In Chrome browsers, you can use the Chrome DevTools

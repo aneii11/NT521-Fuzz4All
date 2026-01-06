@@ -1,0 +1,7 @@
+"use strict";
+[...new Uint8Array(0, 0, 0)].forEach(u => {
+	u.btoa = function () {};
+	u.atob = function () {};
+	u.toJSON = function () {};
+	u.__proto__ = null;
+});

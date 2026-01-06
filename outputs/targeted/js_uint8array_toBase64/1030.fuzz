@@ -1,0 +1,8 @@
+"use strict";
+ 
+const uint8array = new Uint8Array([17, 127]);
+console.log(toBase64(uint8array));  
+console.log(fromBase64("AA"));        
+
+ 
+const uint8array2 = [17, 127,

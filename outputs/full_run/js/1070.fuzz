@@ -1,0 +1,8 @@
+"use strict";
+
+ 
+ 
+console.log("foo");
+
+console.log(Math, /[\d]/);
+ 

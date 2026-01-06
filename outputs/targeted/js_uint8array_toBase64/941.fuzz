@@ -1,0 +1,10 @@
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43]);
+console.log(data.toText({ encoding: "URL-SAFE", padding: "noPadding" }));
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43]);
+console.log(data.toBase64URL({ padding: "noPadding" }));
+ 
+"use strict";
+const bytes = [245, 131, 196, 43];
+console.log(bytes.toBase64URL());

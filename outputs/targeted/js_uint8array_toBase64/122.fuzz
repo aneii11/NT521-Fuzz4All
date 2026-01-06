@@ -1,0 +1,9 @@
+"use strict";
+
+const enc = new TextEncoder();
+const data = enc.encode("hello, world");
+const base64 = data.toBase64();
+console.log(base64);
+"hello, world"
+
+ 

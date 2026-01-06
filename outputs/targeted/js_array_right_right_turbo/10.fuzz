@@ -1,0 +1,7 @@
+'use strict';
+
+
+assertEq(f(), 3);
+assertEq(f(1), 1);
+assertEq(f(2, 3), 2);
+assertEq(f(1, 2), 2);

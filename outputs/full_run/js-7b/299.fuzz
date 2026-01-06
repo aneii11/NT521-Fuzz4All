@@ -1,0 +1,187 @@
+
+
+
+
+
+
+
+    /*
+    const { firstName: fn,...rest } = person;
+    // fn is 'John'
+    // rest is {lastName: 'Doe', age: 30}
+    
+    // OR
+    
+    const fn = 'John';
+    const { firstName,...rest } = { fn,...person};
+    // firstName is 'John'
+    // rest is {lastName: 'Doe', age: 30}   */
+
+
+
+
+
+    /*
+    const [first,...remaining] = 'FooBar';
+    // first is 'F'
+    // remaining is ['o', 'o', 'B', 'a', 'r']
+    
+    // OR
+    
+    const first = 'F';
+    const [first,...remaining] = 'FooBar'; // => first is 'F', remaining is ['o', 'o', 'B', 'a', 'r']   */
+
+
+
+
+
+    /*
+    class Point {
+    constructor(x1, y1, x2, y2) {
+        this.x1 = x1;
+        this.y1 = y1;
+        this.x2 = x2;
+        this.y2 = y2;
+        this.width = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+    }
+    }  
+    let point = new Point(20, 30, 45, 60);
+    console.log(point.width);  */
+
+
+
+
+
+
+    /*
+    const point = { x: 5, y: 5 };
+    const circle = { center: point, radius: 5 };
+    const rectangle = { origin: point, size: { width: 5, height: 10 } };
+
+    const getArea = shape => {
+        if (shape instanceof Circle) {
+        return Math.PI * Math.pow(shape.radius, 2);
+        } else {
+            return shape.size.width * shape.size.height;
+        }
+    }; */
+
+
+
+
+
+    /*
+    function calcCircleArea(radius) {
+        return Math.PI * radius * radius;
+    }
+    console.log(calcCircleArea(5));  */
+
+
+
+
+
+    /*
+    const user = {
+        id: 2,
+        name: '<NAME>',
+        email: '<EMAIL>',
+    };
+    console.log(`${user.name} (${user.email})`);  */
+
+
+
+
+
+    /*
+    async function loadPerson(username, authPayload) {
+        try {
+        const response = await fetch(`https://reqres.in/api/users?page=${page}&per_page=${perPage}`);
+        const person = await response.json();
+        return person;
+        } catch (error) {
+        throw error;
+        }
+    }
+     const person = await loadPerson('2', 'test');
+     console.log(person);  
+    OR
+     * async function loadPerson(username, authPayload) {
+         try {
+         const response = await fetch(
+          `https://reqres.in/api/users?page=${page}
+     &per_page=${perPage}`, null, authPayload
+         );
+         const user = await response.json();
+         return user;
+         } catch (error) {
+         throw error;
+         }   
+
+         };
+         const person = await loadPerson('2', {
+         headers: { Authorization: 'admin, 123456' }
+         });
+         console.log(person);*/
+
+
+
+
+
+
+    /*
+    function delay(amount) {
+        return new Promise(resolve => setTimeout(resolve, amount));
+    }
+
+    function fetchUser() {
+        return new Promise(resolve => {
+        setTimeout(() => {
+           resolve({ id: 1, name: '<NAME>'});
+            }, 3000);
+        });
+    }
+    async function startWorking() {
+        const userPromise = fetchUser();
+        console.log('start working')
+        const user = await userPromise;
+        console.log('I have user', user.name);
+        setTimeout(startWorking, 1000);
+    }
+    startWorking();    
+    */
+
+
+
+
+
+
+    /*
+    const getPerson = async () => {
+        try {
+        const response = await fetch(`https://reqres.in/api/users/2`);
+        const data = await response.json();
+        console.log(data);
+        } catch (error) {
+            console.log(error);
+        }
+    };
+    getPerson();
+    */
+
+
+
+
+    /*
+    const calculateCost = (price, quantity) =>
+    new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if (!price ||!quantity){
+          return reject('missing price or quantity');
+        }
+        return resolve( price * quantity);
+      }, 2000);
+    });
+    
+    calculateCost(10, 10).then( result => {
+        console.log(result);
+        return result + 

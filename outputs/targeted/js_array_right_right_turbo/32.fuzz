@@ -1,0 +1,7 @@
+'use strict';
+var g = function() {};
+function f(a, b, c) {}
+ 
+f(1, 2, 3);
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');

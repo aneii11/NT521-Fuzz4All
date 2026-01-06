@@ -1,0 +1,30 @@
+
+"use strict";
+
+class A {
+  print() {
+    console.log(`A ${super.getName()} ${this.getName()}`);
+  }
+
+  getName() {
+    return "A";
+  }
+
+}
+
+class B extends A {
+  print() {
+    // super.print();
+    console.log(`B ${super.print()} ${this.print()}`);
+  }
+
+  getName() {
+    return "B";
+  }
+
+}
+
+const instance = new B();
+instance.print();
+instance.setName("test");
+instance.print();

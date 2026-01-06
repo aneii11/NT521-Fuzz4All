@@ -1,0 +1,18 @@
+"use strict";
+let first = function () {
+  let x = 2 + 2;
+  return x;
+}();
+console.log(first);
+ 
+"use strict";
+let myAsync = async function () {
+  let x = 2 + 2;
+  return await x;
+}();
+
+"use strict";
+(async () => {
+  let number = await myAsync;
+  console.log(number);
+})();

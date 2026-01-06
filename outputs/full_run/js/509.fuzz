@@ -1,0 +1,7 @@
+"use strict";
+let {a, b, c} = {};
+a = 3;
+b = 4;
+c = 5;
+const addThreeNumbers = (a, b, c) => (+a + +b + +c).toFixed().split(".").pop();
+log (addThreeNumbers(a, b, c));

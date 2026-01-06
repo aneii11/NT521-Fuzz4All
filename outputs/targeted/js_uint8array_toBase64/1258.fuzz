@@ -1,0 +1,17 @@
+"use strict";
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const decoder = new TextDecoder();
+const data = decoder.decode(data);
+console.log(data.every((x) => x === '='));
+try {
+  const encoder = new TextEncoder();
+  const data = encoder.encode("This …is … a …test");
+  const encoded = data.toBase64({ alphabet: "base62" });    
+  const decoder = new TextDecoder();
+  const decoded = decoder.decode(encoded, { stream: true });   
+  console.log(encoded.length === 4);   
+  console.log(decoded.length === 4);   
+  const b64 = data.toBase64({ alphabet: "base64url", loose: true });  
+} catch (err) {
+  console.error("Error

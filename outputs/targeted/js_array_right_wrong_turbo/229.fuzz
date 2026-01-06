@@ -1,0 +1,38 @@
+'use strict';
+var A = (function () {
+    function A() {
+    }
+    function f() {
+        return true;
+    }
+    return f;
+})();
+'use strict';
+function f(thisArg) {
+    return false;
+}
+(function (a) {
+    a.f;
+})({});
+ 
+'use strict';
+(function () {
+    var a = {
+        'value': false,
+        'f' : function () {
+            return true;
+        },
+        'g' : [1, 3, 5, 7, 9],
+        'f2' : function () {
+            this['f']();
+        }
+    };
+    function f() {
+        console.log('ERROR');
+        a['f'].call(a);
+    }
+    for (var i = 0; i < 10; ++i) {
+        f();
+    }
+})();
+'use strict';

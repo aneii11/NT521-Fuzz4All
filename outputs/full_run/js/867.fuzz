@@ -1,0 +1,38 @@
+"use strict";
+a++;
+e[0] = f;
+g += "!";
+console.log(g);
+ 
+"use strict";
+var r = 0;
+function f(x) {
+   try {
+      return r += x;
+   } catch (ex) {
+      throw new RangeError("Illegal value");
+   }
+}
+console.log(f(42), f(123), f(-555), f(true), f(undefined), f(null));
+
+ 
+"use strict";
+function* f(a, b, c) {
+   return a | (b << 8) | (c << 16);
+}
+const s = Array.from(f(1,2,3), (p) => p.toString(16));
+console.log("110000011");
+console.log(Array.from(f(2,13,3), Math.pow(2, 16)).map((p) => p.toString(16)));
+
+ 
+"use strict";
+const m = new Map();
+m.set([Symbol.asyncIterator], "");
+m.set([Symbol.iterator], "");
+m.set(Symbol.prototype.asyncIterator, "");
+m.set(Symbol.prototype.hasInstance, "");
+console.log(m);
+
+/* Please write a function that creates a large array with a value of all `0`s.
+It takes as input an argument representing the number of bits and a boolean representing
+whether

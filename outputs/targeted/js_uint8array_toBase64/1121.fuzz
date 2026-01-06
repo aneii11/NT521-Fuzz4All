@@ -1,0 +1,14 @@
+"use strict";
+try {
+	const buffer = Buffer.alloc(1);
+	toBase64(buffer);
+} catch (e) {
+	console.log(e.message);
+	console.log(e instanceof TypeError);
+	console.log(e instanceof RangeError);
+}
+"use strict";
+function fromBase64(base64) {
+	const buffer = Buffer.from(base64, "base64");
+	return (UInt8Array.from(buffer, "utf8"));
+}

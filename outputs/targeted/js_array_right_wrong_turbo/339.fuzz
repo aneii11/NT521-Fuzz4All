@@ -1,0 +1,17 @@
+'use strict';
+function foo() {
+    try {
+        bar.length;
+        return 1;
+    } catch (e) {
+    }
+    return foo.length;
+}
+function foo() {
+    try {
+        bar.length;
+        return 1;
+    } catch (e) {
+    }
+    return foo.length;
+}

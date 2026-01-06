@@ -1,0 +1,22 @@
+"use strict";
+var f = gen();
+let g = gen();
+let d = 0;
+
+ 
+g.next();
+g.next();
+g.next();
+g.next();
+g = gen();
+g.next();
+
+ 
+let gen1 = gen();
+
+ 
+console.log(g.next().value);
+console.log(f.next().value);
+console.log(g.next().value);
+console.log(g.next().value);
+console.log(g.next().value);

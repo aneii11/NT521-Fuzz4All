@@ -1,0 +1,36 @@
+'use strict';
+if (typeof Array.prototype[Symbol.iterator] == "undefined") {
+    function f() {
+        return Array.prototype.shift.apply(arguments);
+    }
+    var g;
+    if (g = [][Symbol.iterator](),
+        g.next().done)
+        throw new TypeError();
+    var h = f();
+    %OptimizeFunctionOnNextCall(h);
+    for (var i = 0; ; ++i) {
+        var j = f();
+        var k = j.length;
+        if (k >> 2)
+            if (k == 3)
+                TypeError();
+            else if (k == 7)
+                break;
+            else if (k == 11)
+                continue;
+            else {
+                if (k == 9)
+                    for (var l = [], m = 0; ; m++) {
+                        var n = g.next();
+                        var o;
+                        if (n.done) {
+                            l.push(0);
+                            return l;
+                        }
+                        o = n.value;
+                        l[m] = o
+                    }
+            }
+    }
+}

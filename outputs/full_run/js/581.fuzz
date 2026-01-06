@@ -1,0 +1,7 @@
+"use strict";
+let a = Number.NaN;
+let b = 2 + 4;
+print(a + b);
+let y = 6 - 3;  
+y = +y;  
+print(y == 3);

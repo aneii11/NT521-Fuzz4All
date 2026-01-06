@@ -1,0 +1,2 @@
+"use strict";
+"let v = 1234; v++; let [x, y] = v; var t = x++; await using (t) throw 1234;";

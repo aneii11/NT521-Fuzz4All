@@ -1,0 +1,9 @@
+"use strict";
+function fromBase64( base64String, options ) {
+  var decoder = new TextDecoder();
+  var buffers = (options || {}).bufferSize? (function() {
+    if (!options.alphabet) return null;
+
+    var codePoints = [];
+    for (var i = 0; i < base64String.length; i += 4) {
+      var codePoint = ( ( options.alphabet.indexOf(base64String

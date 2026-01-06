@@ -1,0 +1,47 @@
+"use strict";
+result7 = 3.14;
+if (0) {
+    result7 = result7 + 1;
+    result7 = result7 * 2;
+}
+if (0) {
+    console.log(result7);
+}
+ 
+"use strict";
+if (!(0)) {
+}
+if (2) {
+}
+if ("hello" && "goodbye") {
+}
+if (!1) {
+}
+if ("hello" === "hello") {
+}
+if ("hello"!== "world") {
+}
+if (null === "foo") {
+}
+if ("hello" + "world"!== "helloworld") {
+}
+if ("hello" - "world"!== "1") {
+}
+if ("hello" in { "world": 3 }) {
+}
+if ("hello" && true) {
+}
+if (+0 === 0) {
+}
+if (undefined === undefined) {
+}
+if (!(1)) {
+}
+if (String(250) === "250") {}
+if (String(-125) === "-125") {}
+if (String(Infinity) === "Infinity") {}
+if (String(-Infinity) === "-Infinity") {}
+if (!(NaN)) {
+}
+if ("hello" === "hello") {}
+if ("hello"!== "foo") {}

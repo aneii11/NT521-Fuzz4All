@@ -1,0 +1,27 @@
+"use strict";
+{
+    var enc = new TextEncoder();
+    var data = enc.encode("hello, world");
+    var urlB64 = data.toBase64({ alphabet: "base64url", pad: false }); 
+    
+     
+    urlB64 = URL.createObjectURL(new Blob([urlB64], { type: "text/plain" })); 
+    var arrayBuffer = URL.revokeObjectURL(urlB64); 
+
+    const b64 = new Uint8Array(arrayBuffer);  
+}
+"use strict";
+{
+    let arr = new Uint8Array([41, 77, 254, 255]);
+    let base64 = arr.toBase64({ alphabet: "base64url", pad: false });
+     
+     
+    let str = base64;
+    decodeURIComponent(str);
+
+    /* **Uint8Array Helper Proofs**
+
+| Name | Description |
+|-------|------------|
+| `Uint8Array.prototype.toBase64()` | Returns a Base64 string representation of the byte array. |
+| `Uint8Array.fromBase64(base64)` | Creates a `Uint8Array`

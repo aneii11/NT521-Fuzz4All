@@ -1,0 +1,35 @@
+"use strict";
+let names = [{
+  name: "Vinay",
+  age: 30
+}, {
+  name: "Joshua",
+  age: 70
+}, {
+  name: "Christopher",
+  age: 50
+}];
+let allNames = [];
+let byLastName = names.filter((personA) => {
+  let lastNames = personA.name.split(" ");
+  let matches = lastNames.map((part, i) => {return allNames.find((otherPersonA) => otherPersonA.name === part && otherPersonA.age ===  personA.age)});
+  if(matches[0]) {
+    allNames.push(toLastFirst(matches));
+    return false;
+  } else {
+    allNames = [...allNames,...matches];
+    return true;
+  }
+});
+function toLastFirst(sortedNames) {
+  return sortedNames.map(nameA => nameA[0] + " " + nameA.substring(1)).join(" ");
+}
+console.log(byLastName);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

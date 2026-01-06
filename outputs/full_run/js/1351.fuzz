@@ -1,0 +1,14 @@
+"use strict";
+var obj;
+(function () {
+}());
+console.log("Hello");
+console.log("World");
+ 
+ 
+ 
+"use strict";
+var element = document.body;
+element.innerHTML = "hello";
+element.innerHTML = console.log("World");
+element.innerHTML = console.x.join("");

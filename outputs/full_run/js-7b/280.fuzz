@@ -1,0 +1,7 @@
+
+
+let age = null?? 12;
+
+for (const item of [undefined, null, false, '', undefined]) {
+    console.log(item * 2);
+}

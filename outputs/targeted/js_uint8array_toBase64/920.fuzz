@@ -1,0 +1,16 @@
+"use strict";
+const text = new TextEncoder().encode("Hello, world");
+console.log(text);  
+const urlEncoded = text.toBase64({ alphabet: "URL-SAFE", padding: "UTF-8", pad: false });
+console.log(text.toBase64({ alphabet: "URL-SAFE", pad: false }));
+
+ 
+/* **Uint8Array Binary Array**
+
+See: [JavaScript Data Structures/Array](./js-array.md#binary-array).
+
+*This is slightly different from the general binary array interface; however, it has more features.*
+
+Using it is simpler than using arrays of 8 bits, since `Uint8Array` instances do not have to be stored on JavaScript's heap in order to use this interface.
+
+Using an `Uint8Array` as an binary array means you can use the JS primitive types for all of the operations; if you do not know what to use for each primitive type, see `number()` and `string()`.

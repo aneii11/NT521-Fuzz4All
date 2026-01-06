@@ -1,0 +1,34 @@
+
+
+(function (_this) {
+    const person = {
+        firstName: "John",
+        lastName: "Doe",
+        country: "Japan",
+        language: "ES5",
+        continent: "North America",
+        speak() {
+            console.log(`${this.firstName} says hello! from ${this.language}`);
+        },
+    };
+
+    function countArgs() {
+        console.log(arguments);
+        let argsCount = arguments.length;
+        let strArgsCount = (arguments.length > 1? ", " : "") + arguments.length;
+        if (argsCount > 0) {
+            console.log(argsCount);
+        } else {
+            console.log("(no args)");
+        }
+    }
+
+    console.log("person ", person, typeof person);
+    countArgs();
+    countArgs("a");
+    countArgs("a", "b");
+
+    new Promise((resolve, reject) => {
+        resolve(1);
+        console.log("test");
+    }).then((e) => e * e);

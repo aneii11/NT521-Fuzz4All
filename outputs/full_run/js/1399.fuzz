@@ -1,0 +1,56 @@
+"use strict";
+let a = [...a];
+console.y = [];
+console.y = [...a];
+console.y = [...a];
+ 
+"use strict";
+console.z = 0;
+console.z++;
+let fn = {
+  call(ctx, x, y){
+    console.log(x, y);
+    ctx.z++;
+  }
+}
+console.y = fn.call(fn, console.z++, console.y);
+console.z = void 0;
+let arr = [...a];
+console.z = 0;
+console.z++;
+arr.reduce( (y, x) => console.x += x, console.x + "");
+ 
+"use strict";
+console.x = void 0;
+let x = {y:1};
+console.y = new Proxy(x, {
+  apply(tgt, ths, args){
+    try{
+      console.y = ths[args[0]];
+      console.z += args[1];
+    }
+    catch(e){
+      console.log(e);
+    }
+    return Reflect.apply(tgt, ths, args);
+  }
+});
+ 
+"use strict";
+
+function getRandomPos(left, right){
+    return Math.floor(Math.random() * (right - left + 1) + left);
+}
+ 
+for(let i = 0; i < 10; i++)
+    console.log("Hello");
+
+ 
+let r = getRandomPos(0, 600);
+
+ 
+console.log("World");
+for(let i = 1; i < 5; i++)
+    console.log("World");
+
+console.log(`Done at ${new Date()} (UTC)`);

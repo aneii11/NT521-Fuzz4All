@@ -1,0 +1,6 @@
+'use strict';
+console.log(Symbol.iterator.length);
+var y = Symbol.iterator;
+console.log({
+    'length': y.length
+});

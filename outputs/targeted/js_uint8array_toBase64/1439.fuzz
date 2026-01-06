@@ -1,0 +1,29 @@
+"use strict";
+
+
+ 
+ 
+/* **ArrayBuffer Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `ArrayBuffer.prototype.toBase64(options?)` | Returns a Base64 string representation of the byte array. |
+| `ArrayBuffer.fromBase64(base64, options?)` | Creates a `ArrayBuffer` from a Base64 string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set.  
+- `pad`: `true` (default) or `false` – include or omit padding (`=`).  
+- `loose`: `false` (default) or `true` – allow whitespace or non‑standard padding when decoding.
+
+**Typical usage**
+
+ 
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const b64 = bytes.toBase64();           
+
+ 
+const decoded = Uint8Array.fromBase64("3q2+7w==");  
+
+ 
+const enc = new TextEncoder();
+const

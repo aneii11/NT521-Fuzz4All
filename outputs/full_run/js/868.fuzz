@@ -1,0 +1,18 @@
+"use strict";
+var x = 3;
+var y = 4;
+x += y;
+console.log(x);
+/* **V8**
+
+In the `d8` shell, the following features are included in **all** production releases of **V8‑enabled browsers**. The rest of the V8 environment includes only a subset of the features.  
+The same source is used by both a V8 (in the `v8` shell) and Chromium (in the `shells` directory).
+
+| Feature | Typical Usage | Details |
+|---------|---------------|---------|
+| **Classes / inheritance** | Class hierarchies, private fields (`#x`), [static blocks](https: 
+| **Promise support** | `Promise`, `Promise.prototype.catch()` and `Promise.resolve()/reject()`. | For more information, please read [es6-promise](https: 
+| **Async/await** | `async function`, `await`, `for await` with async generators. | For more information, please read [es6-await](https: 
+| **Generators / iterators** | Custom `[Symbol.iterator]` or `[Symbol.asyncIterator]` implementations. | For more information, please read [es6-iterator](https: 
+| **Proxies** | Trap object/array accesses via `Reflect`, adding dynamic behaviour. | For more information, please read [v8-proxies](https: 
+| **TypedArrays / DataView** | Manipulate binary data; slicing, endianness, BigInt support. | For more information, please read [arraybuffer](https: 

@@ -1,0 +1,11 @@
+"use strict";
+const decoder = new TextDecoder();
+const data = decoder.encode("This …is … a …test", { stream: true});
+console.log(data.every((x) => x === '='));   
+ 
+ 
+"use strict";
+const encoder = new TextEncoder();
+const data = encoder.encode("This …is … a …test");
+const b64 = data.toBase64();           
+const decoded = Uint8Array.fromBase64("3q2

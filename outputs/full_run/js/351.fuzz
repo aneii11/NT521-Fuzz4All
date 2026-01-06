@@ -1,0 +1,34 @@
+"use strict";
+const greetV8 = function(myParam = "hello", myParam2 = "world") {
+  return myParam &&!myParam? myParam + myParam2 : myParam + myParam2;
+}
+const myPromise = new Promise((resolve, reject) => {
+  resolve("My V8 Promise");
+});
+const myPromise2 = new Promise((resolve, reject) => {
+  resolve("My DOM API Promise");
+});
+```
+
+There's still an issue. JavaScript's event loops aren't deterministic. They'll keep looping around and running the following statements in unpredictable cycles.
+
+```javascript
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

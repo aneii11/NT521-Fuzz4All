@@ -1,0 +1,34 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+let d = 4;
+let e = 6;
+const addNumbers = (x) => parseInt(a.toFixed() * x.toFixed()) + parseInt(a.toFixed() * c.toFixed());
+const print = console.log; 
+if (addNumbers(a) == 9)
+  console.log("You need to have JS16 too", true);
+print(a);
+print(b);
+print(c);
+print(d);
+print(e);
+/* **V8‑friendly JavaScript Prompts**
+
+- Write strictly‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+- Aim for ≤ 30 lines that weave at least **three** of the modern ECMAScript features listed below.  
+- Output only a single value via `print()` or `console.log()` (if available).  
+- Ensure deterministic, finite execution (no infinite loops or unbounded recursion).
+
+| Feature | Typical Usage |
+|---------|---------------|
+| **Classes / inheritance** | Class hierarchies, private fields (`#x`), static blocks, getters/setters. |
+| **Async/await** | `async function`, `await`, `for await` with async generators. |
+| **Generators / iterators** | Custom `[Symbol.iterator]` or `[Symbol.asyncIterator]` implementations. |
+| **Proxies** | Trap object/array accesses via `Reflect`, adding dynamic behaviour. |
+| **TypedArrays / DataView** | Manipulate binary data; slicing, endianness, BigInt support. |
+| **Maps / WeakMaps** | Key–value stores, custom object hashing behaviour. |
+| **Symbols** | Well‑known symbols (`Symbol.iterator`, etc.) or custom symbols. |
+| **BigInt** | Arithmetic mixing `BigInt` with `Number`. |
+| **RegExp** | Named capture groups, Unicode (`u`) flag. |
+| **Intl** |

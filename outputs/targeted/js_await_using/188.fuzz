@@ -1,0 +1,8 @@
+"use strict";
+"var v = 1234;",
+ 
+"if (!await (v >= 1 && v < 130000)) alert('ERROR: Program is broken because 'v' was not mutated at line 1');",
+ 
+"function doStuff(callback) { setTimeout(() => callback(), 15); }",
+"function callFunction(callback) { doStuff(() => callFunction(callback)); }",
+"callFunction(() => doStuff(function() { callFunction(() => doStuff(() => callFunction(function() { callFunction(() => doStuff(() => callFunction(() => doStuff())}); })}); });",

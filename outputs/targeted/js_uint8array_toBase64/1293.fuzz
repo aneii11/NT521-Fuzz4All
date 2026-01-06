@@ -1,0 +1,20 @@
+"use strict";
+try {
+  console.log(new TextEncoder("utf16le").encode("こんにちは世界!").slice(0, 64).toBase64({ alphabet: "base64url", pad: false }));
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+"use strict";
+try {
+  console.log(Uint8Array.fromBase64("N0Jlc3Q="));  
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+"use strict";
+ 
+const data = Uint8Array.of(0, 1, 2, 3, 4, 5, 6, 7, 8, 9);  
+
+ 
+const encoded = data.toBase6

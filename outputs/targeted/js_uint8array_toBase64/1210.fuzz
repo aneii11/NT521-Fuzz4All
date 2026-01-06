@@ -1,0 +1,17 @@
+"use strict";
+const originalData = new TextEncoder().encode("This is a test");
+new Uint8Array(originalData).set([0x00, 0x0d, 0x0a]);
+const converted = new TextEncoder("utf-8").encode("");
+console.log(originalData);  
+console.log(converted);   
+try {
+  new TextEncoder().encode("");
+  console.log("Encoding string should fail. Please fix the test.");
+} catch (err) {
+  console.assert(err instanceof TypeError, "Expected TypeError.");
+}
+console.log(originalData);  
+console.log(converted);   
+"use strict";
+/* **TextDecoder**  
+The `TextCodec` is a text string format that describes the encoding of data. It should not be used to read the actual bytes; it should only decode `Uint8Array` objects using a standard algorithm. The `TextDecoder` is an example of the TextCodec format – a very short, high‑performance text decoder. If you are using text in this format, see also the [`encoding-detection package`](https: 

@@ -1,0 +1,196 @@
+
+
+
+
+/*function my_function(arg1, arg2) {
+
+    class myclass extends BaseClass {
+        constructor(p) {
+            if (!p) {
+                p = undefined;
+            }
+            super(p);
+            this.x = 43;
+        }
+    }
+
+    function BaseClass(p) {
+        this.s = 36;
+    }
+    function BaseClass2(p) {
+        if (!p) {
+
+            p = undefined;
+        }
+        super(p);
+        this.x = 44;
+    }
+    for (const [key, value] of Object.entries(map)) {
+
+        console.log(value);
+    }
+
+
+    var map = [{
+            key: 1,
+            value: "val 1"
+        },
+        {
+            key: "2",
+            value: "val 2"
+        },
+        {
+            key: 3,
+            value: "val 3"
+        }
+    ];
+
+    var map = [{
+            key: 1,
+            value: "val 1"
+        },
+        {
+            key: "2",
+            value: "val 2"
+        },
+        {
+            key: 3,
+            value: "val 3"
+        }
+    ];
+
+    const numbers = [1, 2, 3, 4, 5];
+
+    var map = [{
+            key: 1,
+            value: "val 1"
+        },
+        {
+            key: "2",
+            value: "val 2"
+        },
+        {
+            key: 3,
+            value: "val 3"
+        }
+    ];
+
+    var map = [{
+            key: 1,
+            value: "val 1"
+        },
+        {
+            key: "2",
+            value: "val 2"
+        },
+        {
+            key: 3,
+            value: "val 3"
+        }
+    ];
+
+    var arr = [...numbers, 6, 7, 8];
+
+// [1, 2, 3, 4, 5, 6, 7, 8]
+
+    [...numbers, 6, 7, 8].forEach(function (item, index, array) {
+        console.log(item);
+    };);
+
+    var myObject = {
+        a: 100
+    };
+
+    var keyCount = 0;
+
+    for (var key in myObject) {
+        keyCount = keyCount + 1;
+        console.log(key);
+    }
+    console.log(keyCount);
+
+}*/
+//
+
+//my_function()
+
+let array_3D = [["1"], [1, 2]];
+let array_2D = [[1, 2]];
+let array = [...array_3D,...iterator_array(array_2D)];
+forEach_array(array, function (item, index) {
+    let key = `[${index}]`;
+    for (const k in item) {
+        let new_key = key + `.${k}`;
+        if (item[k]['constructor'] == BigInt) {
+
+            delete item[k];
+
+            //console.log(item.key);
+            continue;
+        }
+        if (item[k]['constructor'] == BigInt) {
+            item[k] = BigInt(item[k])
+            continue;
+        }
+        item[new_key] = item[k];
+        delete item[k];
+    }
+});
+
+
+for (let k in array) {
+    console.log(k);
+}
+
+let new_arr = array.reduce(
+    function (object, item) {
+        for (const key in item) {
+            object[key] = item[key];
+        }
+        return object;
+    },
+    {}
+)
+
+
+// let new_arr = array2.concat(array1);
+console.log(new_arr);
+
+
+function iterator_array(array) {
+
+    var it = {
+        array_index: 0,
+        array: array
+    };
+    it.__next__ = function () {
+        try {
+            var item =
+                this.array[this.array_index];
+            this.array_index++;
+            return {
+                value: item,
+                done: false
+            };
+        } catch (err) {
+            return {
+                value: undefined,
+                done: true
+            };
+        }
+    };
+    return it;
+}
+
+function forEach_array(array, operation) {
+    if (array['constructor'] == Array) {
+
+        if (array.length > 0) {
+            for (const k in array[0]) {
+                operation(array[0][k], k)
+            }
+        }
+    } else {
+        if (array.array.length > 0) {
+            for (const k in array.array[0]) {
+                operation(array.array[0

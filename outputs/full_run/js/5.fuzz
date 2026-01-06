@@ -1,0 +1,29 @@
+"use strict";
+
+```
+You should get a prompt similar to the following:
+```
+> use strict
+
+use strict? : 7526
+```
+
+# Conclusion
+While the program is still valid in JS and `use strict` is valid in TS, it should probably be avoided. Instead, you should use `import`/`export` / dynamic imports as appropriate.
+
+## Tips
+- Use trailing commas in all your new and old JavaScript files, especially when importing objects (`import { foo, bar as baz } from "my-module"`).
+- Use single‑line statements sparingly or use multiple lines for new and old JavaScript files.
+- Use `console.log()` for debugging and print messages to the user.
+- Use `try/catch` statements to avoid accidentally breaking your entire code base.
+- Use the new `Proxy` API to create **lightweight** objects with a **trappable** behaviour.
+- For **lightweight** objects, try to use `Reflect.set` and `Reflect.get`. Otherwise use regular `Object.defineProperty` and `Object.getOwnPropertyDescriptor`.
+- Use `Object.defineProperty` and `Reflect.defineProperty` to handle **properties**.
+- Use `Object.getOwnPropertyDescriptor` and `Reflect.getOwnPropertyDescriptor` to handle **prototypes**.
+- When you're not sure how to do something, ask a friend or colleague.
+- Use `try...catch...finally...` clauses to catch **all** errors, in case anything unexpected occurs.
+- Use `assert()` statements to catch errors before they're reported to the user.
+- Use `Array.prototype.from` to convert typed arrays into array-like objects.
+
+## Helpful links
+- [MDN - String methods documentation](https: 

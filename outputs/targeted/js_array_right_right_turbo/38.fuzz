@@ -1,0 +1,9 @@
+'use strict';
+function f() {
+  var arr = new Array(3, 4);
+  arr.__proto__ = Array.prototype.constructor.prototype;
+  arr.__proto__.__proto__ = Object.getPrototypeOf(arr);
+  arr.__proto__.__proto__.__proto__ = Object.getPrototypeOf(arr);
+  arr.__proto__.__proto__.__proto__.__proto__ = Object.getPrototypeOf(arr);
+}
+f();

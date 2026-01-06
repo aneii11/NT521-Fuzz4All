@@ -1,0 +1,24 @@
+"use strict";
+
+
+ 
+const obj = new Map();
+obj.set("x", 5);
+
+ 
+const map = new Map([[1, "a"], [2, "b"]]);
+console.log(map.get("x"));
+map.set("x", 5);
+
+ 
+var arr1 = [1, 2, 3];
+console.log(arr1[2]);
+
+ 
+return function*() { this[Symbol.asyncIterator]() };
+
+ 
+return { [Symbol.asyncIterator]() {} }
+
+ 
+return this[Symbol.asyncIterator]().next().value;

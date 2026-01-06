@@ -1,0 +1,14 @@
+"use strict";
+if (!ArrayBuffer.prototype.slice) {
+	Object.defineProperty(ArrayBuffer.prototype, "slice", {
+		value(start, end) {
+			const source = this.buffer;
+			const target = new Uint8Array(source.byteLength);
+			target.set(source.subarray(start, end));
+			return target;
+		},
+	});
+}
+ 
+"use strict";
+function generateUint16(value, offset, step)

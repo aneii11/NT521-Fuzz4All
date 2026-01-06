@@ -1,0 +1,12 @@
+ 
+
+
+  console.log(
+    'The following features are currently not supported in your browser: ',
+    unsupportedESFeatures.join(', ')
+  );
+}
+
+/* Check for ES features in the browser */
+
+checkBrowserSupport();

@@ -1,0 +1,145 @@
+
+
+/*Functions and classes*/
+
+const newFunction = arrowFunction => {
+  console.log('Hello arrow function');
+};
+newFunction(() => {});
+
+const object1 = {};
+const object2 = new Object();
+console.log(object1 == object2);
+
+const a = 1;
+const b = a;
+console.log(a, b);
+// 1 1
+a = 2;
+console.log(a, b);
+// 2 2
+
+const object1 = new Object();
+const object2 = new Object();
+object1.prop = {};
+object2.prop = object1.prop;
+object1.prop.child = 'child';
+
+console.log(object2.prop);
+// { child: 'child' }
+
+const obj1 = {};
+const obj2 = Object.assign(obj1);
+const obj3 = Object.assign({}, obj1);
+const obj4 = Object.assign({}, obj1, { name: 'Hulk' });
+// let obj3 = {...obj1 };
+// let obj4 = {...obj1, name: 'Hulk' };
+console.log(obj2, obj3, obj4);
+// {} {} {} { name: 'Hulk' }
+
+const newFunction = () => {};
+console.log((newFunction = () => ({}))());
+
+const func1 = async function () {
+  console.log('Async Function');
+};
+
+const functionAsync1 = async () => {
+  console.log('Async Arrow Function');
+};
+
+async function functionAsync2() {
+  return new Promise((resolve, reject) => {
+    setTimeout(function () {
+      resolve('Async Function 2');
+    }, 1000);
+  });
+}
+
+// Promise 2, functionAsync, async, await, async generators
+function asyncFunction1(a, b) {
+  console.log('a', a);
+  setTimeout(function () {
+    const a1 = a + b;
+    console.log('async function a1', a1);
+    setTimeout(function () {
+      const b1 = a1 + 1;
+      console.log('async function b1', b1);
+    }, 1000);
+  }, 1000);
+}
+
+const promise = new Promise((resolve, reject) => {
+  setTimeout(function () {
+    resolve(1000);
+  }, 1000);
+});
+
+async function asyncFunction2(a, b) {
+  console.log('a', a);
+  console.log('b', b);
+  const a1 = await promise;
+  console.log('async function a1', a1);
+  setTimeout(function () {
+    const b1 = a1 + 1;
+    console.log('async function b1', b1);
+  }, 1000);
+}
+
+asyncFunction2(10, 20);
+
+for (i of []) console.log(i);
+// for (const i of []) console.log(i);
+
+// const obj = 10;
+// switch (obj) {
+//   case 1:
+//     break;
+
+//   case 2:
+//   case 3:
+//     console.log('2 or 3');
+//     break;
+
+//   default:
+//     console.log('something else');
+//     break;
+// }
+
+function showPerson(person) {
+  console.log(person);
+  // { name: 'Bruce', age: 35, hasFriends: true };
+  for (property in person) {
+    console.log(`${person.name} ${property}`);
+    // Bruce name
+    // Bruce friends
+  }
+}
+
+let person = {
+  name: 'Bruce',
+  age: 35,
+  hasFriends: true,
+  friends: ['Clark', 'Steve', 'Ron'],
+};
+
+person.friends.push('Andy');
+
+console.log(person.friends);
+// ["Clark", "Steve", "Ron", "Andy"];
+
+// function toUpperCase(str) {
+//   return str.toUpperCase();
+// }
+
+// let name = 'Bruce';
+// const upperName = toUpperCase(name);
+// const upperName1 = name.toUpperCase();
+// const upperName2 = toUpperCase(name = 'Ashlee');
+
+// function splitName(name) {
+//   return name.split(' ');
+// }
+
+// let names = 'Bru<NAME>';
+// const names

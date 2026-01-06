@@ -1,0 +1,32 @@
+"use strict";
+const bits = {
+  "base32": 32,
+  "base62": 62,
+  "base64": 64,
+  "base64url": 64,
+};
+const alphabet = "abcdefghijkmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz1234567890+_"[bits["base62"]];
+const padded = (input) => {
+  if (input === "") return input;
+  return input.padStart(bits[bits["base64"]], "");
+};
+export function fromBuffer(buffer) {
+  return new Uint8Array(
+    Array.prototype.slice.call(buffer, 2, 2 + 8 * bits[buffer.slice(-13).slice(-6)])
+  );
+}
+export function toBuffer(input) {
+  if (Uint8Array.from === Buffer.from) return Uint8Array.from(input);
+  return Uint8Array.from(input, (byte) => (byte >> 2) | ((byte & 3) << 4));
+}
+const validSymbols =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_" +
+  new Array(4 * bits["base64"]).fill("-").map(() => {
+    return alphabet[Math.abs(Math.floor(Math.random() * alphabet.length))];
+  }).join("");
+const decode = (input) => input.reduce((base, symbol) => {
+  if (validSymbols!== alphabet) {
+    return;
+  }
+  const offset = alphabet.indexOf(symbol);
+  return { base:

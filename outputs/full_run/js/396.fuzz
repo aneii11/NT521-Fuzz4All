@@ -1,0 +1,36 @@
+"use strict";
+ 
+const mySymbol = Symbol();
+const mySymbolTwo = Symbol();
+console.log(mySymbol === mySymbolTwo, mySymbol === Symbol());
+ 
+console.log(mySymbol!== Symbol("foo"));
+ 
+console.log(Number.prototype[Symbol.toPrimitive]);
+ 
+Number.prototype[Symbol.toPrimitive] = function() { return (this) };
+ 
+console.log(Number.prototype[Symbol.toPrimitive](10), Number.prototype[Symbol.toPrimitive](10).toString());
+ 
+const myCustomArray = [1, 2, 3, 4];
+ 
+console.log(myCustomArray);
+ 
+var customFlatArray = [].concat.apply([], myCustomArray);  
+console.log(customFlatArray);
+ 
+var result1 = (function(arr) {
+  for (const value of arr[Symbol.iterator]())
+    console.log(value);
+})(myCustomArray);  
+console.log(result1);
+/* **V8‑friendly JavaScript Prompts**
+
+- Write strict‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+- Aim for ≤ 30 lines that weave at least **five** of the modern ECMAScript features listed below.  
+- Output only a single value via `print()` or `console.log()` (if available).  
+- Ensure deterministic, finite execution (no infinite loops or unbounded recursion).
+
+| Feature | Typical Usage |
+|---------|---------------|
+| **Classes / inheritance** | Class hierarchies, private fields (`#x`), static blocks, getters/set

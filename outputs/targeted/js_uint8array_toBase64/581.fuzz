@@ -1,0 +1,9 @@
+"use strict";
+<fim_middle>const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+const b64 = data.toBase64({ alphabet: "base64url", pad: false });
+"use strict";
+const urlB64 = data.toBase64({ alphabet: "base64url", pad: false, loose: true });
+"use strict";
+const urlB64 = data.toBase64({ alphabet: "base64url", pad: false, loose: true });

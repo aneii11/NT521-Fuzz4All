@@ -1,0 +1,2 @@
+"use strict";
+"let D = 0; let d = 1; let i = new F(new G(true)); let j = new F(new G(false)); let n = function* (a = false) { try { yield i; yield i; yield d; yield* g(this.f(), this.g(), this.i()); yield* g(); } finally { d++; } }; for (let f = 1;; ++f) yield f; }; function F(r) { this.n = r; } function G(k) { this.s = k; } function* g(p, u, v) { if (p || u) { try { yield this; yield i; yield this; yield d; yield* g(this.f(), this.g(), this.i()); yield* g(); } finally { d++; } }; for (let f = 1;; ++f) yield f; };";

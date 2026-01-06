@@ -1,0 +1,14 @@
+"use strict";
+let a = 3;
+const adder = (a, b) => a + b;
+let start = true;
+const log = console.log
+if (start)
+  start = false;
+log(a, adder(a, a));
+let arr1 = [2, 2, 32434343434, 2]
+let arr2 = [45234]
+log(a, adder(arr2, arr2));  
+log(a, adder(arr1, arr1));  
+log(a, adder(arr1, arr2));  
+log(a, adder(arr1, arr1

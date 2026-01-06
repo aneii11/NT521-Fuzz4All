@@ -1,0 +1,15 @@
+'use strict';
+
+
+var f = function() { 
+  var arr = new Int8Array(40);
+  for(var i = 0; i < arr.length; i++) arr[i]++;  
+};
+
+var b = f.bind({
+    "a1": 0,
+    "a2": 24
+});
+
+for(var j = 0; j < 100; j++) b(); 
+console.log(b());  

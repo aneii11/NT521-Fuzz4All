@@ -1,0 +1,22 @@
+'use strict';
+function World() {
+}
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+var world = new World();
+ 
+ 
+ 
+ 
+ 
+ 

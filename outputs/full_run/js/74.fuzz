@@ -1,0 +1,6 @@
+"use strict";
+try {
+  eval("let result = 3;");
+} catch (exc) {
+  console.log(exc);
+}

@@ -1,0 +1,32 @@
+"use strict";
+let myComplexExpression = (a, b) => a * b;
+const myComplexExpression = 5 + 6 * 7;
+console.log(myComplexExpression + 10);  
+const myArray = [1, 2, 4];
+let arraySum = 0;
+for (let i = 0; i < myArray.length; i++) {
+  const index = myArray[i];
+  const element = index * 10;
+  arraySum += element;
+}
+console.log(arraySum);  
+const myMap = new Map([
+  ['a', 1],
+  ['b', 2],
+  ['b', 3],
+  ['a', 2],
+  [0, 1]
+]);
+let mapCount = 0;
+for (let [key, value] of myMap) {
+  console.log(key + ":" + value);
+  mapCount++;
+}
+console.log(`the map has ${mapCount} items`);  
+console.log(myMap.get('a'));  
+console.log(Object.keys(myMap).length + myMap.size + Object.values(myMap).length);  
+const myWeakMap = new WeakMap();
+myWeakMap.set(myMap, { foo: 1 });
+console.log(myWeakMap);  
+const myWeakSet = new WeakSet([2]);
+console.log(myWeakSet);

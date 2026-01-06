@@ -1,0 +1,12 @@
+"use strict";
+function greeting(name) {
+    console.log("Hello", name);
+    let result8 = "Hello".concat(" ", name);
+    console.log(result8);
+    console.log(name.length);
+    console.assert(name.length, false, "Fail to match length");
+    return result8;
+}
+const result9 = greeting("World!");
+console.assert(result9, "fail");
+ 

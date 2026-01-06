@@ -1,0 +1,30 @@
+"use strict";
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+const data = enc.encode("hello, world");
+const encoded = data.toBase64Options({ alphabet: "alphabet", pad: true });
+const restored = dec.decode(encoded);
+console.log(restored);  
+
+function compare(a, b) {
+  return a - b;
+}
+
+ 
+const dataOrdered = [...data.values()].sort((a, b) => compare(a, b));
+ 
+"use strict";
+const data2 = new Uint8Array([2, 5, 19, 2]);
+console.log(data2.toBase64Options());
+```
+- https: 
+- https: 
+- https: 
+- https: 
+- https: 
+
+
+## Links
+
+- https: 
+- https: 

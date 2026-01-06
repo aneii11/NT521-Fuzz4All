@@ -1,0 +1,32 @@
+"use strict";
+let obj = {
+  a: 5,
+  b: 10,
+};
+obj.c = 15;
+let sum = function (a) {
+  return a + obj.a;
+}
+let myNumber = sum(20);
+console.log(myNumber);
+ 
+"use strict";
+let arr = [
+  {
+    one: 1,
+    two: 2,
+  },
+  {
+    one: 3,
+    two: 4,
+  },
+];
+arr.push({
+  one: 5,
+  two: 6,
+});
+let sum = function (a) {
+  return a + arr.one;
+}
+let myNumber = sum(20);
+console.log(myNumber);

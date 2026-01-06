@@ -1,0 +1,7 @@
+"use strict";
+function toBase64Url(uint8Array, options) {
+	options = options || {};
+	const { alphabet = "base64url", pad } = options;
+	const base64 = alphabet === "base64"
+		? uint8Array.reduce((a,b) => a + String.fromCharCode(b), "")
+		: uint8Array.reduce((a

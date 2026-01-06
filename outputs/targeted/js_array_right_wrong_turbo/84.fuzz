@@ -1,0 +1,8 @@
+'use strict';
+if (!(Math.log2)) {
+    ;
+    Math._LOG2E = 0.6931471805599453;
+    Math.log2 = function(n) {
+        return Math._pow(n, Math._LOG2E);
+    };
+}

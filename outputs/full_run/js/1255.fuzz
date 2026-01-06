@@ -1,0 +1,38 @@
+"use strict";
+console.x = { "a": 1, "b": 2 };
+ 
+
+const doIlikeTheWorld = (function(){
+    let answer = false;
+    return function(){
+        return answer
+    };
+}())
+
+console.log("Do you like the world?");
+console.log(doIlikeTheWorld());
+
+function name(){
+     return "John"
+}
+console.log("What is your name?");
+console.log(name());
+
+function favoriteNumber(){
+    return 8863
+}
+console.log("What is your favorite number?")
+console.log(favoriteNumber());
+console.log(8863);
+let favoriteNumber = Number;
+console.log(favoriteNumber("73984"));
+
+function nameAndFavoriteNumber(){
+     return name();
+}
+console.log(nameAndFavoriteNumber());
+console.log(4771);
+
+let favoriteNumberAndName = nameAndFavoriteNumber ;
+console.log(favoriteNumberAndName());
+console.log(8863);

@@ -1,0 +1,13 @@
+"use strict";
+let myNumber = 2;
+const myBoolean =!myNumber;
+const myObject = {
+  foo: 1,
+  bar: "Hello",
+  addOne: num => {
+    myNumber = num + myNumber;
+    return `I added 1: ${myNumber}`;
+  }
+}
+console.log(myObject.foo), console.log(myNumber);
+console.log(myObject.bar) + myObject.addOne(-3);

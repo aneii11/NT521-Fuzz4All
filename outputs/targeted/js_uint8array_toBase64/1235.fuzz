@@ -1,0 +1,24 @@
+"use strict";
+ 
+let encoder = new TextEncoder();
+let data = encoder.encode(data);
+encoder.encode(data);
+
+encoder.encode("A");  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+console.log(data.every((x) => x === "AA"));  
+ 
+ 
+ 
+const b64 = "VGhpcyBpcyBhID0=";
+let dv = new DataView(Uint8Array.fromBase64(b64));
+dv.setUint16(0, 0x1234, true);
+dv.setUint32(2, 0xFEDCBA98, true);
+console.log(dv.getInt16(0, true));  

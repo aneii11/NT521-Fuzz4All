@@ -1,0 +1,28 @@
+"use strict";
+ 
+async function ret(e) {
+    return e * 2;
+}
+ 
+let x = ret(2);
+ 
+x = 3;
+ 
+async function myFunc(_pMyFunc) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            reject("foo bar");
+        }, 1000);
+    });
+}
+myFunc(async () => new Promise((resolve, reject) => {
+    await ret(25);  
+    resolve("This line should be executed");
+};
+ 
+let x = await myFunc(() => new Promise((resolve, reject) => {
+    await ret(25);  
+    resolve("This line should be executed");
+});
+return promise.then((res) => "Yip");
+}).catch((err) => "Boo");

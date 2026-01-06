@@ -1,0 +1,14 @@
+"use strict";
+ 
+ 
+"eval"  
+eval("/* Base64 JavaScript program */" +
+"\n" +
+"const arr = [245, 131, 196, 43]; // Uint8Array of 8-bit integers \n" +
+"\n" +
+"const urlEncoded2 = arr.toBase64({ pad: false, padding: \"UTF-8\" }); \n" +
+"console.log(urlEncoded2); // \"VGVzdA==\" \n" +
+"\n" +
+"const data2 = Uint8Array.fromBase64(urlEncoded2, { alphabet: \"base64url\", loose: true }); \n" +
+"data2[6] = 77;\n" +
+"console.log(data2);  

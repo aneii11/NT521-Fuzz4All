@@ -1,0 +1,22 @@
+"use strict";
+console.log(`
+ 
+
+ 
+const array = new Array(-0.0);
+const { Number } = require('es6-number-extras')
+const { String } = require('es6-string-extras')
+const { URL } = require('es6-url')
+const { Boolean } = require('es6-boolean-extras')
+const { Function } = require('es6-function-extras')
+
+function addStringsArray (x) {
+  const result = [];
+  for (let [i, s] of x) {
+    result.push('str' + i)
+  }
+  return result;
+}
+
+ 
+Promise.resolve().then(() => addStringsArray(array));`);

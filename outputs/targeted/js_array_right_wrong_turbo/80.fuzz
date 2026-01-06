@@ -1,0 +1,19 @@
+'use strict';
+ 
+function f(a) {
+    var c = 1;
+    while (c < 5) {
+        return a
+    }
+    return a
+}
+(function() {
+    var a = [0, 1, 2];
+    for (var b = f(0); ; ) {
+        if (b >= 5) {
+            return
+        }
+        a = a.concat([b]);
+        b += 1
+    }
+})();

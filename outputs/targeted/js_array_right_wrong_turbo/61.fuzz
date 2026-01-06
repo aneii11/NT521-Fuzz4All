@@ -1,0 +1,11 @@
+'use strict';
+%PrepareFunctionForOptimization('%OptimizeFunctionOnNextCall(f)');
+if (typeof Array.prototype.pop == "undefined") {
+    var i = -1, j;
+    while ((j = f.next()).done) {
+        while (++j < 16)
+            Array.prototype.push.call(j, 1);
+        return j
+    }
+}
+'use strict';

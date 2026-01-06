@@ -1,0 +1,8 @@
+'use strict';
+function f() {
+  var arr2 = {length: 1024};
+  for (var i = 0; i < arr2.length; ++i)
+    arr2[i].y = i;
+  return arr2;
+}
+f();

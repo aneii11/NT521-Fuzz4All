@@ -1,0 +1,5 @@
+
+
+const a = [1,2,3];
+console.log( a.includes(4), a.map(x => x ** 2), Object.values(a),
+              a.flatMap(x => (a.includes(x))? [0] : []), a.findLast(x => x === 2));

@@ -1,0 +1,31 @@
+"use strict";
+console.x = [];
+console.x[0] = 1;
+console.x.push(...["a", "b", "c"]);
+console.x;
+console.x;
+console.x.push(...["d", "a", "e"]);
+console.x;
+console.x.push("y");
+console.x;
+console.x = [1,2,3];
+console.x.unshift(`a_${console.x.length + 1}`);
+console.x;  
+console.x;
+console.x;
+console.x;
+console.x;
+ 
+ 
+d8(`
+const f = function (value) { return Number.parseFloat(value); }
+const f2 = (a) => f(a);
+console.log(f2(9));  
+const d = Promise.resolve(99);
+d.then(f2)  
+console.log((0, function_1.function_0)(true));  
+console.log((0, function_1.function_1)(false));  
+new Proxy().setPrototypeOf(0,1);
+`)
+;
+ 

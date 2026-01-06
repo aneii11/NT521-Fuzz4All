@@ -1,0 +1,48 @@
+"use strict";
+let sum = function (a, b) {
+  return a + b;
+}
+let x = {
+  1: 10,
+  2: 20,
+  3: 30,
+}
+let y = {
+  1: 'A',
+  2: 'B',
+  3: 'C'
+}
+let z = {
+  1: {
+    name:'Bob',
+    friends: 3
+  },
+  2: {
+    name:'Charlie',
+    friends: 1
+  },
+  3: {
+    name: 'Mike',
+    friends: 2
+  }
+}
+x[10] = 5;
+x[100] = `${5} is ${sum}`;
+y[3] = {
+  __v: 1,
+  name: 'Mike',
+  friends: 2
+}
+y[3].friends = 6
+z[1].friends = y
+Object.assign(z[1], x)
+console.log(z);
+ 
+"use strict";
+require("buffer").Buffer.prototype.readInt32BE = require("buffer/").Buffer.prototype.readInt32BE
+require("buffer").Buffer.prototype.readInt32LE = require("buffer/").Buffer.prototype.readInt32LE
+require("buffer").Buffer.prototype.writeInt32BE = require("buffer/").Buffer.prototype.writeInt32BE
+require("buffer").Buffer.prototype.writeInt32LE = require("buffer/").Buffer.prototype.writeInt32LE
+let sum = require('./function-test').sum
+let myNumber = new Number(sum(5, 5))
+console.log(myNumber);

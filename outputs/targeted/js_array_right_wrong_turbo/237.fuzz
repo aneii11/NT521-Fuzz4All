@@ -1,0 +1,11 @@
+'use strict';
+var oldGiggles = {
+    'name': 'Catherine',
+    'age': 42,
+   'sex': 'unknown',
+    'height': 58,
+   'married': false,
+    'family': ['John', 'Kate', 'Joe'],
+};
+oldGiggles['height'] = 65;
+console.log(JSON.stringify(oldGiggles) === JSON.stringify(oldGiggles.height = 65));

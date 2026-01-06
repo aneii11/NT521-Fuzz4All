@@ -1,0 +1,21 @@
+"use strict";
+try {
+  const bytes = new Uint8Array(10, 1);
+  const str = bytes.toBase64();
+  console.log("str", str);
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+"use strict";
+try {
+  const dataView = new DataView(Uint8Array.fromBase64("Z29vZ2xl", { alphabet: "base64" }));
+  console.log(dataView.getUint8());  
+  console.log(dataView.getUint8(0));  
+   
+  console.log("dataView", dataView.toString());
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+"

@@ -1,0 +1,8 @@
+"use strict";
+const { TextEncoder, TextDecoder } = require("./node_modules/util");
+try {
+  const bytes = Uint8Array.from("こんにちはworld!".split("")).toBase64();
+  console.log(bytes);
+} catch (err) {
+  console.error(err);
+}

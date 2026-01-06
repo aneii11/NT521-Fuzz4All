@@ -1,0 +1,13 @@
+"use strict";
+
+
+var a = 2;
+var b = 3;
+var c = 1;
+var d = 42;
+var e = [a, b];
+var f = 5;
+var g = "Hello World";
+var x = '123'.split('');
+
+console.log(4, a += -1, typeof(4), b, c, [e, e, c][0], f * 2, d, a, g,...x);  

@@ -1,0 +1,12 @@
+"use strict";
+try {
+  const data = Uint8Array.from("This …is … a …test".codePoints(), () => 0x743F, { byteLength: 6 });
+  const encoder = new TextEncoder();
+  const rest = Uint8Array.from(encoder.encode(data), { from: 2, to: data.length - 6, encoding: "utf-8" });
+  console.log(rest.every((x) => x === '='));   
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+ 
+ 

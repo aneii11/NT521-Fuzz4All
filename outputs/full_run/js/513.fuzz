@@ -1,0 +1,11 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+const addNumbers = (a, b, c, i) => addNumbers(a * a, b + c - a * b + b * a, c, ++i);
+addNumbers(a, b, c, 0);
+let start = true;
+const log = console.log
+if (start)
+  start = false;
+log(a, addNumbers(a, b, c, 0));

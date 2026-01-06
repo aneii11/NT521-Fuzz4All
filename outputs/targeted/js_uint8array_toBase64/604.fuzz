@@ -1,0 +1,22 @@
+"use strict";
+const dec = new TextDecoder();
+dec.decode(
+    Btoa.encode(
+        Uint8Array.fromBase64(b64)
+    ),
+),
+console.log(dec.decoded);
+"use strict";
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+console.log(
+    encoder.encode(
+        decoder.decode(
+            Uint8Array.fromBase64(b64).buffer
+        ),
+    ).buffer
+);
+ 
+/* There is no replacement that replaces all instances of this type of Base64 data.
+In our example above, we can replace instances by appending them with additional characters, such as '='. * /
+

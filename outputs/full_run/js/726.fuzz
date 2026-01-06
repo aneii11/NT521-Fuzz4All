@@ -1,0 +1,13 @@
+"use strict";
+let y = "foo";
+y = "bar";
+try {
+    x = y;
+} catch(e) {
+    console.log(e);
+}
+ 
+"use strict";
+for (let i = 0; i < 1e8; i++) {
+    console.log(i);
+}

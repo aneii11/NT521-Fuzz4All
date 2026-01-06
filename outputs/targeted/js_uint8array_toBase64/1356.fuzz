@@ -1,0 +1,5 @@
+"use strict";
+const bytes = Uint8Array.from("こんにちは世界!".split(""));         
+const b64 = bytes.toBase64({ alphabet: "base62", pad: true });
+console.log(`Encoded: ${b64}`);
+bytes.toBase64({ pad: false });

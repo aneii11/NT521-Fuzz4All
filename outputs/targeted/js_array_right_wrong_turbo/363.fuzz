@@ -1,0 +1,10 @@
+'use strict';
+function newWorld() {
+  return new World();
+}
+World;
+ 
+'use strict';
+function newWorld() {
+}
+new World;

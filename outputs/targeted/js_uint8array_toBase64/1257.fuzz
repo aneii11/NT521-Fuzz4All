@@ -1,0 +1,6 @@
+"use strict";
+try {
+   
+   
+  console.log((new Uint8Array ([0x61,0x61,0x61]).toString()));  
+  console.log((new Uint8Array ([0x61,0x61,0x61]).toString("utf-8")));  

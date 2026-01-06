@@ -1,0 +1,18 @@
+"use strict";
+try {
+  const encoder = new TextEncoder();
+  const data = encoder.encode("This is a test");
+  const b64 = data.toBase64();
+  const urlB64 = b64.toBase64({ base64: false, base64url: true, pad: false });
+  const data2 = Uint8Array.fromBase64(b64, { alphabet: null, pad: false });
+  const data3 = Uint8Array.fromBase64(urlB64, { alphabet: null, pad: false });
+  const data4 = Uint8Array.from(data2);
+  console.log(
+    data.length === data2.length &&
+      data2.equals(data3) &&
+      data3.length!== data.length &&
+      data3.equals(data4)
+  );
+} catch (err) {
+  console.error("Error: ", err);
+}

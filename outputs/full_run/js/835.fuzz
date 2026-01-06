@@ -1,0 +1,49 @@
+"use strict";
+let foo = 42;
+foo = 43;
+foo++;
+print(foo);
+
+"use strict";
+let foo = {};
+foo.__defineGetter__('bar', () => '42');
+print(foo.bar);
+let foo = {};
+("bar" in foo);
+ 
+"use strict";
+let foo = 42;
+"use strict";
+{
+    var foo = 43;
+}
+foo = 43;
+foo++;
+foo--;
+foo **= 3;
+foo += 42;
+foo -= 42;
+let fooBar = 42;
+let fooBaz = foo;
+print(foo + fooBar + fooBaz);
+let fooBarBaz = 42;
+"use strict";
+let fooFoo = 42;
+"use strict";
+function fooFoo() {
+    (function () {
+        console.log("I love you");
+    })();
+    "use strict";
+    (function () {
+        console.log("I'm using");
+    })();
+}
+fooFoo();
+"use strict";
+var fooFoo = 42, fooFoo = 43;
+"use strict";
+var fooFoo = 42, fooBoo = 43;
+"use strict";
+(var fooFoo = 42, var fooFoo = 43);
+

@@ -1,0 +1,4 @@
+
+
+/* 
+for..of works with iterators (generators, strings, maps, sets) and iteration protocols (Array.values, Array.entries, TypedArray.entries), but you can use it to traverse other non-iterable object like objects (Object.values, Object.entries, Object.fromEntries), classes (new class extends Another {...}) and even regular functions*/

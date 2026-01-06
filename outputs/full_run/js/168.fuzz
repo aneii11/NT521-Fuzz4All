@@ -1,0 +1,30 @@
+"use strict";
+let result7 = Math.random();
+result7 = 2345;
+if (0) {
+    console.log(0);
+}
+let result9 = Math.random();
+result9 = 123;
+while (0) {
+    console.log(0);
+}
+ 
+"use strict";
+let result12 = Math.random();
+result12 = 100;
+console.log(0);
+let result15 = Math.random();
+result15 = 4;
+console.log(0);
+let result19 = Math.random();
+result19 = 7;
+console.log(0);
+let result1 = 60601;
+console.log(0);
+let result5 = 43781;
+console.log(0);
+let result2 = 4371;
+console.log(0);
+let result11 = 54839;
+console.log(0);

@@ -1,0 +1,11 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+const addNumbers1 = (a, b, c) => parseInt(b.toFixed()) * parseInt(b.toFixed()) * parseInt(a.toFixed()+c.toFixed());
+const addNumbers2 = (a, b, c) => 300
+let start = true;
+const log = console.log
+if (start)
+  start = false;
+log(a, addNumbers1(a, b, c));

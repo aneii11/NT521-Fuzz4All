@@ -1,0 +1,21 @@
+"use strict";
+console.log("World");
+let x = [1];
+x[0] = 1;
+x = ["a", "b", "c"];
+x = [69, 69, 69];
+x[0] = 69;
+x[0] = 69;
+x[0] = 69;
+x[0] = 69;
+x[0] = 69;
+x;
+x = [69, 69, 69];
+let a, b;
+a = b = x[0];
+a = b = 69;
+a = b = "cba";
+a = b;
+ 
+ 
+"abc".replace(/^(a(bc)){1,2}/); 

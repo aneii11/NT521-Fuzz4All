@@ -1,0 +1,10 @@
+'use strict';
+function f() {
+  var arr1 = [];
+  for (var i = 0; i < Number(arguments[0]); i++)
+    arr1.push(i);
+  return arr1;
+}
+f(5, 4);
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.concat');

@@ -1,0 +1,2 @@
+"use strict";
+"async using (var x = 0; x < 3; x++) { yield; } // The code should work exactly like the previous example.";

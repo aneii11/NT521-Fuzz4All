@@ -1,0 +1,8 @@
+
+
+console.log(2**3)  // 8
+console.log('33'.padStart(4, '0')) // 033
+console.log('1234'.repeat(3)) // 123412341234
+console.log([,1,2].includes(undefined)) // true: (undefined is not undefined)
+console.log([,,,45,6].findLast (v => v > 40) ) // 6
+console.log([,,,45,6].findLastIndex (v => v > 40) ) // 3

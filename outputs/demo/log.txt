@@ -1,0 +1,39 @@
+[INFO] Initializing ... this may take a while ...
+[INFO] Loading model ...
+[INFO] Initializing ... this may take a while ...
+[INFO] Loading model ...
+[INFO] Initializing ... this may take a while ...
+[INFO] Loading model ...
+[INFO] Model Loaded
+[INFO] Without any input prompt ... 
+[INFO] Done
+[VERBOSE] outputs/demo/0.fuzz has potential error!
+[VERBOSE] outputs/demo/1.fuzz has potential error!
+[VERBOSE] outputs/demo/2.fuzz has potential error!
+[VERBOSE] outputs/demo/3.fuzz has potential error!
+[VERBOSE] outputs/demo/4.fuzz has potential error!
+[VERBOSE] outputs/demo/5.fuzz has potential error!
+[VERBOSE] outputs/demo/6.fuzz has potential error!
+[VERBOSE] outputs/demo/7.fuzz has potential error!
+[VERBOSE] outputs/demo/8.fuzz has potential error!
+[VERBOSE] outputs/demo/9.fuzz has potential error!
+[VERBOSE] outputs/demo/10.fuzz has potential error!
+[VERBOSE] outputs/demo/11.fuzz has potential error!
+[VERBOSE] outputs/demo/12.fuzz has potential error!
+[VERBOSE] outputs/demo/13.fuzz has potential error!
+[VERBOSE] outputs/demo/14.fuzz has potential error!
+[VERBOSE] outputs/demo/15.fuzz has potential error!
+[VERBOSE] outputs/demo/16.fuzz has potential error!
+[VERBOSE] outputs/demo/17.fuzz has potential error!
+[VERBOSE] outputs/demo/18.fuzz has potential error!
+[VERBOSE] outputs/demo/19.fuzz has potential error!
+[VERBOSE] outputs/demo/20.fuzz has potential error!
+[VERBOSE] outputs/demo/21.fuzz has potential error!
+[VERBOSE] outputs/demo/22.fuzz has potential error!
+[VERBOSE] outputs/demo/23.fuzz has potential error!
+[VERBOSE] outputs/demo/24.fuzz has potential error!
+[VERBOSE] outputs/demo/25.fuzz has potential error!
+[VERBOSE] outputs/demo/26.fuzz has potential error!
+[VERBOSE] outputs/demo/27.fuzz has potential error!
+[VERBOSE] outputs/demo/28.fuzz has potential error!
+[VERBOSE] outputs/demo/29.fuzz has potential error!

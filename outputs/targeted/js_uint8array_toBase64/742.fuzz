@@ -1,0 +1,18 @@
+"use strict";
+let data = new Uint8Array([
+    3, 4, 7, 9,    5, 2, 8, 4, 9, 8, 3, 2, 4, 9, 8,  5, 7, 10, 11, 3,
+]);
+const length = data.length;
+data[5] = 17;             
+data[25] = 10;           
+data[length] = data[length] + 1;      
+data[length + 1] = 30;           
+console.log(data.toBase64());
+"use strict";
+"use strict";
+"use strict";
+/* **DataView Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `DataView.prototype.toBase64(offset

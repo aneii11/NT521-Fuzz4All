@@ -1,0 +1,2 @@
+"use strict";
+"function* f(x) { yield x; yield* f(x + 1); } function* g(y) { y = *f(y); while (y!= y) yield y++; }";

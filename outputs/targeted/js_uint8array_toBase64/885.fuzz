@@ -1,0 +1,13 @@
+"use strict";
+const data7 = new Uint8Array([0xFF, 0x0d, 0xFF]);
+console.log(data7.toBase64());
+ 
+"use strict";
+const base64 = "MjQ=";
+const b8 = Uint8Array.fromBase64(base64);
+console.log(b8);
+ 
+"use strict";
+const invalid = "@";
+const b82 = Uint8Array.fromBase64(invalid);
+assert(b82.length === 0, "invalid chars in base64: " + b82);

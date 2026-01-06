@@ -1,0 +1,25 @@
+"use strict";
+let z = 9;
+z = 6;
+console.log(y);
+ 
+"use strict";
+let p = new Proxy({
+  name: "Bob",
+  get: function (object, propertyName) {
+    if (propertyName == "age") {
+      object.age += 10;
+    }
+    return object[propertyName];
+  },
+},
+  {
+    get (object, propertyName) {
+      this[propertyName] = true;  
+      return propertyName == "name"? object.name + " " : propertyName;  
+    },
+  }, true);
+console.log(p.age);
+console.log(p.name);
+process.exit(0);
+

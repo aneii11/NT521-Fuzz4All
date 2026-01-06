@@ -1,0 +1,13 @@
+"use strict";
+const bytes_length = 10;
+const bytes = new Uint8Array(bytes_length);
+for (let i = 0; i < bytes_length; ++i) {
+	bytes[i] = i % 255;
+}
+console.log("Bytes: " + bytes);
+const base64 = bytes.toBase64();
+console.log("Base64: " + base64);
+const result = Uint8Array.fromBase64(base64);
+console.log("Result: " + result);
+console.log("Expected result: " + bytes);
+ 

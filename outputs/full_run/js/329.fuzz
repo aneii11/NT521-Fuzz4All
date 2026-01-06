@@ -1,0 +1,30 @@
+"use strict";
+async function genFunc(startNum, endNum) {
+  for (let i = startNum; i < endNum; i+= 1) {
+      console.log(i);
+      await delay;
+  }
+  console.log(`finished.`);
+}
+genFunc(0, 10);
+async function* genFunc2() {
+  yield 0;
+  yield 1;
+  yield 3;
+  yield 6;
+  yield 9;
+  yield 12;
+  console.log("done.");
+}
+genFunc2().next();
+console.log(genFunc2());
+const myPromise3 = new Promise(async (resolve, reject) => {
+  await delay;  
+  reject(new Error("Some bad error"));
+});
+myPromise3.catch(async (reason) => console.log(`my Promise3 caught: ${reason}\n`).then(await delay).then(void 0, reason => console.log(`...my promise3 errback got: ${reason}\n`)));
+ 
+ 
+ 
+ 
+ 

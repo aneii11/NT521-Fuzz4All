@@ -1,0 +1,32 @@
+"use strict";
+const data1 = new Uint8Array([1, 0, 3, 9]);
+console.log(data1.toString("base64"));
+"use strict";
+const a = new TextEncoder().encode("Hello world!").getUint8(0);
+console.log(toBase64([a]));
+function toBase64(value) {
+    return btoa(String.fromCharCode.apply(value, toArray.call(arguments)));
+}
+function toArray() {
+    const b = Buffer.from(arguments[0]);
+    return Uint8Array.from(b);
+}
+const bufferWithPadding = new Uint8Array([0x01]);
+console.log(`${toBase64(bufferWithPadding)}`);
+const char = (input) => {
+    const chars = String.fromCharCode.apply(input, toArray.call(arguments));
+    if (chars.length < 63) {
+        return chars;
+    }
+    return pad(chars, 64);
+};
+function pad(chars, width) {
+    return new Array(width - chars.length + 1 + 1).join("0") + chars;
+}
+console.log(`${char(10)}`);         
+console.log(`${char(11, 2)}`);    
+console.log(`${char(11, 3)}`);    
+console.log(`${char(175)}`);        
+console.log(`${char(176)}`);        
+console.log(`${char(175, 1)}`);     
+console.log(`${char(1

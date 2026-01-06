@@ -1,0 +1,27 @@
+
+
+
+    /**
+     * @param {Number} size
+     * @param {Number} offset
+     * @return {Number[]}
+     */
+    makeList(size, offset = 0) {
+        const list = []
+        for (let i = 0; i < size; i += 1) {
+            list[i] = i
+        }
+        return list
+    }
+
+    /**
+     * @param {*} value
+     * @return {HTMLElement}
+     */
+    makeDOM(value) {
+      const element = document.createElement('div')
+      element.textContent = String(value)
+      return element
+    }
+
+}

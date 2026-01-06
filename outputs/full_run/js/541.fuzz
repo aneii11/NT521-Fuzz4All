@@ -1,0 +1,12 @@
+"use strict";
+let a = true;
+let b = 2;
+let c = a + b;  
+let z = Math.PI;
+z = Math.log(z);  
+let obj = { a };  
+let bar = Symbol('foo');
+const bar2 = Symbol.for('foo');
+function* gen() { yield * [1, 2]; }
+gen[Symbol.iterator]();  
+console.log(bar);

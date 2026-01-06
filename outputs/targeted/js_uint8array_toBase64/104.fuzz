@@ -1,0 +1,7 @@
+"use strict";
+if (!!TextEncoder) {
+}
+ 
+"use strict";    
+if (!!TextEncoder.prototype.encode) {
+}

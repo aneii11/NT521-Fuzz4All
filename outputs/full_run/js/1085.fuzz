@@ -1,0 +1,15 @@
+"use strict";
+const foo = ['a', 'b', 'c' ];
+foo[7] === 'd';
+ 
+"use strict";
+var foo, bar = {
+	get z () {
+		console.log('I’m in the closure. z is'+ z);  
+	}
+}, z = 123;
+console.log('Hello World');
+ 
+"use strict";
+const foo = 'a', bar = 'b', z = 'c';
+console.log(foo + bar + z);

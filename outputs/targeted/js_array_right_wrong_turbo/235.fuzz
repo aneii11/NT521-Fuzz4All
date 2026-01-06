@@ -1,0 +1,14 @@
+'use strict';
+ 
+var arrayGeneration = 5;
+for (var i = 0; i < arrayGeneration; i++) {
+     
+    var modifiedPreviousGen = false;
+    while (!modifiedPreviousGen) {
+         
+        modifiedPreviousGen = false;
+    }
+}
+console.log({
+    'length': Array.prototype.push.length
+});

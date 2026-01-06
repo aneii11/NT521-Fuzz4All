@@ -1,0 +1,12 @@
+"use strict";
+"for (let f of g()) f++";
+
+ 
+function max(left, right) {
+    var max = left < right? left : right;
+    while (left > right) {
+        left -= 2;
+        right -= left + 1;
+    }
+    return [max, right];
+}

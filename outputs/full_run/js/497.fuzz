@@ -1,0 +1,16 @@
+"use strict";
+var a = 3;
+const addNumbers = (a, b) => {
+  a = a * a;
+  b = b + b * a;
+  return a + b;
+}
+var start = true;
+if (start)
+  start = false;
+console.log(a, addNumbers(a, a));
+var arr1 = [1, 2, 3, 4];
+var arr2 = [4, 4, 7, 9];
+console.log(a, addNumbers(arr2, arr2));
+console.log(a, addNumbers(arr1, arr1));
+console.log(a, addNumbers(arr1, arr2

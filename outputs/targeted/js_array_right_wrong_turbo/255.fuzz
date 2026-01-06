@@ -1,0 +1,43 @@
+'use strict';
+"use strict";
+var C = (function () {
+    function C() {
+    }
+    C.prototype.a = function (a, b, c) {
+        return new this.t1(a, b + 1, c + 1);
+    };
+    var t1 = (function () {
+        function t1(a, b, c) {
+            this['a'] = a;
+            this['b'] = b;
+            this['c'] = c;
+        }
+        return t1;
+    })();
+    return C;
+})();
+var S = (function () {
+    function S(c) {
+        this.f = c;
+    }
+    S.prototype.a = function (a, b, c) {
+        var d = new this.t1(a, b + 1, c + 1);
+        d['aA'] = this.d.a(d['a'], d['b'], d['c']);
+        return d['aA'];
+    };
+    S.prototype.t1 = t1;
+    S.prototype.d = (function () {
+        function d() {
+        }
+        d.prototype.a = function () {
+        };
+        return d;
+    })();
+    return S;
+})();
+var Z = new S(function () {
+    return "z";
+})();
+console.log(new C()['a'].call(Z, 7, 8)[0]);
+console.log(new C()['a'].call(Z), Z);
+console.log(Z);

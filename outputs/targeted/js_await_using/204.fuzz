@@ -1,0 +1,18 @@
+"use strict";
+do {
+  "using (var a = 1234;) /* Do not modify this */;";
+} while (a > 10);
+"use strict";
+ 
+"use strict";
+function f() {
+  return new Promise(function (resolve, reject) {
+    for (let v of ["Apple", "Pear", "Banana"]) {
+      if (v === "Banana") {
+        reject();
+      };
+      resolve(v);
+    }
+  });
+}
+f();

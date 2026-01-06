@@ -1,0 +1,6 @@
+"use strict";
+let result;
+"use strict";
+var int64AsBytes = (...ints) => ints.map(int => int.toString(2).padStart(64, '0'));
+ 
+/* Please create a very short JavaScript program that uses Buffer.prototype.

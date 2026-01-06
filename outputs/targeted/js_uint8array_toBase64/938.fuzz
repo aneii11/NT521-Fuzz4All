@@ -1,0 +1,11 @@
+"use strict";
+let urlEncoded;
+let urlDecoded;
+console.log(urlEncoded);
+console.log(urlDecoded);
+console.log(urlEncoded);
+urlEncoded = urlEncoded + urlEncoded;
+console.log(urlEncoded);
+urlDecoded = urlEncoded.split("/");
+urlDecoded = atob(urlDecoded.join(""));
+console.log(urlDecoded);

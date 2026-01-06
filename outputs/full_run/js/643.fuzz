@@ -1,0 +1,7 @@
+"use strict";
+let y = 3;
+y = 2;
+let a = 4;
+a = 3 * y;
+y = -1;
+y = a;

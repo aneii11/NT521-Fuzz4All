@@ -1,0 +1,5 @@
+"use strict";
+var a = BigInt("c");
+a += BigInt(2);
+console.log(a);
+console.log(0.1 + 2e-5);

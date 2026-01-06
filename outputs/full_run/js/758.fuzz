@@ -1,0 +1,26 @@
+"use strict";
+let y = false;
+switch(typeof y) {
+  case "number":
+    console.log(y);
+    y = 5;
+    break;
+  case "string":
+    console.log(y);
+    y = "foo/baz";
+    break;
+  case "boolean":
+    console.log(y);
+    y = { bar: "baz" };
+    break;
+  case "object":
+    console.log(y);
+    y = new Set([1, 2]);
+     
+    break;
+}
+
+ 
+ 
+
+ 

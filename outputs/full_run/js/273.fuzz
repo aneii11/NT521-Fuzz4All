@@ -1,0 +1,9 @@
+"use strict";
+let result1 = Math.random();
+if (result1 > 50) result1 = 0;
+console.log(1, result1, result1 > 50);
+ 
+```
+
+Output:
+

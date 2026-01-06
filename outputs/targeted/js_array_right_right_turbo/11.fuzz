@@ -1,0 +1,13 @@
+'use strict';
+
+
+Array.prototype.reverse = function() {
+  this.length;  
+  return Array.prototype.reverse.call(this);
+};
+
+Object.defineProperty(Array.prototype,'subarray', {
+  value: function(begin, end) {
+    return Array.prototype.subarray.call(this, begin, end);
+  }
+});

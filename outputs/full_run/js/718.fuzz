@@ -1,0 +1,47 @@
+"use strict";
+console.log(y);
+y = 127.8;
+y = y / y;
+console.log(y);
+"use strict";
+let arr = new Array(0);
+for (let i = 1; i < 10; ++i)
+  arr.push(`element ${i}`);
+console.log(arr);
+"use strict";
+function myFunction(x) { return [x.toUpperCase(), 'bar'].join(' '); }
+console.log(myFunction('foo'));
+"use strict";
+let aFunction = function (x) { return typeof x; };
+console.log(aFunction(123));
+"use strict";
+let anObject = { aField: 123 };
+anObject.anMethod = function () { return 3.141592653589793238462643; };
+console.log(anObject);
+"use strict";
+let aMap = new Map()
+aMap.set( Symbol(), 1.5 );
+aMap.set('key', 22);
+console.log(aMap.get(Symbol()));
+"use strict";
+let aWeakMap = new WeakMap();
+aWeakMap.set(Symbol(), true);
+aWeakMap.set('key', 15);
+console.log(aWeakMap.get(Symbol()));
+"use strict";
+let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+let slice = arr.slice();
+slice[4] = 0;
+ 
+ 
+
+console.log(arr);
+"use strict";
+ 
+console.log(arr.slice(1, 5));  
+console.log(arr.slice(1, -1));  
+console.log(arr.slice(1, Infinity));  
+console.log(arr.slice(-3, -4));  
+
+console.log(arr.slice(-5, -4));  
+console.log(arr.slice(-1, -5));  

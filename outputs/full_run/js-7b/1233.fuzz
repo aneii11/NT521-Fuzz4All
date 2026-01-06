@@ -1,0 +1,52 @@
+
+
+/*
+* Variable scope & hoisting: 
+*  - declare variables using var, use let, const where possible
+*  - don’t declare variables if it’s going to be assigned (let or const) or reassigned (var) at any time
+*  - use strict mode
+*  - prefer const over let when possible
+*  
+* Functions, modules & code readability:
+*  - wrap long lines to ~120 characters
+*  - always include spaces after { or [
+*  - use spaces before and after operator & parenthesis (if you need to add a new line after an operator use an additional line of indent)
+*  - use short function expressions
+*  - make sure to not add spaces inside parenthesis, use indentation to differentiate function arguments
+*  - make sure to not add semicolons in case of if(), else() and for() statements
+*  - use arrow functions if you want to pass values out of scope
+*  - don’t use anonymous functions, use function expressions instead
+*  - use destructuring & rest parameters if you have multiple function arguments, use object rest & spread instead of array rest
+*  - if you have named arguments, put them at the end
+*   
+* Objects, prototypes & class:
+*  - use arrow functions if you need to access ‘this’ outside the class scope
+*  - use methods where they need to be
+*  - use property initializer format for private/protected property declarations
+*/
+
+/*
+* Promises:
+*   - add a descriptive name to promise chains & describe what task the promise is waiting do
+*   - await only when you need data from other promises, otherwise return the resolved result (and not await it in the same function)
+*   - use try/catch only when you want to deal with errors
+*   - use allSettled() vs. Promise.all()
+*   - use Promise.race() if you need to decide whether a certain promise needs to be executed when another resolves
+*/
+
+//  console.log(person.city);
+//  console.log(person.age);
+
+// console.log(Object.getOwnPropertyNames(person));
+// console.log(Object.keys(person));
+// console.log(Object.getOwnPropertyDescriptors(Person.prototype));
+
+// console.log(person.constructor.name)
+// console.log(person.constructor.prototype);
+
+// console.log(person instanceof Person)
+
+// person.sayHello();
+// person.sayName();
+// person.sayOld();
+// console.log(person.name)

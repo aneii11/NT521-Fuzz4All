@@ -1,0 +1,8 @@
+'use strict';
+ 
+'use strict';
+
+function notStrict() {
+  "use strict";
+  return "Not strict"
+}

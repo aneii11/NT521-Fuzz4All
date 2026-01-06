@@ -1,0 +1,27 @@
+"use strict";
+let myObject1 = {};
+Object.defineProperty(myObject1, "a", {
+  value: 1,
+  enumerable: false
+});
+class myArray1 {
+  constructor (value) { this.__proto__ = value * value; }
+}
+let result1 = 123;
+let result2 = BigInt(123);
+Object.defineProperty(myObject1, "b", { enumerable: false, value: result1 });
+Class.create.constructor.from = function (value) {
+  return new this(value);
+};
+myArray1.create = function (number) {
+  return new this(number);
+};
+myObject1.b.constructor.from = function (value) {
+  return new this(value);
+};
+myArray1.create.constructor.from = function (value) {
+  return new this(value);
+};
+myObject1.b = myArray1.create(123);
+console.log(myArray1.create(123));
+console.log(myObject1.b);

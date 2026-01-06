@@ -1,0 +1,2 @@
+"use strict";
+await Promise.resolve(await (0));

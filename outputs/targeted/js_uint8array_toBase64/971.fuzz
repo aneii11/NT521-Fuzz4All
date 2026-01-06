@@ -1,0 +1,19 @@
+"use strict";
+const data = new Uint8Array([178, 198, 11, 28, 218, 121]);
+console.log(data.toBase64({ pad: false }));
+/* **Math Helpers**
+
+Sometimes JavaScript is good at handling small numbers without decimal point, but it gets a headache on larger numbers, and arithmetic operations with huge numbers have a severe limitation (most languages don’t support more than 53‑bits to represent numbers in floating point). JS limits can be abused in ways that can lead to bugs and problems, and especially for scientific and engineering applications.
+
+This section provides helper methods for manipulating numbers using JavaScript’s native arithmetic operations and bitwise operators.
+
+Most of these operations use binary-float notation, which incurs a significant speed penalty. While some of them can give you more accurate results when applicable, it’s also possible to use decimal notation, which may be required to be able to do certain operations (eg. `+`). For more information, see the [Decimal.js](https: 
+
+All the methods below are available to every JavaScript number and can be used on the global `Math` object.
+
+| Method | Signature with arguments | Purpose |
+|--------|-----------|---------|
+| `Math.abs(number)` | Returns the absolute value of _number_. |
+| `Math.trunc(number)` | Returns the lowest integer value representing the _number_, rounded towards `0`. |
+| `Math.ceil(number)` | Returns the _number_ rounded up, towards `0`. |
+| `Math.floor(number)` | Returns the _number_ rounded down, towards `-0`.

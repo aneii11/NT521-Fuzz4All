@@ -1,0 +1,15 @@
+"use strict";
+const bytes = new Uint8Array([0xdb]);
+bytes[15] = bytes[1] << 2 ^ 1;
+ 
+ 
+ 
+ 
+bytes[10] = bytes[1] << 1 ^ 4;
+const { bytes: encoded } = bytes.toBase64({ alphabet: "base64", pad: true });
+console.log("Encoded: " + encoded);
+const { bytes } = Uint8Array.fromBase64(encoded, { pad: true });
+console.log("Decoded from Base64 with padding: " + bytes.join(" " + bytes.length));
+"use strict";
+const decoder = new TextDecoder("utf-8");
+console.log(decoder.decode(new Uint8Array([0xd7, 0xa8, 0xdf, 0x85, 0xd7,

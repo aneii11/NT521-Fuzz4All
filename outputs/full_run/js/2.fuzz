@@ -1,0 +1,40 @@
+"use strict";
+
+
+let dataViewConstructor = function(data) {  
+    const buffer = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    const byteLength = data.byteLength;
+    const byteOffset = data.byteOffset;
+    let int8Data;
+
+    return {
+        'byteLength' in buffer? byteLength : data.byteLength,
+        'buffer' in buffer? buffer : new DataView(buffer.buffer, buffer.byteOffset, buffer.byteLength),
+        'byteOffset' in buffer? byteOffset : data.byteOffset,
+        'getInt16'     : data.getInt16,
+        'getInt32'     : data.getInt32,
+        'getInt8'      : function () { return this.buffer.getInt8(byteOffset); },  
+        'getUint16'    : data.getUint16,
+        'getUint32'    : data.getUint32,
+        'getUint8'     : data.getUint8,
+        'Float32Array' : function () { return new Float32Array.apply(this, [(int8Data!== undefined? int8Data : buffer)]) },
+         
+        'getFloatLE'  : function (byteOffset = this.byteOffset, littleEndian = this.byteOrder === 'le') {
+            if (littleEndian) return this.buffer.getFloatLE(byteOffset);
+            return byteOffset? buffer.getFloatLE(byteOffset - 1) : -Math.pow(2, 32) - 32768;
+        },
+        'getIntLE'     : function (byteOffset = this.byteOffset, littleEndian = this.byteOrder === 'le') {
+            if (littleEndian) return this.buffer.getInt32LE(byteOffset);
+            return byteOffset? buffer.getInt32LE(byteOffset - 4) : -Math.pow(2, 32);
+        },
+       'setFloatLE'  : function (data, littleEndian) {
+            if (littleEndian) this.buffer.setFloatLE(data, byteOffset);
+            else
+            {
+                const byteOff = byteOffset? byteOffset - 4 : 0;
+                buffer.setFloatLE(data, byteOff, floatValue * (-Math.pow(2, 32)));
+            }
+        },
+
+         
+         

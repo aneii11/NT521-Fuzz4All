@@ -1,0 +1,5 @@
+"use strict";
+(async () => {
+    await import("path/to/module/here");
+    var f = await import("path/to/module/here");
+})();

@@ -1,0 +1,36 @@
+
+//   var counter=0;
+//   console.log("Before:",++counter);
+//   if(counter){
+//       for(var i=0;i<2;++i){
+//           setTimeout(function(){counter++;console.log("In setTimeout:", counter);}, 100);
+//           console.log("In loop, after setTimeout:", counter);
+//       }
+//   }
+//   console.log("On page load:", counter);  // After:1
+//  For Loop:
+//   var counter=0;
+//   console.log("Before:",++counter);
+//   if(counter){
+//       for(var i=0;i<2;++i){
+//           counter++;console.log("In loop, after setTimeout:", counter);setTimeout(function(){console.log("In setTimeout:", counter++)}, 100);
+//       }
+//   }
+//   console.log("On page load:", counter);  // After:1
+//   While Loop:
+//   var counter=0;
+//   console.log("Before:",++counter);
+//   if(counter){
+//       do{
+//           console.log("In loop, in condition:", counter);setTimeout(function(){console.log("In setTimeout:", counter++)}, 100);
+//       }while(counter < 2);
+//   }
+//   console.log("On page load:", counter);  // After:2
+  // Promise.race Implementation:
+//   var promise1 = new Promise((resolve, reject) => {
+//     setTimeout(() => resolve('foo'), 1000);
+//   });
+//   var promise2 = new Promise((resolve, reject) => {
+//     setTimeout(() => resolve('bar'), 2000);
+//   });
+//   Promise.race([promise1, promise2]).then(result => console.log(result));  // 'foo'

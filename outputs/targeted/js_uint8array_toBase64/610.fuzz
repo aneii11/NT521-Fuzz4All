@@ -1,0 +1,24 @@
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+data[7] = 101;   
+/* **Uint16Array Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint16Array.prototype.toBase64(options?)` | Returns a Base64 string representation of the byte array. |
+| `Uint16Array.fromBase64(b64, options?)` | Creates a `Uint16Array` from a Base64 string. |
+| `Uint16Array.fromByteArray(ba, offset, byteLength)` | Creates a `Uint16Array` from a `TypedArray` `ba` containing a sequence of bytes. |
+| `Uint16Array.fromWordArray(ba, options)` | Creates a `Uint16Array` from a `WordArray` `ba` containing an array of key‑value pairs. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set.  
+- `pad`: `true` (default) or `false` – include or omit padding (`=`).  
+- `loose`: `false` (default) or `true` – allow whitespace or non‑standard padding when decoding.
+
+**Typical usage**
+
+ 
+const bytes = new Uint16Array([0xde, 0xad, 0xbe, 0xef]);
+const

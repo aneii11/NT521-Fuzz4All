@@ -1,0 +1,39 @@
+"use strict";
+
+
+const dataView = new DataView(new Int32Array([0x1, 0x2, 0x3]).buffer);
+console.log(dataView.toBase64());
+ 
+
+const decoder = new TextEncoder().decode("ABC");
+console.log(decoder.get rid(decoder.encode("ABC")));
+ 
+
+ 
+const base64 = "\x00\xA0\xB5\t";
+console.log(`${base64} == ${new TextDecoder("ascii", { fatal: true }).decode(base64, { stream: true })}`);
+ 
+```
+
+2. **Data and Promises**
+
+```javascript
+
+/* **JavaScript Promises Library**
+
+| Function | Signature                                                     | Purpose |
+|----------|--------------------------------------------------------------|---------|
+| `new Promise()` | `new Promise(function(resolve, reject) { resolve(value); })` | Returns an already-resolved promise. |
+| `Promise.resolve(value)` | `Promise.resolve(value)`                                  | Returns a promise fulfilled with `value`. |
+| `Promise.reject(value)` | `Promise.reject(value)`                                   | Returns a promise rejected with `value`. |
+| `Promise.all(values)` | `Promise.all(iterable)`                                    | Promise.all(iterable). When a promise in iterable is resolved, it will also fulfill that promise with its result. |
+
+Here's a simple example:
+
+```javascript
+Promise.all([new Promise(resolve => {
+    setTimeout(() => resolve('hello'), 1000)
+}), Promise.resolve('done!')])
+ .then(result => console.log(result))
+ .catch(err => console.error(err));
+```

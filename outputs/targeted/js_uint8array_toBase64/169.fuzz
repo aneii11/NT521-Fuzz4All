@@ -1,0 +1,43 @@
+"use strict";
+console.log("Please create a syntactically equivalent program.");
+ 
+const BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+function fromUriComponent(s) {
+    return BASE64.indexOf(s);
+}
+function fromArrayToUint8Array(arr) {
+    return new Uint8Array(arr);
+}
+function toArrayFromUint8Array(arr) {
+    return [...arr];
+}
+class TextDecoder {
+    constructor(encoding = "utf-8", options) {
+        this.encoding = encoding;
+        const bytes = new TextEncoder().encode(this.encoding);
+        this.bytes = bytes;
+    }
+    decode(utf8) {
+        let r = utf8.length;
+        let s = 0;
+        let i = 0;
+        for (; r > 0; s += i >>> 2, i &= 3, s = (r << 2) + s, r -= 3) {
+            const t = utf8.charCodeAt(--s);
+            if ((0xD800 <= t && t <= 0xDBFF)) {
+                const lead = utf8.charCodeAt(--s);
+                if ((t >= 0xDC00 && t <= 0xDFFF) && (s + 1 < r && 0xDC00 <= lead && lead <= 0xDFFF)) {
+                    s += 4;
+                    continue;
+                }
+            }
+            if ((9355 <= t && t <= 1023)) {
+                continue;
+            }
+            i = (i << 6) + t;
+        }
+        return this.decodeImpl(s, i, utf8);
+    }
+     
+     
+     
+   

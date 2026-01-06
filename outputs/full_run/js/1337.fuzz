@@ -1,0 +1,39 @@
+"use strict";
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.x = "Hello";
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.x = [];
+ 
+"use strict";
+console.log("W");
+console.log("O");
+console.log("R");
+console.log("l");
+console.log("l");
+console.log("O");
+console.l
+console.log("l");
+console.log("l");
+console.l
+console.log("l");
+console.log("l");
+console.l
+console.log("l");
+console.log("l");
+console.log("l");
+console.l
+console.log("l");
+console;
+console.log(5);
+ 
+"use strict";
+console.log("W");
+console.x = 5;
+console.log(console.x, console.log(console.x));

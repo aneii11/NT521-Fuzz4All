@@ -1,0 +1,22 @@
+'use strict';
+function mutatedPush() {
+}
+console.log({
+    'length': (function () {
+        console.log(Array.prototype.push.length);
+        return Array.prototype.push.length;
+    })()
+});
+(function () {
+    console.log((function () {
+        console.log({
+            'length': Array.isArray
+        });
+    }).call(this));
+}).call(this);
+console.log(Array.isArray.length);
+(function () {
+    console.log({
+        'length': Array.isArray.length
+    });
+})();

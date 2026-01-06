@@ -1,0 +1,11 @@
+
+
+  const arr1 = [1, 2, 3, 5, 4, 5, 12, 15, 3, 2, 1, 3, 4, 64, 20, 4, 1]
+  let sum = 0;
+
+  for (const element of arr1) {
+      if (element < 6 && element > 2) {
+          sum += element;
+      }
+  }
+    console.log(sum)

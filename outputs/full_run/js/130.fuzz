@@ -1,0 +1,6 @@
+"use strict";
+let myObject = {};
+let result = [5, 10, 15];
+myObject[result[4]] = 400;
+console.log(myObject[result[4]]);
+console.log(result[2]);

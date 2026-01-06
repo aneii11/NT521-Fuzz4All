@@ -1,0 +1,11 @@
+"use strict";
+var originalData = "this is a test";
+var length = originalData.length;
+for (var i = 0; i < length; i++) {
+    originalData[i] = 65;
+}
+var base64 = toBase64();
+var urlsafe = toBase64({ alphabet: "urlsafe" });
+console.log(originalData);  
+console.log(base64);  
+console.log(urlsafe);  

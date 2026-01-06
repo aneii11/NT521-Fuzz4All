@@ -1,0 +1,13 @@
+
+
+// const url = "https://en.wikipedia.org/wiki/Mars";
+// const url="https://en.wikipedia.org/wiki/Chicago"; 
+// return await scrape(url, ".wikitable");
+
+/* 
+* 3. Take the user input, get the link for the article, 
+* then use the link as the key for the Wikipedia data in the form.
+* 4. Once you have the new value, write a function to get the new value (the contents) and update the data in-place in the form.
+* 5. Your task here is to use asynchronous programming.
+* 6. Here you can also use a third-party libraries - you are not obligated to do so. In case we are not covering your scenario, feel free to mention it.
+*/

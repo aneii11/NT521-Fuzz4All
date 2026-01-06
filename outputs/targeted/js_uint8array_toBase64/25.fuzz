@@ -1,0 +1,37 @@
+"use strict";
+
+
+
+const buffer = new ArrayBuffer(524288);
+ 
+var view = new Uint8Array(buffer);
+for (let i = 0; i < view.length; i++) {
+    view[i] = i%256;   
+}
+
+ 
+const BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    + "abcdefghijklmnopqrstuvwxyz"
+    + "0123456789"
+    + "+/";
+let b64 = "";
+const alphabet = [];
+for (let i = 0; i < 64; i++) {
+    const byte = Math.floor(Math.random() * 64);
+     
+    const code = BASE64.codePointAt(byte);
+    alphabet.push(code);
+    b64 += BASE64[byte];
+}
+console.log(b64);
+console.log(alphabet);
+const base64 = b64.replace(/=/g, '-').replace(/\+/g, '_');
+console.log("B64: ", base64);
+
+ 
+try {
+    const dec = new TextDecoder("base64");
+    dec.decode(b64.slice(0, -1));
+} catch (e) {
+    console.error(e.message);
+}

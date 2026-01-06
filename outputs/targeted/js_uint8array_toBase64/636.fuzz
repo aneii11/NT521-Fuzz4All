@@ -1,0 +1,24 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+data[4]++;
+data.set(data.subarray(0, 4), 9);
+const b64 = data.toBase64({ pad: false });
+
+console.log(b64);
+
+ 
+"use strict";
+const urlB64 = data.toBase64({ alphabet: "base64url", pad: false });
+const back = Uint8Array.fromBase64(urlB64, { alphabet: "base64url", loose: true });
+
+console.log(back);
+
+ 
+"use strict";
+const { TextEncoder, TextDecoder } = require("./lib/text-encoding.js");  
+const { DataView: { Buffer } } = require("buffer");
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const data = Buffer.from("JavaScript");
+const b64 = encoder.encode(data);  
+console.log(decoder.decode(new Uint8Array(b64)));  

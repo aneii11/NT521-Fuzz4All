@@ -1,0 +1,2 @@
+"use strict";
+"let x = 0; let y = 0; while (x < y) while (x + y > 0) y = 0; break y; break x = 0; continue y = 0; return y = 0; throw y = 0; try { x = 0; await { return y = 0; throw y = 0; } finally { y = 0; return y = 0; } } catch (z) { z++; } finally { y = 0; return y = 0; }";

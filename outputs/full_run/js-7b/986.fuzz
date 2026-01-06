@@ -1,0 +1,9 @@
+
+}
+
+const str = "Hello, World!!!!";
+const re = /[^ ]+/;
+const strWords = str.match(re).map((token) => token.toUpperCase());
+strWords.forEach((word: string) => {
+  console.log(word);
+});

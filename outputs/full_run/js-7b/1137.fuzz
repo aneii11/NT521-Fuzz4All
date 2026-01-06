@@ -1,0 +1,7 @@
+
+
+
+// Write your code here:
+let greetUser = async () => {
+    return "Hello world!";
+};

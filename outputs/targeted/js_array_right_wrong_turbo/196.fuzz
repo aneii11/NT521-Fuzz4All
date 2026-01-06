@@ -1,0 +1,44 @@
+'use strict';
+   
+
+ 
+function createFunction(...args)
+      {
+    return args[0];
+}
+let a = function x() { return true; };
+let f = createFunction();
+f(a);
+function createFunction(a) {
+    return a.y;
+}
+function f(a) {
+    return a.x;
+}
+f(a);
+ 
+function createFunction(...args) {
+    return args[0];
+}
+let a = new Date(123);
+let f = createFunction();
+f(a);
+function createFunction(a) {
+    return a.y;
+}
+function f(a) {
+    return a.x;
+}
+f(a);
+
+}).call(this);
+ 
+function a() {
+    return new Object();
+}
+
+
+
+
+
+

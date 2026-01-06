@@ -1,0 +1,16 @@
+"use strict";
+const data251 = new Uint8Array([245, 131, 196, 43]);
+console.log(data251.toBase64({ pad: false }));
+const urlB64 = data251.toBase64({ alphabet: "base64" });
+if (urlB64!== "Q==") {
+    throw "Expected to be a base64 string ending with '='; not!";
+}
+const back = Uint8Array.fromBase64(urlB64, { alphabet: "base64", loose: true });
+console.log(back.toString());
+"use strict";
+const data251 = new Uint8Array([245, 131, 196, 43]);
+console.log(data251.toBase64({ pad: false }));
+const urlB64 = data251.toBase64({ alphabet: "base64" });
+if (urlB64!== "Q==") {
+    console.error("Invalid URL-safe base64 string starting with '='");
+    throw "Invalid

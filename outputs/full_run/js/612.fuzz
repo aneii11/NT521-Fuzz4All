@@ -1,0 +1,23 @@
+"use strict";
+let a = "1.0";
+let b = "2.0";
+let c = "4.0";
+let d = "1, 2, 3";
+const subNumber = (x) => c - x;
+const numberToAdd = "2";
+switch (numberToAdd) {
+  case subNumber(d):
+    print(a + ", " + c);
+    console.log(a + b + c);
+    print(a);
+    print(b);
+    break;
+  case 1:
+    console.log(subNumber(d));
+  case -1:
+    print(subNumber(-d));
+    console.log(a + ", " + b + " " + c);
+    break;
+  default:
+    console.log(subNumber(d));
+}

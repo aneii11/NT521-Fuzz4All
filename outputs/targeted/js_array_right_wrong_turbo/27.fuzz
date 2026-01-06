@@ -1,0 +1,36 @@
+'use strict';
+
+var func = 0;
+%PrepareFunctionForOptimization(func);
+var f = function f() {
+  try {
+    eval("%OptimizeFunctionOnNextCall(" + getFunctionCode(func) + ")()");
+    console.log([%GetOptimizationStatus("foo")].join(', '));
+  } catch (e) {
+    return;
+  }
+};
+f();
+f("foobar");
+f();
+f();
+f();
+f();
+f();
+f();
+f();
+Object.defineProperty(Array.prototype,'reduce', {
+  enumerable: true,
+  configurable: false,
+  value: func
+});
+f();
+f();
+f();
+f();
+f();
+f();
+f();
+f();
+f();
+f();

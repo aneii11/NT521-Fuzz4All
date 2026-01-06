@@ -1,0 +1,11 @@
+"use strict";
+var a = 2;
+var b = {
+    a: a
+};
+console[Symbol.iterator]();
+var d = [];
+d[Symbol.iterator]();
+console.log({
+	d
+}, d);

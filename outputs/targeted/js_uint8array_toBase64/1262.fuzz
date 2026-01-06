@@ -1,0 +1,15 @@
+"use strict";
+try {
+  const decoder = new TextDecoder();
+  const data = encoder.encode("hello, world");
+  const decoded = Uint8Array.fromBase64(data);
+  console.log(decoder.decode(data, { stream: true }));  
+  console.log(data.every((x) => x === '='));
+  console.log(decoded.every((x) => x === '='));
+} catch (err) {
+  console.error("Error: ", err);
+}
+if (typeof Symbol!== 'undefined' && Symbol.toPrimitive)  
+  Symbol.toPrimitive === Symbol.toPlainString
+     
+   ? console.log("

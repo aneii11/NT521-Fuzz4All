@@ -1,0 +1,16 @@
+"use strict";
+const myPromise = new Promise(resolve => {
+  console.log(`Calling V8`);
+  setTimeout(resolve, 1000, `From V8`);
+});
+myPromise.then(r => {
+  const myPromise = new Promise(resolve => {
+    console.log(`Calling DOM API`);
+    document.createElement("div");
+    setTimeout(resolve, 5000, "Hello World");
+  });
+  myPromise.then(r => {
+    myPromise.then(r => console.log(`My Promise2 resolved with:\n${r}`));
+  });
+});
+`Hello World`

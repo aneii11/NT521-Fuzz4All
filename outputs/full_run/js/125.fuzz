@@ -1,0 +1,8 @@
+"use strict";
+let myObject = {};
+let result = Math.random();
+myObject["a"] = 0;
+console.log(myObject.a);
+ 
+
+console.log("Finished");

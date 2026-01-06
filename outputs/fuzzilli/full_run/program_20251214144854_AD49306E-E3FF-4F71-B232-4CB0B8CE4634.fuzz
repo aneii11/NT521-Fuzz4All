@@ -1,0 +1,6 @@
+let v0 = 7;
+function f2(a3, a4, a5) {
+    ({"d":BigInt64Array,"e":v0,"f":v0,...a3} = a5);
+    return a4;
+}
+new Worker(f2, { type: "function" });

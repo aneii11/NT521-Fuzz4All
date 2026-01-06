@@ -1,0 +1,11 @@
+"use strict";
+const data = new DataView(new Uint8Array([97, 10, 12]));
+console.log(data.toBase64({ pad: true, alphabet: "latin1" }));
+/* **TextEncoder and TextDecoder APIs — common**
+
+This section provides common text encoding and decoding features (and polyfills for older browsers) on the global `TextEncoder` and `TextDecoder` objects.
+
+**TextDecoder**  
+- `decode(stringOrArray, options?)` – decodes a text string. The `encoding` parameter is optional, and defaults to the system encoding. When no `encoding` parameter is given, it defaults to the `UTF-8`.  
+- Note that `decode()` supports the `"surrogatepairs"` option. It converts surrogate pairs to a pair of surrogate code unit (UCS-2 code point).  
+- `textDecoder.encoding` property††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††�

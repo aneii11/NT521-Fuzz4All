@@ -1,0 +1,150 @@
+
+
+/*
+1. Create a regular function that accepts an array of strings, finds the first palindrome among them, if the first element, and returns an object.
+    The object must have two string fields: 
+        the one containing the first palindrome element, and another with the longest palindrome subsequence found in the array.
+    If the array contains no palindrome returns ‘empty array result’.
+
+2. Create a class that creates objects representing an employee.
+    The employee should have the following field: first name, last name, id number, department and salary.
+
+3. Create two functions, one that adds 5 to a number, and another that finds the difference between 3 times the average and the first element of an integer array.
+
+*/
+
+
+
+
+/*
+
+let test=[1,5,6,7,4,9,2]
+let x=-1
+while (x<test.length)
+{
+    let y=test[x];
+    for(let a=0;a<test.length;a++)
+    {
+        if((x-a === a-y) || (x+a === a+y))
+        {
+            console.log('index=',x," element=",y,' length=',test.length);
+        }
+    }
+    x=x+1;
+}
+*/
+
+
+console.log(`The sum is ${5+6}`);
+console.log(`The difference is ${6-3}`);
+
+
+/*
+const add5 = (number) =>
+{
+    return number+5;
+};
+
+const avg3 = (array) =>
+{
+    return array[0]*3;
+};
+
+const average = (first,second) =>
+{
+    return (first+second)/2;
+};
+
+console.log(add5(6));
+console.log(avg3([23,56,83]));
+console.log(average(0,1000000));
+*/
+
+
+
+//let employees = [
+//    {
+//        first: "Thomas",
+//        department: "IT"
+//    },
+//    {
+//        first: "Jane",
+//        department: "Accounts"
+//    },
+//    {
+//        first: "Lisa",
+//        department: "Sales"
+//    },
+//    {
+//        first: "Marta",
+//        department: "Operations"
+//    },
+//    {
+//        first: "Ned",
+//        department: "Engineering"
+//    },
+//    {
+//        first: "Bill",
+//        department: "Finance"
+//    },
+//    {
+//        first: "Gabriele",
+//        department: "HR"
+//    }
+//];
+//let avgSalarySum = 0;
+//let avgSalary = "undefined";
+
+//let myavg = employees.average(s=>s.salary);
+//for(let i = 0;i<employees.length;i++){
+//    avgSalarySum+=employees[i].salary;
+//}
+//avgSalarySum /= employees.length;
+//console.log(Object.entries(employees));
+//console.log(Object.values(employees));
+//console.log(Object.entries(employees));
+//console.log(Object.entries(employees[0]));
+//console.log(Object.entries(employees[0]).length);
+/*
+const searchByName = (name,value) =>
+{
+    for(let i = 0;i<value.length;i++)
+    {
+        if(name === value[i].first)
+        {
+            return true;
+        }
+    }
+    return false;
+};
+Object.fromEntries = (obj) =>
+{
+    entries=[];
+    for(let i = 0;i<obj.entries.length;i++)
+    {
+        entries.push(obj.entries[i]);
+    }
+    return entries;
+};
+
+console.log(searchByName("Bill",employees));
+console.log(Object.fromEntries(Object.entries(employees))); 
+*/
+
+/*
+employees.aggregate = (fn1, fn2, fn3) =>
+{
+    let result = [];
+    for(let i = 0; i < employees.length; i++)
+    {
+        let temp = fn3(fn1(fn2(employees[i].salary), employees[i].department), employees[i].first);
+        result.push(temp);
+    }
+    return result;
+}
+
+employees.aggregate(Math.round, Math.max, function (s, d){return this.first});
+*/
+
+/*
+Object

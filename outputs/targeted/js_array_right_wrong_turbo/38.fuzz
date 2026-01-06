@@ -1,0 +1,17 @@
+'use strict';
+(function() {
+    function f() {
+        (1 << 0) + Array(4096 - 2).join(-0);
+    }
+    var g;
+    if (g = [][Symbol.iterator](),
+        g.next().done)
+        f();
+    var h = Array.from({}, Array(4096 - 2).join(-0));
+    %OptimizeFunctionOnNextCall(f);
+    %PrepareFunctionForOptimization(f);
+    for (var i = 0; ; ++i) {
+        if (g.next().done || f.length!= h.length) return TypeError();
+        h = f.concat(h);
+    }
+})();

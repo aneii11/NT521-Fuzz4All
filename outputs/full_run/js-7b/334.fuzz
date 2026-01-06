@@ -1,0 +1,14 @@
+
+
+/*ES8*/
+let a='a'
+let c='c'
+let b='b'
+(function(){
+  eval(a);
+  console.log('a');
+  eval(b) || eval('a');
+  console.log('b');
+  eval(c);
+  console.log('c');
+})();

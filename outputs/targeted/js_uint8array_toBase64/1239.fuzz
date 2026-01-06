@@ -1,0 +1,10 @@
+"use strict";
+try {
+  const decoder = new TextDecoder();
+  const b64 = "WWFtYXpvemV4dGVuc2VzIFNlcnZlcnRhdGlvbiB0aXRsZQ==";  
+  const bytes = new Uint8Array(b64, "base64");  
+  const decoded = decoder.decode(bytes);      
+  console.log(decoded);  
+} catch (err) {
+  console.error("Error: ", err);
+}

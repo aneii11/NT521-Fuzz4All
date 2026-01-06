@@ -1,0 +1,38 @@
+
+
+
+/*1.	Define a variable named a that stores a function. Use the function to return a string: ”Hello Coding!” Use this variable when you call it in another place.*/
+const a = () => "Hello Coding!";
+console.log(a());
+
+
+/*2.	Define a variable named b that will have a value ”value from the outer function” when we try to access it from the anonymous function.*/
+const b = "value from the outer function";
+
+let printB = () => {
+    const b = "value from inner function";
+    console.log(b);
+};
+
+printB();
+
+
+/*3.	Declare 3 variables – an empty object named obj and variables a, b and c – with values 5, 10 and 20 respectively. Concatenate the result of calling the method sort() on the array of 3 integers. Use the spread syntax to the argument of the method. It will contain the variables a, b and c.*/
+
+const a = 5,
+    b = 10,
+    c = 20;
+
+const obj = { a, b, c };
+const spreadArr = [...obj ];
+console.log(spreadArr.sort());
+
+
+/*4.	Define a function with a parameter named firstname with the value “Yasos”. Define another function with parameter named surname with the value ”Akinola”. Define a function with parameter named fullname that takes parameter firstname and surname and stores their values into a variable full_name. Use a template literal to concatenate the string: “First Name:                 surname:                  full_name” to return it.
+*/
+
+const firstname = "Yasos",
+    surname = "Akinola",
+    fullname = (firstname, surname) => `First Name: ${ firstname }\nsurname: ${ surname }\nfull_name: ${ firstname +'' + surname }`;
+
+console.log(fullname(firstname, surname));

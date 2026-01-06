@@ -1,0 +1,30 @@
+
+
+    (function () {
+    'use strict';
+
+    const numbers = [1, 2, 3, 4, 5];
+    const filter = (n) => {
+      return n % 2;
+    };
+
+    let newNumbers = numbers.filter(filter);
+    let newNumbers2 = numbers.reduce((acc, num) => {
+      if (filter(num)) {
+        acc.push(num);
+      }
+      return acc;
+    }, []);
+
+    let newNumbers3 = numbers.filter((n1, index, arr) => {
+      console.log('n1, index, arr', n1, index, arr);
+      if (n1 % 2) {
+        return n1;
+      }
+    });
+
+    console.log(newNumbers);
+    console.log(newNumbers2);
+    console.log(newNumbers3);
+
+  })();

@@ -1,0 +1,60 @@
+"use strict";
+let a = [ 0, 1];
+let d = (function*() {
+    yield 8;
+    yield 9;
+})();
+function* countdown(n) {
+    yield* n > 0;
+}
+function* sumByN(n) {
+    let x = 0;
+    while (true) {
+        yield x + 1;
+        x++;
+    }
+}
+const getPrint = (n, showProgressText) => {
+    let value = n && typeof n.valueOf === "function"? n : 0;
+    let progressText = n? (` ${n} \t`+ (n === 1? "" : "s ")) : "";
+    return (...params) => {
+        print(`${value} ` + progressText + params.join(" "));
+        process.stdout.write("\r");
+        process.stdout.flush();
+    };
+};
+const getPrint1 = (n, showProgressText) => {
+    let value = n && typeof n.valueOf === "function"? n : 0;
+    let progressText = n? (` ${n} \t`+ (n === 1? "" : "s ")) : "";
+    return (...params) => {
+        print(`${value} ` + progressText + params.join(" "));
+        process.stdout.write(`${progressText}\r`);
+        process.stdout.flush();
+    }
+};
+(async () => {
+    console.log('Starting asynchronously...');
+    const n = getPrint(1000, true);
+    await asyncDelay(300);
+    n(1000);
+    console.log('...finished');
+})();
+/* **Async operations in Javascript**
+
+- Async functions run in parallel (no await/then chaining), async iteration allows lazy evaluation.  
+- Promises must complete synchronously (no callback functions in `async` or `await`), and only throw `Error`s.
+
+```js
+function asyncDelay(ms) {
+  return new Promise(resolve => setTimeout(() => {
+    resolve();
+  }, ms));
+}
+
+asyncDelay(5000)
+ .then(() => console.log('async delay success'))
+ .catch(error => console.log('async delay error', error));
+```
+
+**Goal**
+Produce very clear

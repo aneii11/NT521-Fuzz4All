@@ -1,0 +1,8 @@
+"use strict";
+var toBase64 = (b) => b.reduce(function (acc, char) {
+  acc += String.fromCharCode(char);
+  return acc;
+}, "");
+function utf8ToString(b) {
+    return Array.from(b).map(String.fromCharCode).join("");
+}

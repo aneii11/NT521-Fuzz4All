@@ -1,0 +1,7 @@
+'use strict';
+'use strict';
+var a=[1];
+var b=Array.prototype.length;
+Array.prototype.push.length=0;
+--a;
+return b;

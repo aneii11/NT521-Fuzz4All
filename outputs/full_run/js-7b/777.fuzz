@@ -1,0 +1,19 @@
+
+try {
+    if (true) {
+        console.log("Hello World, World, World!");
+    }
+    // console.log(globalThis);
+
+    var foo = new class {
+        constructor(name) {
+            this.name = name;
+        }
+
+        static greet(name) {
+            new foo(name);
+        }
+    };
+} catch (error) {
+    console.error(error);
+}

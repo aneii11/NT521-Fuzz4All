@@ -1,0 +1,153 @@
+
+
+/***********************************************************
+    New ES6 Features
+************************************************************/
+
+// 1.Arrow function
+const sum = (num1, num2) => num1 + num2;
+
+// 2.Class(inheritance), super & private/protected fields
+class Person {
+    constructor(name) {
+        this._name = name;
+    }
+    speak() {
+        console.log(`Hello, my name is ${this._name}!`);
+    }
+    get name() {
+        return this._name;
+    }
+    // private
+    _walk() {
+        console.log(`${this._name} walks`);
+    }
+    // protected
+    walk() {
+        // cannot reach with new object, only with extended classes
+        console.log(`${this._name} can walk`);
+    }
+}
+
+class Kid extends Person {
+    _name = 'Sara';
+    
+    speak() {
+        super.speak() // call parent method
+        // super._name also works
+    }
+
+    _walk() {
+        super._walk() // call parent private method
+    }
+
+    walk() {
+        super.walk() // call parent protected method
+    }   
+}
+
+const kid = new Kid();
+kid.speak() //Hello, my name is Sara!
+kid._walk() //Sara walks
+kid.walk() //Sara can walk
+
+console.log(kid.name == kid._name) // False, protected property can only be accessed with extending classes
+
+// 3. Private methods and accessors
+
+class Person2 {
+    #name = 'Default'
+
+    #speak() {
+        console.log(`Hello, my name is ${this.#name}!`)
+    }
+
+    get #name() {
+        return 'Private Property'
+    }
+}
+const p = new Person2()
+// #name cannot be accessed through class instance, only through class methods or getters
+console.log(p.#name) // undefined
+p.#speak() // Hello, my name is Default!
+
+// 4. Static class fields and accessors
+
+class Person3 {
+    static NAME = 'Default'
+
+    static SPEAK() {
+        console.log(`Hello, my name is ${this.NAME}!`)
+    }
+
+    static get NAME() {
+        return 'Static Property'
+    }
+}
+// static property and method can be accessed from the class constructor
+Person3.NAME = 5 // Cannot change static property
+Person3.NAME = 'Changed'
+Person3.SPEAK() // Hello, my name is Changed!
+console.log(Person3.NAME) // Static Property
+
+// 5.Async await
+
+class Person4 {
+    static NAME = 'Default'
+
+    static SPEAK() {
+        console.log(`Hello, my name is ${this.NAME}!`)
+    }
+
+    static get NAME() {
+        return 'Static Property'
+    }
+}
+(async()=>{
+    await Person4.SPEAK()
+})()
+
+// 6.Iterators
+
+let arr = [...'123'] // Array from string
+for (let a of arr) {
+    console.log(a)
+}
+
+let iter = arr[Symbol.iterator]();
+let obj = iter.next();
+console.log(obj) // {value: "1", done: false}, no values in the array anymore, reached end of the array
+console.log(obj.done) // true, iteration completed
+
+let string = new String('Abc')
+let strIterator = string[Symbol.iterator]();
+console.log(strIterator.next()) // {value: "A", done: false}
+console.log(strIterator.next()) // {value: "b", done: false}
+console.log(strIterator.next()) // {value: "c", done: false}
+console.log(strIterator.next()) // {value: undefined, done: true}
+
+// 7. Generators
+
+function* gen() {
+    yield 'a'
+    yield 'b'
+    yield 'c'
+}
+let g = gen()
+console.log(g.next()) // {value: "a", done: false}
+console.log(g.next()) // {value: "b", done: false}
+console.log(g.next()) // {value: "c", done: false}
+console.log(g.next()) // {value: undefined, done: true}
+g.next() // {value: undefined, done: true}
+
+// 8. Computed properties name
+
+let name = 'John'
+let obj = {
+    name,
+    foo() {
+        return this.a + this[name]
+    }
+}
+obj.a = 3
+obj.name = '

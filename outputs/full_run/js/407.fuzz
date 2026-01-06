@@ -1,0 +1,9 @@
+"use strict";
+let i = 0;
+let x = 2;
+const addNumbers = a => 
+a? a - 1 : b;
+const timesTwo = n => n? timesTwo(n - 1) : n;
+console.log(x, addNumbers(x), addNumbers(addNumbers(addNumbers(x, timesTwo()), addNumbers(x, timesTwo())), 
+    addNumbers(addNumbers(addNumbers(x, timesTwo()), addNumbers(x, timesTwo())), addNumbers(x, timesTwo()))));
+ 

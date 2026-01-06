@@ -1,0 +1,45 @@
+"use strict";
+let result = {a : 1,  b : 2};
+Object.defineProperty(result, Symbol.iterator, {
+   enumerable : true,
+   value      : function() {
+      return Object.keys(result);
+   }
+});
+console.log(result["a"]);
+"use strict";
+let result = {a : Object,  b : {c: 1}};
+Object.defineProperty(result, Symbol.asyncIterator, {
+   enumerable : true,
+   value      : function() {
+      return result;
+   }
+});
+console.log(result["a"]({})[Symbol.asyncIterator]());  
+"use strict";
+let result = {a : Symbol.for("my object"), b : Symbol.for("my object"), c : Symbol.for("my object", "abc")};
+Object.defineProperty(result, Symbol.toStringTag, {
+   enumerable : false,
+   value      : "my object",
+});
+console.log(result);
+"use strict";
+let result = Symbol();
+Object.defineProperty(result, Symbol.for("my string"), {
+enumerable : true,
+value      : {
+   a : "abc",    
+      b : "def"    
+}
+});
+console.log(result);
+"use strict";
+let result = Symbol();
+Object.defineProperty(result, Symbol.asyncIterator, {
+   enumerable : true,
+   value      : function() {
+      return true;
+   }
+});
+console.log(result);
+/*                                                                                        �

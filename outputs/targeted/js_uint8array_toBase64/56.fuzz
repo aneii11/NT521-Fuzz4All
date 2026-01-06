@@ -1,0 +1,33 @@
+"use strict";
+
+{
+    __new__ Int32Array(undefined);      
+    Uint8Array.__new__ Int32Array();       
+
+    Int32Array.__proto__ Uint8Array;       
+
+    __new__ Uint8Array(undefined);       
+    Uint8Array.__new__ Uint8Array();        
+
+    Uint8Array.__proto__ Int32Array;        
+
+     
+    class DataBuffer extends ArrayBuffer {
+        constructor(dataView, byteOffset = 0, byteLength = -1);  
+
+        toString();                                   
+        buffer instanceof DataBuffer;                  
+    }
+
+     
+    class DataView extends ArrayBuffer {
+        constructor(buffer, byteOffset = 0, byteLength = -1);   
+
+        getBigInt64(byteOffset);                    
+        setBigInt64(value, byteOffset);              
+        getUint16(byteOffset);                     
+        setUint16(value, byteOffset);               
+        getUint32(byteOffset);                     
+        setUint32(value, byteOffset);               
+        getInt32(byteOffset);                      
+        setInt3

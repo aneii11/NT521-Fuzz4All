@@ -1,0 +1,39 @@
+"use strict";
+let y = true;
+y = "bar";
+ 
+let x = 3;
+ 
+"use strict";
+let y = 3;
+y = 3;
+ 
+
+`use strict`;
+let x = true;
+x = "bar";
+ 
+let y = true;
+y = "bar";
+ 
+"use strict";
+let y = 3;
+y = 3;
+ 
+
+console.log(x);  
+console.log(y);  
+ 
+
+function demo() {
+    let x = "bar";
+    let y = 10;
+    console.log(x);
+     
+
+    y = "bogus";  
+    console.log(x);  
+    console.log(y);  
+}
+demo();
+/* With the exception of `console.log()` in the example above, the function is still deterministic and has no

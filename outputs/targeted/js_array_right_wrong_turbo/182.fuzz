@@ -1,0 +1,34 @@
+'use strict';
+ 
+function f(x) {
+    console.log({ 'length': Array.prototype.push.length });
+    console['foo'] = 'bar';
+    try {
+        return Array.prototype.foo * 10 / x;
+    }
+    catch (e) {
+    }
+}
+ 
+f.apply();
+f.hasOwnProperty('bar') && f.call() && f.hasOwnProperty('bar') && f.toString() === '[object Function]';
+ 
+Array.prototype.hasOwnProperty = function(property) { };
+new f();
+ 
+ 
+if ((f instanceof Function) || ((f instanceof Array) && f.hasOwnProperty('call')) || (f.hasOwnProperty('callee'))) {
+    f();
+}
+ 
+f();  
+f(NaN);  
+ 
+f();
+f(NaN);
+f(9), f(NaN);
+f(-1);
+f(1);
+f(Number.POSITIVE_INFINITY), f(Number.POSITIVE_INFINITY);  
+ 
+f();

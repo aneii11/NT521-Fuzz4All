@@ -1,0 +1,2 @@
+"use strict";
+"await using (let d = 0; d < 5;) d++; yield*; const b = 1; while(!!b) { async using (const c = 2, d = 6;;) { yield* gen(); continue; } } function* gen() { yield 2; } "

@@ -1,0 +1,32 @@
+"use strict";
+let
+	arr = [
+	1 + 1,
+	["world"],
+	{},
+	function* () {},
+	 
+	 
+];
+ 
+console.log(arr[1]);
+console.log(arr[1].pop());
+const
+	arr2 = ['world', 'howdy'],
+	str1 = 'This',
+	sym2 = Symbol(),
+	obj = {};
+console.log(++arr2[1]);
+console.log(arr2.pop());
+console.log(~~[String('foo'), Symbol('bar')].join(','));
+console.log(str1 === 'This' || arr2[1] === 'how' || arr2.pop() === 'd');
+console.log(sym2.toString()!== String('Symbol(bar)'));
+console.log(obj.constructor === Object);
+console.log((-10).toString()!== String(-10));
+console.log((-10).repeat(0));
+console.log((-10).toString('hex'));
+console.log((-10).toString(2));  
+console.log((-10).toString(8));  
+console.log((-10).toString(16));  
+console.log((-10).toString(36));  
+console.log(

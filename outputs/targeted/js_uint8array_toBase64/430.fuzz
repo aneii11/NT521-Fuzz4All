@@ -1,0 +1,22 @@
+"use strict";
+
+
+const array = Uint8Array.of();
+array.fill("A").setStart(2);
+
+console.log(array.toBase64());  
+
+const urlB64 = array.toBase64({ alphabet: "base64url", pad: false });
+console.log(urlB64);         
+
+const b642 = Uint8Array.fromBase64("y29uZ3Mv");
+console.log(decodeURIComponent(b642.toString()));  
+
+const a = new TextEncoder().encode("Hello world");
+const b7 = Uint8Array.from(a);
+const c = a.encode(" again ");
+const d = new DataView();
+d.setUint16(1, a.byteLength, true);
+const e = new Uint8Array(1);
+const f = Uint8Array.from(e);
+const g = new TextDecoder().decode(f);

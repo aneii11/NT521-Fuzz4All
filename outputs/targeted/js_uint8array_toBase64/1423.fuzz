@@ -1,0 +1,14 @@
+"use strict";
+try {
+  const data = new Blob(["hello, world"], { type: "text/plain" });
+  const base64 = data.toBase64();
+} catch (err) {
+  console.log("Error", err);
+}
+try {
+  const b64 = "aHR0cDovL3d3dy5nb29nbGUtdHlwZS92YXIgdmFsdWVibG9jYWwsIiwib3NrdGh4ZXMiOnRydWV9LGNvbXB1dGU6Z29vZ2xlL2Fic29ub3J0LnB1YmxpYy11Ymxpbmd0aHJlY2hvc3M=";
+  const rest = Uint8Array.fromBase64(b64, { alphabet: "a128", pad: true });
+  console.log(rest);
+} catch (err) {
+  console.log("Error", err);
+}

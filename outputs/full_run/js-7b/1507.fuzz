@@ -1,0 +1,10 @@
+
+var a;
+let b;
+const c;
+a?.b?? c;
+console.log({
+    a,
+    b,
+    c
+});

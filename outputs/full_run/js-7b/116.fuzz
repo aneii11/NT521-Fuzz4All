@@ -1,0 +1,3 @@
+
+const x = String(42n ** 10n)
+console.log(x)

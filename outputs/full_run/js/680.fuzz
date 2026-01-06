@@ -1,0 +1,25 @@
+"use strict";
+let myName = "Steve";
+const newName = "Bob";
+let myFavoriteFood = "milk";
+let isCoffeeEnjoying = false;
+ 
+myName = "Bob";
+ 
+"use strict";
+let myName = "Steve";
+const myNewName = "Bob";
+myNewName.myName = myName;
+
+"use strict";
+function getMyName() {
+  return myName;
+}
+ 
+
+for (let value of [1, 2, 3]) {
+  console.log(value);
+}
+
+"use strict";
+console.log(getMyName());

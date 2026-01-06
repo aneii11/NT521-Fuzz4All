@@ -1,0 +1,10 @@
+"use strict";
+let myIterable = [];
+const myIterator = myIterable[Symbol.iterator]();
+console.log(myIterator.next());
+console.log(myIterator.next(0));
+console.log(myIterator.next('0'));
+console.log(myIterator.next(new Map([ [0, 1], [1, 2] ])));
+console.log(Array.from(myIterable, x => x));
+console.log(myIterable[Symbol.iterator](new Map([ [0, 1], [1, 2] ])));
+console.log(Array.from(myIterable));

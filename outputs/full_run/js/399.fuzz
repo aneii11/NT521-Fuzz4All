@@ -1,0 +1,17 @@
+"use strict";
+const someObject = { foo: "bar", bar: 42,baz: { baz: 42 } }; 
+var bazValue = someObject.baz.baz;
+ 
+const anotherObject = {
+  foo: "My other foo!",
+  func() {
+    return `A cool function!`
+  },
+  method() {
+    return this.foo;
+  },
+  setFoo() {
+    return this.foo = "New Foo";
+  }
+};     
+return this.foo + this.bar + this.bar + this.baz === anotherObject.bar + anotherObject.func() + anotherObject.method() + something + anotherValue + anotherValue;

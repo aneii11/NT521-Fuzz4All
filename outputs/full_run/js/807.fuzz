@@ -1,0 +1,108 @@
+"use strict";
+
+
+function printMessage(input) {
+    switch (input){
+        case 'default':
+            console.log('Hello, world!');
+            break;
+        
+        case 'object':
+            console.log({ hello: 'world', from:'myself' });
+            break;
+        
+        case'array':
+            console.log(['foo', 'bar', 'baz']);
+            break;
+        
+        case 'promise':
+            console.log(Promise.resolve('Hello World!'));
+            break;
+
+         
+        case 'class':
+            class Bar {
+                greeting = 'Hello';
+                
+                sayFoo() {
+                    console.log(this.greeting);
+                }
+            }
+            
+            new Bar().sayFoo();
+            break;
+        
+        case 'function':
+            function greetObject(obj) {
+                console.log(`Hello, ${obj.name}!`);
+            }
+
+            greetObject(
+                { name: 'World', age: 34 }
+            );
+            break;
+
+         
+        case 'destructuring':
+            let numbers = [10, 20, 30];  
+            let [first,...rest] = numbers;  
+            
+            [first, 3 * first].forEach(value => {
+                console.log(value);
+            });
+
+             
+             
+             
+
+             
+            function doFoo(obj) {
+                console.log(
+                   ...obj.keys()
+                );
+            }
+
+            let { hello,...rest } = { hello: 'World', world: 'everyone' };
+        
+            doFoo(rest);  
+
+            doFoo(
+                { 
+                    a: 1,
+                    b: {
+                        c: 2
+                    }
+                }
+            );  
+            break;
+        
+        case 'arrowFunction':
+            function greet(greeting) {
+                console.log(greeting);
+            }
+
+            greet('Hello');
+            greet('Hi there');
+            break;
+        
+         
+        case 'arrayComprehension':
+            const oddValueFilter = (number) => {
+                return number % 2;
+            }
+            
+            const numbers = [10, 20, 30];
+            
+            let filteredNumbers = numbers.map(oddValueFilter);
+            
+            console.log(filteredNumbers);  
+            
+            let filteredNumbersAgain = numbers.filter(oddValueFilter);
+            
+            console.log(filteredNumbersAgain);  
+            break;
+        
+         
+        case 'arrow':
+            (function fibonacci(number = 0, lastNumber = 1, nextN = 1) {
+                return fibonacci(number + nextN, last

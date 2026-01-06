@@ -1,0 +1,139 @@
+
+// let names = ["John", "Paul", "George", "Jorge", "Andrea"]
+// names.forEach((name) => console.log(name))
+// console.log(names[4])
+// console.log(names?.[4])
+
+// var car = {
+//     speed: 0,
+//     honk: function () {
+//         this.speed += 5;
+//         console.log("I'm honking with " + this.speed + " kmph");
+//     }
+// };
+
+// console.dir(car);
+
+// var car = {
+//     wheels: 2,
+//     maxSpeed: 250,
+//     speed: 0,
+//     honk: function () {
+//         this.speed += 5;
+//         console.log("I'm honking with " + this.speed + " kmph");
+//         if (this.speed >= this.maxSpeed) {
+//             console.log(`You don't give me that! I falled into a wall by reaching ${this.speed}`);
+//         }
+//     }
+// };
+
+// var honko = Object.create(car);
+// honko.honk();
+
+// let honko = Object.assign(new Object(), car);
+// honko.honk();
+// honko.wheels = 5;
+// honko.honk();
+//honko.honk();
+
+// var john = {
+//     name: "John",
+//     age: 35
+// };
+
+// var paul = Object.create(john);
+// paul.age = 32;
+// paul.fullName = function () {
+//     return this.name + " " + this.surname;
+// };
+
+// var george = Object.create(john);
+// george.age = 40;
+
+// for (const key in paul) {
+//     if (john.hasOwnProperty(key)) {
+//         console.log("I haveOwnProperty " + key);
+//     } else {
+//         console.log("I don't haveOwnProperty " + key);
+//     }
+// }
+// console.log(john.fullName.call(paul));
+// console.log(paul.fullName.call(john));
+//console.log(Object.getOwnPropertyNames(john));
+//console.log(Object.getOwnPropertyNames(paul));
+
+/*
+const john = {
+    name: "John",
+    age: 35
+};
+
+const paul = Object.create(john, {
+    surname: {
+        value: 'Smith',
+    },
+    fullName: {
+        value: function () {
+            return this.name +'' + this.surname;
+        }
+    }
+});
+
+const george = Object.assign(Object.create(john), {
+    age: 40,
+    surname: 'Stern',
+    fullName: function () {
+        return this.name +'' + this.surname;
+    }
+});
+
+
+console.log(john);
+console.log(paul);
+console.log(george);
+
+console.log(john.fullName());
+console.log(paul.fullName());
+console.log(george.fullName());
+*/
+
+// const john = {
+//     name: 'John',
+//     logName() {
+//         setTimeout(() => {
+//             console.log(this.name +'' + + this.age);
+//         }, 100);
+//     }
+// };
+
+// const paul = {
+//     name: 'Paul',
+//     age: 3,
+// };
+
+// // John.logName.call(paul);
+// // John.logName.apply(paul);
+// John.logName.bind(paul)();
+
+// const harry = {
+//     name: 'Harry',
+//     logName() {
+//         setTimeout(this.logName2, 100);
+//     },
+//     logName2() {
+//         setTimeout( () =>{
+//             setTimeout( () =>{
+//                 setTimeout( () =>{
+//                     setTimeout( () =>{
+//                          console.log(this.name +'' + + this.age);
+//                     })
+//                 })
+//             })
+//         })
+//     }
+// };
+
+// function bindLogName(fn) {
+//     var self = this;
+//     return function () {
+//         self.

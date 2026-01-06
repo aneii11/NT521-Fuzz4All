@@ -1,0 +1,13 @@
+"use strict";
+function fromBase64(base64String, options) {
+  var decoder = new TextDecoder();
+
+  var startOffset = 0;
+  var endOffset = -1;
+
+  var pad = true;
+  for (; startOffset < base64String.length; startOffset++) {
+    if (startOffset === 0) {
+      endOffset++;
+    } else if (base64String[startOffset] === "=") {
+      end

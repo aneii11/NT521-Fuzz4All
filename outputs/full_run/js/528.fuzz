@@ -1,0 +1,6 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+a = 1;
+log(a, addNumbers1(a, b, c));

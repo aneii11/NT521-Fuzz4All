@@ -1,0 +1,14 @@
+"use strict";
+let a = "foo";
+let b = "bar";
+a = b;
+a += a
+b += "baz";
+ 
+"use strict";
+let a = {};
+let b = {};
+a = b
+a.y = 10
+console.log(a.x)
+console.log(b.x)

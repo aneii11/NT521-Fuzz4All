@@ -1,0 +1,22 @@
+"use strict";
+
+(function() {
+   
+  const d = new TextEncoder().encode("HELLO, WORLD!");
+  const w = Uint8Array.from(d);
+  console.log(w.toBase64());  
+  console.log(w.toBase64({alphabet:"base64url", padding:"url"})).  
+  console.log(w.toBase64({pad:false}));  
+
+
+  console.log(w);  
+  console.log("--------------------");
+   
+
+  console.log(w.toBase64({alphabet:"base64url", padding:"url"}));  
+  console.log(w.toBase64({pad:false})).  
+  console.log(w.toBase64({pad:false,alphabet:"base64url"})).  
+  console.log(w.toBase64({pad:false,alphabet:"base64"}));  
+  console.log(w.toBase64({pad:false,alphabet:"base64url",padding:"alphabet"})).  
+
+  console.log(w.toBase64({alphabet:"utf8", padding:"padding"}));

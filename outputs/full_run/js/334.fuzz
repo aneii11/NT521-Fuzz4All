@@ -1,0 +1,16 @@
+"use strict";
+let myParam = "hello";
+let myParam2 = "world";
+greetV8(myParam, myParam2).then(logMessage);
+function greetV8(myParam, myParam2) {
+  console.log("Hello " + myParam);  
+  console.log('Hello'+ myParam2);  
+  const messageString = myParam2 +'World';
+  const formattedString = new Intl.MesssageFormat(messageString);
+  console.log(formattedString.format({ name: "World" }));  
+  return messageString;
+}
+function logMessage(message) {
+  console.log(`Message:\n${message}`);
+}
+console.log(greetV8("myparam", "myparam2"));

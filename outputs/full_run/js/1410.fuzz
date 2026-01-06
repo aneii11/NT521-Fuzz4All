@@ -1,0 +1,46 @@
+"use strict";
+let obj1 = {...console };
+console.x = 321;
+
+let obj2 = {...obj1 };
+console.x = 322;
+Object.freeze(obj2);
+
+let obj3 = {...obj1,...obj2 };
+console.x = 323;
+Object.freeze(obj3);
+
+let obj4 = {...obj1,...obj2,...obj3 };
+console.x = 324;
+Object.freeze(obj4);
+
+let obj5 = {...obj1,...obj2,...obj3,...obj4 };
+console.x = 325;
+Object.freeze(obj5);
+
+let finalOutput = {...obj5, x: 326, y: 327 };
+console.x = 326;
+Object.freeze(finalOutput);
+
+console.log(finalOutput);
+console.log("World");
+console.x = { x: 326 };
+ 
+"use strict";
+let generator = {
+    async *[Symbol.asyncIterator]() {
+        await new Promise(resolve => {
+            setTimeout(resolve, 500);
+        });
+        yield 12345;
+        yield 65432;
+    }
+};
+
+let iterator = [...function *() {
+    yield -1;
+    yield 45678;
+}()];
+console.log(generator);
+console.log(iterator);
+console.log(finalOutput);

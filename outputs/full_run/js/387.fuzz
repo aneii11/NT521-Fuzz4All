@@ -1,0 +1,27 @@
+"use strict";
+ 
+"use strict";
+const greet = (name) => `Hello, ${name}!`;
+console.log(greet("World"));
+console.log(greet("World"));
+ 
+"use strict";
+ 
+const greet = obj => {
+  let greet = obj.greet;
+  delete obj.greet;
+  return greet;
+};
+console.log(greet({ hello: "there", greet: () => "world!" }));
+console.log(greet({ hello: "there", greet: () => "world!" }));
+ 
+"use strict";
+ 
+"use strict";
+ 
+const Student = function (age, name) {
+  this.age = age;
+  this.name = name;
+}
+const p = new Student(33, "Cornelius");
+console.log(p.name);

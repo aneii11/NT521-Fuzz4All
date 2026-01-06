@@ -1,0 +1,9 @@
+"use strict";
+(function () {
+    let result = Math.random();
+    if (result > 0) {
+    }
+    else {
+        result = 0;
+    }
+})();

@@ -1,0 +1,30 @@
+'use strict';
+var g = {};
+(function() {
+    for (var h = [], k = 0; k < 50; ++k) {
+        var l;
+        for (l in g) {
+            var m = g[l];
+            if (m instanceof Object)
+                p(g, l, m);
+        }
+        for (var n in g) {
+            h.push(n);
+            var o = g[n];
+            if (o instanceof Object)
+                p(g, n, o);
+        }
+        if (n in g)
+            p(g, n, g[n]);
+        g = {}
+    }
+    for (var j = 0; j < 50; ++j)
+        for (var u = h[j], t = Object.keys(g), r = Object.keys(g); r.length; ) {
+            var a = r.shift();
+            if (!t.includes(a))
+                p(g, a, g[a])
+        }
+    function p(x, y, z) {
+        x[y] = z
+    }
+})();

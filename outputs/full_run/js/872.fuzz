@@ -1,0 +1,18 @@
+"use strict";
+function mutate(a, b, c, d, e, f, g) {
+  var h = '';
+  var i = 0;
+  for (; i < 500; i++) {
+    h += a +'';
+  };
+}
+ 
+"use strict";
+var a = (a, b, c, d, e, f, g) => (h = '');  
+ 
+```
+
+Note that JavaScript is single-threaded. It will not run the code concurrently, nor will it wait for network I/O until required.
+
+While the above is likely not the most elegant of JavaScript, it is easy to implement.
+

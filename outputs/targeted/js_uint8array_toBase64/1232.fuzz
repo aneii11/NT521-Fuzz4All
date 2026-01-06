@@ -1,0 +1,32 @@
+"use strict";
+
+console.time("original");
+let arr;
+const encoder = new TextEncoder();
+arr = encoder.encode("This …is … a …test");
+console.log(arr);
+
+encoder.encode("This text has multiple … UTF‑8 bytes").forEach((s) => console.log(s));
+console.timeEnd("original");
+ 
+ 
+"use strict";
+try {
+  const data = encoder.encode("This …is … a …test");
+  
+  const base64 = new Uint8Array(data.buffer);
+  console.log(base64);  
+  const base64Str = Uint8Array.from(base64).toString('base64');
+  console.log(base64Str);    
+
+  const dataStr = base64.toString('UTF-8', 0, data.byteLength);
+  console.log(dataStr);  
+} catch (err) {
+  console.error("Error: ", err);
+}
+
+"use strict";
+
+const data = encoder.encode("This …is … a …test");
+const array = Uint8Array.from(data.buffer);
+console

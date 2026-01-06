@@ -1,0 +1,39 @@
+#include <iostream>
+
+
+class Car
+{
+     
+public:
+     
+    Car();
+
+    int maxSpeed,maxFriction;
+    int maxVelocity;
+    bool on_road;
+    float brake,steer;
+
+private:
+    void init_states();
+  
+
+    
+};
+
+Car::Car()
+{
+    init_states();
+}
+
+int main()
+{
+    Car obj;
+    std::cout << obj.steer << std::endl;
+     
+
+    obj.setMaxSpeed(79);
+    std::cout << obj.maxSpeed << std::endl;
+     
+
+    return 0;
+}

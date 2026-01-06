@@ -1,0 +1,3 @@
+"use strict";
+<fim_middle>let y = 4;
+y++;

@@ -1,0 +1,10 @@
+"use strict";
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const alphabetUpper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+let data64 = "";
+for (let i = 0, data = ['<KEY>']; i < data.length && data[i]; i += 3) {
+  let x = parseInt(data[i] + data[i + 1] + data[i + 2], 16);
+  data64 += alphabet[x >> 2];
+  data64 += alphabet[(x + 64 >> 8) & 0x3F];
+  data64 += alphabet[(x + 192 >> 10) & 0x3F];
+  data64 += alphabetUpper.charAt((

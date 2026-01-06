@@ -1,0 +1,28 @@
+"use strict";
+console.log("Goodbye");
+console.log("Jerry");
+ 
+ 
+"use strict";
+console.log([{foo: 1}, {bar: 2}, {baz: 3}].map(x => x.foo).reduce((prev, next) => prev * next));
+"use strict";
+console.log([{foo: 1}, {bar: 2}, {baz: 3}].reduce((prev, next) => prev * next));
+ 
+ 
+"use strict";
+console.log((function* (){ yield 2; yield 3; })().next());
+"use strict";
+[...{foo: 1}, {bar: 2}].reduce((prev, next) => prev + next.foo);
+ 
+
+(function(process) {
+  require('esbuild').build({
+    entryPoints: ['index.js', 'polyfills.js'],
+    bundle: true,
+    outfile: 'polyfills-bundle.js',
+    target: ['es6', 'es2019'],
+    platform: 'browser',
+    outfile: 'polyfills-bundle.js'
+  })
+   .catch(e => console.error(e.toString()));
+})(process);

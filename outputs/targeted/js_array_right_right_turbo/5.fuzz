@@ -1,0 +1,13 @@
+'use strict';
+
+if (!this) {
+    throw new Error('Cannot call optimized function on top-level.');
+}
+function f(a) {
+    a[a].constructor === Array;
+    a.length === undefined;
+    const [x] = a;
+    x === 0;
+    0 / x === NaN;
+}
+

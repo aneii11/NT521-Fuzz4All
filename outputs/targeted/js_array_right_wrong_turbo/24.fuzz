@@ -1,0 +1,21 @@
+'use strict';
+
+
+function f() {
+    for (var s in [2, 3, 4]) {
+        function x(a, b, c, d) {
+            function e() {}
+            x[e] = b;
+        }
+        x[s] = 42;
+    }
+}
+print(f);
+f = %PrepareFunctionForOptimization(f);
+for (var i = 0; i < 100; ++i) f(0, 0);
+var mutant = f(0, 0);
+for (var i = 0; i < 150; ++i) {
+    f(0, 0);
+    print('%OptimizeFunctionOnNextCall(f)');
+    print(f(0, 0));
+}

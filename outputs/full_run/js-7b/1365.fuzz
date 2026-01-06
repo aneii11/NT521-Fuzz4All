@@ -1,0 +1,13 @@
+
+
+    const array = new Array(100);
+    
+    for(let i=0;i<array.length;i++){
+        array[i]=Math.round(Math.random())
+    }
+    console.log(array);
+
+    const newArray=array.filter(isEven);//it can be chained to array methods after filter
+    console.log(newArray);
+
+    

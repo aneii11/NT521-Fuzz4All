@@ -1,0 +1,93 @@
+
+
+"use strict";
+let number = 1;
+const pi = 3.14;
+
+const ferrari1 = {
+  number,
+  speed,
+  wheels: {
+    numberOfWheels: 4
+  },
+  engine: {
+    size: 3.8,
+    torque: "65 N*m"
+  },
+  wheelSize: 22 // let is block scope
+};
+
+ferrari1.number = 2;
+
+console.log(ferrari1.number);
+
+function startRace() {
+  const raceCar = {
+    wheels: "4",
+    engine: "1000Nm"
+  };
+
+  const anotherCar = {
+    wheels: "3",
+    engine: "2000Nm"
+  };
+}
+
+function getSpeed() {
+  let carSpeed;
+  return (carSpeed = this.speed, carSpeed);
+}
+
+let carSpeed = getSpeed.call({ speed: 100 }); // call method
+console.log(carSpeed);
+
+function getSpeed() {
+  return this.speed;
+}
+
+let carSpeed = getSpeed.call({ speed: 100 });
+console.log(carSpeed);
+
+const car = [
+  {
+    speed: 10
+  },
+  {
+    speed: 20
+  },
+  {
+    speed: 30
+    // 40
+    // 50
+    // 1000...
+  }
+];
+
+for (let i = 0; i < car.length; i++) {
+  console.log(`Car #${i} speed: ${getSpeed.call(car[i])}`); // call method
+}
+
+function getSpeed() {
+  this.speed.toString();
+}
+
+try {
+  console.log("Try block");
+  let number = 1;
+  console.log(number);
+  throw new Error("Message");
+  console.log("Never executed");
+} catch (err) {
+  console.log("Catch block");
+  console.log(err);
+} finally {
+  console.log("Finally block");
+}
+
+if (false) {
+  console.log("Not a problem");
+} else if (/\W+/.test("  ")) {
+  console.log("OK");
+} else {
+  console.log("Error");
+}

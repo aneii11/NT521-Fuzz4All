@@ -1,0 +1,28 @@
+
+
+import React, { useCallback, useEffect, useState } from'react';
+
+const MyComponent = () => {
+  const myFunction = useCallback((...args) => {
+    console.log('MyComponent: ',...args);
+  }, []);
+
+  const useMyEffect = (callback) => {
+    useEffect(() => {
+      console.log('MyComponent: ',...callback);
+      return () => console.log('MyComponent: useEffect unmounting');
+    }, [callback]);
+
+    return useEffect;
+  };
+
+  const MyHook = () => {
+    console.log('MyHook: ', arguments);
+  };
+
+  useState(myFunction);
+  useState(useMyEffect);
+  return <MyHook />;
+};
+
+export default MyComponent;

@@ -1,0 +1,14 @@
+"use strict";
+[...]
+Uint8Array.prototype.toBase64 = "[...]";
+ 
+"use strict";
+ 
+"use strict";
+...
+[...]
+Uint8Array.prototype.toBase64 = "[...]";
+ 
+"use strict";
+const data = new Uint8Array("This is a simple binary data".split(" "));
+const base64 =

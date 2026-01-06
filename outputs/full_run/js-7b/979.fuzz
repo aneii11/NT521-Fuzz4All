@@ -1,0 +1,33 @@
+
+
+console.log ("hello world")
+
+//  Variables & Operators:
+
+const str = "hello world";
+let myname = "Jayeem"
+console.log (myname)    
+
+// Array: for
+for (let i = 0; i < myname.length; i++){
+    console.log(myname[i]);
+}
+// Array: while
+let i = 0
+while (i < myname.length){
+    console.log (myname[i]);
+    i++;
+}
+// Array: do while
+do {
+    console.log (myname[i]);
+    i ++;
+}while (i < myname.length) 
+
+// Array: forEach
+myname.forEach ((val)=> console.log (val)) 
+
+// Array: for of
+for (let item of myname){
+    console.log (item);
+}

@@ -1,0 +1,6 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+const pad = data.buffer.slice(2);
+data[4] = pad.shift();
+const b64 = data.toBase64();
+console.log(b64);

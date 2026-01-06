@@ -1,0 +1,6 @@
+'use strict';
+function mutatedConcat() {
+}
+Array.prototype.push.length;
+ 
+

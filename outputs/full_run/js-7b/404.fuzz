@@ -1,0 +1,32 @@
+
+
+function findMax(array) {
+
+    const x = array[0], y = array[1];
+    
+    const biggerValue = (x < y )? y : x;
+
+    return biggerValue;
+    
+    /*function biggerValue (x, y) {
+
+        const biggerValue = (x < y)? y : x;
+        
+        /** if (x < y) {
+
+            return y;
+            
+        } else {
+            
+            return x;
+
+        }
+    }*/
+    
+}
+
+console.log(findMax([[1,5], [35,2], [8096, 4]]));
+
+// ES2021
+// console.log(parseInt(1, 2));
+// console.log([...('abc')] );

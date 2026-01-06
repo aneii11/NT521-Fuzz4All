@@ -1,0 +1,2 @@
+"use strict";
+"let d = 'await using'; function* f() { yield d++; yield* gen(); d++; yield* g(d++); } yield* f(); d++;";

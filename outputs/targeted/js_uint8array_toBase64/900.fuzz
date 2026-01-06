@@ -1,0 +1,15 @@
+"use strict";
+ 
+"use strict";
+const data2048 = new Uint8Array([14, 50, 153, 198, 177, 156, 55, 172, 243, 250, 185]);
+
+const data2048B64 = data2048.toBase64({
+    alphabet: "base64", pad: false
+ });
+const data2048B64Url = data2048.toBase64({
+    alphabet: "base64url", pad: true
+ });
+
+const data2048URL = data2048.toBase64({ alphabet: "utf8", pad: true });
+const data2048JSON = data2048.toBase64({
+    alphabet: "utf8",

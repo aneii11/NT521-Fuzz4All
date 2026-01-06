@@ -1,0 +1,5 @@
+'use strict';
+<fim_middle>const arr = [];
+arr.push.apply.apply(arr, [null, Array(10)]);
+ 
+ 

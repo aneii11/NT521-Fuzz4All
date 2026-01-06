@@ -1,0 +1,28 @@
+"use strict";
+function fromBase64(b, options) {
+    var alphabet = options.alphabet || "base64";
+    var strict = options.strict || false;
+    if (alphabet!== "base64" && alphabet!== "base64url") {
+        throw new TypeError("Unknown 'alphabet' option: ".concat(alphabet));
+    }
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     

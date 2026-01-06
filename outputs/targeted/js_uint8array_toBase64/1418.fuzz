@@ -1,0 +1,20 @@
+"use strict";
+try {
+  const bytes = new Uint8Array(10, 5);
+  bytes.set(0xFF);
+  bytes.toBase64({ alphabet: "base64" });  
+} catch (err) {
+  console.log("Error", err);
+}
+
+"use strict";
+try {
+  const b64 = "R29vZ2xlLmNvbS5sZWFzc2lmaWMtdG9rZW4=";
+  const rest = Uint8Array.fromBase64(b64, { alphabet: "base64" });  
+} catch (err) {
+  console.log("Error", err);
+}
+  `;
+  await writeFile(path.join(outputDirectory, "toBase64.js"), content, { ensureFile: true });
+}
+toDoList("Base64.js", content);

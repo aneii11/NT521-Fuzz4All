@@ -1,0 +1,72 @@
+
+function program() {
+    let s = [1, 2, 3];
+    let m = { first: 1, second: 2 };
+    for (let e of s) e++;
+    for (let [k, v] of Object.entries(m)) v++;
+    [1, 2,...s].push(...[3, 4]);
+    let o = s.concat([3, 4]);
+    o = s.slice();
+    s.reverse();
+    s.fill(1);
+    s.sort();
+    s.splice(0, 2, 1, 2);
+    s.replaceAll(1, 0);
+    s.findIndex(x => x === 0);
+    ["a", "ab", "abc"].find(x => x.length == 2);
+    ["a", "ab", "abc"].findIndex(x => x.length == 2);
+    [1, 2].swap(0, 1);
+    class A {};
+    class B extends A { constructor() { super(); this.x = true; } }
+    class C extends B { constructor() { super(); this.y = false; } }
+    let a = new A();
+    let b = new B();
+    let c = new C();
+    let w = "";
+    [c,...a, 42, "hi!",...b].forEach(s => w = w + s);
+    var r = [];
+    [...new Uint8Array([...Array(1_000_000).keys()])].forEach(r.push, console.log.bind(console));
+    [].flatPush([0]).flatPush([1]).flat(2);
+    [].flatMap(x => [x]);
+    [].findLast(x => x === 0);
+    [].flatMapLast(x => [x]).forEach(x => {});
+    [].findLastIndex(x => x == 0);
+    [].flatMapLastIndex((x, i) => [i + x, i - x]).forEach(x => {});
+    [].toArray().reverse();
+    [].fill(1).reverse();
+    [].sort().reverse();
+    [].splice(0, 2, 1, 2);
+    [].replaceAll(0).sort();
+    [].findIndex(0);
+    [].flatMap(x => [x]).findLast(x => x === 0);
+    [].flatMap(x => []).flatLast(x => x === 0);
+    [...Promise.prototype.then].flat(1);
+    {
+        const o = {
+            hello: "world", // OK
+        };
+        let x = Object.freeze({
+            s: "s",
+            t: "t", // OK
+           ...y,
+            z: "z", // OK
+            x: "x", // OK
+        });
+        let { hello: z,...x } = { hello: "world" };
+        let { x } = {...z,...w};
+    }
+    {
+        const { hello: z,...x } = { hello: "world" };
+    }
+    {
+        let x = Object.freeze({
+           ...y,
+            x: "x", // ERROR
+           ...z,
+            z: "z", // ERROR
+        });
+    }
+    let x = Object.entries({});
+    Object.entries({});
+}
+//# sourceMappingURL=main.js.map

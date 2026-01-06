@@ -1,0 +1,17 @@
+"use strict";
+
+
+const a = new Map();
+a.set(3, 2);
+a.set(NaN, 39)
+a.set(undefined, undefined);
+a.set("not undefined", "not undefined");
+
+a.set(Symbol(), 1)
+a.set(new Set(), Symbol());
+a.get(new Map());
+const b = new Map();
+b[Symbol()] = 3;
+b[2] = 2;
+console.log(a.has(1), a.get(new Set([3, 1])))
+console.log(b.has(undefined))

@@ -1,0 +1,12 @@
+"use strict";
+const myParam = "hello";
+myParam.slice = "Hello";
+document.getElementById("demo").innerHTML = myParam;
+console.log(myParam === "Hello");
+ 
+ 
+ 
+ 
+ 
+}
+main();

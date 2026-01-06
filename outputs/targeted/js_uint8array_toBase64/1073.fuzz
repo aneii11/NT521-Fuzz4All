@@ -1,0 +1,7 @@
+"use strict";
+const myData = new Uint8Array([42, 179]);
+ 
+const myB64 = toBase64(myData, { pad: false, alphabet: "base64", loose: false });
+const myUrlB64 = toBase64(myData, { pad: false, alphabet: "base64url", loose: true });
+document.write(myB64, myUrlB64);
+document.write("<hr/>");

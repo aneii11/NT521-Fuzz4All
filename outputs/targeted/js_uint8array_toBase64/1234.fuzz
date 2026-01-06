@@ -1,0 +1,20 @@
+"use strict";
+try {
+  const decoder = new TextDecoder();
+  const b64 = "<KEY>;
+  const data = decoder.decode(b64);
+  console.log(data);
+} catch (err) {
+  console.error("Error: ", err)
+}
+/* **DataView**  
+See: [DataView](https: 
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `DataView.prototype.getInt8(byteOffset)` | Returns an eight-bit signed integer at offset `byteOffset`. |
+| `DataView.prototype.getUint8(byteOffset)` | Returns an unsigned eight-bit integer at offset `byteOffset`. |
+| `DataView.prototype.getInt16(byteOffset, littleEndian)` | Returns aneight-bit signed integer at offset `byteOffset`, using `bitOffset` or `true` (default) to get BigEndian. |
+| `DataView.prototype.getUint16(byteOffset, littleEndian)` | Returns an unsigned eight-bit integer at offset `byteOffset`, using `bitOffset` or `true` (default) to get BigEndian. |
+| `DataView.prototype.getInt32(byteOffset, littleEndian)` | Returns a three-bit packed integer at offset `byteOffset`, using `bitOffset`, `true` (default), or omitting to get BigEndian. |
+| `DataView.prototype.getUint32(byteOffset, littleEndian)` | Returns an unsigned three-bit packed integer at offset `byteOffset`, using `bitOffset

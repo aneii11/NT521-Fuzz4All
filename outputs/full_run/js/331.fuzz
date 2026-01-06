@@ -1,0 +1,2 @@
+"use strict";
+myPromise2['foo'] = 5;

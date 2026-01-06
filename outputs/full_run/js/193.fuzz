@@ -1,0 +1,29 @@
+"use strict";
+ 
+if (0) {
+    let result13 = Math.random();
+    if (result13 > 0) {
+    }
+    else {
+        result13 = 0;
+    }
+}
+else {
+    console.log(result13);
+}
+ 
+"use strict";
+ 
+if (0) {
+    let result14 = (void 0);
+    {
+        if (((result14 = Math.random()) > 0)) {
+        }
+    }
+    if (result14) {
+        console.log(result14);
+    }
+    else {
+        result14 = 0;
+    }
+}

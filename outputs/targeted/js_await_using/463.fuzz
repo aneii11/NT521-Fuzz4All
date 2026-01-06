@@ -1,0 +1,2 @@
+"use strict";
+"function* gen() { throw 1; await using ( var x = yield 2; x++ ) x++; yield 3; }";

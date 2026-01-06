@@ -1,0 +1,34 @@
+"use strict";
+var a, b, c, d, e, f;
+console.log(4, a += -1, typeof(4), b, c, [e, e, c][0], f * 2, d, a, g,...x);
+a *= 2; console.log(5);
+ 
+ 
+"use strict";
+var a = 2;
+var b = 3;
+var c;
+var d = 42;
+var e = [a, b];
+var f = 5;
+var g = "Hello World";
+var x = '123'.split('');
+if (a * 2 + c > d) {
+    console.log(4, a += -1, typeof(4), b, c, [e, e, c][0], f * 2, d, a, g,...x, c);
+}
+ 
+ 
+"use strict";
+var a = 2;
+var b = 3;
+var c = 42;
+var d = 13;
+var e = [a, b];
+var f = 5;
+var g = "Hello World";
+var x = [123].map(d => d + b);
+console.log(4, a += -1, typeof(4), b, c, [e, e, c][0], f * 2, (a * 2 + c) / 2, d, d,...x, c);
+a *= 2;
+/*
+ * **NOTE:** Do NOT modify your original code or delete it!  Make
+ * sure you don’t run into the errors noted before

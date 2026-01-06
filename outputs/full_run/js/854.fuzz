@@ -1,0 +1,13 @@
+"use strict";
+
+var a = 100;
+function f(b = 200) {
+    return a + b * 2;
+}
+const g = Symbol();
+f(g, 20)  
+print(f);  
+```
+
+* [ ] **`Symbol` objects**  
+**Hint**: Use the `Symbol()` constructor to prevent collision with the JavaScript built-in. [Ref.](https: 

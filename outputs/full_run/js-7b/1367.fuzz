@@ -1,0 +1,75 @@
+;
+
+const a = new Map([
+	[0, "zero"],
+	[4, "four"],
+	[8, "eight"],
+	[15, "fifteen"],
+]);
+
+const b = [2, 3];
+const c = [1, 2, 3];
+
+if (b.find((e) => e % 2 === 0)) {
+	a.set(0, "Not zero");
+}
+
+if (b.slice(1, 2).find((e) => e % 2 === 0)) {
+	a.set(4, "Not four");
+	a.set(6, "");
+}
+
+if (b.slice(1, 3).find((e) => e % 2 === 0)) {
+	a.set(8, "Not eight");
+}
+
+if (
+	new Set(
+		(...c) =>
+			b.map((e) => c[c.findIndex((f) => e === f) + 1] * e),
+		...c,
+	)
+		.filter((e) => e > 30)
+		.size
+) {
+	a.set(12, "");
+	a.set(16, "twelve");
+}
+
+if (new Set(b).size) {
+	a.set(1, "Not one");
+	a.set(2, "");
+}
+
+const p = (n,...c) => {
+	let l = new Map();
+	Object.entries(c).reduce((i, e) => {
+		const f = Math.floor(e[0] ** 1 / 10);
+		l.set(f, 0);
+		l.set(f,...i);
+	}, [n]);
+	l.set(2, 0);
+	l.set(3, 0);
+	return l;
+};
+
+const m = p(0,...b,...c);
+
+const l = [1, 2, 3];
+
+if (l.pop() % 2 === 0) {
+	m.set(10, "-ten");
+}
+
+if (!0 === 1 || 0) {
+	m.set(4, "Not forty");
+}
+
+if (Math.PI === Math.acos(-1) || l.slice(1, 2).includes(1)) {
+	m.set(2, "Not two");
+}
+
+import fs from "node:fs";
+fs.appendFileSync("/dev/tty", () =>
+	`The map: ${Object.fromEntries(a)}\nThe mapping table: ${Object.fromEntries(m)}\n`,
+);

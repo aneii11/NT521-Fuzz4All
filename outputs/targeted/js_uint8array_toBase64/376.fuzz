@@ -1,0 +1,21 @@
+"use strict";
+
+"use asm";
+function test_helper() {
+     
+    var u8Array = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+
+     
+    var b = new Uint8Array(u8Array.buffer, u8Array.byteOffset, u8Array.byteLength);
+    var b64 = b.toBase64();
+
+     
+    var arr = new Uint8Array(b64);
+    var u8Array2 = Uint8Array.of(arr);
+    var u8Array3 = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength);
+    console.assert(u8Array === u8Array2);
+}
+
+export default { test_helper };
+
+ 

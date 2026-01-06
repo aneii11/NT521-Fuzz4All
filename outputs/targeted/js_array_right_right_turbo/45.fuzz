@@ -1,0 +1,7 @@
+'use strict';
+var f = function() { };
+f.prototype.x = 0;
+f.prototype.y = 1;
+new f.prototype;
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'new f.prototype');

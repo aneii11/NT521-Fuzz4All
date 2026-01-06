@@ -1,0 +1,13 @@
+"use strict";
+console.log(console);
+ 
+"use strict";
+console.log(foo);
+ 
+"use strict";
+if (foo)
+    foo++;
+ 
+```
+
+`Run the code`: https: 

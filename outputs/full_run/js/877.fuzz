@@ -1,0 +1,29 @@
+"use strict";
+const b = 3;
+console.log(a < b);
+ 
+}
+
+ 
+ 
+ 
+const getSumFromNumbers = async function(getNumbers, getLocale) {
+  let sum = 0;
+  for (const number of getNumbers()) sum += number;
+  const locale = await getLocale();
+  const result = sum.toLocaleString(locale, { style: 'currency', currency: 'EUR' });
+  function round(num) {
+    const intPart = num.toString().match(/[0-9]+/);
+    const fracPart = num.toString().match(/\.[0-9]*$/);
+    const mantissaPart = intPart[0];
+
+    if (fracPart) {
+      num = Number(mantissaPart + fracPart);
+    }
+
+    return new Intl.NumberFormat(locale, { style: 'decimal' }).format(num);
+  }
+  return round(parseFloat(result));
+};
+ 
+module.exports.getSumFromNumbers = getSumFromNumbers;

@@ -1,0 +1,13 @@
+
+    let i = 1/0;
+    console.log(i)
+    //let p = new Promise(resolve => setTimeout(() => resolve('Hello!'), 1000));
+    //async function f() {
+      //await p;
+      //console.log('World');
+    //}
+    //f().catch(console.error);
+  }
+}
+
+module.exports = MainPage;

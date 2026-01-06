@@ -1,0 +1,119 @@
+
+
+// Variables & Operators
+let myvar = 0;
+let myname;
+myname = '<NAME>'
+console.log(myname);
+let firstname;
+let lastname;
+let fullname = firstname + lastname;
+let age = 30;
+const country = 'US';
+//console.log(fullname);  <- TypeError: Cannot access 'fullname' before initialisation. It’s initialized in the next line
+firstname = 'John';
+//console.log(fullname);  <- TypeError: Cannot assign to read only property
+console.log('age:'+ age);  // 30
+console.log('type of age:'+ typeof age);  // 'number'
+let myarray = ['str1','str2','str3','str4','str5','str6','str7','str8'];
+console.log(typeof myarray);  // 'object'
+console.log(Array);
+console.log(Array.isArray(myarray));
+let myobj = {
+    'username':'myuser',
+    'firstname': 'John',
+    'lastname': 'Doe',
+    'usernameLowerCase': function() {
+        this.username = this.username.toLowerCase();
+        console.log('this.username:'+ this.username);
+        console.log(this);
+    }
+};
+console.log(myobj.usernameLowerCase());  //this.username: myuser
+console.log(myobj); // The output is in the format { username:'myuser', firstname: 'John', lastname: 'Doe' } 
+//myobj.usernameLowerCase(); TypeError: undefined is not a function
+
+// Functions & Classes
+const getUser = () => {
+    let name = prompt('Please enter name: ');
+    return `name: ${name}`;
+};
+const getUserNew = () => { // arrow function
+    let name = prompt('Please enter name: ');
+    console.log('name: ', name);
+    return `name: ${name}`;
+};
+document.body.innerHTML = '<a href="#" onclick="alert(getUserNew())">Click Here To Get User</a>';
+// Class with inheritance
+class Animal {
+    constructor(name) {
+        this.name = name;
+    }
+
+    intro() {
+        console.log(`Hi I'm ${this.name}`);
+    }
+}
+class Dog extends Animal {
+    bark() {
+        console.log('woof!');
+    }
+}
+
+let dog = new Dog('Luna');
+dog.intro();  // Hi I'm Luna
+dog.bark();  // woof!
+document.body.innerHTML += `<button type="button" onclick="showClasses(this)">Show classes</button>`;
+
+// Top-level await, async, async generators
+document.body.innerHTML += `<button type="button" onclick="asyncFunction()">Async click</button>`;
+document.body.innerHTML += `<button type="button" onclick="asyncFuncAsPromise()">Promise dancing</button>`;
+// async function can only return a single value or a promise
+async function asyncFunction() { // return is unnecessary
+    console.log('asyncFunction start');
+    let myarray = [10,20,30,40,50];
+    let a = 0;
+    let b = 0;
+    let x = 0;
+    for (let i of myarray) {  // for-await-of is the new iteration syntax
+        a += i;
+        b += i;
+        await new Promise((resolve, reject) => {
+            setTimeout(() => {
+                a += 1;
+                b += 2;
+                console.log(`async: ${i} ${b}`);
+                x++;
+                resolve();
+            }, 3000);
+        });
+    }
+    //console.log(`asyncFunction result: ${a}`);
+}
+
+// Promise.then/catch/finally
+const getNumbers = () => {
+    console.log(`getNumbers start: `);
+    return new Promise((resolve, reject) => {
+        // reject('Failed');
+        setTimeout(() => {
+            console.log(`in getNumbers`);
+            let myarray = [10, 20, 30, 40, 50];
+            let number = myarray.shift();
+            console.log(myarray);
+            console.log(number);
+            resolve(number);
+        }, 3000);
+    });
+};
+const showResult = (result) => {
+    console.log(`showResult: ${result}`);
+};
+getNumbers()
+   .then(showResult)
+   .then(getNumbers)
+   .then(showResult)
+   .catch((error) => {
+        console.log(`Failed: ${error}`);
+    })
+  

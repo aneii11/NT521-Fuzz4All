@@ -1,0 +1,10 @@
+"use strict";
+ 
+const bytes = new Uint8Array([101, 111, 114, 101, 114, 115, 111]);
+ 
+const base64 = toBase64(bytes);
+bytes.fill("F");
+ 
+const recombined = Uint8Array.fromBase64(base64);
+/* The result should be the following:
+101,111,114,101,114,11

@@ -1,0 +1,14 @@
+"use strict";
+console.log(new Date(Date.now()));
+console.log("Hello");
+console.log("X");
+console["x"] = [];
+console.log("World");
+ 
+"use strict";
+ 
+ 
+ 
+"use strict";
+ 
+ 

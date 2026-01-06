@@ -1,0 +1,14 @@
+
+
+
+// Task 1. Write a program that takes number as imput and return "Odd" for Odd even for Even
+
+process.on('warning', console.warn)
+
+const input = Number(process.argv.slice(2)[0])
+const result =  input % 2? 'Odd' : 'Even'
+  console.log(result)
+    
+
+
+  

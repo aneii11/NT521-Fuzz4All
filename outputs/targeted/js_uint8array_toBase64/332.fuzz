@@ -1,0 +1,9 @@
+"use strict";
+function fromBase64(base64, options) {  
+  options = Object.assign({ pad: true, loose: false }, options);
+  var decoder = new TextDecoder();  
+  var base64Buffer = decoder.decode(base64);
+  var encoder = new TextEncoder();
+  var byteString = new Uint8Array(base64Buffer.length * 3 / 4);
+  var startOffset = 0;
+  var

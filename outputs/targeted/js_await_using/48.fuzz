@@ -1,0 +1,15 @@
+"use strict";
+
+module.exports = async () => {
+    try {
+        const num = await Promise.race([
+            doSomething(),
+            doSomethingAsync().then(() => "Hi async")
+        ])
+         
+        console.log("Got number: " + num);  
+    }
+    catch (ex) {
+        console.log((await doSomethingAsync()).stack);  
+    }
+}

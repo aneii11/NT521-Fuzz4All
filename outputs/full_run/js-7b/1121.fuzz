@@ -1,0 +1,24 @@
+
+
+
+
+
+const foo = new Map();
+foo.set('kilroy', 0);
+console.log(foo.set('kilroy', 1));
+
+// console.log(Object.values(this));
+
+class Bar {
+  constructor(value) {
+    return { kilroy: value };
+  }
+  foo(b) {
+    this.bar = b;
+  }
+}
+bar = new Bar(42);
+bar.foo(24);
+console.log(bar);
+
+// console.log([...this]);

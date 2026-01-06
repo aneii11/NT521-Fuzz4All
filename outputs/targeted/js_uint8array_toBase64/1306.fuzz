@@ -1,0 +1,28 @@
+"use strict";
+const data = [...new Uint8Array(42)];
+const encoder = new TextEncoder();
+try {
+  console.log(Base64.fromBytes(encoder.encode(data)).toString());
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+ 
+"use strict";
+const data = [...new Uint8Array(90780000000)];
+data[~0] = 27;  
+try {
+  console.log(new TextEncoder().encode(data));  
+} catch (err) {
+  console.error("Error:", err);
+}
+ 
+"use strict";
+const data = [...new Uint8Array(90780000000)];
+data[~0] = 27;  
+try {
+  console.log(Buffer.from(data));  
+} catch (err) {
+  console.error("Error:", err);
+}
+/* If an object cannot be converted to a Base

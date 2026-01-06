@@ -1,0 +1,15 @@
+"use strict";
+console.log('Hello'+ 'World');
+ 
+"use strict";
+function output(data, length = 10) {
+    if (!length) {
+        data.forEach((el) => console.log(el));
+        return;
+    }
+    for (var i = 0; i < length; i++) {
+        console.log(data);
+    }
+}
+output([1, 'hello']);
+ 

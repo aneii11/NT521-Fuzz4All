@@ -1,0 +1,38 @@
+
+
+
+// let age = 20;
+// // age = 30;
+
+// console.log(age)
+
+ // const firstName = 'Nancy';
+ // const myFirstName = firstName; //myFirstName = 'Walter'; // SyntaxError: Assignment to constant variable.
+
+ // const names = ['Nancy', 'David', 'Kathryn',];
+ // const name = names[0];
+ // name = ['John', 'Sarah', 'Kathryn']; // Error: Assignment to constant variable
+
+ // const numbers = [1,2,3,4,5];
+
+ // numbers[Object.keys(numbers)[0]] = 10; // this works since the "key" in numbers is always string.
+ // console.log(numbers) // [ 10, 2, 3, 4, 5 ]
+
+ // const numbers = [1,2,3,4,5];
+ // numbers[0] = 10; // This is a TypeError.
+ // console.log(numbers) // [ 10, 2, 3, 4, 5 ]
+
+ // Example of destructuring and the spread operator.
+// const firstArray = ['a', 'b', 'c'];
+// const secondArray = ['x', 'y', 'z',...firstArray, 'w'];
+// console.log(secondArray); // Array [ 'x', 'y', 'z', 'a', 'b', 'c', 'w' ]
+
+
+// let name = 'Nancy';
+// let isRegistered = true;
+
+// if(isRegistered) {
+//     const message = name +'is registered.';
+//     console.log(message);
+// }
+

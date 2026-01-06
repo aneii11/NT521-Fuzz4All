@@ -1,0 +1,4 @@
+"use strict";
+const { toBase64, fromBase64 } = toFromBase64();
+ 
+"use strict";

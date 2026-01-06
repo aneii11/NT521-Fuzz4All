@@ -1,0 +1,4 @@
+"use strict";
+"using (const a = 1234;";
+"a = 2222; // This causes a change in the mutated a (2223 instead of 1234) */
+"

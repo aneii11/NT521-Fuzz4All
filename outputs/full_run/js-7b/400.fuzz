@@ -1,0 +1,7 @@
+
+
+try {
+  // YOUR CODE
+} catch (err) {
+  console.error(error);
+}

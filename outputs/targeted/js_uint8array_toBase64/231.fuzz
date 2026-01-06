@@ -1,0 +1,27 @@
+"use strict";
+ 
+function getStringLength(str) {
+    console.log(("" + str).length);
+    return 0;
+}
+var t = new TextEncoder().encode("hello, world");
+getStringLength(t);  
+var b64 = t.toBase64(); 
+getStringLength(t);  
+var urlT = t.encode();
+getUrlLength(urlT);             
+var urlB64 = urlT.toBase64({ alphabet: "base64url", pad: false });
+getUrlLength(urlT);             
+var back = Uint8Array.fromBase64(urlB64);
+getUrlLength(urlT);             
+console.log(back);                
+var back2 = new Uint8Array(back.buffer);
+t.compare(back2);               
+urlB64 = t.toBase64({ alphabet: "base64url", pad: false });  
+back2 = new Uint8Array(decode(atob(urlB64), { alphabet: "base64url" }));
+t.compare(back2);               
+/*
+** Binary string literals
+
+- Use quotes around binary strings.
+- Use "u" to use the Unicode representation (also known as Base64), for instance "u98765432", "U+01

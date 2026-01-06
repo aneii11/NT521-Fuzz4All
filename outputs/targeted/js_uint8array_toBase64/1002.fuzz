@@ -1,0 +1,17 @@
+"use strict";
+
+const { TextEncoder } = require("../../lib/web_modules/text_encoder.js");
+const { TextDecoder } = require("../../lib/web_modules/util.js");
+const bytes = new Uint8Array([0xd, 0xe, 0xf]);
+console.log(bytes.toBase64());  
+const dec = new TextDecoder("utf8");
+const str = dec.decode(bytes.toBase64());
+console.log(str);              
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 

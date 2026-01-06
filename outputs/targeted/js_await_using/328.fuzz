@@ -1,0 +1,22 @@
+"use strict";
+"async function async1() { var x = (await using (return 0)) << 1;" };
+async function async2() { var x = ((await using (return 0)) * 2) + ((await using (return 3)) << 1); };
+"use strict";
+var Foo = async function () {
+    var x = (await using (return 0)) << 1;
+    return class {
+        get b() { return x; }
+        async* asyncStuff() {
+            await using (return 0);
+            yield;
+        }
+    };
+}();
+var foo = { await foo.asyncStuff() };
+foo = await foo.asyncStuff().next;
+foo.b << 1;
+foo.b * 2;
+foo.b >> 1;
+foo.asyncStuff()();
+foo = await foo.asyncStuff().next;
+foo.b;

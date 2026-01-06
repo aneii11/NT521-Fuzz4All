@@ -1,0 +1,19 @@
+"use strict";
+try {
+  const decoder = new TextDecoder();
+  const data = encoder.encode("This …is … a …test");
+  const rest = decoder.decode(data, { stream: true });
+  console.log(data.every((x) => x === '='));    
+  console.log(rest.every((x) => x === '='));   
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+ 
+"use strict";
+try {
+  const encoder = new TextEncoder();
+  const a = encoder.encode("This is \x09test");
+  const bb = new DataView(new Uint8Array(a));
+  const a2 = encoder.encode("\x09test");
+  console.log(

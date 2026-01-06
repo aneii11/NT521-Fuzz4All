@@ -1,0 +1,15 @@
+"use strict";
+let result = "";
+try {
+	let b64text = "0A\u00AB\n";
+	let b64 = b64text.split("");
+	fromBase64(b64);
+	result = toBase64(b64);
+} catch (e) {
+	console.log(e.message);
+	console.log(e instanceof TypeError);
+	console.log(e instanceof RangeError);
+}
+if (result!== b64text) {
+	console.log(`expected: ${result}\nactual: ${b64text}`);
+}

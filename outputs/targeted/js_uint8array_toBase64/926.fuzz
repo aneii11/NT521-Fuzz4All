@@ -1,0 +1,16 @@
+"use strict";
+const data253 = new Uint8Array([245, 132, 97, 113, 97, 110, 113]);
+ 
+"use strict";
+const newTextB64 = "eyJtIjoiZmFrZSIsInR5cGUiOiI8f2NsaWNrY3JhcmQ%3D--fb9b62545aa7eb662e2cc94ec94befd8c8573c9d8d";
+const decodedText = newTextB64.toBase64({ alphabet: "base64url", pad: false });
+ 
+"use strict";
+const encodedUtf8Text = "MjQ4MjMwOTA2";
+"use strict";
+const decodedUtf8String = decodedText.toBase64();
+ 
+"use strict";
+const result = decodedText === encodedUtf8Text;
+
+**The FileReader API

@@ -1,0 +1,11 @@
+"use strict";
+function sum(x, y) {
+    if (typeof x === "undefined") {
+        return y;
+    }
+    if (typeof y === "undefined") {
+        return x;
+    }
+}
+console.log(sum());
+ 

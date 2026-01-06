@@ -1,0 +1,9 @@
+ // Example 1: The nullish coalescing operator:
+let a, b;
+if (condition!== true) {
+    a = 1;
+} else {
+    a = "Hello world";
+}
+a?? b = 3; // Variable b is assigned 3 only if a is null or undefined. Otherwise, b remains unchanged.
+console.log(a);

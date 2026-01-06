@@ -1,0 +1,39 @@
+"use strict";
+
+
+const asyncFunction = new Function("x",...);  
+const { Symbol } = {};
+let { BigInt } = {
+  [Symbol.iterator]: (function() { return function(input) { return (...args) { return input[Symbol.iterator].apply(input, args); }; }; })(Symbol.iterator),  
+  BigInt: BigInt  
+};
+
+const obj = {
+  get symbolId() {
+    return new BigInt(1);  
+  },
+  get SymbolIterator30() {
+    return obj;  
+  },
+  Symbol,  
+  toPrimitive() {
+    return obj;  
+  }
+};
+"use strict";
+
+asyncFunction();
+asyncFunction(BigInt(1), BigInt(0), BigInt(NaN));
+asyncFunction(BigInt(Infinity));
+asyncFunction(["foo"], BigInt(42));
+asyncFunction(Object.getOwnPropertySymbols(obj), BigInt.fromBigDecimal("1"));
+asyncFunction(Object.getOwnPropertyDescriptors(obj), BigInt(9));
+
+asyncFunction(Symbol.iterator, BigInt.fromString("1")).next();
+asyncFunction(Symbol("iterator")).next();
+asyncFunction(BigInt.fromDecimal("1"));
+
+console.log(Symbol(Symbol("iterator")) === Symbol.iterator);  
+console.log(BigInt.isSafeInteger(BigInt.max));  
+console.log(BigInt.epsilon);  
+

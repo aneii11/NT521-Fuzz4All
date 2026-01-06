@@ -1,0 +1,18 @@
+"use strict";
+const data = Uint8Array.of(5, 10);
+console.log(data.toBase64({ pad: true }));
+/* **TypedArray Base64 Helpers**
+
+| Method        | Description                                              |
+|---------------|----------------------------------------------------------|
+| `TypedArray.prototype.toBase64()`     | Encode a `Uint8Array` as Base64 string                 |
+| `TypedArray.fromBase64()`         | Parses a Base64-encoding string into a `Uint8Array` |
+| `TypedArray.prototype.toBase64URL([options?])` | Encode a `Uint8Array` as Base64URL string; see [options](#options-common) below         |
+| `TypedArray.fromBase64URL()`     | Parses a Base64URL-encoding String into a `Uint8Array` |
+*options:*   
+- `alphabet` (string, default `"base64"`) – selects a single alphabet; see [alphabet](#options-common) below.  
+  - the following alphabets are supported: `base64` (default), `base64url`, `base32url`, `base32`, `utf8` (default) and `utf16`
+- `pad` (boolean, default `true`) – include or exclude padding ('=').  
+- `strict` (boolean, default `true`): use 64 bits on either side. E.g. `0x12` (padding '1') is valid on `2` and `0101` (padding equals the ASCII code of 13).  
+- `decodeSections` (string, default "2") – for each byte value, the same number of `=`, `+`, or `/` characters are generated; see [sections](#options-common) below.  
+   - a length greater than `2` adds

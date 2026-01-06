@@ -1,0 +1,3 @@
+"use strict";
+"var d = await using ( var x = d++; ) (yield x)++; yield d;";
+

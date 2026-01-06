@@ -1,0 +1,18 @@
+'use strict';
+
+_("%GetPrototype% - array prototype methods for 'apply'(for all arguments) and 'call'");
+print('%ArrayPrototype%');
+print("%GetPrototype% - array prototype methods for 'call'(for all arguments)");
+print('%ObjectPrototype%');
+print("%GetPrototype% - array prototype methods for 'apply'(for all arguments) and'receive'(for all arguments)");
+print('%ArrayPrototype%');
+print("%GetPrototype% - array prototype methods for 'call'(for all arguments) and 'apply'(for some arguments)");
+print('%ArrayPrototype%');
+print("%GetPrototype% - array prototype methods for 'apply'(for some arguments) and 'apply'(with same arguments as previous function)");
+print('%ArrayPrototype%');
+print("%GetPrototype% - array prototype methods for'receive'(with some arguments) and 'call'(same arguments as previous fied)");
+print('%ArrayPrototype%');
+print("%GetPrototype% - array prototype methods for 'call'(with some arguments) and'receive'(same arguments as previous fied)");
+print('%ArrayPrototype%');
+print("%GetPrototype% - array prototype methods for 'apply'(with same arguments as previos function) and'receive'(same arguments as previous fied)");
+print('%ArrayPrototype%');

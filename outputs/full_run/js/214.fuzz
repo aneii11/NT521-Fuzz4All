@@ -1,0 +1,10 @@
+"use strict";
+let a = 0;
+if (a >= 0) {
+    var b = 3;
+    console.log(b);
+}
+else {
+    console.log(a);
+}
+console.log(b - a);

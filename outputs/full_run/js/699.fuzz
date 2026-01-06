@@ -1,0 +1,16 @@
+"use strict";
+let x = 21;
+let y = 14;
+x = (function() {})();
+ 
+ 
+"use strict";
+ 
+let x = 3000200000000000;
+let y = 0;
+x = x + y;
+ 
+"use strict";
+let s = "This is an example text!";
+let n = 20;
+s = s + `${n}`;<fim_middle>console.log(s);

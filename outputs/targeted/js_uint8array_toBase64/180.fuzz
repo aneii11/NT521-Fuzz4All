@@ -1,0 +1,29 @@
+"use strict";
+console.log('Please create a semantically equivalent program to the previous generation. Do not simply use Uint8Array.prototype.toBase64(), but also try adding base64url, btoa, or URL encoding.');
+function base64urlToUint8Array(base64url) {
+    return {
+        data: Array.from(new Uint8Array(base64url.replace(/-/g, "+").replace(/_/g, "/"), "base64")),
+        byteLength: base64url.length
+    };
+}
+function uint8ArrayToBase64url(uint8Array) {
+    return Array.from(new Uint8Array(uint8Array)).map(c => c.toString(2).padStart(5, "0"))
+       .join("-")
+       .replace(/\ 
+}
+function base64ToUint8Array(base64) {
+    return Uint8Array.from(new Uint8Array(base64, "base64"), "base64");
+}
+class Uint8ArrayBuffer extends ArrayBuffer {
+    constructor(byteLength) {
+        super(byteLength);
+        this.byteLength = byteLength;
+    }
+}
+;
+class Uint8Array {
+    /**
+      * Creates a new Uint8Array that references an array of values.
+      *
+      * @constructor
+      * @param {!Uint8Array|[!ArrayBufferView]|Uint8Array|!ArrayBuffer|!ArrayBufferView|Array|!Uint16Array|!Uint32Array|!Float32Array|!Float64Array|!Int8Array|!Int16Array|!Int32Array|!Uint8ClampedArray} length

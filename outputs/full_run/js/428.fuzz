@@ -1,0 +1,15 @@
+"use strict";
+let i = 0;
+let x = 0;
+x = x + 2;
+const addNumbers = (a, b) => {
+  if (!a)
+    return b;
+  if (!b)
+    return a;
+  return addNumbers(a - 1, addNumbers(a - 1, a - 1, i++));
+}
+console.log(x, addNumbers(x, x));
+let y1 = x * 2;
+let y2 = addNumbers(y1, addNumbers(y1, y1));
+return;

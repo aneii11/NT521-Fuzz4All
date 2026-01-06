@@ -1,0 +1,15 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+let d = 4;
+let e = 6;
+const addNumbers = (x) => parseInt(a.toFixed() * x.toFixed()) + parseInt(a.toFixed() * c.toFixed());
+const print = console.log; 
+if (addNumbers(0) == 9)
+  console.log("All the things you want.");
+print(a);
+print(b);
+print(c);
+print(d);
+print(e);

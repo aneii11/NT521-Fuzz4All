@@ -1,0 +1,65 @@
+
+'use strict'; //  const num = 10;
+//  console.log(num);
+//  console.log(typeof num);
+//  num += 5;
+//  console.log(num);
+//  num -=5;
+//  console.log(num);
+//  num *=2;
+//  console.log(num);
+//  num = num / 2;
+//  console.log(num);
+//  --num;
+//  console.log(num);
+//  num++;
+//  console.log(num);
+//  num /=2;
+//  console.log(num);
+//  num /=2;
+//  console.log(num);
+//  let sum = 0;
+//  for(let i = 0; i < 20; i++)
+//  {
+//      sum +=i;
+//  }
+//  console.log(`Sum = ${sum}`);
+//  let sum2 = [...Array(20)].map(i =i+1).reduce((a,b) => a+b);
+//  console.log(`Sum = ${sum2}`);
+//  console.log(Math.PI);
+//  let x = 10;
+//  x = 50;
+//  console.log(x);
+/*function power(base, exp)
+{
+    if(exp == 0)
+        return 1;
+    return base * power(base, exp-1);
+}
+console.log(power(4,5));
+function isPrime(n)
+{
+    if(n < 2)
+        return false;
+    for(let i = 2; i < n; i++ )
+    {
+        if(n % i == 0)
+            return false;
+    }
+    return true;
+}
+console.log(isPrime(11));
+let a = [1,2,3];
+let b = a;
+a = [4,5,6];
+console.log(b);*/
+//  console.log("------------");
+//  array.forEach((value,index) => console.log(`Value = ${value}, Index = ${index}`) );
+//  let sum3 = [];
+//  array.forEach((value,index)=> {
+//      sum3[index] = value;
+//      sum3[index+20] += value;
+//      sum3.push(value);
+//  });
+//  console.log(sum3.slice(15,30));
+//# sourceMappingURL=app.js.map

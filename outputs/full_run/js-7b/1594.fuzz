@@ -1,0 +1,26 @@
+
+
+// Using globalThis
+console.log('globalThis', globalThis);
+
+// Using BigInt
+console.log('BigInt', `${1234n ** 7n}`);
+
+// Using the for-await-of loop
+let a;
+async function* aGen() {
+  a = 'a';
+  yield 1;
+  yield 2;
+  await Promise.resolve();
+  yield 3;
+}
+
+async function main() {
+  for await (const val of aGen()) {
+    console.log(a, val);
+  }
+  console.log('after for-await');
+}
+main();
+console.log('after main');

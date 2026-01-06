@@ -1,0 +1,40 @@
+"use strict";
+
+const array = new Uint8Array([0x61, 0x62, 0x63, 0x64]);
+const base64 = array.toBase64();   
+alert(base64);
+
+const a64u = Uint8Array.fromBase64(base64, { alphabet: "base32", pad: false, loose: true });  
+alert(a64u);         
+
+
+'use strict';
+console.log('start')
+
+async function convert() {
+  console.log('start')
+
+  const aBase64 = await fetch('data/Base64.bin').then((res)=>{
+    return res.arrayBuffer().then((arrayBuffer)=>{
+      return arrayBuffer.toString('utf-8');
+    }).then((blobText) => { return blobText; });
+  });
+  const hexABase64 = aBase64.match(/([a-z0-9]+)=/);
+  const base64 = hexABase64? hexABase64[1] : '';
+  console.log('aBase64:'+aBase64);
+  console.log('base64:'+base64);
+  const aBase32 = convertBase64(base64);
+  console.log("aBase32:"+aBase32);
+  alert(aBase32);
+
+  const resultBase64 = convertHex(base64);
+  console.log("resultBase64:"+resultBase64);
+  alert(resultBase64);
+
+  alert(convertHex("GhrSaw2Rdr16710584"));
+  alert(convertHex("4v2-A0"));     
+}
+
+alert("Start:");
+convert();
+alert("End");

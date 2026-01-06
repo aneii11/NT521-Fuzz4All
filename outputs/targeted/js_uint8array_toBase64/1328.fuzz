@@ -1,0 +1,10 @@
+"use strict";
+try {
+  const urlB64 = btoa("こんにちは世界!".split(""));
+  const back = Uint8Array.fromBase64(urlB64, { alphabet: "base64url", pad: false });
+  console.log(back.toString());
+} catch (err) {
+  console.error("Error: ", err);
+}
+
+```

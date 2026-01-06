@@ -1,0 +1,8 @@
+"use strict";
+let result = Math.random();
+if (result > 0) {
+}
+else {
+    ++result;
+}
+console.log(result);

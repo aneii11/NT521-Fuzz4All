@@ -1,0 +1,17 @@
+"use strict";
+ 
+const urlB64 = "MTIzNDU2Nzg=";
+const back = Uint8Array.fromBase64(urlB64, { loose: false, pad: true });
+console.log(back.toString());
+ 
+"use strict";
+ 
+const dv = new DataView(binaryBytes);
+
+ 
+const arrayBufferReference = dv.buffer;
+
+ 
+for (let i = 0; i < dv.byteLength; ++i) {
+  dv[i] = 0;
+}

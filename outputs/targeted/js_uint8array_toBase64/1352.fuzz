@@ -1,0 +1,17 @@
+"use strict";
+try {
+  const bytesDecoder = new TextDecoder('base64');
+  const bytesEncoder = new TextEncoder('utf8');
+  const original = "こんにちは世界!";
+  const bytes = bytesDecoder.decode(original);
+  const b64 = bytesEncoder.encode(bytes);  
+  console.log(`Encoded: ${b64}`);
+  const decoded = bytesDecoder.decode(b64);
+  if (decoded === original) {
+    console.log("OK");
+  } else {
+    console.error("ERROR");
+  }
+} catch (err) {
+  console.error("Error", err);
+}

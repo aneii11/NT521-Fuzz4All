@@ -1,0 +1,8 @@
+"use strict";
+let uint8Array = Uint8Array.from([0xde, 0xad, 0xbe, 0xef]);
+console.log(uint8Array.toBase64());  
+console.log(toBase64(uint8Array, { pad: false }));  
+console.log(uint8Array.toString());  
+function fromBase64(base64, options) {
+	const alphabet = options === undefined? undefined : options.alphabet;
+	const pad =

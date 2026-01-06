@@ -1,0 +1,8 @@
+
+
+for (const [key, value] of Object.entries({
+	foo: 'bar',
+	baz: { qux: 'quux', corge: 'grault' }
+})) {
+	console.log(key, value);
+}

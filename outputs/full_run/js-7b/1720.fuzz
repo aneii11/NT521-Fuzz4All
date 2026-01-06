@@ -1,0 +1,10 @@
+
+
+const countdown = 1_000_000;
+let count = countdown > 0? countdown : 0;
+const timer = setInterval(() => {
+  if (!--count) {
+    clearInterval(timer);
+    console.log("Go");
+  }
+}, 1000);

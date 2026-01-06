@@ -1,0 +1,7 @@
+
+
+let myVar1 = false;
+
+if ((myVar1 = true)) {
+  console.log('myVar1 is true');
+}

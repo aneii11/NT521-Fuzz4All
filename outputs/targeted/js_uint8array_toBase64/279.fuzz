@@ -1,0 +1,21 @@
+"use strict";
+let y = toBase64();   
+ 
+"use strict";
+let x = 0;
+let y = y + x + y + x + y + x + y + x + y;
+console.log(y);  
+ 
+"use strict";
+let x = 0;
+let y = y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y + x + y...
+ 
+"use strict";
+let x;
+let y = y + y + y + x + y + x + y + x + y;
+console.log(y);  
+ 
+"use strict";
+let x;
+let y = y + y + y + x + y + x + y + x + y;
+console.log(y);  

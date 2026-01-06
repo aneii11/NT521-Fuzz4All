@@ -1,0 +1,9 @@
+"use strict";
+let myObject = {};
+myObject[Symbol()] = true;  
+let myArray = [];
+myArray[Symbol()] = true;  
+let result = Math.random();
+myObject[result] = true;
+console.log(myObject[result]);
+ 

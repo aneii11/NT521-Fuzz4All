@@ -1,0 +1,9 @@
+"use strict";
+const base64Url = "QWR5cGVzL2V4YW1wbGUub3Blbjwvc3RhcnQ=";
+const dataUrl = "data:application/pdf;base64," + btoa(base64Url);
+console.log(new Blob([dataUrl]).size);
+console.log(URL.createObjectURL(new Blob([dataUrl])));
+const binaryData = window.atob("BA4gQWR5cGVzL2V4YW1wbGUub3Blbjwvc3RhcnQ=");
+const binary = dataUrl.slice("data:application/pdf;base64,".length, binaryData.length);
+console.log(binaryData === binary);
+console.log(parseInt(binary, 2));

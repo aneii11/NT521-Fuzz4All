@@ -1,0 +1,26 @@
+"use strict";
+let y = "";
+let x = "";
+function mutate(input) {  
+    x = input;
+}
+for (let i of [...x]) {  
+    mutate(i);
+}
+ 
+"use strict";
+let y = "";
+function mutate(input) {  
+    y += input;
+}
+let data = new TextEncoder().encode("Hello, world!");
+function binaryData() {  
+     
+    let dataArray = new Uint8Array(new Uint8Array(data).slice(0,1));  
+    while (dataArray[0] === 255 || dataArray.length < 16) {  
+        mutate(dataArray.shift());
+    }  
+}
+for (let i of [...data]) {  
+    mutate(i);
+}

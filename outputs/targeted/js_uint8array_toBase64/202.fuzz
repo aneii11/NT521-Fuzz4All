@@ -1,0 +1,7 @@
+"use strict";
+encodeURIComponent("hello, world");  
+decodeURIComponent("SGVsbG8sIFdvcmxkIQ==");  
+
+var array1 = Uint8Array.from("hello, world");
+console.assert(array1.toBase64() === "SGVsbG8sIFdvcmxkIQ==", "Wrong");  
+console.assert(array1.toBase64({ alphabet: "base64url", pad: false }) === "SGVsbG8sIFdvcmxkIQ==", "Wrong");  

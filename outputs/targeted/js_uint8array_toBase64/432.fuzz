@@ -1,0 +1,45 @@
+"use strict";
+
+
+ 
+ 
+ 
+
+ 
+function toUTF8(data, options) {
+   
+
+  if (!(data instanceof Uint8Array)) {
+    throw new TypeError("toUTF8() requires a Uint8Array instance");
+  }
+  let encoder = new TextEncoder();
+  const alphabet = options.alphabet === "ascii"
+   ? "utf-8"
+    : options.alphabet;
+
+  const pad = options.pad === undefined? "=" : options.pad;
+  const loose = options.loose === undefined? false : options.loose;
+
+  const array = [];
+  let index = 0;
+
+  while (true) {
+    if (!array.length) {
+      array.push(data[index++]);
+    } else {
+      const last = array[array.length - 1];
+      const first = data[index++];
+
+      if (alphabet.has(last) && alphabet.has(first)) {
+         
+        array.push(first);
+        array.push(last);
+      } else if (alphabet.has(last) && loose) {
+         
+        array.push(first);
+      } else if (alphabet.has(first) &&!loose && pad.includes(last)) {
+         
+        array.push(first, pad);
+      } else {
+         
+        array.push(

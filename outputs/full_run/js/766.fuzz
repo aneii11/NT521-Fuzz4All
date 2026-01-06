@@ -1,0 +1,11 @@
+"use strict";
+let x = true;
+function* g(x) {
+    console.log("generator");
+    console.log(x);
+}
+let y = 1;
+while (y < 3) {
+  console.log(g(y));
+  y += 1;
+}

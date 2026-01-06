@@ -1,0 +1,6 @@
+'use strict';
+const c = () => {
+	return 0;
+};
+const d = () => {};
+c.prototype.constructor.prototype.constructor.apply;

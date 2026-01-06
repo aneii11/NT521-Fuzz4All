@@ -1,0 +1,84 @@
+#include <iostream>
+
+using namespace std;
+
+typedef int MyVarType;
+
+class MyVar;
+class MyClass
+{
+public:
+	int iVar;
+
+	MyVar() {
+		iVar = 5;
+	}
+
+	MyVar(MyVarType aVar) {
+		iVar = aVar;
+	}
+
+	MyClass(MyClass aClass) {
+		iVar = aClass.iVar;
+	}
+
+	int getiVar() const {
+		return iVar;
+	}
+
+	void setiVar(MyVarType argVar) {
+		iVar = argVar;
+	}
+};
+
+typedef MyClass *MyPointer;
+
+class MyClass {
+public:
+
+	MyClass(MyClass a) {
+		iVar = a.getiVar();
+	}
+
+	MyClass& operator = (MyClass a) {
+		iVar = a.getiVar();
+		return *this;
+	}
+
+	int getiVar() const {
+		return iVar;
+	}
+
+	void setiVar(int a) {
+		iVar = a;
+	}
+
+private:
+	int iVar;
+};
+
+class MyClassBadlyTyped : public MyClass
+{
+};
+
+ 
+int main()
+{
+	int var1 = 0;
+	 
+
+	MyVar myVar(10);
+	cout << "MyVar: " << myVar.getiVar() << endl;
+	MyClass myClass1(myVar);
+	MyClass myClass2 = myVar;
+	MyClass badlyTypedClass((MyClass &)(MyClassBadlyTyped) myVar);
+	cout << "MyClass: " << myClass1.getiVar() << endl;
+
+	MyPointer aPointer = &var1;
+
+	*aPointer = 3;
+
+	cout << "var1: " << var1 << " MyPointer: " << *aPointer << endl;
+
+	return 0;
+}

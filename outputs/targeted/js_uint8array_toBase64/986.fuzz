@@ -1,0 +1,12 @@
+"use strict";
+const data = new Uint8Array([178, 198, 10, 28, 218, 121]);
+data[1] = 2126;
+console.log(data.toBase64({ pad: false }));
+"use strict";
+const data = new Uint8Array([178, 198, 10, 28, 218, 121]);
+data[2] = 2130;
+console.log(data.toBase64({ pad: false }));
+"use strict";
+const data = new Uint8Array([178, 198, 10, 28, 218, 121]);
+data[3] = 6;
+console.log(data.toBase64({ pad: false }));

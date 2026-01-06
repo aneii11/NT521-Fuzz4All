@@ -1,0 +1,7 @@
+"use strict";
+ 
+const original = new Uint8Array([33, 47, 81, 113, 113]);
+ 
+original[5]++;
+console.log(original);
+ 

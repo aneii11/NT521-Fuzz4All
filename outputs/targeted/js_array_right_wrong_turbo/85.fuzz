@@ -1,0 +1,17 @@
+'use strict';
+if (typeof Array.prototype.pop == "undefined") {
+    (function() {
+        function f() {
+            var i = -1
+        }
+        f[Symbol.iterator] = function() {
+            return this
+        };
+        var g = [], h;
+        for (h = 0; ; ) {
+            f.call(g);
+            if (h += 1 > 16)
+                return h;
+        }
+    })();
+}

@@ -1,0 +1,16 @@
+'use strict';
+
+function f(){}
+f.prototype = Array.prototype;
+var array = [];
+array.push(f);
+ 
+'use strict';
+function g(f) {
+  f.field_called = true;
+}
+function f() {
+  g(array);
+}
+if (typeof reportCompare === 'function')
+  reportCompare(2, f.field_called, 'Function called as a field with non-function prototype (not supported)');

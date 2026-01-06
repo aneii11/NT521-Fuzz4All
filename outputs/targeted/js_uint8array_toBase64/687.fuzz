@@ -1,0 +1,3 @@
+"use strict";
+const b64b = Uint8Array.from("my base64 data", { alphabet: "auto", pad: false, encode: false });
+console.log(b64b);

@@ -1,0 +1,10 @@
+"use strict";
+
+
+ 
+const data = Uint8Array.from([16, 22]);
+console.log(data.toBase64("UTF-8"));              
+console.log(data.toText());                      
+console.log(data.toBase64({ alphabet: "URL", pad: false }));   
+console.log(data.toBase64({ pad: "URL" }));            
+console.log(data.toBase64({pad: false}));             

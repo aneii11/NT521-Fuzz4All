@@ -1,0 +1,18 @@
+'use strict';
+console.log(Array.isArray.length);
+function sameConcat() {
+}
+console.log({
+    'length': (function () {
+        console.log({
+            'length': Array.isArray.length
+        });
+        return Array.isArray.length;
+    })()
+});
+(function () {
+    console.log({
+        'length': Array.isArray.length
+    });
+})();
+console.log(Array.isArray.length);

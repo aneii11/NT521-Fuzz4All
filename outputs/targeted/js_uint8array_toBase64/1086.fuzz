@@ -1,0 +1,11 @@
+"use strict";
+if (typeof DataView === "undefined") throw new TypeError(`global.DataView is not available`);
+ 
+_ = new DataView([0xde, 0xad, 0xbe, 0xef]);
+
+ 
+_.toBase64 = function (...arg) {
+	return toBase64(arg[0], {...arg[1] });
+};
+ 
+_.length = 4

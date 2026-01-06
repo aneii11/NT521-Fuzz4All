@@ -1,0 +1,16 @@
+"use strict";
+try {
+	const buffer = Buffer.from("hello, ");
+	toBase64(buffer);
+} catch (e) {
+	console.log(e.message);
+}
+function toBase64(buffer) {
+	buffer.toString("base64", 0, 3);
+}
+class Uint8Array2 {
+	constructor(buffer1, buffer2) {
+		console.log(buffer1);
+		console.log(buffer2);
+	}
+}

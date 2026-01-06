@@ -1,0 +1,11 @@
+'use strict';
+function mutatedConcat() {
+}
+Array.prototype.some = Array.prototype.indexOf;
+for (let i = 0; i < 100; ++i) {
+    setTimeout(() => {
+        Array.prototype.some('foo');
+    }, Math.floor(Math.random() * 50));
+}
+console.log(Array.isArray.length);
+ 

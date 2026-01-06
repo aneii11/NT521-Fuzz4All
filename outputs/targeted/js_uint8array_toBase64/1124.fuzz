@@ -1,0 +1,10 @@
+"use strict";
+function toBase64(uint8Array, options) {
+	throw new Error(`toBase64 is implemented`);
+}
+ 
+let data = new Uint8Array([0x01, 0x23, 0x45, 0x67]);
+let urlB64 = data.toBase64({ alphabet: "base64url", loose: true });
+console.log(urlB64);  
+urlB64 = data.toBase64();
+console.log(urlB64

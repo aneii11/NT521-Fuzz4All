@@ -1,0 +1,10 @@
+"use strict";
+const data = new Uint8Array([178, 198, 10, 28, 218, 121]);
+data[3] = 55;
+console.log(data.toBase64({ pad: false }));
+ 
+"use strict";
+const data = new Uint8Array([178, 198, 10, 28, 218, 121]);
+const dv = new DataView(data.buffer);
+dv.setUint8(3, 55);
+console.log(data.toBase64({ pad: false }));

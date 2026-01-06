@@ -1,0 +1,8 @@
+"use strict";
+
+
+let bytes = new Uint8Array([0x01, 0x02, 0x03]);
+let b64 = bytes.toBase64();         
+bytes = Uint8Array.fromBase64("SGVsbG8=");  
+<fim_middle>
+```

@@ -1,0 +1,14 @@
+"use strict";
+"b64" in {
+	b64: "Base64-64 String"
+};
+(function() {
+	let obj = { b64: "Base64-64 String" };
+	let str = toBase64(obj, options);
+	console.log(str);  
+	 
+	const encoder = new TextEncoder();
+	const decoder = new TextDecoder();
+	const obj2 = encoder.encode(str);
+	str = decoder.decode(obj2);
+	console.log(

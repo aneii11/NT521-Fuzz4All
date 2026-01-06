@@ -1,0 +1,8 @@
+"use strict";
+(() => (function() { var c = new Map(); c.set("a", 1); c.set("b", 3); console.log(c); }()));
+ 
+"use strict";
+(() => (function() { var a = { a: 1, b: 3 }; try { c = a.foo; } catch (b) { try { c = a.a; } catch (b) { c = {} } } return c; }()));
+ 
+"use strict";
+(() => (function() { function a(b, c) { console.log(`a=${b}&c=${c}`); } a(a, 1); a(false, 2); a(1, 3); var c; }()));

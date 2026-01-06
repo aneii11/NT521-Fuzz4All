@@ -1,0 +1,10 @@
+"use strict";
+(function (exports) {
+    var encoder = new TextEncoder();
+    var string = encoder.encode("Hello, world!!!");
+    var code = string.charCodeAt(3);
+    exports.oneToNine = String.fromCharCode(Math.floor(code / 6));
+    exports.zeroToNine = String.fromCharCode((63 - (Math.floor(code % 6) * 6)) + 64);
+})(exports || (exports = {}));
+;
+ 

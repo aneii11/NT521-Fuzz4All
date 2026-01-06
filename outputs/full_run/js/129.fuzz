@@ -1,0 +1,4 @@
+"use strict";
+let myObject = Object.create({});
+myObject[result.a] = 0;
+console.log(myObject[result.a]);

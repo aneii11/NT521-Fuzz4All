@@ -1,0 +1,6 @@
+"use strict";
+let b64 = Array.from(data)
+ .map((b) => `${b.toString(2)`)
+ .map(() => String.fromCharCode((b64.length < Math.pow(2, 5) + 1)? (2 ** (5 - parseInt((`${b64.length - 1}`, 2))) - 1) :
+    +((b64.shift()).toString(2))).slice(-6));
+console.log(b64.join(""));

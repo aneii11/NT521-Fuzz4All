@@ -1,0 +1,26 @@
+#include <iostream>
+
+#include <map>
+#include <vector>
+
+#include "cpp23-std.h"
+
+std::map<char, int> char_count = {
+	{ 'A', 1 }, { 'B', 2 }, { 'C', 4 }, { 'D', 8 }, { 'E', 16 }, { 'F', 32 }, { 'G', 64 }};
+
+int main() {
+	using namespace std;
+
+	map<char, int> c_words;
+	vector<int> c_ints;
+
+	for (const auto& p : char_count)
+		c_words.insert({ p.first, p.second });
+
+	for (const auto& kvp : c_words)
+		c_ints.push_back(kvp.second);
+
+	return 0;
+}
+
+ 

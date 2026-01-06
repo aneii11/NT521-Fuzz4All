@@ -1,0 +1,2 @@
+"use strict";
+"async function* gen() { if (d === 8) { d = 9; continue } else { d += 2 } yield d; using ( var (x) { x = x + 6; }) yield (d + 2) * x; }";

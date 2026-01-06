@@ -1,0 +1,17 @@
+"use strict";
+function fromBase64(base64, options = {
+	alphabet: undefined,
+	pad: undefined,
+	loose: true,
+}) {
+	const alphabet = options.alphabet;
+	const pad = options.pad;
+	const loose = options.loose;
+	if (typeof base64!== "string") {
+		throw new TypeError(`base64 must be a string`);
+	}
+	let buffer;
+	const result = [];
+	for (const char of base64) {
+		const currentByte = uintToChar(char);
+		if (currentByte.byteLength ===

@@ -1,0 +1,21 @@
+"use strict";
+const data = "Hello world!";
+const b64 = data.encode("utf-8");                        
+const back = b64.decode("utf-8");                      
+"use strict";
+const array = new Uint8Array([1, 2, 4, 6, 8, 10]);
+const result = array.reduce((acc, curr) => acc + curr, 0);
+console.log(result);
+/* **Encoding and decoding UTF-8**
+
+This is one very naïve implementation of UTF-8 encoding. The encoding is incorrect in some languages, depending on how well the string is interpreted, e.g. in many UTF‑8‑encoded strings, certain characters exist only once, while the same characters occur in different positions in the input string.
+
+The best alternative to this is to simply map each character to its byte offset, then to a lookup table that maps a specific pair of character to the two bytes.
+
+The most common approach is to split the string into chunks of one or two surrogate pairs, map each chunk to two characters, combine the two characters with the appropriate code unit, and encode the result as UTF-8.
+
+Here is an unoptimized JavaScript version of the code:
+let enc = "";
+let length = String(enc).length;
+let str = `${enc}`;
+for (let i =

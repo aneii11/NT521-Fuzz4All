@@ -1,0 +1,6 @@
+"use strict";
+let sum = function* (a, b) {
+  yield a + b;
+}
+let myIterator = sum(10, 20);
+myIterator.next();

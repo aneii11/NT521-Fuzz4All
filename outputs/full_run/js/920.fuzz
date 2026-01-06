@@ -1,0 +1,13 @@
+"use strict";
+var b = 5;
+var c = [1, 2, 3];
+var a$0 = a - 1;
+var c0 = c.concat([4]);
+console.log(a$0, b, c0);
+ 
+"use strict";
+var c = [1, 2, 3];
+c.splice(0, 0, 4, 5, 6);
+console.log(c[0], c.slice(), c.concat());
+ 
+ 

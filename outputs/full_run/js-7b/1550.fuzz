@@ -1,0 +1,5 @@
+
+const x = [1, 2, 3, 4, 5];
+const [a, b, c=3, d=5, e=10, f=15] = x;
+ console.log(a,b,c,d);
+ console.log(e,f);    // 10 15

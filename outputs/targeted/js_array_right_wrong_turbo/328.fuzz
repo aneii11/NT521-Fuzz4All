@@ -1,0 +1,9 @@
+'use strict';
+Array.prototype.reduce();
+ 
+'use strict';
+Array.next;
+(function (f) { return f(10); })(function (x) {
+    console.log(typeof x);
+});
+(function () { return 1; })();

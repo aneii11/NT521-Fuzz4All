@@ -1,0 +1,36 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+console.log(data);  
+data[4]++;
+const b64 = data.toBase64({ pad: false, pad0: true, pad1: "strict" });
+console.log(b64);  
+"use strict";
+class A {
+    static [Symbol.toStringTag] = "A";
+    constructor() {
+        this.a = 1;
+    }
+}
+ 
+const aa = new A();
+console.log(aa);
+"use strict";
+let data = new Uint8Array([31, 124, 220]);
+class B {
+    static [Symbol.toStringTag] = "B";
+    constructor() {
+        this.b = 2;
+    }
+    foo() { }
+}
+const bs = new B();
+bs.a = 29;  
+const dataArr = [];
+for (let i = 0; i < data.byteLength; i++) {
+    dataArr.push((data[i] + 20).toString().repeat(1));
+}
+const dataArrB64 = dataArr.map(a => a.toBase64().substr(0, a.byteLength - 4));
+console.log(dataArrB64);
+"use strict";
+const arr = [31, 28, 16, 8, 4];
+class A {

@@ -1,0 +1,43 @@
+"use strict";
+
+
+const { Uint8Array } = require("..");
+const base64 = "SGVhbGxlbg==";  
+Uint8Array.fromBase64(base64);  
+
+ 
+const b64 = Uint8Array.fromBase64(base64, { pad: false });  
+const restored = Uint8Array.fromBase64(b64);  
+
+"use strict";
+
+ 
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const data = encoder.encode("Hello, world!");
+const encodedB64 = data.toBase64();
+const encodedURL = encodedB64.replace(/=/g, "-");  
+const b64dec = Uint8Array.fromBase64(encodedURL);  
+
+ 
+const b64dec = Uint8Array.fromBase64(encodedURL, { loose: true });
+
+ 
+const data = encoder.encode("Hello, ");
+const chunks = {
+  encoder: encoder.encode.bind(encoder),
+  decoder: decoder.decode.bind(decoder),
+};
+
+const [
+  encoded1,
+  encoded2,
+  encoded3,
+] = data.slice(0, 3);
+const chunk1s = chunks.encoder(encoded1);
+const chunk2s = chunks.encoder(encoded2);
+const chunk3s = chunks.encoder(encoded3);
+
+console.log("chunk1s: " + chunk1s);  
+console.log("chunk2s: " + chunk2s);  
+console.log("chunk3s: " + chunk3s);  

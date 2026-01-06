@@ -1,0 +1,23 @@
+"use strict";
+let i = 0;
+let x = 2;
+const addNumbers = (a, b) => ({
+  result: addNumbersOf(a, b, i++),
+  incremented: x + a === b
+}
+);
+const addNumbersOf = (a, b, i) => a === b
+ ? { result: addNumbers(i + 1, i), incremented: i === i }
+  : { result: {}, incremented: false };
+console.log(x, addNumbers(x, x));
+ 
+"use strict";
+let i = 0;
+let x = 2;
+const addNumbers = function(a) {
+  return ({ result: a+toBigInt(addNumbersOf(x, y, i++)), incremented: x+a*a === y });
+};
+const addNumbersOf = a => a
+ ? { result: addNumbers(i+1), incremented: true }
+  : { result: undefined, incremented: false };
+console.log(x, addNumbers(toBigInt(x*x/12)));

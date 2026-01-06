@@ -1,0 +1,2 @@
+"use strict";
+"async* asyncStuff() { await using (return 0) yield; }";

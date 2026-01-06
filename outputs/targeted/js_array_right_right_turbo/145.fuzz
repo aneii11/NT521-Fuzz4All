@@ -1,0 +1,18 @@
+'use strict';
+function f() {
+  var result = 0;
+  for (var arr2 in [1, 2]) {
+    arr2++;
+    result += arr2;
+  }
+  return result;
+}
+f();
+ 
+'use strict';
+function f() {
+  var arr = [1,2,3];
+  arr[1] = 4;
+  return arr;
+}
+f();

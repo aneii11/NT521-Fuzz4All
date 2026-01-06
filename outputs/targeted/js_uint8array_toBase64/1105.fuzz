@@ -1,0 +1,7 @@
+"use strict";
+var x = Uint8Array.from([0x00, 0xff]);
+x = x.concat([0xff, 0xff]);
+console.log(x);        
+console.log(x.slice(0, 2));  
+console.log(x.slice(-2));   
+console.log(x.slice(-2, 0));  

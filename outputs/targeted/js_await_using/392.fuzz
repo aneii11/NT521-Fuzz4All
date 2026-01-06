@@ -1,0 +1,4 @@
+"use strict";
+"async function* gen() { };
+for await (var i of gen()) i += i*10;
+console.log(d);  

@@ -1,0 +1,5 @@
+'use strict';
+console.table(f('Hello, world'));
+function f(x) {
+    console.table(x);
+}

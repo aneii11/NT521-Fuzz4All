@@ -1,0 +1,11 @@
+
+function isInteger(value) {
+  return (
+    typeof value === 'number' // check if the given value is number
+    && isFinite(value) // check for minus and infinity
+    && Math.floor(value) === value // check if the integer value is whole
+  );
+}
+let int = Number(prompt('Enter a integer number: '));
+let integer = isInteger(int);
+alert(integer)

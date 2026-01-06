@@ -1,0 +1,4 @@
+'use strict';
+function getUniq() {
+}
+Array.prototype.push.length;

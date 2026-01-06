@@ -1,0 +1,30 @@
+"use strict";
+const add2 = function(x) {
+  console.log(x);
+  return x + 2;
+}
+const moo = 2;
+const modifiedGreetV8 = function(myParam) {
+  return myParam + moo + "!!";
+}
+const moo2 = 2;
+console.log(add2(moo));
+console.log(modifiedGreetV8(moo) + "+" + moo2 + "!!");
+ 
+"use strict";
+const greetMessage = function(firstName, lastName) {
+  return `${firstName} ${lastName}`;
+};
+const myPromise = new Promise((resolve, reject) => {
+  console.log(`Calling V8`);
+  greetMessage("World", "!");
+  resolve("OK");
+});
+myPromise.catch(e1 => {
+  console.log(`Promise rejected with error ${e1}`);
+  return "Whoops";
+});
+
+ 
+ 
+ 

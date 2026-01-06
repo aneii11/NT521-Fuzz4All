@@ -1,0 +1,36 @@
+"use strict";
+class C {
+     
+    constructor() {
+         
+        this.x = 0;
+    }
+}
+function f() {
+}
+ 
+const a = new C();
+async function g() {
+    await g();
+    using (  
+    }());
+    var d = 1;
+    using (  
+    }());
+     
+    using (  
+    }());
+     
+    var e = 0;
+    ++e;
+    d += 1;
+    yield d + 1;
+    d += 1;
+    yield d + 1;
+    for (var i = 0; i < 1000; ++i) {
+        var f = (function () {
+             
+            return +i;
+        })();
+    }
+}

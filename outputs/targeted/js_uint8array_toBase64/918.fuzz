@@ -1,0 +1,29 @@
+"use strict";
+
+ 
+
+"use strict";
+
+ 
+const name = "Douglas";
+const unicode = name.name;     
+
+ 
+const nameTypes = {};
+nameTypes.male = "John";
+nameTypes.female = "Lisa";
+nameTypes.nonBinary = "E.T";     
+const nameData = Object.keys(nameTypes)
+   .map(x => {
+        const name = new BabyNames();
+        nameTypes[x].forEach(n => name[n] = Math.random());
+        return name;
+    })
+   .map(x => x.toUnicode());
+let count = 1;
+let encoded = "";
+while (count < 18) {
+    nameData.forEach(n => {
+        encoded += n + ":" + count + '\n';
+        count++;
+    })

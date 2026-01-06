@@ -1,0 +1,5 @@
+"use strict";
+function fromBase64(input, options) {
+  const alphabet = String(options.alphabet).toUpperCase();
+  options = options || {};
+ 

@@ -1,0 +1,57 @@
+"use strict";
+
+const world = "World";
+console.log(world);
+
+ 
+"use strict";
+var assert = require("assert");
+
+ 
+console.log(world);
+assert.equal("world", world);
+
+ 
+console.log(world, {}, 1, "a very long string", () => {});
+
+ 
+console.log(JSON.stringify(world));
+
+ 
+var myNumber = 3.14;
+console.log(myNumber);
+assert.equal(myNumber.toString(), "3.14");
+
+ 
+var bigArray = new BigUint64Array([0, 1, 2]);
+console.log(bigArray);
+assert.equal(JSON.stringify(bigArray), "[0,1,2]");
+
+ 
+var arraySlice = bigArray.slice(0, 2);
+console.log(JSON.stringify(arraySlice));
+assert.equal(JSON.stringify(arraySlice), "[0,1]");
+
+ 
+console.log(`hello ${world} there`);
+assert.equal(`hello${world}there`, "hello world there");
+
+ 
+console.log('{"foo": 3, "bar": "World"}');
+assert.equal(JSON.stringify(JSON.parse('{"foo": 3, "bar": "World"}')), `{"foo":3,"bar":"World"}`);
+
+ 
+console.log('{"a": "b"}');
+assert.equal(JSON.stringify(JSON.parse('{"a": "b"}', JSON.fn2)), `{"a":"b"}`);
+
+ 
+console.log('http://www.google.com/');
+assert.equal(JSON.stringify(JSON.parse('http://www.google.com/', JSON.fn2)), `{"href":"http://www.google.com/"}`);
+
+ 
+var person = {
+  parseString(value) { return {...}; },
+  stringify(value) { return {...}; }
+};
+console.log(JSON.stringify(person, JSON.fn2));
+assert.equal(JSON.stringify(person, JSON.fn1), '{"parseString":{"fn":function(v){return {...}},"stringify":{"fn":function(v){return {...}}}}');

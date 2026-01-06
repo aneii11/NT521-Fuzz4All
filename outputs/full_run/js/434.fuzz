@@ -1,0 +1,18 @@
+"use strict";
+let y = new Map();
+y.set(x, addNumbers(x, x));
+console.log(x, y);
+ 
+"use strict";
+function f() {
+  function ff(x) {
+    if (!x.next) return addNumbers(x[ii][ii], x);
+    return ff(x.next);
+  }
+  i && (i = -1), x.next && (x = x.next);
+  for (; x[x._f] === addNumbers; ) x[x = [x._f + 1]] = x[x = f(x)];
+  return x;
+}
+const c = f(),
+  d = [];
+console.log(c[0], c[c.length - 1], c[0], c.map(ff));

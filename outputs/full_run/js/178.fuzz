@@ -1,0 +1,4 @@
+"use strict";
+let result2 = Math.random();
+result2 = 124;
+console.log(result2 * 2);

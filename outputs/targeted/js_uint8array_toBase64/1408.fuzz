@@ -1,0 +1,17 @@
+"use strict";
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+var bytes = encoder.encode("Hello, Chrome - Base64.");
+ 
+ 
+var base64 = decoder.decode(b64);
+ 
+ 
+
+
+let buffer = new Uint8Array([ 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x00 ]);
+
+b = Uint8Array.from([0x00, 0x00, 0x00, 0x00]);
+console.log(b);  
+b = Uint8Array.from(buffer);
+console.log(b);  

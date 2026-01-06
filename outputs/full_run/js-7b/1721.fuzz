@@ -1,0 +1,63 @@
+
+
+
+
+
+///***************************
+///*********************************************** //
+
+//ES6 NEW
+
+var s = "JavaScript";
+
+console.log(s[2]);     //  a
+console.log(s.startsWith("Ja"));  // true
+console.log(s.endsWith("vaS"));  // true
+console.log(s.includes("J"));  // true
+console.log(s.indexOf("a"));  // 1
+console.log(s.lastIndexOf("a"));  // 1
+console.log(s.charAt(2));    // a
+console.log(s.charCodeAt(2));   // 97
+console.log(s.codePointAt(2));  // A
+
+var myObj = {
+    1: "hello",
+    2: "world"
+};
+
+var [a, b] = myObj;
+console.log(a, b);  // hello world
+
+const s = 'abc';
+const t = `def`;
+console.log(s)
+console.log(t)
+
+var fruits = ["apple", "banana", "orange", "watermelon"];
+let [first,...rest] = fruits;
+
+console.log(first);
+console.log(rest);
+
+let [x,, y] = ["a", "b", "c"];
+
+for (var [id, val] of cartsItems.entries()) {
+    document.console.log(`${id}: ${val}`);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

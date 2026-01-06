@@ -1,0 +1,17 @@
+"use strict";
+let v = 1234  ;
+"using (v += 55) {
+	console.log(String(v));
+	let w = 52;
+	using (w = 56) {
+		w === 52 && (w = 56);
+		console.log(String(w));
+		w!== 52 && (w += 1);
+		console.log(String(w));
+	}
+	w === 56 && (w -= 1);
+	console.log(String(w));
+}
+w === 52 && (w += 1);
+console.log(String(w));
+";

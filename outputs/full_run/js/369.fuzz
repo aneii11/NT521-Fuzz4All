@@ -1,0 +1,4 @@
+"use strict";
+class A {}
+A.bar = function () { return true }  
+console.log(A.foo());  

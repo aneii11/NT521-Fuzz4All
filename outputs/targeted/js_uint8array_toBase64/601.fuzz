@@ -1,0 +1,30 @@
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+const data2 = new Uint8Array(data.length + 5);
+data2.set(data);
+const b64 = data2.toBase64();
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+const d = data.slice();
+const b64 = d.toBase64();
+/* **DataView Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `ArrayBuffer.prototype.toBase64(options?)` | Returns a Base64 string representation of the array buffer. |
+| `ArrayBuffer.fromBase64(base64, options?)` | creates an `ArrayBuffer` from a Base64 string.
+
+**Options (common)**  
+- `writeByteAlignment`: `false` (default) or `true` – automatically align array buffer contents at 64-bit boundary.  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set.
+- `pad`: `true` (default) or `false` – include or omit padding (`=`).  
+- `loose`: `false` (default) or `true`– allow whitespace or non‑standard padding when decoding.
+
+**Typical usage**
+
+ 
+const array = new Uint8Array([

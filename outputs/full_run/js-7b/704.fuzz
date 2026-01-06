@@ -1,0 +1,8 @@
+;
+  text=document.getElementById('text').value.replace(/(?:(?:\r\n|\r|\n)\s*){2,}(?:\r\n|\r|\n)?/g, '$1\n');
+  const words=[...text.matchAll(/[^\W_]+/g)];
+  document.getElementById('text').value=words.length;
+  while(words.length)word+=String.fromCodePoint(words.shift(), words.shift());
+  if(!(word.length<=10))word=undefined;
+  document.getElementById('result').innerText=word;
+})

@@ -1,0 +1,10 @@
+.split(/[^\.]+(?=[\.?!])/g).map(el => el.trim()).flat().filter(el => el.length >= 5).map(el => el.replace(/\(.*?\)/g, "").trim())
+    });
+    assert_object_keys(a, ["version", "features"]);
+    assert_own_property(a.features, "arrowFunctions");
+    assert_own_property(a.features, "classes");
+    assert_own_property(a.features, "numericSeparators");
+    assert_own_property(a.features, "spreadIn");
+    assert.equal(a.version,"1.0.1");
+
+}).call();

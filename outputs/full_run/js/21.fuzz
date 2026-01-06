@@ -1,0 +1,4 @@
+"use strict";
+let myBigNumber = BigInt(10);
+let max = myBigNumber.max(myBigNumber);
+console.log(max);

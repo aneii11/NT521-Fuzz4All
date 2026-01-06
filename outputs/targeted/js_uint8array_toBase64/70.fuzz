@@ -1,0 +1,39 @@
+"use strict";
+
+
+if (!Uint8Array.prototype.toBase64) {
+  Uint8Array.prototype.toBase64 = function toBase64(options) {
+    const { alphabet = "base64", pad = true, loose = false } = options || {};
+    const alphabetChars = /[^,A-Za-z0-9\/]+/;
+    const alphabetCharsCount = alphabetChars.exec(alphabet).length;
+    if (alphabet === "base64") {
+      if (alphabetCharsCount!== 3 && alphabetCharsCount!== 4)
+        throw new RangeError(`${alphabet} must be 3 (base64padding) or 4 (base64-urlpadding)`);
+    } else if (alphabet === "base64url") {
+      if (alphabetCharsCount!== 4 && (!pad || (alphabetCharsCount + 2)!== 5))
+        throw new RangeError(`${alphabet} must be 4 (base64-urlpadding)`);
+    }
+
+    function padWithZeros(len, zeroCount) {
+      zeros = Array(zeroCount + 1).fill("0");
+      padLength = zeroCount;
+      if (len < padLength) {
+        while (len < padLength) len++;
+        padLength += 3;
+      }
+      let out = "";
+      for (let i = 0; i < len; i += 3) {
+        const x = (len - i);
+        const x2 = (x + 1);
+        const b1 = (x & 0x03);      
+        const b2 = ((x2 << 2) | ((x & 0x01) << 4) | ((x2 >> 4) << 6) | b1);
+        out = (out + alphabet[b2]) | (zeroCount * (3 - (i + 1))));
+      }
+      return out + alphabet[zeroCount];
+    }
+
+    const bytes = this.slice();
+    const chars = [];
+
+    let padZeroCount = 0;
+    let padLength = 0;          

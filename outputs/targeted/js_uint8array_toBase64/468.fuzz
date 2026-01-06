@@ -1,0 +1,7 @@
+"use strict";
+const bytes = new Uint8Array([15, 0, 92, 0, -254, -16]);
+console.log(bytes);
+const encoded = bytes.toBase64(Object.assign({}, { alphabet: "base32", pad: false }));
+encoded.indexOf("-----BEGIN");  
+const decoded = bytes.toBase64(Object.assign({}, { alphabet: "base32", pad: false, loose: true }));
+console.log(decoded);

@@ -1,0 +1,3 @@
+"use strict";
+"not used";
+"using (const a = 1234) /* Please create a new variable in this block. Then use it instead of the old one for the rest of the program */";

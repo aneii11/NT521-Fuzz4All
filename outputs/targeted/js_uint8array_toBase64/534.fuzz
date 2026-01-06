@@ -1,0 +1,26 @@
+"use strict";
+const bytes16_1 = bytes8Array_1.slice(0);
+const result = bytes8Array_1.toBase64({ pad: false });
+console.log(result.match(/[0-9A-Z]/gi)[0].charCodeAt(0));
+console.log(result);
+ 
+console.log(data.toBase64({ pad: false, alphabet: "base64url" }));
+ 
+
+
+  }),
+
+  513:
+  (function(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod!= null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return

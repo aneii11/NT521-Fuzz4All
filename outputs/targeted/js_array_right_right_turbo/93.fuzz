@@ -1,0 +1,31 @@
+'use strict';
+function f() {
+  var arr = [1, 2];
+  var n = 20;
+  var i;
+  var x;
+  if (n < 0) {
+    n = Math.max(0, ar.length + n);
+    x = arr[0];
+    for (i = 0; i < n - 1; i++) {
+      arr[i] = arr[i + 1];
+    }
+    arr[n - 1] = x;
+    return arr;
+  }
+  for (i = 0; i < n - 1; i++) {
+    if (n-1 == arr[i+1]) {
+      arr[i] = arr[i+1];
+      arr.length--;
+      n--;
+    }
+    else
+      arr[i] = n-1;
+  }
+  return arr;
+}
+function g() {
+  return f().splice(0, 40);
+}
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice(n)');

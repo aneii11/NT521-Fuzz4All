@@ -1,0 +1,7 @@
+
+
+// (async () => {
+//   const result = await someAsyncFunction(2);
+
+//   console.log(result);
+// })();

@@ -1,0 +1,8 @@
+"use strict";
+if (true) {
+}
+ 
+const unicode = "😀";
+const data = new Uint8Array([49256, 45160]);
+const text = new TextEncoder("UTF-16BE").encode(unicode);
+const utf16be = new Uint16Array(text).toUTF16BE();    

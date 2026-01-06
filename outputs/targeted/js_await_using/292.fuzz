@@ -1,0 +1,10 @@
+"use strict";
+for (let x of [Object(Symbol())]) {
+    x + 1;
+}
+ 
+"use strict";
+ 
+"use strict";
+for (let x of [1].keys()) {
+}

@@ -1,0 +1,6 @@
+"use strict";
+const v = 1111;
+function f()   {
+    return   (Promise.resolve(v + 10));
+}
+f();

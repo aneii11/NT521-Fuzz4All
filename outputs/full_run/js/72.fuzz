@@ -1,0 +1,12 @@
+"use strict";
+ 
+/* **V8‑friendly JavaScript Prompts**
+
+- Wri‑te strictly‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+- Aim for ≤ 30 lines that weave at least **three** of the modern ECMAScript features listed below.  
+- Output only a single value via `print()` or `console.log()` (if available).  
+- Ensure deterministic, finite execution (no infinite loops or unbounded recursion).
+
+| Feature | Typical Usage |
+|---------|---------------|
+| **Classes**, **modules**, *class functions* | Class hierarchies, private fields `#x`,

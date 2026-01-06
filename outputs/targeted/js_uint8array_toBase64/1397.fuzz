@@ -1,0 +1,20 @@
+"use strict";
+try {
+  const bytes = new Uint8Array(100000);
+  bytes.set(0xFF, 50);
+  bytes.toLocaleString("en-US", { style: 'base64' });    
+  bytes.toLocaleString("en-US", { style: 'base64', pad: false });  
+} catch (err) {
+  console.log("Error", err);
+}
+/* **Text Encoder/Decoder**
+The ES7 TextEncoder and TextDecoder API allows you to convert arbitrary UTF-16 text to UTF-8 or vice versa. It’s available, well‑supported, across all modern browsers. The API is a subset of the ECMA-402 “encoding standard”, which provides the API to the encoding algorithms in the ECMA-402 standard which are used by most modern editors and computers. You can work with UTF-16 strings encoded in the ECMA-402 standard directly. Or in a browser’s WebAssembly (wasm) mode you can use the TextEncoder API to send the bytes array as an argument to WebAssembly code.
+
+**Example**
+
+JavaScript
+```js
+const encoder = new TextEncoder();
+const bytes = new Uint8Array(new Uint16Array([65, 67, 65, 67]).buffer);
+const utf8 = encoder.encode( bytes, { stream: true } );  
+const array = new Uint8Array(utf8);  

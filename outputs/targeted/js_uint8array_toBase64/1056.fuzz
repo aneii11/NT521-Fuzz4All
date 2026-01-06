@@ -1,0 +1,38 @@
+"use strict";
+function toBase64(uint8Array, options) {
+	var options = options !== undefined? options : {
+		alphabet: "base64",
+		pad: true,
+		loose: false,
+	};
+	const strOptions = {
+		alphabet: options.alphabet,
+		pad: options.pad,
+		loose: options.loose,
+	};
+	const str = toUint16Buffer(uint8Array).toString("base64");
+	return Buffer.from(str, "utf-16le"  ).toString("base64", strOptions);
+}
+function fromBase64(stringBuffer, options) {
+	var options = options;
+	const optionsDefaults = {
+		alphabet: "base64",
+		pad: true,
+		loose: false,
+	};
+	const optionsPassed = options !== undefined;
+	const options = {...optionsDefaults,...options };
+	var str = stringBuffer.toString(options.alphabet);
+	var bufferLength = str.length;
+	if (options.pad!== false) {
+		if (bufferLength % 4!== 0) {
+			str = (Buffer.from(str + "=", "base64")).toString();
+			bufferLength += 2;
+		}
+	}
+	return toUint16Buffer(Buffer.from(str, "base64"  ).toString("utf-16le"  ));
+}
+ 
+"use strict";
+const encodingB64 = {
+	utf8: "ABCDEFGHIJKLMN

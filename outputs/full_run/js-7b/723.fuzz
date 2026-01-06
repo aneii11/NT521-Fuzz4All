@@ -1,0 +1,41 @@
+
+    {
+      value: (a, b) => a * b * 2,
+      expected: 10,
+    },
+    {
+      value: async (a, b) => a * b,
+      expected: 12,
+      delay: 50,
+    },
+    {
+      value: async () => null,
+      expected: null,
+    },
+    {
+      value: async (b) => (await Promise.reject(b))?? "success",
+      expected: "success",
+      reject: "no success",
+      delay: 50,
+      isError: true
+    },
+  ],
+  async (
+    { value, expected, delay, reject = "", isError }
+  ) => {
+    const a = 5,
+      b = 10;
+    let c;
+    t.throwsAsync(() => {
+      c = await value(a, b);
+    });
+
+    if (reject) {
+      t.is(c, reject);
+    } else if (isError) {
+      t.false(isError);
+    } else {
+      t.is(c, expected);
+    }
+  }
+);

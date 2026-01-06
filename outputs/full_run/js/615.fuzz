@@ -1,0 +1,6 @@
+"use strict";
+let a = "1.0";
+let b = "2.0";
+b = a = c = d = e;
+print(b);
+console.log("Done");

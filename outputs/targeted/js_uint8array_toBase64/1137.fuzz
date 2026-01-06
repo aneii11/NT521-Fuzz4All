@@ -1,0 +1,11 @@
+"use strict";
+const data = Uint8Array.from(Buffer.from("some long Base64 string here", "base64"));
+toBase64(data);
+/**
+ * @param {Uint8Array} arraybuffer - An ArrayBuffer consisting of bytes to base64 encode.
+ * @returns {Promise<string>} - A Promise (or PromiseLike) that resolves with a base64 encoded string
+ * @description Converts an ArrayBuffer to a base64 encoded string.
+ * @see {@link https: 
+ * Example:
+
+const url = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC8AAAArCAIAAAC7200rAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAJcEhZcwAADsQAAA7EAZUrDhsAAAImSURBVHhe7Z3T2d3pS77dQ1222dV+b7bC92pY+xY3f25t/m3nN3v8O3+397p79a237+4z30oJ/l15Y5J1Q+8n2

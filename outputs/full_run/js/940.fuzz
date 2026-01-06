@@ -1,0 +1,11 @@
+"use strict";
+
+a = 3;
+b = "X";
+for (var i = 5) {   
+    console.log(a);
+}
+b = "Y";
+for (var i = 5) {   
+    console.log(a);
+}

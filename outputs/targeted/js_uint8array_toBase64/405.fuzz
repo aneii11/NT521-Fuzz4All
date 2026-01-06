@@ -1,0 +1,4 @@
+"use strict";
+function hexToChar(x) {
+  let res = "";
+  for (let c = "0123456789

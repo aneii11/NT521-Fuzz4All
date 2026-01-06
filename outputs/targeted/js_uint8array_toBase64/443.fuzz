@@ -1,0 +1,14 @@
+"use strict";
+const dec = new TextDecoder("utf-8");
+"use strict";
+ 
+const encoded;  
+const decoded = dec.decode(atob(base64pad + encoded));
+console.log("Decoded: " + decoded);
+
+ 
+console.log(JSON.stringify(decodeURIComponent(encoded).split("").map((x) => x.charCodeAt(0).toString(16).toUpperCase()) === "5FAE5A6A7C65797274E6F977ADFA2A6ADAEAAAEFEAA04E0A7E2A6".match(/.{2}/g)), null, 2));
+ 
+
+ 
+/* Please create a very short JavaScript program that uses CryptoJS to encrypt data with the Elliptic Curve (ECDH-2

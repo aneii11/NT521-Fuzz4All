@@ -1,0 +1,5 @@
+"use strict";
+let sum = function (a,  {
+  b,
+} = {b: (a + 5) * 2});
+console.log(sum);

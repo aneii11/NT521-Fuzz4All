@@ -1,0 +1,41 @@
+'use strict';
+function createProgram(v1, v10, v11, v12, v2) {
+    return "a\t:" + v1 + ",";
+    "e\t:" + v10 + ",";
+    "f\t:" + v11 + ",";
+    "g\t:" + v12 + ",";
+    "h\t:" + v2 + ";\n\r" + ";\n\r";
+}
+ 
+'use strict';
+function createPrgg(x) { }
+ 
+'use strict';
+function makeBools(bools) {
+    bools.push(!bools[bools.length - 1]);
+    bools[0] =!bools[bools[0]];
+    bools.pop();
+}
+function getBools(bools, bools1) {
+    bools1 = bools1 || [];
+    while (bools.length)
+        bools1.push(bools[bools.length - 1]);
+    bools1.push(!bools1[bools1.length - 1]);
+    bools1 = bools1.filter(function (x) {
+        return x === true;
+        bools1.splice(bools.length);
+    });
+    if (bools1[0]) {
+        for (var i = bools1.length - 1; i >= 0; i--) {
+            if (bools1[i] == true)
+                return false;
+        }
+        return true;
+    }
+    return false;
+}
+function pushBools(bools) {
+    this.arr = bools || [];
+    this.arr.push(!this.arr[this.arr.length-1]);
+    this.arr = this.arr.filter(function (x) { return x === true;});
+}

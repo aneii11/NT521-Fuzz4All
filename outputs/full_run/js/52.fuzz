@@ -1,0 +1,7 @@
+"use strict";
+let sum_modified = (a, b) => {
+  a += 1
+  b += 1
+  return a + b;
+}
+console.log(sum_modified(5, 5));

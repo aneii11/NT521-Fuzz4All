@@ -1,0 +1,9 @@
+"use strict";
+try {
+  let str = Uint8Array.from(data).toBase64();
+  str = str.delete(6);
+  console.log(str);
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 

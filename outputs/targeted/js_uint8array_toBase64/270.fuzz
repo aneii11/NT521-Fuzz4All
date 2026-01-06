@@ -1,0 +1,12 @@
+"use strict";
+"use strict";
+const y = "";
+function makeMutated(array) { 
+    function mutator() { 
+        return array.push(123);  
+    }
+    return mutator;
+}
+const mutated = makeMutated(y);
+let z = "";
+const mutated2 = makeMutated(z);

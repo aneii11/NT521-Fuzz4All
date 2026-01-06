@@ -1,0 +1,4 @@
+"use strict";
+orig2.push(0xde);
+console.log(orig2.toBase64());
+"use strict";

@@ -1,0 +1,8 @@
+"use strict";
+
+function get() {
+    return getAsyncFromPool();
+}
+function getAsyncFromPool() {
+    return _async().c;
+}

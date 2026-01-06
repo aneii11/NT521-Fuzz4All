@@ -1,0 +1,7 @@
+'use strict';
+((function () {
+    var f = 1000000;
+    var g = (function () {
+    }).call(1000000);
+}).call(this));
+   

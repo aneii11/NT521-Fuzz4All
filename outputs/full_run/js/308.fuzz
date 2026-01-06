@@ -1,0 +1,33 @@
+"use strict";
+
+
+ 
+ 
+var object = {
+  a_string: "Hello",
+  function: function () {
+    return "World";
+  }
+};
+object.property = "A value";
+console.log(object.a_string);
+console.log(object.function);  
+ 
+var array = [100, "Hello", function () { return "World"; }];  
+ 
+ 
+var object_prototype = Object.getPrototypeOf(object);
+console.log(object_prototype);  
+console.log(object_prototype === object.constructor.prototype);  
+ 
+ 
+console.log(object_prototype.hasOwnProperty("property"));  
+
+ 
+var function_function = () => "I am a function.";
+console.log(function_function());  
+ 
+var empty_arrow_function = () => {};
+var custom_getter_function = () => "A value defined with getter function.";
+ 
+console.log(custom

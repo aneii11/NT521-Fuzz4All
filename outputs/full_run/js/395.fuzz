@@ -1,0 +1,17 @@
+"use strict";
+async function process() {};
+process();
+console.log(process);  
+function process() {}
+process();  
+ 
+ 
+
+ 
+ 
+ 
+ 
+console.log(fooFunction(2));  
+ 
+ 
+ 

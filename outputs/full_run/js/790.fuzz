@@ -1,0 +1,16 @@
+"use strict";
+let x = null;
+let y = "";
+let z;
+switch(typeof x) {
+  case "boolean":
+    console.log("Boolean");
+    x = false;
+    break;
+  case "number":
+    console.log("Number");
+    x = 1;
+    break;
+}
+
+ 

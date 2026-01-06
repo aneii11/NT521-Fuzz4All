@@ -1,0 +1,2 @@
+"use strict";
+"using (let v in 'abc') /* Do not modify this */";

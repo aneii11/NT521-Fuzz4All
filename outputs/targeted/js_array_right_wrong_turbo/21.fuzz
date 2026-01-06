@@ -1,0 +1,6 @@
+'use strict';
+
+    %PrepareFunctionForOptimization(f);
+    var i = 0;
+    while (true) f();
+

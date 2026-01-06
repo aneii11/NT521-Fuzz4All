@@ -1,0 +1,37 @@
+
+
+let x = 1_000_000_000;
+console.log(x);
+
+const user = {
+  firstName: 'John',
+  lastName: 'Doe',
+  job: ['developer', 'designer'],
+};
+console.log(`${user.firstName} ${user.lastName} has a job: ${user.job[0]}`);
+
+const log = console.log;
+log('Test');
+
+class Employee extends Person {
+  constructor(name, position, salary) {
+    super(name);
+    this.position = position;
+    this.salary = salary;
+  }
+
+  toString = () => `Employee: ${super.toString()}`;
+
+  static fromString = (str) => {
+    const [name, position, salary] = str.split(/=/).map((param) => Number(param));
+    return new Employee(name, position, salary);
+  };
+
+  work() {
+    this.salary *= 1.04;
+  }
+}
+
+// console.log(Employee instanceof Function);
+// console.log(Object instanceof Function);
+// console.log(Function instanceof Function);

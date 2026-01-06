@@ -1,0 +1,8 @@
+"use strict";
+let x = new Int8Array(1);
+function f() {
+  return x[x++ % x.length];
+}
+console.log(f());
+x.set(0, 5);
+console.log(x.get(0));

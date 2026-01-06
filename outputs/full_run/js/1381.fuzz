@@ -1,0 +1,17 @@
+"use strict";
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.x.push(1);
+console.log("Hello");
+console.x.push(1);
+console.log("Hello");
+console.x.push(1);
+console.x.push(1);
+console.x.push(1);
+console.x.push(1);
+```
+
+
+[Back on the Table of Contents 📬](README.md)

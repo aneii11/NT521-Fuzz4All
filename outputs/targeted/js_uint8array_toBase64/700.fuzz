@@ -1,0 +1,3 @@
+"use strict";
+const mutated = [9, 8, 7, 33].map((byte) => 151 * (byte - 8) + 26);
+console.log(mutated);

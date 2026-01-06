@@ -1,0 +1,9 @@
+"use strict";
+{
+    const str = "041908a901029c9408";
+    console.log("toBase64:" + toBase64(new Uint8Array([0x19, 0x08, 0x90, 0x01, 0x02, 0x9c, 0x94, 0x08]).buffer));
+    console.log("toBase64url:" + toBase64url(str));
+    console.log("fromBase64URL:" + fromBase64URL(str));
+}
+
+ 

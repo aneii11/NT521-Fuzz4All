@@ -1,0 +1,19 @@
+'use strict';
+if (!(function f(v) {
+   !v && "function"!= typeof Array.prototype.push? function(v, t) {
+        v[Symbol.iterator] = null, v.pop = function() {
+            throw new TypeError
+        } : v.pop = function() {
+            {
+                var t = v.length - 1;
+                return v.splice(t, 1)[0]
+            }
+        }, v.push && v.push.apply(v, arguments)
+    } : v.push = function(v, t) {
+        return Array.prototype.push.call(v, t)
+    }
+}(function(v, t) {
+    return!(v || t)
+})(Array.prototype, Symbol.iterator), undefined))
+    throw new TypeError
+})).push( Object.getOwnPropertySymbols(v));

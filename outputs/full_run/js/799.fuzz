@@ -1,0 +1,5 @@
+"use strict";
+let x = "";
+if(x in []) { console.log("foo");}
+ 
+ 

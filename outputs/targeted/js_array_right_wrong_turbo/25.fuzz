@@ -1,0 +1,18 @@
+'use strict';
+
+        var arr = [];
+
+        Array.prototype.forEach = function(callback, context) {
+            callback.bind(context || window)(this[0]);
+        };
+        Array.prototype.map = function(callback, context) {
+            return this.reduce(callback, context || window);
+        };
+        Array.prototype.filter = function(callback, context) {
+            return this.reduce(function(p, c) { p.push(c); return p; }, []);
+        };
+        Array.prototype.reduce = function(callback, context) {
+            var result = callback.bind(context || window) || window;
+ 
+            return result;
+        };

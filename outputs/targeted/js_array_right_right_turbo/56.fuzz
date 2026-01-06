@@ -1,0 +1,6 @@
+'use strict';
+function f() {
+  var arr = [];
+  arr.indexOf.apply(arr);
+}
+ 

@@ -1,0 +1,33 @@
+"use strict";
+const mutated = new Uint8Array([]);
+const orig = { a: 1, b: 2, c: 3, d: 4 };
+const v = Object.assign({}, orig);
+const o = Object.assign({}, orig);
+o.a = o.a + 1;
+mutated[0] = 9;
+let str = "0123456789";
+while (str.length) {
+  let res = [];
+  const key = str[0];
+  str = str.substring(1, str.length);
+  res.push(o[key]);
+  res.push(o[key.toLowerCase()]);
+  res.push(o[key.toUpperCase()]);
+  res.push(o[key + key]);
+  res.push(o["_" + key]);
+  res.push(o["_" + key.toUpperCase()]);
+  res.push(o["_" + key.toLowerCase()]);
+  res.push(v[key]);
+  res.push(v[key.toUpperCase()]);
+  res.push(v[key.toLowerCase()]);
+  res.push(v["_" + key]);
+  res.push(v["_" + key.toUpperCase()]);
+  res.push(v["_" + key.toLowerCase()]);
+  if (orig) {
+    o["_" + key + key] = 9;
+  }
+  mutated.set(res);
+}
+console.log(orig);
+console.log(o);
+console.log(mutated);

@@ -1,0 +1,30 @@
+"use strict";
+let a = (x) => 2*x;
+let b = (x) => x + 3;
+let c = (x) => {let y = 6*x; return x + y + 4;};
+let d = (x) => 200000;
+let e = (x) => 200000;
+let func = (x) => 200000;
+print(a(10));
+print(b(10));
+print(c(10));
+print(d(10));
+print(e(10));
+print(func(10));
+ 
+"use strict";
+let a = [313, 309, 3];
+let b = [1, 2, 3];
+let c = undefined;
+let d = void 0;
+let e = null;
+let func = (x) => x === undefined;  
+let result = func(c);
+print(e, result);
+ 
+"use strict";
+let a = [313, 309, 3];
+let b = [1, 2, 3];
+let c = undefined;
+let d = var x = null;     
+func(a

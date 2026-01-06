@@ -1,0 +1,22 @@
+"use strict";
+var b64 = toBase64(new Uint8Array([72, 117, -105, -45, 94]));
+console.log(b64);
+ 
+ 
+"use strict";
+var encoding = new TextEncoder();
+var text = "Hello, world!";
+var data = encoding.encode(text);
+console.log(data.length);  
+ 
+"use strict";
+var encoding = new TextEncoder();
+var text = "Hello, world!";
+var url = toBase64URLString(encoding.encode(text));
+console.log(url);   
+ 
+"use strict";
+var text = "A string\r\nA\r\nline break";
+ 
+var data = encoding.encode(text);
+ 

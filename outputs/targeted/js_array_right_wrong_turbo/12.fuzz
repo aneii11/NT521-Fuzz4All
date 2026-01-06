@@ -1,0 +1,31 @@
+'use strict';
+
+
+(function (global, undefined, factory) {
+	typeof exports === 'object' && typeof module!== 'undefined'? factory() :
+	typeof define === 'function' && define.amd? define(factory) :
+	(global.foo = factory());
+}(this, (function () { 'use strict';
+
+	 
+	function foo(x, y) {
+		x % 1;
+		return (function __test() {
+			x + 100;
+		})() * y;
+	}
+
+	function f(...args) {
+		var a = 1;
+	}
+
+	var x = foo(1, f);
+	x % 1;
+
+	 
+	(f = foo(10, f))(20);
+
+	 
+	f();
+
+})));

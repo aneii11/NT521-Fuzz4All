@@ -1,0 +1,8 @@
+"use strict";
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const base64 = bytes.toBase64();   
+ 
+const newText = `Hello, ${base64}`;   
+*/
+"use strict";
+function fromBase64(base64

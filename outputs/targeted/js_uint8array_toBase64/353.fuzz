@@ -1,0 +1,10 @@
+"use strict";
+<fim_middle>
+
+const array = [ 0xd4, 0x29, 0x98, 0xee, 0x18, 0x1f ];
+const encoded = new TextEncoder("UTF-8").encode(array);
+const decoded = new TextDecoder("UTF-8").decode(encoded);
+
+ 
+console.log(decoded);
+```

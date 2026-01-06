@@ -1,0 +1,11 @@
+"use strict";
+const text = "<KEY>;
+// Create a new Uint8Array with an encoding of the bytes in text
+const bytes = new Uint8Array(text.match(/../g)
+   .map((c) => parseInt(c, 16)));
+console.log(bytes);
+const b64 = bytes.toBase64({ alphabet: "base64", pad: true, loose: false})
+console.log(b64)
+
+console.log(0);
+console.log(bytes8.toBase64());

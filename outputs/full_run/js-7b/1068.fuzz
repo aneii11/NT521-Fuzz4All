@@ -1,0 +1,114 @@
+
+
+
+function newFeatures() {
+    // ES6
+
+    const num = 1_000_000;
+    const str = "1_000_000";
+    console.assert(num * 2 === 2_000_000);
+    console.assert(num.toString() === str);
+
+    // Arrays
+
+    const arr = [1, 2, 3, 4];
+    for (let i = 0; i < arr.length; i++) {
+        console.assert(arr[i] === i + 1);
+    }
+    console.assert(arr.includes(2));
+    console.assert(!arr.includes(0));
+
+    const x = arr.find(x => x > 3);
+    console.assert(x === 4);
+    console.assert(arr.find(x => x === 10));
+    console.assert(arr.findLast(x => x > 3));
+    console.assert(arr.findLastIndex(x => x > 3));
+
+    const x2 = [1, 2, 3].find(x => x > 6);
+    console.assert(!x2);
+    
+    for (const x of arr) {
+        console.log(x);
+    }
+    for (const x of arr) {
+        console.log(x * 3);
+    }
+
+    // Functions
+    /*const add = (a, b) => a + b;
+    console.assert(add(2, 3) === 5);
+
+    const log = function (a, b) {
+        console.log(a, b);
+        return a + b;
+    };
+    console.assert(log(2, 3) === 5);*/
+
+    const a = 2;
+    const b = 3;
+    const c = 5;
+    const add = function* () {
+        yield a * c;
+        yield b ** 2;
+    };
+    let iterator = add();
+    console.assert(iterator.next().value === 60);
+    console.assert(iterator.next().value === 9);
+
+    // Objects
+
+    const obj = {
+        x: 2,
+        y: 3,
+        z: 7
+    };
+
+    for (let key in obj) {
+        console.log(key);
+    }
+
+    console.assert(obj.x > 0);
+    console.assert(obj.x > 1);
+    console.assert(obj.y ** 2 > 16);
+    console.assert(obj.z / 10);
+
+    console.log(Object.values(obj));
+    console.assert(Object.values(obj).includes(3));
+    console.log(Object.entries(obj));
+    console.assert(Object.entries(obj).find(([key, value]) => key === "z" && value / 10));
+    console.log(Object.fromEntries(Object.entries(obj).filter(x => x[0] === "y")));
+    console.assert(Object.fromEntries(Object.entries(obj)).y > 1);
+
+    console.assert(obj.hasOwnProperty("x"));
+    console.assert(obj.hasOwnProperty("y"));
+    console.assert(!obj.hasOwnProperty("z"));
+
+    const { x, y,...newObj } = obj;
+    console.assert(newObj.x);
+    console.assert(newObj.y);
+    console.assert(!x);
+    console.assert(!y);
+
+    const obj2 = Object.fromEntries(Object.entries(obj).filter(([key]) => key > "x"));
+    console.assert(obj2.z === 7);
+
+    const groupByObj = Object.groupBy(obj, x => 5 - x);
+    console.assert(groupByObj[0].hasOwnProperty("x"));
+    console.assert(groupByObj[0].hasOwnProperty("y"));
+    console.assert(!groupByObj[0].hasOwnProperty("z"));
+    console.assert(groupByObj[4].hasOwnProperty("x"));
+    console.assert(groupByObj[4].hasOwnProperty("y"));
+    console.assert(!groupByObj[4].hasOwnProperty("z"));
+
+    console.assert("abcdefgabc".slice(0, 10).includes("abc"));
+    console.assert("abcdefgabc".slice(0, 10).includes("abc", 1));
+    console.assert("abcdefgabc".slice(0, 10).includes("abc", -1));
+    console.assert("abcdefgabc".includes("abc", 10));
+    console.assert(!"abcdefgabc".includes("abc", -100));
+
+    // Promises
+
+    new Promise((resolve, reject) => {
+        resolve(3);
+    }).then(res => {
+        console.

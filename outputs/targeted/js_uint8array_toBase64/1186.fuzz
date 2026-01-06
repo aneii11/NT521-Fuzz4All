@@ -1,0 +1,22 @@
+"use strict";
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);        
+let b64 = bytes.toBase64({ base64url: true });               
+let back = Uint8Array.fromBase64(b64, { base64url: true });
+"use strict";
+console.log(back);              
+ 
+"use strict";
+const b64 = "SGVsbG8gV29ybGQh";
+const dec = new TextDecoder('utf-8');
+let text = dec.decode(Uint8Array.fromBase64(b64));
+"use strict";
+console.log(text);
+"use strict";
+ 
+"use strict";
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const enc = new TextEncoder();
+let binary = enc.encode(bytes.toString());
+const webAssembly = new WebAssembly.Module(binary);
+webAssembly.instantiate();
+"use strict";

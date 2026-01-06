@@ -1,0 +1,31 @@
+"use strict";
+const a = 2;
+function make_double(x) {
+  return 2 * x;
+}  
+ 
+const doubler = make_double(a);
+
+console.log(a, doubler(doubler(a)));
+function makeAsync(x) {
+  return Promise.resolve(x);
+}
+const add = async (a, b) => a + b;
+const addThrew = async (a, {b}) => {
+  await add(4, 3);
+  return a + b;
+}
+const addThrewThen = async (a, b) => {
+  await add(4, 3);
+  return a + b;
+}
+console.log(a, await addThrew(1, 2));
+console.log(a, await addThrewThen(1, {b: 2}));
+
+ 
+ 
+try {
+  throw 'foo';
+  return 123;
+} catch (x) {
+}

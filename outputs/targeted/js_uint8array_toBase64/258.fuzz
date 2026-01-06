@@ -1,0 +1,17 @@
+"use strict";
+(function(exportVar) {
+const b64 = base64;
+const b64url = base64url;
+exportVar.toBase64 = toBase64;
+exportVar.fromBase64 = fromBase64;
+export function toBase64() {
+    return b64;
+}
+export function fromBase64(b) {
+    return b64;
+}
+})(typeof exports === "object"? exports : this);
+```
+
+(See the accompanying [example 2](examples/base64.js) for a reference.)
+

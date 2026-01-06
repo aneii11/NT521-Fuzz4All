@@ -1,0 +1,30 @@
+"use strict";
+var Foo = class {
+    async* asyncStuff() {
+        let a;  
+         
+         
+        for (a in await using (throw 1234)) yield;
+    }
+};
+var foo = new Foo();
+var x = 0;
+for (const y of foo.asyncStuff()) {
+    console.log(y[1]);
+    x += y[1];
+}
+ 
+"use strict";
+var Foo = class {
+    async* asyncStuff() {
+        let a;  
+         
+        for (a in await using (throw 1234)) yield;
+    }
+};
+var foo = new Foo();
+var x = 0;
+for (const y of foo.asyncStuff()) {
+    console.log(y[1]);
+    x += y[1];
+}

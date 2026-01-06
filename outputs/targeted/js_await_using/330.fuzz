@@ -1,0 +1,3 @@
+"use strict";
+ 
+"async function mylex() { await function foo() { await using (await (0); yield); return 0; }(); };";

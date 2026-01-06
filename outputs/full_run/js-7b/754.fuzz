@@ -1,0 +1,36 @@
+
+
+let a = 5;
+let b = 2;
+if (a < b) (a, b) = [b, a];
+
+console.log(a, b);
+
+/*
+For example, if we wanted to create an object consisting of two arrays: keys and values, where for an item [k, v] the following conditions are met, we could use [k, v] to create such an object:
+
+- k is a string and v is either an array or an object.
+- k does not start with "__proto__" and v does not start with "__proto__", "__constructor__", "__parent__", or "__count__"
+- k is not numeric
+Here is an example of how this might be used:
+*/
+
+let foo = {
+  __proto__: {
+    bar: ["value1", "value2"]
+  },
+  prop1: 42,
+  "prop 2": {},
+  __proto__prop: 42,
+  ["foo" + "bar"]: 42
+};
+console.log(foo);
+
+/*
+And the following one:
+*/
+
+let baz = {
+  __proto__); { foo: [42, 43], b: { c: 44 } };
+};
+console.log(baz);

@@ -1,0 +1,5 @@
+"use strict";
+result = Math.random() * 50;
+Object.freeze(result);
+result = Math.random() * 50;
+console.log(1, result, result > 50);

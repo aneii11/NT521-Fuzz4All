@@ -1,0 +1,16 @@
+"use strict";
+function* gen() { for (let a of gen2()) d += a; }
+with (gen()) {
+    next().d += 100;
+    while (true) {
+        let v = next();
+        if (v.done) break;
+        next().d += v.val;
+    }
+}
+ 
+function gen2() {
+    yield 0;
+    yield {d: 0};
+}
+gen().d %= 7; console.log(g(gen();));

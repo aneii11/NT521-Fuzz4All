@@ -1,0 +1,63 @@
+"use strict";
+function world() {
+}
+
+function worldB() {
+}
+
+function hello(name) {
+}  
+   
+   
+   
+console.w = world(void 0,
+hello("World"));
+
+for (let name of ["World", "Hello"]) {
+    console.w();
+}
+
+console.w = world();
+console.hello(void 0);
+console.hello("World");
+
+console.t = new Map(Symbol.asyncIterator || "Symbol");
+console.t.add(Symbol("Hello"));
+console.t.add(Symbol("World"));
+
+let names = ["World", "Hello"];
+for (let name of names) {
+    console[name]();
+}
+console.world();
+console.hello(void 0);
+console.hello("World");
+
+console.Symbol();
+console.newSymbol();
+console.symbol.iterator();
+console.symbol["async-iterator"]
+
+console.map(Symbol("Hello"));
+console.map(Symbol("World"));
+console.map(Symbol);
+console.newMap(Symbol());
+console.map(Symbol.asyncIterator);
+
+console.set();
+console.set(void 0);
+console.set("World");
+console.set(...names);
+console.newSet(void 0);
+console.set("World");
+console.set(...names);
+console.newSet("World");
+console.set(...names);
+
+console.weakSet();
+console.weakSet(void 0);
+console.weakSet("World");
+console.weakSet(...names);
+console.newWeakSet();
+console.weakSet("World");
+console.weakSet

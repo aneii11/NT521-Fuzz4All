@@ -1,0 +1,10 @@
+"use strict";
+let result = Math.random();
+if (result > 0) {
+    console.log(result);
+}
+else {
+    result = 0;
+}
+console.log(result);
+ 

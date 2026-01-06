@@ -1,0 +1,3 @@
+'use strict';
+console.log('mutate: '+('mutate(f(), "b", 3, 3)'));
+ 

@@ -1,0 +1,94 @@
+
+
+function func(a, b, c) {
+    {
+        let a = 100;
+        let a = 200;
+        console.log({ a });
+    }
+
+    console.log({ a, b, c }); // { a: undefined, b: 1, c: undefined }
+    //console.log(typeof a); // output -> undefined
+
+    {
+        const a = 100;
+        const a = 200;
+        console.log({ a });
+    }
+
+    console.log({ a, b, c }); // { a: 100, b: 1, c: undefined }
+    //console.log(typeof a); // output -> number
+
+    {
+        let [a, b, c] = [100, 200, 300];
+        console.log({ a, b, c });
+    }
+
+    console.log({ a, b, c }); // { a: 100, b: 200, c: 300 }
+    //console.log(typeof a); // output -> number
+
+    {
+        let [,..._] = [100, 200, 300];
+        console.log(_); // [200, 300]
+        //console.log(typeof a); // output -> undefined
+    }
+
+    {
+        ({ a, b,...rest } = { a: 300, b: 400, x: 1000, y: 2000 });
+        console.log({ a, b, rest });
+
+        // let { x, y,...z } = { name: 'Yehuda', age: 45 };
+        // console.log({ x, y, z }); // output -> undefined;
+        //console.log(typeof x); // output -> undefined
+
+        // ({a, b} = [4000, 5000]);
+    }
+
+    console.log({ a, b, c, rest }); // { a: 300, b: 400, c: 300, rest: { x: 1000, y: 2000 } }
+    //console.log(typeof a); // output -> number
+    //console.log(typeof b); // output -> undefined
+
+    {
+        const { a, b,...rest } = { a: 300, b: 400, x: 1000, y: 2000 };
+        console.log({ a, b, rest });
+
+        // const { x, y,...rest } = { name: 'Yehuda', age: 45 };
+        // console.log({ x, y, rest });
+    }
+
+    console.log({ a, b, c, rest }); // { a: 300, b: 400, rest: { x: 1000, y: 2000 } }
+    //console.log(typeof a); // output -> number
+    //console.log(typeof b); // output -> undefined
+
+    {
+        let a = 100;
+        let b = 200;
+        [a, b] = [b, a];
+        console.log({ a, b });
+    }
+
+    console.log({ a, b, c, rest }); // { a: 300, b: 400, rest: { x: 1000, y: 2000 } }
+    //console.log(typeof a); // output -> number
+    //console.log(typeof b); // output -> undefined
+
+    {
+        let list = [{ x: 10 }, { y: 20 }];
+        let obj = {};
+        for (let [x, y] of list) {
+            obj[x] = y;
+        }
+        console.log(obj); // { 10: 10, 20: 20 }
+    }
+}
+
+// Output  --
+// func(1, 2, 3);
+// func(1, 2);
+// func(1);
+// func();
+// func(undefined, undefined, undefined);
+// func(undefined, undefined);
+// func(undefined);
+// func(null, null, null);
+// func(null, null);
+// func(null);

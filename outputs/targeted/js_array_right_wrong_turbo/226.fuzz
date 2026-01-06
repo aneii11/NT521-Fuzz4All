@@ -1,0 +1,24 @@
+'use strict';
+((function () {
+    var i = 0;
+    function f(y) {
+        i = y();
+    }
+    function g(y) {
+        return x();
+    }
+    function h(y) {
+        while (true) {
+            console.log(new Date());
+            if (y()) {
+                return console.log('break');
+            }
+        }
+        function x() {
+            i++;
+            return f(g);
+        }
+        return f;
+    }
+    f(h);
+}).call(this));

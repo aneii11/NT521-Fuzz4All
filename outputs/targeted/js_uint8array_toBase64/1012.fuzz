@@ -1,0 +1,7 @@
+"use strict";
+
+const encoder = new TextEncoder();
+encoder.encode("hi?");
+encoder.getEncodedLength("hi?");
+"hi?"
+ 

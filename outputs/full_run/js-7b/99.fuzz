@@ -1,0 +1,47 @@
+
+
+function foo(a, b) {
+  this.a = a;
+  this.b = b;
+  console.group("foo");
+  console.log(`I am ${a} and ${b}`);
+  let c = [1, 2, 3];
+  console.log(c);
+  let obj = {
+    a: 1,
+    b: 2,
+    c,
+    obj: {
+      name: "foo",
+    },
+    [Symbol("d")]: function() {},
+  };
+  console.log(obj);
+  obj.obj = obj;
+  console.log("a:", obj?.obj?.obj?.obj?.obj?.obj);
+  console.log(obj?.obj?.obj?.obj);
+  console.groupEnd();
+  return a * b;
+}
+
+
+const foo_ = (...args) => {
+  console.group("foo_()");
+  console.log(args);
+  try {
+    console.log(
+      "obj:",
+      foo.call({
+        a: 1000,
+      }, 10, 20),
+    );
+  } catch (err) {
+    console.error(err);
+  }
+  console.log(
+    "obj:",
+    foo(10, 20),
+  );
+  console.groupEnd();
+};
+foo_(1, 2);

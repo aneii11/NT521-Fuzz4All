@@ -1,0 +1,94 @@
+
+    /*function f(r) {
+      let x = r.match(/\d+/g);
+      r = Math.pow(+x[0], 2) + Math.pow(+x[1], 3) - +x[2];
+      return r * r;
+    }
+    let x = String(Math.pow(10, 16) - 1);
+    console.log(String(f(x)));
+    let res = 0;
+    while (x > 0) {
+      res = res + +x.charAt(0);
+      x = parseInt(x.slice(1));
+    }
+    console.log(res);*/
+    let f = r => {
+      let x = r.match(/\d+/g);
+      r = Math.pow(+x[0], 2) + Math.pow(+x[1], 3) - +x[2];
+      return r * r;
+    };
+    let x = String(Math.pow(10, 16) - 1);
+    console.log(String(f(x)));
+    let res = 0;
+    while (x > 0) {
+      res = res + +x.charAt(0);
+      x = parseInt(x.slice(1));
+    }
+    console.log(res);
+    console.table(Array.from({ length: 999999 }).map(f));
+    for (let n, a = 1; a < 1471; a += 71) n = String(Math.pow(a, 2));
+    console.log(n);
+}
+
+
+
+
+//    /*
+//    Task:
+//
+//    Create a function that:
+//
+//    *   receives a string of space-separated numbers and returns the
+//    sum of the numbers
+//    *   doesn't depend on any global variables
+//    *   has a function body with at least 20 lines
+//    *   can be called/used as many times as needed
+//    *   must be named
+//    *   works with floating point numbers, i.e. does not truncate
+//    *   must not use any built-in JS functions or features
+//    *   must not use any library
+//    *   must not use any conditional statements
+//    *   must not use any loops
+//    *   must not use string concatenation
+//
+//    Examples:
+//
+//    add('1 2 3 4');       // => 10
+//    add('abc 10 def');    // => 33
+//    */
+//    add('1 2 3 4');
+//    add('abc 10 def');
+//    add('0 0010 0234 000000000000 133 10 0 0 0');
+
+//    /*Task:
+//
+//    Create a function that:
+//
+//    *   receives two or more numeric arguments and returns the
+//    maximum value
+//    *   doesn't depend on any global variables or scripts included before.
+//    *   has a function body with at least 20 lines
+//    *   can be called/used as many times as needed
+//    *   must be named
+//    *   works with floating point numbers
+//    *   can be passed just one argument (then should return this argument),
+//    several arguments (then the maximum value of all numbers is returned)
+//    *   must not use built-in (helper) functions, loops or conditional statements
+//     (use Array.reduce or any other technique instead)
+//
+//    Examples:
+//
+//    max(1);               // => 1
+//    max(12, 13, 14, 100); // => 100
+//    max(4, 5, 6) % 2 === 0; // => true
+//    max(123, 'test');     // => 123*/
+//    max(1);
+//    max(12, 13, 14, 100);
+//    max(4, 5, 6) % 2 === 0;
+//    max(123, 'test');
+//    max(12, 2**31 - 2, 2**31 + 6, 2**31 + 3, 2**31 + 4);
+
+//    /*Task:
+//
+//    Create a function that:
+//

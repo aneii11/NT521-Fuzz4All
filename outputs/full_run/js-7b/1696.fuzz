@@ -1,0 +1,17 @@
+
+import "core-js/stable";
+Object.setPrototypeOf(Array.prototype, new Proxy(Array.prototype, {
+    deleteProperty: function(target, name) {
+        return (Reflect.deleteProperty(target, name) && name!== "sort");
+    },
+
+    set: Reflect.set,
+
+    get: function(target, name) {
+        if (["sort", "includes", "every", "some", "toString"].includes(name)
+            ||!(target instanceof Array) &&!(name in Array.prototype))
+            return undefined;
+        return target;
+    },
+}));
+

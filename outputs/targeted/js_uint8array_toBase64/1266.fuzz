@@ -1,0 +1,15 @@
+"use strict";
+try {
+  const data = new Uint8Array([0, 1]);
+  const rest = data.subarray(1);
+  console.log(rest.every((x) => x === 0));
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+ 
+ 
+ 
+"use strict";
+try {
+  const data = new Uint8Array([0x40, 0x40

@@ -1,0 +1,5 @@
+"use strict";
+
+console.log(void 0);
+`use strict`;
+console.log(void 0);

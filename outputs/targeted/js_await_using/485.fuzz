@@ -1,0 +1,2 @@
+"use strict";
+"class d4 extends d3 { get p() { return super.p + this; } } d5 { p = d3.fn1 }";

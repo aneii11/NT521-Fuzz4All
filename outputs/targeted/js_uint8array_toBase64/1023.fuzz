@@ -1,0 +1,6 @@
+"use strict";
+const base64 = new TextEncoder().encode("hello world");
+const urlB64 = toBase64(base64, { pad: false });
+const back = fromBase64(urlB64, { pad: false, alphabet: "base64url", loose: true });
+console.log(base64.toString());      
+console.log(`${

@@ -1,0 +1,18 @@
+"use strict";
+const data = new Uint8Array([178, 198, 10, 28, 218, 121]);
+data[7] = 133;
+console.log(data.toBase64({ pad: false }));
+ 
+"use strict";
+const text = "hello";
+console.log(TextEncoder("ascii").encode(text).toBase64({ alphabet: "ascii" }));  
+console.log(TextEncoder("base64url").encode(text).toBase64({ alphabet: "base64url", loose: true }));  
+console.log(TextEncoder("base64").encode(text).toBase64({ alphabet: "base64", pad: false }));  
+console.log(TextEncoder("base64url").encode(text).toBase64());                             
+console.log(TextEncoder("base64url").encode(text));                                            
+console.log(TextEncoder("base64url").encode(" "));                                             
+console.log(TextEncoder("ASCII").encode(" "));                                                  
+console.log(TextEncoder("ascii").encode(" "));                                                 
+console.log(TextEncoder("ascii").encode("h"));                                                  
+console.log(TextEncoder("ascii").encode("\u{1fff}"));                                              
+console.log(TextEncoder("

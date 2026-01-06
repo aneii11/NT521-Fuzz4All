@@ -1,0 +1,17 @@
+"use strict";
+console.log(1);
+console["__x"] = [];
+console["__x"][0] = 1;
+console["__x"];
+console["__x"][0] = 69;
+console["__x"];
+console["__x"] = 123456789;
+console["__x"];
+console["__x"] = 67;
+console["__x"];
+console["__x"] = "abc";
+console["__x"];
+console["__x"] = [];
+console["__x"][0] = 1;
+for (var ___t = []; ["a", "b", "c"].hasOwnProperty(___t.shift()););
+console["__x"];

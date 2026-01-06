@@ -1,0 +1,7 @@
+"use strict";
+result = Math.random();
+result = Math.random();
+if (typeof result === "function") {
+  result.prototype = null;
+}
+console.log(result, false);

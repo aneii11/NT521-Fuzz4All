@@ -1,0 +1,11 @@
+"use strict";
+const buffer = new Uint8Array(Buffer.from("hello"),   4);
+
+/* **ArrayBuffer to DataView Helpers**
+
+The following methods allow to convert an `ArrayBuffer` to a `DataView`:
+- `DataView.from(...ArrayBuffer)` – converts an `ArrayBuffer` to a `DataView`.
+- `ArrayBuffer.prototype.to(...DataView)` – converts a `DataView` to an `ArrayBuffer`.
+
+The methods should be used as follows:
+- `const buffer = new Uint8Array(Array, 2)` – the argument `Array` is an `ArrayBuffer` to be converted to

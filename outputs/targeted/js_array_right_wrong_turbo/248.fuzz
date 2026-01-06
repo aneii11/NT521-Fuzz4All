@@ -1,0 +1,9 @@
+'use strict';
+console.log({
+    'length': Array.isArray
+});
+(function () {
+    console.log({
+        'length': Array.isArray
+    });
+})();

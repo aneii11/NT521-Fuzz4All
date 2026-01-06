@@ -1,0 +1,5 @@
+"use strict";
+if (typeof(console) == 'undefined') console = { log(){ } };
+ 
+"use strict";
+while (c--) console.log(c);

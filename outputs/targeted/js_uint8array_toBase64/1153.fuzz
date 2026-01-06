@@ -1,0 +1,28 @@
+"use strict";
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+console.log(bytes.toBase64());            
+const b64 = bytes.toBase64();
+bytes[1] = 0x12;
+console.log(bytes.toBase64());            
+bytes[0] = 0x12;
+console.log(bytes.toBase64());            
+console.log(back[0]);                      
+```
+
+
+- *TODO*
+
+## 10. Object Composition
+
+```js no-beautify
+const x = { x: "1", y: [2, [3, [4, 5, 6]]] };
+const xs = { z: 7 };
+const xos = { x, xs };
+```
+
+```js beautify
+const x = { x: "1", y: [2, [3, [4, 5, 6]]] };
+const xs = { z: 7 };
+const xos = { x, xs };
+```
+

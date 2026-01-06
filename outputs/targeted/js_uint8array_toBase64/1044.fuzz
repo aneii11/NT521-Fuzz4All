@@ -1,0 +1,4 @@
+"use strict";
+ 
+const viewA = new Int8Array([0xde, 0xad, 0xbe]);
+const view

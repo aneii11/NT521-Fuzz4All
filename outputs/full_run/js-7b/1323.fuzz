@@ -1,0 +1,105 @@
+
+let age=23;
+let name ='<NAME>';
+console.log('name:', `${name}`);
+console.log(Number.isInteger(0.3));
+/*String to Integer*/
+let str= '65';
+let num=Number(str);
+console.log(typeof num);//number
+console.log(typeof str);//string
+
+/*String to Array Of Characters*/
+let str1 = 'Hello world!';
+console.log(typeof str1.split(" ")) //splited
+console.log(typeof str.split(""))   //string
+
+/*Array of Characters to String*/
+let str2 = 'Hello world!';
+let strs = str1.split(" ");
+console.log(typeof strs)//array
+
+/*Concatenate Strings*/
+console.log(`I'm ${name}`, 'and', 'I am', age)
+console.log(String.raw`I'm ${name}\nI am ${age}`); // \n --> new line
+
+/*Multiline String*/
+console.log(`I'm
+  ${name}
+  and
+  I am
+  ${age}`)
+
+// console.log("How are you" /*comment*/ + '\nDoing well?');
+// console.log('\n' + "How are you");
+
+/*Trim String*/
+console.log(String.prototype.trim()) //trims all spaces
+console.log(String.prototype.trimLeft()) //trims from leading spaces
+console.log(String.prototype.trimRight()) //trims from tailing spaces
+//trimStart() + trimEnd()
+
+/*Template Literals*/
+let name1 = '<NAME>';
+let age1 = 23;
+console.log(`I'm ${name1} and I am ${age1}`);
+
+//${name1} --> name1 is a variable
+
+/*Strings are Immutable*/
+// name1[2] = 'a'; //name1 is immutable (immutable is always changing)
+
+console.log(name1.substr(0, 2));
+console.log(name1.substring(0, 2));
+
+let str3 = `I'm ${name1}
+  and I am ${age1}.
+
+He'll buy the wood for me
+if he wants to, of course.`;
+
+console.log(str3);
+
+/*String Padding*/
+console.log('Hello'.padStart(10) + "!!!!!");
+console.log('Hello'.padStart(10,'H')); //pads with 'H'
+console.log('Hello'.padEnd(10,'*'));
+
+/*String Matching*/
+let str4= 'I am a good student. and a fast runner';
+let result = str4.match(/student|runner|good|fast/gi);
+console.log(`
+${result}`);
+
+console.log(`
+${str4.match(/good/g)}`);
+
+/*Search Substring*/
+console.log(`${str4.includes('I am')}?`);//True
+console.log(`Hello world!\nI'm learning something new. \n${str4.includes('Hello')}`); //True
+
+console.log(str4.indexOf('am a'));//3
+console.log(str4.lastIndexOf('am a'));//20
+
+console.log(`${str4.localeCompare('Hello world\nDo you mind about this?')}`);
+console.log(str4.split('\n'));
+console.log(`${str4.split('\n').join(' ')}`);
+console.log(str4.startsWith('I am'));//True
+console.log(str4.startsWith('Hello'));//False
+console.log(`${str4.toUpperCase().startsWith('i AM')}`); //True
+
+console.log(str4.trim());//I am a good student. and a fast runner
+
+/*String Matching with Regular Expressions*/
+let str5 = 'I am a good student. and a fast runner';
+
+console.log(str5.match(/good/));
+console.log(new RegExp(/good/));
+
+console.log(str5.match(/good(.*)/));
+console.log(str5.match(/(\s)(good(.*))(\s)\2/));
+
+//g = Global (match all possible occurences), i=Case-insensitive
+console.log(new RegExp(/\S/, 'g'));
+console.log(str5.match(/[A-Z]/gi));
+console.log(`${str5.match(/\S/gi).join(', ')}`);//I a good stu, a good stu, and, a fast, runner

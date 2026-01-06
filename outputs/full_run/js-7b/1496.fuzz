@@ -1,0 +1,51 @@
+
+
+const s = Symbol('abc');
+const obj = { [s]: 'def' };
+console.log(Object.keys(obj)[0], obj[Object.keys(obj)[0]]);
+
+const res = 'es6';
+console.log(res.slice(2));
+
+console.log('abc'.padStart(4, 'a'));
+
+console.log('abc'.padEnd(2));
+
+console.log('+1!400-5!40'.replaceAll(/[!+-]/g, ''));
+
+const matches = 'abcdef'.matchAll(/[a-c]/g);
+console.log(matches.next());
+
+console.log('1024'.isWellFormed());
+
+console.log(['10', '11', '12'].flat().join(', '));
+
+console.log(['10', '11', '12'].flatMap(num => num.split('')).join(', '));
+
+console.log(['10', '11', '12'].findLast(el => el > 10));
+
+console.log(['10', '11', '12'].findLastIndex(el => el > 10));
+
+const res1 = Array.of(5, 10, 15).reverse();
+const res2 = Array.from({ length: 20 }, (_v, k) => k);
+
+const fruits = ['Banana', 'Orange', 'Lemon'];
+fruits.includes('Mango');
+fruits.includes('Banana', 1);
+
+const arr = ['Banana', 'Orange', 'Lemon'];
+console.log(Array.from(arr, (fruit, ind) => ind));
+
+console.log(['10', '20', '30'].toReversed());
+
+console.log(['10', '11', '12', '13', '15'].toSorted((a, b) => a < b));
+
+console.log(['10', '11', '12', '13', '15'].toSpliced(2, -4));
+
+console.log(['b', 'a', 'c'].with.undefine.order);
+
+console.log(['abc', 'def', 'ghi'].includes('def', 2));
+
+
+
+

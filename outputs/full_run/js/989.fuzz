@@ -1,0 +1,9 @@
+"use strict";
+var a = undefined;
+"use strict";
+a = Object.freeze({ x: 1 });
+console.log(a && a.x);
+a = Object.freeze({ x: 2 });
+console.log(a && a.x + 1);
+/* **V8**
+

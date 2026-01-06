@@ -1,0 +1,17 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+let log = console.log;
+let addNumbers1 = (a, b, c) => console.log(a, addNumbers1(a, b, c)) + log(a, c) + parseInt(b.toFixed()) - parseInt(a.toFixed()+b.toFixed()) - parseInt(c.toFixed());
+log(3);
+log(3);
+log(3);
+```
+
+## See also
+
+-   [The standard](http: 
+-   [A proposal: Standardized proposal syntax](https: 
+-   [Node.js — JavaScript 入门](https: 
+-   [The ECMAScript language specification — JavaScript](https: 

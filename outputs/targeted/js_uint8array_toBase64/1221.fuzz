@@ -1,0 +1,20 @@
+"use strict";
+try {
+  const bytes = new Uint8Array([4, 2, 125, 41, 175, 223, 115, 64, 123]);
+  const encoder = new TextEncoder();
+  const b64 = bytes.buffer.toBase64();            
+  const burl = b64.buffer.toBase64({ base64: false, base64url: true });
+  const burl = b64.buffer.toBase64({ base64: true, base64url: false });
+  console.log(
+    b64 === "A2g" &&
+      burl.equals(Uint8Array.from("<KEY>))
+  );
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+ 
+if (module) module.exports = { Uint8Array };
+
+ 
+exports.default = Uint8Array;

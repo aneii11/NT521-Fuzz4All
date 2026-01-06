@@ -1,0 +1,181 @@
+
+  class User {
+    
+    constructor(username, password){
+      this.username = username;
+      this.password = password;
+    }
+  
+  
+    getInfo() {
+     // return `Hello ${this.username}!`;
+     this.info = "";
+     this.info = `Hello ${this.username}!`
+     console.log(this);
+     return this.info;
+    //  return this.info.toUpperCase();
+    }
+  }
+  
+  let user = new User('Irfan','<PASSWORD>');
+  
+  //console.log(user.getInfo());
+  
+  /* for (let a = 0; a < 10; a++) {
+    console.log(a);
+  }
+  
+  
+  let a = 4;
+  let b = 8;
+  
+  do {
+    console.log(a);
+    a++;
+  } while (a <= b);
+  
+  
+  console.log(a,b);
+  
+  a = 4;
+  b = 'gfh';
+  
+  
+  while (a <=b) {
+    console.log(a);
+    a++;
+  }
+  
+  
+  console.log(a,b);
+  
+  a = [..."apple"]
+  
+  console.log(a);
+  
+  
+  let a1 = 50;
+  let b1 = 20;
+  
+  console.log(a1/b1);
+  
+  b1 = 'gfh';
+  console.log(b1/a1);
+  
+  let a1 = '50';
+  let b1 = 20;
+  
+  console.log(a1/b1);
+  
+  b1 = 'gfh';
+  console.log(b1/a1);
+  
+
+
+
+
+
+  /* for (let a = 0; a < 10; a++) {
+    if (a %2 == 0) {
+      console.log(a);
+    }
+  }
+  
+  
+  
+  for (let a = 0; a < 10; a++) {
+    if (a %2!== 0) {
+      console.log(a);
+    }
+  }*/
+  //let a = null;
+  //let b = undefined;
+  
+  //console.log(a==b);
+
+  /* for (let a = 0; a < 10; a++) {
+    let j = a;
+    console.log(j);
+  }
+  
+  
+  let a = 0;
+  
+  for (let b = 2; b < 6; b++) {
+    if (a++ === 5) {
+      console.log(a);
+      break;
+    }
+    console.log(`a: ${a}, b: ${b}`);
+  }
+  
+  
+  
+  for (let a in {}) {
+    console.log(a);
+  }
+  
+  let a = ['apple','banana','orange','cherry'];
+  
+  let b = ['banana','cherry'];
+  
+  console.log(a.every(element => {
+    return b.includes(element)
+  }));
+  
+  
+  let a = ['apple','banana','orange','cherry'];
+  
+  let b = ['banana','cherry'];
+  
+  console.log(a.indexOf('banana1') === -1);
+  
+  
+  console.log(typeof Infinity);
+  
+  console.log(Math.pow(2,3));
+  
+  console.log(Math.round(4.9));
+  
+  console.log(Number.isFinite(Infinity));
+  console.log(Number.isNaN('gfh'));
+  
+  let a = 'abc';
+  a[5]='d';
+  console.log(a);
+  
+  a = 'bcd';
+  console.log(a + '56');
+  
+  b = 123456789;
+  console.log(b.toString(10));
+
+  console.log(b.toString(2));
+ 
+  console.log(Number.parseInt('255',16));
+  console.log(Number.parseInt('2058',2));
+  console.log(Number.parseFloat('255.555'));
+  
+  console.log("Ghi77".substring(0,3));
+ 
+  console.log(b.toFixed(3));
+  
+  console.log(Math.floor(1.3));
+  
+  console.log(Math.ceil(1.3));
+
+  console.log((1.5).toString(10));
+
+  console.log((1.5).toString(2));
+
+
+  console.log("Ghi77".substring(0,3));
+
+  console.log("Ghi77".slice(0,3));
+
+  console.log("Ghi77".slice(2));
+
+  console.log(b.toString(2).padStart(10,'5'));
+  console.log(b.toString(10).padEnd(10,'5')); 
+  console.log("Ghi77".trimStart());
+  console.log("Ghi77".trimEnd

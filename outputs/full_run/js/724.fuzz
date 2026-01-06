@@ -1,0 +1,4 @@
+"use strict";
+let x = false;
+x = true;
+console.log("x");

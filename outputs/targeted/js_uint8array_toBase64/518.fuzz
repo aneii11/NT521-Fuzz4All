@@ -1,0 +1,22 @@
+"use strict";
+const bytes8 = new Uint8Array([0xDC, 0x5A]);
+console.log(1);
+bytes8[1] = (bytes8[1] ^ 1) | 0;
+console.log(0);
+console.log(bytes8.toBase64({ alphabet: "base64url", pad: "++", loose: true }));
+const str =
+  "HTTP/1.1 200 OK\r\n\r\n" +
+  "HTTP/2.0 200 OK\r\n\r\n" +
+  "H\r\nT\r\nT\r\nP\r\n\r\n" +
+  "A\r\nA\r\nT\r\n\r\n";
+const buffer = new Uint8Array(str.codePoints());
+console.log(bytes8.toBase64({ alphabet: "base64url", pad: "----", loose: true }));
+console.log(buffer.toBase64({ alphabet: "base64url", pad: "----", loose: true }));
+console.log(new TextEncoder().encode(str).toBase64({ alphabet: "base64url" }));
+ 
+console.log("Original string");
+console.log(str);
+console.log("Base 64 bytes");
+console.log(bytes8.toString("base64"));
+console.log("Base 64url with padding");
+console.log(bytes8.toBase64({ alphabet:

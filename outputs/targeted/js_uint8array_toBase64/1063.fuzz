@@ -1,0 +1,24 @@
+"use strict";
+ 
+ 
+ 
+const BufferModule = require("buffer").Buffer;
+function fromBase64(base64, options = {}) {
+	if (!options.alphabet || (!BufferModule.isEncoding(options.alphabet) && /^(base64|base64url|utf-*|utf8)(*=|$)/i.test(options.alphabet))) {
+		options.alphabet = "utf-8";
+	}
+	if (!options.loose) {
+		options.pad = base64[base64.length - 1];
+	}
+	const _b64 = base64.replace(/=/g, "").replace(/-/g, "+").replace(/_/g, "/").replace(/\+/g, "=").replace(/\/+/g, "-");
+	const _byteLength = _b64.length;
+	let _n = 0;
+	let _i = 0;
+	if (_byteLength % 4!= 0) {
+		base64 = (_byteLength % 4) + base64.slice(-1);
+		_byteLength += (4 - (_byteLength % 4));
+	}
+	const bytes = Array.from(new Uint8Array(BufferModule.from(_b64, options.alphabet))));
+	const buffer = [];
+	while (_i < _byteLength) {
+		const _int

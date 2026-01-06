@@ -1,0 +1,20 @@
+"use strict";
+var binary = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+ 
+ 
+ 
+binary.length === 3;
+binary.byteLength === 3;
+binary.toLocaleString("en");      
+binary.length === 3;
+binary.byteLength === 3;       
+binary.toString() === "q21";     
+binary.length === 3;
+binary.byteLength === 3;  
+binary.slice()?  binary.slice(0,1) === [0x21]  : console.log(typeof binary.slice(0,1))  
+binary.slice(0,2) === [0x2d, 0x21];   
+binary.slice(0, 2).toString() === "dd";
+"console.log(typeof binary.slice(0, 2).toString())";     console.log(binary.slice(0, 2).toString());
+"console.log(binary.slice(0, 2).toString().match(/^[a-zA-Z]/))";  console.log(binary.slice(0, 2).toString().match(/^[a-zA-Z]/)); 
+"console.log(binary.slice(0, 2).toString().match(/^[a-zA-Z]$/))";  console.log(binary.slice(0, 2).toString().match(/^[a-zA-Z]$/)); 
+"console.log(binary.slice

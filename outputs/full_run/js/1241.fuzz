@@ -1,0 +1,19 @@
+"use strict";
+(() => {
+    let s = ""; console.log(s);
+    s += "Hi"; console.log(s);
+    s += " World"; console.log(s);
+    s += ""; console.log(s);
+    s += "World"; console.log(s);
+})();
+ 
+"use strict";
+(() => {
+    let s = ""; console.log(s);
+    s += "Hello"; console.log(s);
+    s += " World"; console.log(s);
+    s += ""; console.log(s);
+    s += "Hello"; console.log(s);
+    s += " World"; console.log(s);
+})();
+ 

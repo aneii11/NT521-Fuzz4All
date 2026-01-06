@@ -1,0 +1,46 @@
+"use strict";
+let sum = function (a, b) {
+  return a + b;
+}
+let originalNumber = myNumber * 2;  
+let anotherNumber = sum(5, 5);
+myNumber = originalNumber + anotherNumber;  
+console.log(myNumber);
+ 
+"use strict";
+let sum = function (a, b) {
+  return a + b;
+}
+let original = "  Hello World!  ";
+let modified = original.trim();
+console.log(modified);
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+
+/* **NOTE**  
+Please use the below function to convert integer data to a **String** representation:
+
+**You cannot use the built‑in **Number.toString()** or use other types of formatting; prefer using **String.prototype.format()** to do this.**
+
+`numberToString = function (number) {
+  return number.toString();
+}`
+
+/* **EXAMPLE RESULT**  
+`stringResult = numberToString(1);  
+stringResult = numberToString(2);  
+stringResult = numberToString(3.3922);  
+stringResult = numberToString(1.0203e123412);  
+stringResult = numberToString(10_000_000);  
+stringResult = numberToString(00000_0000_000

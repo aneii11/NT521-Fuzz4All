@@ -1,0 +1,16 @@
+"use strict";
+const data = new Uint8Array([0x90, 0xFF]);
+const { encode } = require("string_decoder");  
+const encoded = data.toBase64();
+console.log("Output:", encode(encoded));
+/*
+|
+| Please create a very short JavaScript program that uses DataView.prototype.set(), combined with other JS features (TextEncoder/TextDecoder, DataView, etc.)
+|
+**Typical usage**  
+- Create a DataView with data, and decode it: DataView(data).get()
+- Create an array of bytes, and decode it: new Uint8Array(...data).buffer.slice()
+- Set and read from the result: buffer.set(...data, offset)
+
+**Typical error handling**  
+- On a Data

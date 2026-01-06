@@ -1,0 +1,28 @@
+"use strict";
+function encode(arrayOrString, { alphabet = "base64", pad = false, loose = false } = {}) {
+     
+     
+     
+    let data;
+    let str;
+    if (Array.isArray(arrayOrString)) {
+        data = arrayOrString;
+        str = "";
+    }
+    else {
+         
+        str = Array.from(arrayOrString).join("");
+        data = [];
+        for (const char of str) {
+            data.push(char.charCodeAt());
+        }
+    }
+    let encodeStr = "";
+    let decode = false;
+    let enc;
+    let charCount = 0;
+    for (let i = data.length - 1; i >= 0; i--) {
+        charCount++;
+        let val = data[i];
+        decode = decode || pad || val < 256;
+        if (decode && (val

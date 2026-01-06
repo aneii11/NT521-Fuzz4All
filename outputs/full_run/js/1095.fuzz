@@ -1,0 +1,6 @@
+"use strict";
+console.log(void 0);
+ 
+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((c) => console.log(`x:${c} `));
+ 
+console.log(`${0}`);  

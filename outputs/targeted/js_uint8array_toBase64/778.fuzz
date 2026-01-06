@@ -1,0 +1,10 @@
+"use strict";
+let mutated = new Uint8Array([]);
+const orig = mutated.slice(0, 256);
+const orig2 = orig.slice(0, 10);
+orig[orig2] = orig2 + 10;
+console.log(mutated.toBase64());
+ 
+
+
+

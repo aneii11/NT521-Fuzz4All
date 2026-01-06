@@ -1,0 +1,5 @@
+"use strict";
+const bytes = Uint8Array.from("こんにちは世界!".split(""));
+console.log(bytes);
+bytes.subarray(0, 1).set([0xf]);
+console.log(bytes);

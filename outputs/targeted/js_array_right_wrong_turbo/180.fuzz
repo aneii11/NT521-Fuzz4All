@@ -1,0 +1,7 @@
+'use strict';
+var f = Array.prototype.push;
+var b = [ ];
+b.push = f;
+(function () {
+    return [b.push('wrong argument'), b.push(0, 1, 2), b][0]();
+})();

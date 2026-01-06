@@ -1,0 +1,21 @@
+
+
+/***************
+
+Task 2
+    JavaScript Array Cardio Day 2
+    Create an array of at least 5 numbers. Write a function called "multiplyAll", which multiplies all the numbers in the array and returns the result.
+    Write another function called "multiplyTwo", which multiplies two numbers and returns the result. Use the “multiplyAll” function you just created.
+
+***************/
+
+
+const myArray = [2, 4, 8, 16, 20, 40]
+
+const multiplyTwo = (x, y) => {
+    console.log(x, y)
+    return x * y
+}
+
+const product = multiplyAll(myArray, multiplyTwo)
+console.log(product)

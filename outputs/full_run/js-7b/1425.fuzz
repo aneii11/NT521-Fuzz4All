@@ -1,0 +1,6 @@
+
+
+$name = 'Jack'
+
+echo $name;
+echo '<br>'$name;

@@ -1,0 +1,7 @@
+"use strict";
+let result = 0;
+result += parseInt(Math.random());
+result += parseInt(Math.random());
+result += parseInt(Math.random());
+result = parseInt(result / 3);
+console.log(1, result);

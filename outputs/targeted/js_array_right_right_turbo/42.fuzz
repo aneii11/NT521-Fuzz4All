@@ -1,0 +1,8 @@
+'use strict';
+<fim_middle>function f() {
+  var arr = [];
+  [...arr] = arguments;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype[Symbol.iterator].apply');

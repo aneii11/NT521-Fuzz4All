@@ -1,0 +1,36 @@
+"use strict";
+console.log("World");   
+console.log("Hello");  
+console.x = [];     
+console.log("Hello");  
+console.x = [];     
+console.log("Hello");  
+console.x = [];     
+console.log("Hello");  
+console.x = [];     
+console.x = [];     
+console.x = [];     
+console.log("World");  
+console.x = [];     
+```
+
+---
+
+---
+
+# License
+<sup>[<NAME>](#a)</sup>  
+![CC0 Public Domain](license.svg)
+
+[⬆ back to top](#top).
+
+**A**uthors  
+*The creator of this content*  
++<br>[*<NAME>](https: 
+
+**C**opyright & License  
+Copyright (©) 2019 <NAME> ([@jeffposnick](https: 
+
+This code is dual-licensed under <a href="https://unlicense.org">the Unlicense</a> and <a href="https://creativecommons.org/publicdomain/zero/1.0/">the CC0 1.0 Universal</a>.
+
+To the extent possible under law, <NAME> has waived all copyright and related or neighboring rights to this code. If you would like to license this code as an addition, please contact <NAME>.

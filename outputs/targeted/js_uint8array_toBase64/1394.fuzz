@@ -1,0 +1,5 @@
+"use strict";
+const bytes = new Uint8Array(100000);
+bytes.set(0xFF, 50);
+bytes.toBase64({ pad: false });  
+console.log(bytes.length);

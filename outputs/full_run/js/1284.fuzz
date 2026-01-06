@@ -1,0 +1,28 @@
+"use strict";
+console.x = [];
+console.print("World");
+console.print("Hello");
+console.x = [];
+console.print("World");
+console.print("Hello");
+console.x = [];
+console.print("World");
+console.print("Hello");
+console.x = [];
+console.print("World");
+console.print("Hello");
+console.x = [];
+console.print("World");
+console.print("Hello");
+console.x = [];
+console.print("World");
+console
+ 
+ 
+const data = [1,2,{a:2, b:2}];
+data[1] = true;
+data.sort();
+
+const printable = data;
+const data2 = [];
+for (const value of printable) {

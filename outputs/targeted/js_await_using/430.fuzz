@@ -1,0 +1,2 @@
+"use strict";
+"async function* gen() { d += 1; yield d; } using ( let a = d; const b = d + 1; ) b += 1; yield { a }(d); using ( var (x) { x += 1; }) yield { a }(d + x); }";

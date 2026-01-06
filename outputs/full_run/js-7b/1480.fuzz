@@ -1,0 +1,37 @@
+
+
+// console.log(
+//   Array.isArray([1,2,3])
+//  +  'Array is an array'
+// );
+
+// console.log(
+//   Array.from({ length: 10 }, function(value, index) {
+//     return index;
+//   }).toString()
+//   + 'from 10 length array'
+// );
+
+// console.log(
+//   'abc'
+//      .startsWith('a')
+//      .toString()
+//      .toUpperCase()
+//   +'startsWith => toString => toUpperCase')
+
+// let x;
+
+// if ([42,43, 44].includes(x+1??= 66)) {
+//     console.log('included');
+// } else {
+//     console.log('not included');
+// }
+
+// console.log(Math.ceil(Math.random()*100));
+
+let [a = b, b] = [2, undefined];
+console.log(a);
+console.log(b);
+
+let { x,...z } = { x: 1, y: 2, z: 3 };
+console.log(x, z);

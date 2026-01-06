@@ -1,0 +1,17 @@
+"use strict";
+const mutated = new Uint8Array([]);
+const orig = mutated.slice(0, 256);
+const orig2 =orig.slice(0, 10);
+orig2[orig2] = orig2 * 20;
+console.log(orig.toBase64({ pad: false }));
+/* **DataView Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `dataview:length` | Returns the length in bytes of the DataView object. |
+| `dataview.byteOffset:0x10, length:10` | Returns a subset of the DataView object between byte offsets 0x10 (inclusive) and length 10 (exclusive). |
+| `dataview.setUint8(idx, val)` | Updates the integer at the byte offset 0x10 (inclusive) with val. |
+| `dataview.setUint16(idx, val)` | Updates the two‑byte integer at the byte offset 0x10 (inclusive) with val. |
+| `dataview.setUint32(idx, val)` | Updates the four‑byte integer at the byte offset 0x10 (inclusive) with val. |
+| `dataview.setInt8(idx, val)` | Updates the integer at byte offset 0x10 (inclusive) with val. Note that 0x80 is negative, and -0x80 is positive. |
+| `dataview.setInt16(idx, val)` | Updates the two‑byte integer at

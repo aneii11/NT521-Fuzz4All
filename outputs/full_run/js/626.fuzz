@@ -1,0 +1,4 @@
+"use strict";
+let z = y = "2.0";
+console.log(z);
+console.log(x);

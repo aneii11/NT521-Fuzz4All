@@ -1,0 +1,7 @@
+"use strict";
+const bytes = new TextEncoder().encode("This is a test");
+const slice = bytes.slice();
+slice[0] = Math.floor(Math.random() * 256);
+slice.fill(Math.floor(Math.random() * 256));
+const string = slice.toString());
+console.log(string);

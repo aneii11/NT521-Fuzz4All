@@ -1,0 +1,5 @@
+"use strict";
+const byteStr = "24513119642";
+const converted = window.atob(byteStr);
+console.log(converted);
+ 

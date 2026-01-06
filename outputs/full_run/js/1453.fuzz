@@ -1,0 +1,27 @@
+"use strict";
+console.x = "abc";
+console.x = undefined; 
+console.log("World");
+console.x = [];
+console.x[0] = 1;
+console.x.push(...["a", "b", "c"]); 
+console.x;
+ 
+'use strict';
+let arr = Array.from(prompt('The list of words?'));
+
+ 
+'use strict';
+let str = prompt('Enter a string');
+
+ 
+'use strict';
+async function asyncFunc(){};
+
+ 
+'use strict';
+let i = 6;
+
+ 
+'use strict';
+new Date();

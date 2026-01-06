@@ -1,0 +1,31 @@
+"use strict";
+require("util").log("World");
+require("console").log("Hello");
+require("util").log("World");
+require("console").log("Hello");
+require("util").log("World");
+require("console").log("Hello");
+require("util").log("World");
+require("console").log("Hello");
+require("util").log("World");
+require("console").log("Hello");
+require("util").log("World");
+require("console").log("Hello");
+require("util").log("World");
+require("console").x();
+ 
+"use strict";
+let a = Array.from(Array(28).keys());
+let b = Array.from(Array("ab").keys());
+a.sort();
+a.length = 3, b.length = 7, b.sort();
+for (; b.next().done === false; ) {
+	let c = b.next();
+	let d = c.value % 3;
+	let e = c.done? 0 : c.value;
+	let f = {
+		value : e,
+		done : d === 0
+	};
+	return f;
+}

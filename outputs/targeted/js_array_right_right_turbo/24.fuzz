@@ -1,0 +1,33 @@
+'use strict';
+
+
+ 
+function test(array) {
+    var str = '';
+    array.forEach(function(el) {
+        str += el.toPrecision(2) +'';
+    });
+    return str;
+}
+
+noInline(test);
+
+ 
+ 
+
+function print(array, array2) {
+    array.forEach(function(el) {
+        print('%g ', el);
+        if (array2) {
+            print("%g:", array2[el-1]);
+        }
+    });
+    print('\n');
+}
+
+ 
+var array = [5, 6, 7, 15];
+var array2 = [12, 22, 32];
+
+print(test(array), array2? test(array2) : '');
+

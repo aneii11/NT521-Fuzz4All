@@ -1,0 +1,14 @@
+"use strict";
+var original = new Promise(async (resolve) => {
+    var t = async function* () { yield; };
+    function log(obj) {
+        if (obj)
+            console.log(obj);
+    }
+    log(await using (t) { t.next(); });
+    log(t.next());
+    log(await t.next());
+});
+original.catch(y => {
+    console.log(y);
+});

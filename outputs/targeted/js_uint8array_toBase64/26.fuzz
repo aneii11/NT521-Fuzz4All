@@ -1,0 +1,9 @@
+"use strict";
+
+ 
+
+const bytes = Uint8Array.from("Hello world from Caesar");             
+const b64 = bytes.toBase64();                                      
+const restoredBytes = Uint8Array.fromBase64(b64);                     
+console.log(restoredBytes);                                         
+```

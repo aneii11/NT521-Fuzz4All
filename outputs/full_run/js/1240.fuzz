@@ -1,0 +1,16 @@
+"use strict";
+console.x = [];
+console.x[Symbol.iterator]() = function*() { ; }
+console.x = Array.from(console.x)
+console.log("Hello");
+console.x = [];
+console.x[Symbol.iterator]() = function*() { ; }
+console.x = Array.from(console.x)
+console.log("Hello");
+console.x = [];
+console.x[Symbol.iterator]() = function*() { ; }
+console.x = Array.from(console.x)
+console.log("Hello");
+ 
+ 
+ 

@@ -1,0 +1,9 @@
+"use strict";
+let result = Math.random();
+if (result.a) {
+    let a = 2;
+}
+if (result3.b) {
+    let b = 1;
+}
+console.log(a, b);

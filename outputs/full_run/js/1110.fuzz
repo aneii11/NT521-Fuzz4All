@@ -1,0 +1,9 @@
+"use strict";
+
+ 
+console.log( 
+ 
+function foo() {
+  return "Hello, World!";
+}
+foo();

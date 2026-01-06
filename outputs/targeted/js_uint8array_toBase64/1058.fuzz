@@ -1,0 +1,31 @@
+"use strict";
+function toBase64(uint8Array, options) {
+	options = assign({ pad: true, alphabet: "base64" }, options);
+	let alphabet = options.alphabet;
+	if (alphabet == null) {
+		alphabet = "base64";
+	}
+	 
+	const bytes = Array.from(uint8Array);
+	const padding = options.pad? "=" : "";
+	const encoded = bytes
+		.map((byte) => alphabet[byte >> 2])
+		.concat(alphabet[byte >> 0 & 3].repeat(Math.ceil((bytes.length + 2) / 3)), padding)
+		.join(" ");
+	return encoded;
+}
+ 
+"use strict";
+function fromBase64(base64, options) {
+	options = assign({ pad: false, alphabet: "base64" }, options);
+	let alphabet = options.alphabet;
+	if (alphabet == null) {
+		alphabet = "base64";
+	}
+	 
+	const parts = base64.split("=", 2);
+	const rawBytes = [];
+	const bytes = [];
+	 
+	for (let i = 0; i < parts[0].length; i++) {
+		let code = parts[0].charCodeAt(i

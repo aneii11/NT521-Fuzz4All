@@ -1,0 +1,8 @@
+"use strict";
+let result = 0;
+[0, [0, 1]].toString();
+ 
+"use strict";
+let result = 0;
+[0, [0, 1]].push(Math.random());
+ 

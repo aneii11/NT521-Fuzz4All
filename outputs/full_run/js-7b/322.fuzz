@@ -1,0 +1,4 @@
+
+const number = 50; /*Number*/  
+console.log(number.toString(2)); /*number to binary*/  
+console.log(Number.parseInt('0b111'+ '1', 2)); /*binary to number*/

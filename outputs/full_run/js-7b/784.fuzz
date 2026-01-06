@@ -1,0 +1,6 @@
+
+
+function pow3(x) {
+    return x ** 3;
+}
+console.log(pow3(2));

@@ -1,0 +1,98 @@
+
+    let foo = [1,2,3]
+    console.log (foo)
+
+    for (let num of foo){
+        if(num === 1){
+            console.log ('number one!')
+        }
+        if(num === 2){
+            console.log ('number two!')
+        }
+    }
+
+    for (let [index, number] in foo){
+        if(number === 1){
+            console.log (`One found with index ${index+1}`)
+        }
+        if(number === 2){
+            console.log (`Two found with index ${index+1}!`)
+        }
+    }
+    
+    console.log ('')
+    console.log ($ => {
+        return
+        $.ajax('https://jsonplaceholder.typicode.com/todos/1')
+       .then(d => {
+            console.log (d)
+        })
+    })
+
+
+// for (const num of foo){
+    let [first_num,...rest] = foo;
+    console.log (first_num)
+    console.log (rest)
+// }
+// let one = foo[0];
+// let two = foo[1];
+// let three = [];
+// let j = 0;
+// let k = 0;
+// foo.forEach((e)=>{
+//     if(e===1){
+//        j++
+//     }
+//         if(e===2){
+//             k++
+//         }
+// })
+// console.log (j)
+// console.log (k)
+
+
+    console.log (`foo ${foo}, bar ${bar}`)
+    console.log ()
+    console.log (`foo ${typeof foo}, bar ${typeof bar}`)
+    console.log ()
+// foo = ['first', 'second'];
+// bar = 5;
+// bar = 10;
+// console.log (foo, bar);
+    console.log (`foo ${foo}, bar ${bar}`)
+    console.log ()
+    console.log (`foo ${typeof foo}, bar ${typeof bar}`)
+    console.log ()
+foo['bar'] = 5;
+foo[0] = 1;
+foo.length = 10;
+foo = [1, 2];
+console.log (foo.bar, foo[foo['bar']], foo[0], foo[9], foo['length'])
+  
+// const baz = () => {
+    //     throw new Error('test error message');
+// };
+
+// console.log (baz())
+// console.log (baz)
+// console.log ()
+
+//   for (let letter of 'abc') {
+
+//     console.log(letter);
+
+//   }
+  
+// const firstArray = ['a', 'b', 'c'];
+// const secondArray = ['d', 'e', 'f'];
+// let combinedArray = firstArray.concat(secondArray)
+  
+// console.log (`Combined Array: `, combinedArray); 
+// console.log ()
+// combinedArray = firstArray = secondArray; 
+// console.log (`Updated 1st Array:`, firstArray);
+// console.log (`Updated 2st Array:`, secondArray);
+
+// if (combinedArray[2] === secondArray[0]) {console.log('Yes')}
+// else {console.log('No')};

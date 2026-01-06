@@ -1,0 +1,15 @@
+"use strict";
+const words = new Uint8Array([1, 4, 9]);
+ 
+ 
+console.log(1);
+const modifiedWords = [1, 4, 9].map((e) => (e == 1 && e == 9) || (e == 4 && e == 9) || (e == 9 && e == 1));
+console.log(0);
+console.log(modifiedWords.toBase64({ alphabet: "base64url", pad: "++", loose: true }));  
+ 
+"use strict";
+function bytesToHex(value) {
+  return [...value].map((b) => (b > 9? String.fromCharCode((b & 15) + 27) : b.toString(16))).join("");
+}
+function hexToAscii(value) {
+  return [...value].map((b) => (b >= 

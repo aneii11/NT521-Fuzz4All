@@ -1,0 +1,20 @@
+"use strict";
+
+
+function assert(condition, message) {
+    try {
+        if (condition === false) { throw new Error(message); }
+    } catch (error) {
+        print(error.message);
+        return;
+    }
+}
+
+ 
+
+assert(true, "Something went wrong");
+console.log('hello world');
+
+try { throw new Error("oh no!"); } catch (error) {
+    print(error.stack);
+}

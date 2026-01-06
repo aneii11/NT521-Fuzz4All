@@ -1,0 +1,30 @@
+"use strict";
+let result7 = Math.random();
+if ((0, 1) === (0, 1)) {
+    console.log(true);
+}
+result7 = "Hello";
+if (0) {
+    console.log("Hello");
+}
+ 
+let result = document.querySelector("text[data-target='#some-node']");
+if (result === undefined) {
+    throw new Error("No matching element found");
+}
+result.textContent = "Hello";
+ 
+let array = new Uint8Array(2);
+array.fill(0xff);
+console.log(array);
+ 
+const Uint24Array = require("arraybuffer-to-typedarray/Uint24Array");
+let array2 = new Uint24Array(3);
+array2.fill(127);
+console.log(array2);
+ 
+let buffer = Buffer.from("Hello");
+console.log(buffer);
+ 
+let buffer2 = Buffer.alloc(16).fill(0.001291);
+console.log(buffer2);

@@ -1,0 +1,6 @@
+"use strict";
+try {
+  console.log(new TextEncoder().encode("hello, World!").slice(0, 64).toBase64());
+} catch (err) {
+  console.error("Error: ", err);
+}

@@ -1,0 +1,28 @@
+'use strict';
+ 
+ 
+'use strict';
+function f() {
+    'use strict';
+    if (Array.prototype.push.length === 0) {
+         
+        return;
+    }
+    if (typeof arguments[0] === 'object') {
+         
+         
+         
+         
+        Array.prototype.push.call(Array.prototype, arguments);
+    }
+    else {
+         
+         
+         
+         
+         
+         
+        Array.prototype.push.call(Array.prototype, arguments);
+    }
+}
+'use strict';

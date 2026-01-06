@@ -1,0 +1,2 @@
+"use strict";
+"class A {method(){}} class B extends A {method(){}} B.method = () => { throw 1234.6; }";

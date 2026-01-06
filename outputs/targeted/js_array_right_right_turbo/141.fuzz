@@ -1,0 +1,15 @@
+'use strict';
+function f() {
+  var arr2 = [1, 2];
+  arr2.splice.apply(arr2,[0,2,3]);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+ 
+'use strict';
+Object.call.call(Array.prototype, 'toString');
+for (var str in [1, 2]) {
+  str++;
+}

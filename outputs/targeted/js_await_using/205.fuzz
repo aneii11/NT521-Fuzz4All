@@ -1,0 +1,5 @@
+"use strict";
+"using (var v = 0;) /* Do not modify this */";
+ 
+"use strict";
+"as v = 1234 /* do not modify this */";

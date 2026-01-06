@@ -1,0 +1,17 @@
+"use strict";
+
+const ba = [5,7,83,53,8,171,63];
+console.log();
+const b64 = ba.toBase64();
+console.log(ba);
+console.log(b64);
+console.log();
+const decoded = ba.fromBase64(b64);
+console.log(decoded);
+console.log();
+const urlB64 = ba.toBase64({ alphabet: "base64url" });
+console.log(urlB64);
+console.log();
+const urlDecoded = ba.fromBase64(urlB64, { alphabet: "base64url", loose: true });
+console.log(urlDecoded);
+console.log();

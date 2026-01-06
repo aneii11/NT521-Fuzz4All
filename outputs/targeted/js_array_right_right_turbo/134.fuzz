@@ -1,0 +1,9 @@
+'use strict';
+function f() {
+  var arr2 = [0];
+  arr2.fill(0);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.fill');

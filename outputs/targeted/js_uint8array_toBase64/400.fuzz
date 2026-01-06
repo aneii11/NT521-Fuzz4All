@@ -1,0 +1,4 @@
+"use strict";
+function byteLengthEncode(input, options) {
+  input = new TextEncoder("utf8").encode(input);
+  options = options || {};

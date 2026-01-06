@@ -1,0 +1,26 @@
+"use strict";
+const foo = [1, 2, 3];
+foo
+foo[foo.findIndex(x => x > 1)]
+foo
+   .some(([x, y]) => x > 0 && y < 42)
+   .every(({ x, y }) => x > 0 && y < 42)
+   .filter(([x, y]) => x >= 0 && y < 42)
+   .sort(([, a], [, b]) => a - b);
+foo.every(Object.values);
+foo.filter(({ x }) => x > 0).map(([, y]) => y - 1);
+foo.map(({ x }) => x > 0).every(y => y > 0);
+foo.concat([]).forEach(([x, y]) => y)
+   .sort(([x, y], [, z], [, q]) => a - b)
+   .map(({ x }) => x > 0)
+   .reduce((a, b) => a && b, true)
+   .sort(([x, y], [, z], [, q]) => a - b)
+   .concat([], [, [], 3], [...foo])[0]
+   .reduce((a, b) => a && b, true);
+const x = { a: undefined }, y = { a: x };
+for (const [k, v] of new Map([
+    [x, 1],
+    [[y, x], 2]
+])) {
+    console.log(k, v);
+}

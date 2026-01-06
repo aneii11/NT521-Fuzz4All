@@ -1,0 +1,29 @@
+"use strict";
+
+
+function print(data) {
+     
+    console.log('print:', data);
+}
+
+print('The quick brown fox jumps over the lazy dogs.');
+ 
+
+var bytes = new Uint8Array([
+    0xB7, 0x07, 0x01, 0x62, 0x65, 0x66, 0xFE, 0x02, 0x64, 0x69, 0x63, 0x73,
+    0xFE, 0x02, 0x66, 0x6F, 0x6F, 0xFE, 0x02, 0x44, 0x6F, 0x63, 0xFE, 0x02,
+    0x44, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+]);
+console.log('Encoding Uint8Array with custom alphabet...');
+var encoder = new TextEncoder("alphabet");
+var encoded = encoder.encode(bytes);
+console.log("Encoded Uint8Array: " + encoded.toString());
+console.log("Base64 encoded, alphabet: 'customAlphabet' →", encoded.toBase64());
+console.log("");
+console.log("Base64 encoded, alphabet: 'alphabet' (default), pad: false (default) →", bytes.toBase64());
+console.log("");
+console.log("Base64 encoded, alphabet: 'alphabet' (default), pad: true →", bytes.toBase64({ pad: true }));
+console.log("");
+console.log("Base64 encoded, url encoded alphabet →", bytes.toBase64({ alphabet: "url" }));
+console.log("");
+console.log("Base64 encoded, custom alphabet →", bytes.toBase

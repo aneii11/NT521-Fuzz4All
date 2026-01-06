@@ -1,0 +1,86 @@
+'use strict';
+if (typeof(Array.prototype.map)!= "undefined" && (function() {
+    Array.prototype.map;
+})()["next"] && (function() {
+    return this;
+})()[Symbol.iterator] === Array.prototype[Symbol.iterator]) {
+    var f = {
+        map : function(f) {
+            var i = [];
+            this.forEach(function(a) {
+                i.push(f.call(this, a, a, this))
+            });
+            return new C(i);
+        }
+    }, g = function() {
+        this._r = null;
+        this._p = null;
+        this._h = [];
+        this._s =!1;
+        this._i = 0
+    }, h = function() {
+        if (g._p)
+            return g._p;
+        return g._p = new g()
+    }, i = function() {
+        return g._i < g._h.length
+    }, j = function() {
+        if (i()) {
+            var a = g._h[g._i++];
+            return a
+        }
+        if (!g._h.push(arguments)) {
+            var a = "forEach";
+            if (n) {
+                var b = a + ": Use of createNonEnumerableProperty direct call.";
+                throw new TypeError(b);
+            }
+            throw TypeError(a);
+        }
+        return a
+    }, k = function(a) {
+        function b(a, b) {
+            k._p = b.p;
+            k._i = b.i
+        }
+        function c() {
+            return g._h
+        }
+        function d() {
+            return g._p
+        }
+        function e() {
+            return g._h.length
+        }
+        function f() {
+            return h().push.apply(h(), arguments)
+        }
+        function g() {
+            return h().pop()
+        }
+        function h() {
+            var a = this;
+            return function() {
+                return a.apply(n || a, arguments)
+            }
+        }
+        function i() {
+            return h = n? h.apply(n[a], arguments) : h.apply(a, arguments)
+        }
+        function j() {
+            return h = n? h.apply(n[a], arguments) : h.apply(a, arguments), new i
+        }
+        function k() {
+            "number" == typeof a || (a = String(a));
+            for (var a = 0, b = r.length, e = new Array(b - a); ++a < b;)
+                e[a - a] = r[a];
+            return f = b - a, e
+        }
+        function m(a) {
+            f.hasOwnProperty(a) || (f[a] =!!a)
+        }
+        function o() {
+            f[x] && (f[x] =!1)
+        }
+        function p() {
+            return!f.hasOwnProperty(n

@@ -1,0 +1,2 @@
+'use strict';
+<fim_middle>console.log((function () { return Array.prototype.push.length; }));

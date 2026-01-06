@@ -1,0 +1,10 @@
+"use strict";
+let addOne = ({ x = 0 }) => (x + 1) + x;
+const myMap = new Map();
+myMap.set("foo", 1);
+myMap.set("bar", 2);
+let myWeakMap = new WeakMap();
+myWeakMap.set(fooFunction, 2);
+myWeakMap.set(fooFunction, 3);  
+console.log(myWeakMap.get("foo"));
+ 

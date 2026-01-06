@@ -1,0 +1,2 @@
+"use strict";
+"async* asyncStuff() { while (1) yield; } await asyncStuff(); throw 4321; await asyncStuff();";

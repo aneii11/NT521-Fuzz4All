@@ -1,0 +1,28 @@
+"use strict";
+const x = "hello";
+[1, x, 2].sort();
+let y = true;
+[6, y].sort((e1, e2) => e1 - e2);
+ 
+"use strict";
+console.log(document.querySelector("div"));  
+console.log(document.body);  
+console.log(document.querySelectorAll(".main-menu-item"));  
+console.log(document.getElementById("menu-icon"));  
+console.log(document.getElementsByClassName("main-menu-item")[0]);
+"use strict";
+const myDiv = document.createElement("div");
+function myFunc() {}
+console.log(myDiv.onclick);  
+console.log(myFunc.bind(myDiv));  
+let x = null;
+console.log(x.onclick, x.addEventListener);  
+let y = undefined;
+console.log(y.onclick, y.removeEventListener);  
+/* **V8‑friendly JavaScript Prompts** ***(Not for V8 developers)***
+
+- Please create a program which makes use of:  
+  DOM APIs, Node.JS APIs, and/or DOM-related libraries.  
+- Write strictly‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+- Aim for ≤ 30 lines that weave at least **three** of the modern ECMAScript features listed below.  
+- Output only a single value via `print()` or `console.log()` (if

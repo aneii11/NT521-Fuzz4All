@@ -1,0 +1,23 @@
+"use strict";
+const enc = new TextEncoder();
+const decoded = Uint8Array.fromBase64(base64); 
+ 
+"use strict";
+const enc = new TextEncoder();
+const decoded = Uint8Array.fromBase64(base64, { alphabet: "base64url", pad: false });
+"use strict";
+const enc = new TextEncoder();
+const decoded = Uint8Array.fromBase64(base64, { alphabet: "base64url", loose: true });
+"use strict";
+const enc = new TextEncoder();
+const decoded = Uint8Array.fromBase64("3q2+7w==", { alphabet: "extended-ASCII", pad: false });
+"use strict";
+const dec = new TextDecoder();
+const data = enc.encode("hello, world");
+const base64 = data.toBase64();
+const restored = Uint8Array.fromBase64(base64);
+console.log(dec.decode(restored));  
+ 
+"use strict";
+const encoder = new TextEncoder();
+encoder.encode("hello, world");                       

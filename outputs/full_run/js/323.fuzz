@@ -1,0 +1,13 @@
+"use strict";
+greeting("I'm a greeting from original program");
+function greeting(myParam) {
+  console.log(`Hello ${myParam}`);  
+  return myParam;
+}
+ 
+"use strict";
+var myPromise = new Promise(function(resolve, reject) {
+  console.log("My original V8 program");
+  resolve("Hello World");
+});
+ 

@@ -1,0 +1,50 @@
+/* **Uint8Array Base64 helpers**
+
+| Method | Purpose | Example |
+|--------|---------|---------|
+| **`Uint8Array.prototype.toBase64(options?) → string`** | Encodes the Uint8Array’s raw bytes to a Base64 string. | ```js
+const bytes = new Uint8Array([0xde,0xad,0xbe,0xef]);
+bytes.toBase64(); // "3q2+7w=="
+``` |
+| **`Uint8Array.fromBase64(base64, options?) → Uint8Array`** | Decodes a Base64 string into a new Uint8Array. | ```js
+Uint8Array.fromBase64("3q2+7w=="); // Uint8Array([0xde,0xad,0xbe,0xef])
+``` |
+
+### Options (supported by some engines)
+
+* **`alphabet`** – `"base64"` (standard) or `"base64url"` (URL‑safe).  
+* **`pad`** – `true` (add `=` padding) or `false` (omit padding).  
+* **`loose`** – Allow whitespace, missing padding, etc., when decoding.  
+
+### Usable patterns
+
+```js
+// Encode
+const data = new TextEncoder().encode("hello");
+const b64 = data.toBase64();                // standard base64, padded
+
+// Decode round‑trip
+const raw = Uint8Array.fromBase64(b64);
+console.log(new TextDecoder().decode(raw)); // "hello"
+```
+
+#### Base64url example
+
+```js
+const urlB64 = data.toBase64({ alphabet:'base64url', pad:false });
+const raw = Uint8Array.fromBase64(urlB64, { alphabet:'base64url', loose:true });
+```
+
+### Error handling
+
+* Invalid Base64 input causes the decoding method to throw (or return a rejected promise in async versions).
+
+### Performance notes
+
+* Large arrays consume memory proportional to the input size; test memory usage with slices or streaming where possible.
+
+---
+
+These helpers provide a single‑API way to convert between binary data (`Uint */
+/* Please create a very short JavaScript program that uses Uint8Array.prototype.toBase64(), combined with other JS features (TextEncoder/TextDecoder, DataView, etc.) */
+"use strict";

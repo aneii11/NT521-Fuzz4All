@@ -1,0 +1,9 @@
+"use strict";
+const dataBase64 = "4mD+7i1Z+L07s5h7f0A==";
+let data = decodeURIComponent(escape(dataBase64));
+console.log(new Uint8Array(atob(data)).buffer);
+
+  })
+
+})
+ 

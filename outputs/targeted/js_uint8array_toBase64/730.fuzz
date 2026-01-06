@@ -1,0 +1,19 @@
+"use strict";
+let dataView = new DataView(new ArrayBuffer(length));
+dataView.setUint8(5, 17);
+dataView.setUint8(6, 10);             
+dataView.setUint8(length - 1, dataView.getUint8(length - 1) + 1); 
+dataView.setUint8(17, 30);          
+let b64 = dataView.toBase64();
+console.log(b64);
+/* **Uint8Array Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint8Array.prototype.toBase64(options?)` | Returns a Base64 string representation of the byte array. |
+| `Uint8Array.fromBase64(base64, options?)` | Creates a `Uint8Array` from a Base64 string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set.  
+- `pad`: `true` (default) or `false` – include or omit padding (`=`).  
+- `loose`: `false` (default

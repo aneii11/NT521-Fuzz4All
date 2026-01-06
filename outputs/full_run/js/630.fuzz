@@ -1,0 +1,91 @@
+"use strict";
+"use strict";
+
+const { console } = require("repl");
+
+"use strict";
+
+const { console } = console;
+ 
+
+return console.log(1);
+");
+
+const V8FriendlyGenerator = vscode.languages.registerCodeActionsHandler("v8-friendly", function (context, _token, _content) {
+	var document = context.document;
+
+	let code = `var result ='string';
+result = "42";
+return result;`;
+	let code2 = `return '42';`;
+	let language = "v8-friendly";
+
+	var doc = vscode.Document.create(
+		code, // content
+		{ language } // language info
+	);
+
+	const diagnostics = [];
+	const edit = document.createEdit(document.uri);
+
+	edit.replace(document.positionAt(1), document.positionAt(3), code2);
+	
+	edit.isApplyOnly = true;
+	const edit2 = document.createEdit(document.uri);
+
+	let edit3 = document.createEdit(document.uri);
+	edit3.replace(document.positionAt(3), document.positionAt(7), code);
+	
+	
+	
+	
+	context.diagnostics = diagnostics;
+	context.range = new vscode.Range(document.positionAt(0), document.positionAt(1));
+}, ["v8-friendly"]);
+
+
+const generator = vscode.languages.registerFoldingRangeProvider("v8-friendly", {
+	provideFoldingRanges: function (document, token) {
+		const diagnostics = [];
+		const content = document.getText();
+
+		if (content.match(/class/i)) {
+			const result = [[{
+				start: 1,
+				end: 1,
+				kind: "region"
+			}]]
+			return result;
+		}
+
+		return null;
+	},
+}, ["v8-friendly"]);
+
+function* generateCodeBlock(code, language) {
+	yield `
+var result ='string';
+result = '42';
+return result;
+`;
+
+	
+}
+
+function generateLine(code) {
+	yield code;
+}
+
+async function runTests() {
+	const res = await vscode.commands.executeCommand("extension.runTests");
+
+	console.log(res);
+}
+
+class Foo {
+	constructor() {
+		this.bar = true;
+	}
+}
+
+ 

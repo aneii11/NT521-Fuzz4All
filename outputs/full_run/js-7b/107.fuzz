@@ -1,0 +1,5 @@
+
+
+/* 2) What happens if a JavaScript script executes immediately after the document loads?
+-> The JavaScript script will immediately execute as the document is loaded, after the complete downloading and parsing of the document
+*/

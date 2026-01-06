@@ -1,0 +1,10 @@
+"use strict";
+await fetch("https://raw.githubusercontent.com/mdn/learning-area/master/javascript/javascript-algorithms-and-data-structures/4-searching-and-sorting/8-data-structures-sort/data_structures_sort.js").then((response) => response.arrayBuffer()).then((data3) => {
+     const array = new Uint8Array(data3);     
+     console.log(data3.length);
+     console.log(array.length);
+});
+async function fetch(url) {
+    const response = await fetch(url);
+    return await response.arrayBuffer();
+}

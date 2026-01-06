@@ -1,0 +1,15 @@
+"use strict";
+const bytes7 = new Uint8Array([0xe3, 0xC3, 0xC7, 0xF0, 0xF4, 0xF8]);
+bytes7[3] ^= 0xEF;
+const result = Uint8Array.fromBase64("2fY5MThM", { alphabet: "base64url" });
+console.log(result);
+ 
+"use strict";
+const b64 = "QUxQaW5hbGw";
+const dv = new DataView(b64.codePointAt(0) << 16 | b64.codePointAt(2) << 8 | b64.codePointAt(4));
+console.log(dv.buffer.slice(0, b64.length + 1).toString());
+console.log(new Uint8Array(dv.buffer).toString()).slice(0, 6);
+console.log(new Uint8Array(b64).toString()).slice(0, 6);
+ 
+"use strict";
+const str1 = "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugiat quod

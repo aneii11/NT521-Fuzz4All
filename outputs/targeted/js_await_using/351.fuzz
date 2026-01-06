@@ -1,0 +1,6 @@
+"use strict";
+async function foo() {
+    let v1 = await using (await (0); yield)
+    v1 = await (0, await (0))
+}
+foo()

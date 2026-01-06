@@ -1,0 +1,2 @@
+"use strict";
+"using (let mutated = 1234;) /* Do not modify this */";

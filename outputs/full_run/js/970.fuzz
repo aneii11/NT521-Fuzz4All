@@ -1,0 +1,4 @@
+"use strict";
+var a = BigInt("100");
+a = BigInt("200");
+console.log(a);

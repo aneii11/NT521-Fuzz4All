@@ -1,0 +1,10 @@
+"use strict";
+(function (){
+  let data = new Uint8Array([ 245, 131, 196, 43 ]);
+  let b64 = data.toBase64({ padding: { encode: "URL-SAFE", decode: "URL-SAFE" } });
+  debugger;   
+})();
+ 
+"use strict";
+ 
+```

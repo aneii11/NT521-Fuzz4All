@@ -1,0 +1,13 @@
+
+
+# JS
+function f() {
+  return 1;
+}
+
+var ff = () => {
+  return 2;
+};
+
+var m = (x => x * x)(5) * 30;
+document.getElementById("demo").innerHTML = m;

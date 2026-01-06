@@ -1,0 +1,48 @@
+"use strict";
+
+
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+    + "=.-_";
+const alphabetSize = alphabet.length;
+
+const hex = (b) => ("0" + ("0x" + b.toString(16)).slice(-2)).slice(-2);
+class Encoder {
+    constructor() {
+        this.index = 0;
+        this.chars = alphabet;
+        this.charsSize = alphabetSize;
+    }
+    encode() { }
+    update(chunk) {
+        if (!chunk) return  
+        if (chunk.length) {
+            this.index += chunk.length
+            const chunkSize = 4 - (this.index % 4);
+            let left = this.index % 4;
+            this.index -= this.index % 4;
+            if (left!== 0) {
+                left = this.index % 4;
+                const chunk0 = chunk.charCodeAt(0);
+                this.index -= this.index % 4;
+                chunk0 <<= 6;
+                chunk0 |= chunk.charCodeAt(1);
+                this.index -= chunkSize - 1;
+                for (; --left >= 0;) {
+                    chunk0 <<= 6;
+                    chunk0 |= chunk.charCodeAt(1);
+                    this.index -= chunkSize
+                    chunk.charCodeAt(1) <<= 6;
+                }
+            }
+            return ((chunk0 >> 16) & 0xFF).toString(16).padStart(2, "0")
+                + ((chunk0 >> 8) & 0xFF).toString(16).padStart(2, "0")
+                + (chunk0 & 0xFF).toString(16).padStart(2, "0");
+        }
+        return chunk;  
+    }
+    finish() {
+         
+        const excess = (4 - (this.index % 4)) % 4;
+        if (excess > 0) {
+             
+             

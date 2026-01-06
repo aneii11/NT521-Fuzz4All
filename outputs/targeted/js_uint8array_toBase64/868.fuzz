@@ -1,0 +1,21 @@
+"use strict";
+ 
+const enc = new TextEncoder();
+const b64Text = enc.encode("hello world");
+const b64Data = b64Text.slice(0, 16);     
+const b64Url = b64Data.toBase64({ alphabet: "base64url", pad: false });
+console.log(dec.decode(b64Url));
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 

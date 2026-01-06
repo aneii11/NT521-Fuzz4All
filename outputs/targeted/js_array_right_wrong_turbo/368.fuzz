@@ -1,0 +1,31 @@
+'use strict';
+var f = newWorld || function() {
+    return -1;
+};
+var g;
+g().toString;
+ 
+'use strict';
+function f() {
+}
+var g;
+g().toString.call(g);
+ 
+'use strict';
+(function(a, b) {
+})();
+ 
+'use strict';
+(a();!a)();
+ 
+'use strict';
+function f() {
+    var a = g;
+    function g() {
+        a();
+        a();
+        a();
+        a();
+    }
+}
+f();

@@ -1,0 +1,7 @@
+"use strict";
+var bytes = new Uint8Array([0x61, 0x72, 0x67, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x32]);
+for (var i = 0; i <= 9; ++i) bytes[i] = (i < 9? 64 : 61);
+toBase64(bytes, { pad: false });    
+toBase64(bytes, { pad: true });     
+toBase64(bytes, { pad: 0 });        
+toBase64(bytes, { safe: true });    

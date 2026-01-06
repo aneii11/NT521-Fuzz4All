@@ -1,0 +1,96 @@
+
+
+/*
+  // 1. Declare a variable using let that is accessible only to the inner block of code.
+  // a) Declare a variable using let with an anonymous function.
+  // b) Declare and initialize a let variable in one line of code.
+  // c) Change the variable value in the inner block of code and log the new value to the console
+  // d) Change the variable value of the outer scope and log the new value to the console.
+  // e) Use console.assert() to check that the variable value at any time is 0.
+  var x;
+  (function a() {
+      //x++;
+      x=0;
+      if (x === 0) {
+        console.log('x value === 0!');
+      }
+      console.log(x);
+      setTimeout(() => a(), 1000);
+  })();
+  
+
+  // 2. Declare a variable using let that is initially undefined.
+  let y; // y is initialised here but is not set
+  console.log(typeof y); // undefined
+  console.log(y); //  undefined
+
+  // 3. Declare a variable using let that should never change after it's set.
+  // a) Declare a variable using const with an anonymous function.
+  // b) Declare and initialize a const variable in one line of code.
+  // c) Try to change the value of the variable.
+  // d) Try to redeclare a new const variable with the same name.
+  // e) Use console.assert() to check that the variable value at any time is the same as you assigned.
+  // Declare and initialize a const variable x in one line of code with a value of 10.
+  // var const x = 10;
+  const x=10;
+  (function b() {
+      x = 2*x;
+      console.log(x);
+      setTimeout(() => b(), 1000);
+  })();
+
+  // 4. Declare a variable using const that is initially undefined.
+  // This variable was declared without initialisation.
+  const z;
+  console.log(typeof z); // undefined
+  console.log(z); // undefined
+  // 5. Declare a variable using const that should never change after it's set.
+  // a) Declare and initialize a const variable in one line of code
+  // using a string
+  // b) Try to change the value of the variable.
+  // c) Try to redeclare a new const variable with the same name.
+  // d) Use console.assert() to check that the variable value at any time is the same as you assigned.
+  console.log(typeof "const string"); //string
+  console.log("const string"); //const string
+
+  // 6. Declare a "string" variable and log the number of characters in it as well as log its contents.
+  // a) Declare a variable using the typeof operator and name it a.
+  // b) Declare a let variable named a and initialize it with different values ("abc", 42, null etc.)
+  let a = 'abc';
+  console.log(a.length); // number of characters
+  const c = null;
+  console.log(c); // null
+  console.log(typeof a); // string
+  console.log(typeof c); // object
+
+  function getLength(str) {
+      const b = str.split('');
+      // a) Use the.map() method to create an array of integers, one element for each character of the string splitted.
+      const arr=[];
+      for (let i = 0; i < b.length; i++) {
+          arr.push(b[i]);
+      }
+      console.log(arr);
+      // b) Use the.reduce() method to find the sum of all the array elements.
+      console.log(arr.reduce((acc, cur) => acc + cur));
+  }
+  getLength('abc');
+  // Declare a "string" variable and log the number of characters in it as well as log its contents.
+  // let e = 'abc';
+  // console.log(e);
+  // let f = 'def';
+  // console.log(f.length);
+  // console.log(g);
+
+  // 7. Write a JavaScript program to determine which characters are present in a string of alphabetic characters.
+  // a) Create a string variable with the value "abcdef".
+  const abcdef = "abcdef";
+  // var a=[];
+  const a = [];
+  for (let i = 0; i < abcdef.length; i++) {
+      // a.push(abcdef.charAt(i));
+      a.push(abcdef.charAt(i).toLowerCase());
+  }
+  // console.log(a);
+  // b) Get the array of characters present in the variable and log this array to the console.
+  console

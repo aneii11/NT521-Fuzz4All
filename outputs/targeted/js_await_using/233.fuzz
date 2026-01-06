@@ -1,0 +1,5 @@
+"use strict";
+"let i = 0; let p = 0; let v = 1234; await using (p = await (i++); (p++ += ++i++ = await using (Math.cos(p = await v += await v = v--)); v--) { v += v -= v *= v **) { v += await (i += i--) } v **= v /= v -= v >>= v <<= v **= v %= v &= v || v ^= v **= v **= await p **= await v **= typeof p!= typeof v **= typeof v!= v **= (await p); await (await v) // comment for the purpose of this line");
+ 
+"use strict";
+"using int a[2] = await using(int a++) { await using(int a++) { await using(int b = a*) b += b += } a * }; await (a + 123)");

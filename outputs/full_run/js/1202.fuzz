@@ -1,0 +1,4 @@
+"use strict";
+console.log("OK");
+console.log("X");
+console.log("World");

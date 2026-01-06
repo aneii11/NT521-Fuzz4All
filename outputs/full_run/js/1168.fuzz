@@ -1,0 +1,4 @@
+"use strict";
+"use future syntax";
+print(String.fromCodePoint(0));
+print(String.fromCodePoint(0));

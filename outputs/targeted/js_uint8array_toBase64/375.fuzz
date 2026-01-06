@@ -1,0 +1,15 @@
+"use strict";
+
+
+addEventListener("load", () => {
+  const urlStr = "https://www.gstatic.com/codesite/v0/documents/coding_interview.pdf";
+
+  const encoded = urlStr.split("/").join("%2F");
+  console.log("URL encoded = " + encoded);
+
+  const decoded = decodedURIComponent(encodeURIComponent(encoded));
+  console.log("URL decoded = " + decoded);
+
+  const decodedB = new Uint8Array(decodeURIComponent(encodeURIComponent(encoded)));
+  console.log("URL decoded (2) = " + decodedB);
+});

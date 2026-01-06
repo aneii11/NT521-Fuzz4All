@@ -1,0 +1,7 @@
+"use strict";
+const toBase64 = options => {
+	const { pad = false, alphabet = 'base64', loose = false } = options || {};
+	const base64 = alphabet === 'base64'
+		? (Array
+			.from(options.bytes, byte => String.fromCharCode(byte))
+			.map(byte => String.fromCharCode(byte.charCodeAt(0

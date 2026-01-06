@@ -1,0 +1,30 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.base64 = void 0;
+const Base64 =   (() => {
+	function Base64() {
+	}
+	Base64.fromBase64 = fromBase64;
+	Base64.toBase64 = toBase64;
+	return Base64;
+})();
+exports.base64 = Base64;
+function toBase64(input, options) {
+	if (typeof options === "undefined") { options = {}; }
+	const alphabet = options.alphabet;
+	let output = "";
+	const outputLength = toOutputLength(input);
+	let char = 0;
+	let end = 0;
+	let len = input.byteLength;
+	if (len < 3) {
+		for (let i = 0; i < len; i ++) {
+			char = input[i];
+			end = i + 1;
+			if (char < 0x80 && (alphabet === "base64" || alphabet === "base64url"))
+				output += String.fromCharCode(char);
+			else if (char > 0xBF) {
+				output += String.fromCharCode((char >> 12) + 0x60);
+				output += String.fromCharCode(((char >> 6) & 0x3F) + 0x61);
+				output += String.fromCharCode((char & 0x3F) + 0x30);
+			} else

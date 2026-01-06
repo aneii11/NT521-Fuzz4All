@@ -1,0 +1,18 @@
+"use strict";
+
+
+console.log(parseInt(0/0, base=10));  
+console.log("".split("\n"));  
+
+ 
+function big(str) {
+  let res = 0;
+  for (let x of str) {
+    res = res + x * 2 ** BigInt(str.length - x.length);
+  }
+  return res;
+}
+
+ 
+console.log(big("1.5"));
+console.log(big('99'));

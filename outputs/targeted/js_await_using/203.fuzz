@@ -1,0 +1,2 @@
+"use strict";
+await (let v) = 1234;`

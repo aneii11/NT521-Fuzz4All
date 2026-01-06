@@ -1,0 +1,16 @@
+"use strict";
+let x = [];
+switch(typeof x) {
+  case "boolean":
+    console.log("Boolean");
+    x = false;
+    break;
+  case "number":
+    console.log("Number");
+    x = "1";
+    break;
+  case "string":
+    console.log("String");
+    x = " ";
+    break;
+}

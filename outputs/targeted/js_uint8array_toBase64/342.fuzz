@@ -1,0 +1,10 @@
+"use strict";
+function fromBase64() {  
+  var decoder = new TextDecoder("utf-8", { ignoreBOM: true });
+  var bufferView = decoder.decode(atob("<KEY>));
+  var byteString = Uint8Array.from(bufferView);
+  var startOffset  =  0;
+  var endOffset    =  2;
+
+  var base64String = "";
+  for (var i = startOffset ; i < endOffset

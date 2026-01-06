@@ -1,0 +1,95 @@
+
+
+// Example 1: ES6 destructuring
+let [a,b,...rest] = ['hello', 'world', '1', '2', '3'];
+  rest // => ["2", "3"];
+[a,b,c] = [b,a,"x"];
+  // "c" was not initialized to anything, but it will be initialized to "x".
+new C3([b,a]); // new C3('b', 'a');
+// Example 2: ES6 object spread
+let obj = { a: "foo", b: "bar" };
+let obj1 = { b: "biz", c: "baz" };
+let obj2 = {...obj,...obj1, d: "biz" };
+// => { a: 'foo', b: 'biz', c: 'baz', d: 'biz' }
+let obj = {
+  "name": "Jack",
+  "age": 23,
+  "tags": ["js", "node", "react"]
+};
+let { name, tags=[] } = obj;
+  // tags will be an empty array unless explicitly assigned; more on array destructuring
+let obj = {
+  a: 1,
+  b: undefined
+};
+for (let [key, value] of Object.entries(obj)) {
+  console.log(`${key}: ${value}`);
+}
+// => "a: 1"
+// => "b: undefined"
+let obj = { a: 1, b: 2 };
+let keys = Object.keys(obj);
+let values = Object.values(obj);
+let entries = Object.entries(obj);
+  // ES5
+function filter(list, fn) {
+  var result = [];
+  for (var i = 0; i < list.length; i++) {
+    if (fn(list[i], i)) {
+     result.push(list[i]);
+    }
+  }
+  return result;
+}
+// ES6
+let result = list.filter(fn);
+// Examples of Array iteration methods (ES5)
+
+function getNames(people) {
+  var names = [];
+  for (var i = 0; i < people.length; i++) {
+    var person = people[i];
+    names.push(person.name);
+  }
+  return names;
+}
+var names = getNames(students);
+// ES6
+function getNames(people) {
+  let names = [];
+  for (let person of people) {
+    names.push(person.name);
+  }
+  return names;
+}
+let names = getNames(students);
+names.includes('Bob'); // -> Boolean
+names.includes('N/A'); // -> Boolean
+names.flatMap(name => name.split(' ')); // -> "Bob", "Smith", "John", "Peter", "N/A", "N/A", "Ron"
+let last = names.findLast(name => name === 'Bob'); // -> 'Bob';
+let index = names.findLastIndex(name => name === 'Bob'); // -> 3
+
+// Example 2: ES6 Array methods
+let arr = [3,2,1].toSpliced(0, 2);
+// -> [1]
+let arr = [3,2,1].toSorted();
+// -> [1,2,3]
+let arr = [1,1,2,2,3].toReversed();
+// -> [3,2,2,1,1]
+var friends = [
+  { name: 'Bob', age: 30 },
+  { name: 'N/A', age: 30 },
+  { name: 'John', age: 45 },
+  { name: 'Peter', age: 40 },
+  { name: 'N/A', age: 30 },
+  { name: 'Ron', age: 35 }
+];
+let children = friends.filter(f =>!f.age);
+let oldFriends = friends.filter(f => f.age > 40);
+let youngFriends = friends.filter(f => f.age <= 40);
+// Example 3: ES6 Modules
+console.log(import.meta); // => { url: 'file:///path/to/files.js' }
+// -> { url: 'file:///home/me/documents/project/files.html' }
+// or -> { url: 'data:text/javascript, var import = { meta: { url: "data:text/javascript, import.meta" } }' }
+import { url as moduleUrl } from './foo.js?module';
+console

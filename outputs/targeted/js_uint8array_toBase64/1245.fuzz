@@ -1,0 +1,17 @@
+"use strict";
+try {
+  const textEncoder = new TextEncoder();
+  const string = "This …is … a …test";
+  const originalData = Array.from(textEncoder.encode(string));
+  const originalEncoded = originalData.map((x) => x.toString(16).padStart(2, "0")).join("");
+
+  const textDecoder = new TextDecoder();
+  const decoded = textDecoder.decode(Array.of(...originalData).map((c, i) => i % 2 === 0? c.toString(16).padStart(2, "0") : ""));
+  console.log(string === decoded);
+  console.log(textEncoder.encode(decoded).every((x, i) => x.toString(16).padStart(2, "0")[0] === "=" + originalEncoded[i].toString(16).padStart(2, "0")[0]));
+} catch (err) {
+  console.error("Error: ", err);
+}
+/* **DataView Helpers**
+
+| Method | Signature |

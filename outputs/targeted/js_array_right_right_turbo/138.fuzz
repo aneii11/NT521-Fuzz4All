@@ -1,0 +1,11 @@
+'use strict';
+function f() {
+  return Array.prototype.map;
+}
+f();
+function f() {
+  return Array.prototype.map.apply(Array.prototype, [Array.prototype.reverse.bind(Array.prototype)]);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.map: with Array.prototype.reverse');

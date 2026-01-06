@@ -1,0 +1,3 @@
+"use strict";
+<fim_middle>window["x"] = window["x"] + window["z"];
+console.log(window["x"]);

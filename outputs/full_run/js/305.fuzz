@@ -1,0 +1,28 @@
+"use strict";
+
+
+const { assert } = chai;
+const { promisify, all } = require('es6-promisify');
+
+const v8 = require('v8');
+
+v8.getHeapStatistics = function(){ return { } }
+
+function sayHi(){}
+
+console.log = () => {}
+
+const sayHiAsync = promisify(sayHi);
+
+console.log = () => {}
+
+const pSayHi = () => sayHiAsync();
+
+ 
+
+async function printHello(){
+     
+    console.log( "Result is: ", await sayHiAsync() );
+}
+
+printHello();

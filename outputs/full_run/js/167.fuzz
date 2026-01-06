@@ -1,0 +1,9 @@
+"use strict";
+do {
+    var result11 = Math.random();
+    result11 = result11;
+} while (0);
+console.log(result11);
+ 
+ 
+ 

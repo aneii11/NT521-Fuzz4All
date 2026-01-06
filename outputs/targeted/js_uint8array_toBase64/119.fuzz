@@ -1,0 +1,9 @@
+"use strict";
+
+
+const data = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const dataView = new DataView(data.buffer);
+const b64 = dataView.toBase64();
+console.log(b64);  
+const bytes = Uint8Array.fromBase64(b64);
+console.log(bytes);  

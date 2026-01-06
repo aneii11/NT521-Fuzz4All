@@ -1,0 +1,6 @@
+"use strict";
+try {
+  console.log(new TextEncoder("utf8").encode("こんにちは世界!").toBase64({ alphabet: "base64", pad: false }));
+} catch (err) {
+  console.error("Error: ", err);
+}

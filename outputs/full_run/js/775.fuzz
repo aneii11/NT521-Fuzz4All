@@ -1,0 +1,24 @@
+"use strict";
+let x = "";
+let y = "";
+while("a".equals(x, y)).it();
+ 
+for(let k = 0; k < 10; ++k).it();
+ 
+"a".forEach(it => it.it());
+ 
+"a".filter(it => it.equals("a")).forEach(it => it.it("found"));
+ 
+"a".find(it => it.equals("a")).it("not found");
+ 
+"a".filter(it => it.equals("b")).map(toString).join("\n");
+ 
+"a".filter(
+    "b".and(k => it.equals(k)),
+    (k, v) => v.map(k.toString)
+).forEach(it => it.it(k + " -> " + v));
+ 
+console.log(1); let result = [1,2,3,4,5,6,7,8,9,10]; let r = result[1]; let i = result.indexOf(r);
+for(i=10; i>0; --i) result[i] = result[i-1] + result[i];
+assertEq(result.reduce((x,y) => x + y),"9769");
+result

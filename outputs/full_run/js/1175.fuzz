@@ -1,0 +1,52 @@
+"use strict";
+"use future syntax";
+console.log("Hello");
+console.log("Hello");
+"world";
+"e";
+ 
+"use strict";
+"use future syntax";
+const { createInterface } = require('readline');
+const readlineInterface = createInterface(process.stdin, process.stdout);
+
+const v8 = require('v8');
+const { JSObject } = v8.internal;
+const { JSAtom } = v8.primitives;
+const { JSHash } = v8.objects;
+
+
+readlineInterface.on('line', (input) => {
+  if (input == "v8") {
+    const foo = new JSObject({}, JSObject);
+    const j = new JSAtom("v8", "symbol", "Symbol(Symbol.iterator)");
+    Object.defineProperty(foo, "j", { value: j });
+    const j2 = j.addNamedProperty("v8", "Symbol(Symbol.iterator)");
+    const obj = new JSObject({}, JSObject);
+
+    Object.defineProperty(obj, "b", {value:true });
+    Object.defineProperty(obj, "c", {value: "v8" });
+
+    obj.j.addNamedProperty("hello", "world");
+
+    foo.addNamedProperty("test", j2);
+    const j3 = j2.addNamedProperty("bye", "world");
+
+    j2.addNamedProperty("zot", "zot");
+
+    obj.b = false;
+
+    const a = new JSObject();
+    const name = new JSAtom("x");
+    const n = new JSAtom("foo");
+    a.addNamedProperty(name, n);
+
+    a.test.addNamedProperty("yeet", "bees");
+    const v = a.test.zot.addNamedProperty(j3, "boop");
+    v.addNamedProperty(v.yot, "bees");
+
+    expect(a.hasOwnProperty("test")).toBe(false);
+
+    process.stdout.write(foo.test.j.get("hello").value + v.yot + "\n");
+  }
+});

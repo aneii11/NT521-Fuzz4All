@@ -1,0 +1,20 @@
+"use strict";
+console.log("World");
+function makeRandom(min, max) {
+    return Math.floor(Math.random() * (max - min + 1) + min);
+}
+function updateRandom(min, max) {
+    console.x = makeRandom(min, max);
+    console.x = makeRandom(min, max);
+    console.x = makeRandom(min, max);
+    console.x = makeRandom(min, max);
+}
+updateRandom(10, 130);
+updateRandom(10, 130);
+updateRandom(10, 130);
+updateRandom(-100, 1000);
+ 
+"use strict";
+console.log("Original");
+console.log(console.x);
+console.log(console.x);

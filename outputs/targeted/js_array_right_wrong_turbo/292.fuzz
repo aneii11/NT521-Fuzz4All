@@ -1,0 +1,5 @@
+'use strict';
+function semanticallyCopy() {
+}
+Array.prototype.concat.length;
+ 

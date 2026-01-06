@@ -1,0 +1,28 @@
+"use strict";
+
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+/**
+* @function toByte
+* @param {int} data – number.
+* @returns {int} – base64 encoded version of data.
+*
+* This function encodes a positive

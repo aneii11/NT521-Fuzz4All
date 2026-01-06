@@ -1,0 +1,58 @@
+'use strict';
+function f() {
+  for (var a in ['a', 'b', 'c']) {
+    (function foo() {
+      a;
+      function bar() {
+        if (a === 'b') {
+          return 2;
+        }
+        function baz() {
+          bar();
+          return [1, 2].length;
+        }
+        return baz();
+      }
+      return bar();
+    }());
+  }
+  function f() {
+    for (a in ['a', 'b', 'c']) {
+      if (a === 'b') {
+        return 1;
+      }
+      function f(x) {
+        if (a === 'b') {
+          return x;
+        }
+        function f2(x) {
+          if (a === 'b' || x === 'b') {
+            return x;
+          }
+          function bar() {
+            if (a === 'b') {
+              return x;
+            }
+            function baz() {
+              bar();
+              return [1, 2].length;
+            }
+            return baz;
+          }
+        }
+        return f2;
+      }
+      bar();
+      return 5;
+    }
+  }
+  var a = f();
+  var bar = f();
+  var f2 = bar();
+  var baz = f2();
+  return [a, f2];
+}
+f();
+expected = [];
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Function.prototype.bind');

@@ -1,0 +1,23 @@
+"use strict";
+try {
+  const bytes = atob("Hello, World");
+  console.log(String.fromCharCode(...new Uint8Array(bytes.split("").map((b) => parseInt(`0x${b}`, 16))))));
+} catch (err) {
+  console.log("Error: ", err);
+}
+/* If you are writing a new binary data encoder, you have several options to choose from.
+The ones I will explain below are all in bytes, but the same technique applies to `Uint8Array` and the other JavaScript types.
+
+**Option #1: Array**
+- Create a buffer to hold your binary data, or some other Array-like data type.  
+- Then call the `Uint8Array()` constructor to create an instance of `Uint8Array` with that.  
+- Call the `toString()` and `slice()` methods of the instance to convert to a base64 string and slice away the padding and convert back to binary data.
+
+**Option #2: SharedArrayBuffer**
+ - Buffer any data, not only binary data, into a buffer.  
+- Convert it to a `Uint8Array` with `new Uint8Array(sharedBuffer)` or `Uint8Array.from(sharedBuffer)`.  
+- Call the `toString()` and `slice()` methods of either instance to convert to a base64 string and slice away the padding and convert back to binary data.
+
+**Option #3: Binary data**
+- Get an instance of a `TypedArray` type.  
+-

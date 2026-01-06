@@ -1,0 +1,5 @@
+"use strict";
+function fun(a) {
+    console.log(a);
+}
+fun(a);

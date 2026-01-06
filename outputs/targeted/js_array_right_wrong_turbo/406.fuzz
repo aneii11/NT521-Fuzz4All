@@ -1,0 +1,14 @@
+'use strict';
+(function(a) {
+    a[0] = 'v';
+    a.shift();
+    var i = a.length-1;
+    while (0!= (i % 2)) {
+        var j = a.length-1;
+        a = a[i] + a.pop();
+        a.length++;
+        i = j;
+    }
+    i = a.pop();
+    return 0;  
+})(0);

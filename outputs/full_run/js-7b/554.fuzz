@@ -1,0 +1,15 @@
+
+
+// const list = [1, 2, 3, [1, 2, 3, [1, 2, 3, [1, 2, 3, [1, 2, 3, [1, 2, 3, [1, 2, 3]]] ] ] ] ]
+
+// console.log("1st", list.flat())
+
+// let array = [0, 1, 2, 3, 4, 5];
+// console.log(array.splice(2,3));
+
+// let array = [1, 2, 3, 4, 5];
+// console.log(array[3]);
+
+// const array = range(1, 10)
+
+// console.log(Math.ceil(1 ** 1_000_000))

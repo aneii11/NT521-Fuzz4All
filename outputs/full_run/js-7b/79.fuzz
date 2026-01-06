@@ -1,0 +1,66 @@
+
+
+// // ES6 Classes and Inheritance
+
+// class Student {
+//   name = 'Mohammad1';
+//   age = 30;
+//   enrolled = false;
+
+//   constructor(name, age) {
+//     this.name = name;
+//     this.age = age;
+//   }
+
+//   takeCourse(course) {
+//     console.log(`${this.name} is taking ${course}`);
+//   }
+
+//   attendSeminar() {
+//     console.log(`${this.name} is attending a seminar.`);
+//   }
+// }
+
+// class Teacher extends Student {
+//   teaching = 'HTML & CSS';
+
+//   constructor() {
+//     super('Mohammad1', 30);
+//     console.log(this);
+//     this.teaching = 'JavaScript';
+//   }
+
+//   teachHTML() {
+//     this.takeCourse('HTML & CSS');
+//   }
+
+//   teachJavaScript() {
+//     this.takeCourse(this.teaching);
+//   }
+// }
+
+// const teacher = new Teacher();
+// console.log(teacher);
+// teacher.teachJavaScript();
+
+// ES6 Functions & Arrow Functions
+
+function addUp(number) {
+  number += 5;
+  console.log(number);
+  return number;
+}
+
+// const addUp = (number) => number += 5;
+// console.log(addUp(100));
+
+// const addUpArrow = number => number += 50;
+// console.log(addUpArrow(100));
+
+const multiplyUp = (a, b) => a * b;
+console.log(multiplyUp(100, 2));
+
+
+
+
+

@@ -1,0 +1,6 @@
+'use strict';
+function add(a, b, c) {
+}
+'use strict';
+function add(a, b) {
+}

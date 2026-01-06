@@ -1,0 +1,2 @@
+"use strict";
+"async function foo() { await using (var _v; let _k = 0;;) { await using (_k++? 0 : _v++, _k); yield; await using (0) _k = ++_v; } }";

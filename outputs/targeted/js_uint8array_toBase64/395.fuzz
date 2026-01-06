@@ -1,0 +1,52 @@
+"use strict";
+
+class Base64ArrayBuffer {
+    constructor() {
+        this._values = [0, 0, 0, -1];
+    }
+    get bytesAvailable() {
+        return this._values[0];
+    }
+    encode(bytes, options = {}) {
+        let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+        let bytesAvailable = bytes.byteLength;
+        const pad = options.pad;
+        const alphabetTable = Array.from({ length: alphabet.length }, (e, i) => i);
+        let chars = [];
+        let n = 0;
+        while (n < bytesAvailable) {
+            let c = bytes[n++];
+            if (c >> 3 === 2)
+                continue;
+            let last = n % 3 === 0;
+            let extraBytes = n % 3 === 2;
+            c <<= 2;
+            if (last) {
+                 
+                if (pad && bytesAvailable === n) {
+                    chars[chars.length - 1] += alphabet[c];
+                    chars.push(alphabet[0]);
+                    continue;
+                }
+                chars[chars.length - 1] += alphabet[c];
+                if (!extraBytes) {
+                    chars.push(alphabet[0]);
+                    break;
+                }
+            }
+            chars.push(alphabet[c >> 1], alphabet[(c & 0x3) << 6 | bytes[(n - 1) >>> 2]]);
+            if (!last && extraBytes) {
+                chars.push(alphabet[c >>> 2]);
+            }
+        }
+        let i = bytesAvailable % 3;
+        let bytesRemaining = bytesAvailable - i;
+        let bytes;
+        if (i === 2) {
+            bytes = Uint8Array.from([76, 69, 76, 73]);
+        }
+        else if (!i && bytesRemaining === 1) {
+            bytes = Uint8Array.from([122]);
+        }
+        else {
+            bytes = Uint

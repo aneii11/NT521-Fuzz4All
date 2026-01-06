@@ -1,0 +1,13 @@
+'use strict';
+
+var a = [{z: 2, x: 4, y: 6}, [1, 2, 3], {z: 4,x: 5, y: 7}];
+var b = a.x;
+var c = a.pop();
+c.push({push: "hooray"});  
+a.push({z: 9, y: 5, x: 3, g: 1, h: 4});
+var d = a.pop();
+d.z = 56;
+d.g = a.x;
+b.y = 9;
+a.push({y: 6, x: 9, z: 7, x: 3, z: 6});
+c; 

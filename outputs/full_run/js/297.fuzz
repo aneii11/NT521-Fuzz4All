@@ -1,0 +1,16 @@
+"use strict";
+
+
+let a = 3;
+let b = 5;
+
+setTimeout(() => {
+  a = 5 + 5;
+  console.log(a);
+  return a;
+});
+
+let c = await a;
+let d = await b;
+
+console.log(`a = ${a}, b = ${b}, ${a + b}`);

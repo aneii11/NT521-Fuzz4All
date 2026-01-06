@@ -1,0 +1,52 @@
+'use strict';
+ 
+'use strict';
+function f() {
+    return function() { };
+}
+ 
+'use strict';
+ 
+var multipliesThree = function(num) { return 3*num; };
+var subtractsFives = function() { return 1-5; };
+console.log(multipliesThree(3));  
+var sum = subtractsFives() + subtractsFives();
+ 
+'use strict';
+ 
+var loop = [];
+function loop1() {
+    return loop.join();
+}
+for (var i=0; i<100; ++i) {
+    loop[i] = loop1();
+}
+console.log(loop);
+ 
+'use strict';
+ 
+'use strict';
+var f = false;
+function greaterThanTen() {
+    return f > 100;
+}
+console.log(greaterThanTen());
+ 
+'use strict';
+ 
+'use strict';
+function isEven(number) {
+    return number % 2 == 0;
+}
+'use strict';
+ 
+'use strict';
+function reverse(string) {
+    var s = '';
+    for (var i=string.length-1; i>=0; --i) {
+        s += string[i];
+    }
+    return s;
+}
+'use strict';
+ 

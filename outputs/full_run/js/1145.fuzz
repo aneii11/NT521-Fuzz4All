@@ -1,0 +1,5 @@
+"use strict";
+function main() {
+}
+const v0 = main();
+console.log(v0);

@@ -1,0 +1,8 @@
+"use strict";
+ 
+"use strict";
+/* **Number.isInteger() Polyfill**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Number.isInteger()` | Returns `true` if the parameter is an integer and `false`

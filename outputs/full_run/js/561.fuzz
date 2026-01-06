@@ -1,0 +1,20 @@
+"use strict";
+let a = 30;
+let b = 7;
+let x4 = 4;
+a = Math.pow(a, x4) / 30; 
+   
+ 
+"use strict";
+function generate() {
+    while(true) {
+        yield addNumbers(x4);
+    }
+}
+var iter = generate();
+let i = 1;
+while(iter.next().done!== false) {
+    i++;
+    print(i);
+}
+print("Done");

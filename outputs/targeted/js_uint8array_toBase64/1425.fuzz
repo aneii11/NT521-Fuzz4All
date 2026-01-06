@@ -1,0 +1,20 @@
+"use strict";
+try {
+  const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+  const b64 = bytes.toBase64({ padding: false });
+} catch (err) {
+  console.log("Error", err);
+}
+try {
+  const b64 = "AQ==";
+  const rest = Uint8Array.fromBase64(b64);
+  console.log(rest);
+  console.log("---------------------------");
+  const slice = bytes.slice(2);  
+  console.log(slice);
+  console.log("---------------------------");
+  const slice2 = slice.slice(2);  
+  console.log(slice2);
+} catch (err) {
+  console.log("Error", err);
+}

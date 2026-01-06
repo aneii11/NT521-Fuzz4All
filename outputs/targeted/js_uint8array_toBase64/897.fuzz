@@ -1,0 +1,16 @@
+"use strict";
+const data64 = new Uint8Array([15, 23, 16, 99, 77, 8], { alphabet: "base64", pad: false });
+console.log(data64.toBase64());
+"use strict";
+const data64url = new Uint8Array([15, 23, 16, 99, 77, 8], { alphabet: "base64url", pad: false });
+console.log(data64url.toBase64());
+"use strict";
+const data1 = new Uint8Array([127, 123, 255, 220]);
+const data2 = new Uint8Array([97, 112, 108, 108, 111, 32, 102, 43, 32, 108], { alphabet: "base64", pad: false });
+const data3 = new Uint8Array([97, 112, 108, 108, 111, 32, 102, 43, 32, 108]);
+console.log(data1.toBase64({ alphabet: "ascii" }));
+console.log(data2.toBase64());
+console.log(data3.toBase64());
+"use strict";
+const data5 = new Uint8Array([15, 23, 16, 99, 77, 8]);
+console.log(data5.toBase6

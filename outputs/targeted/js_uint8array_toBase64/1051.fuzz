@@ -1,0 +1,33 @@
+"use strict";
+function toBase64(uint8Array, options) {
+	if (!uint8Array ||!uint8Array.byteLength) {
+		throw new Error("data buffer required");
+	}
+	if (Array.isArray(uint8Array)) {
+		uint8Array = new Uint8Array(uint8Array);
+	}
+	 
+	 
+	let b64array;
+	b64array = uint8Array.map((data) => {
+		return toArray(data).reduce((a, b) => {
+			return a = a + String.fromCharCode(b);
+		}, "");
+	});
+	let encoded = toBase64Url(b64array);
+	if (options && typeof options === "object") {
+		let opta = Object.assign({}, options);
+		let pad = opta.pad;
+		if (!pad && pad!== "0") {
+			pad = "2";
+		}
+		if (!opta.alphabet) {
+			opta.alphabet = "base64";
+		}
+		if (!opta.pad && opta.pad!== "0") {
+			opta.pad = pad;
+		}
+		let b64 = toBase64(encoded, opta);
+		return b64.replace(/\+/g, "-").replace(/\ 
+	}
+	return encoded

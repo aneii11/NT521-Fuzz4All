@@ -1,0 +1,19 @@
+
+var obj = {
+  a: 1,
+  b: [2],
+  c: {
+    c1: [3, 4],
+  },
+};
+let objA = {
+ ...obj.a,
+ ...obj.b,
+ ...obj.c.c1,
+};
+let objB = {...obj };
+objB = {...objA };
+var arr = [1, 2, 3, 4];
+let arrA = [...arr.slice(0), arr[0]];
+console.log(objA, objB); /*{1, 2, 3, 4} {1, 2, 3, 4} */
+console.log(arrA); /*[1, 2, 3, 4, 1] */

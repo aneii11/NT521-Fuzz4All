@@ -1,0 +1,18 @@
+'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    arr2++;
+  }
+  return arr2;
+}
+f();
+ 
+'use strict';
+function f() {
+  var arr2 = [1, 2];
+  arr2.splice(0,2,3);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');

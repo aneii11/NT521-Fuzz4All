@@ -1,0 +1,23 @@
+'use strict';
+((function (list) {
+    var n;
+    console.log(list);
+    list.push();
+    console.log(list);
+    list[0]--;
+    console.log(list);
+    list = Object.getOwnPropertyDescriptor(list, '0');
+    console.log(list['get']());
+    list = {};
+    delete list.0;
+    console.log(list);
+    list = Object.create(list);
+    console.log(list);
+    n = list.0;
+    list = undefined;
+    console.log(list);
+    n++;
+    console.log(list);
+}).call(this, {
+    '0': 1
+}));

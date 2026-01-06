@@ -1,0 +1,24 @@
+"use strict";
+function toBase64(options) {  
+     
+}
+function toBase64(base64, options) {  
+     
+}
+ 
+function toBase64_0(a, pad) {
+    let ret = "";
+    pad = typeof pad === 'undefined'? true : pad;
+    for (let i = 0; i < a.byteLength; i++) {
+        if (pad && a.getUint8(i)!= 0) ret += '==';
+        ret += String.fromCharCode(a.getUint8(i));
+    }
+    return ret;
+}
+function toBase_1(array) {
+    let base = [];
+    for (let i = 0; i < array.byteLength; i++)
+        base.push(array.getUint8(i).toString(2));
+    return base.reverse().join('');
+}
+ 

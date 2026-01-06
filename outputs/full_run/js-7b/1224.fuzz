@@ -1,0 +1,84 @@
+
+
+/* 1-Write a small program which prints the text "Hello World"*/
+console.log("Hello World");
+
+/* 2-Write a small program which takes two numbers and adds them together
+Display the sum in the console*/
+let a = 10, b = 15;
+const add = (...val) => val.reduce((prev, current) => prev + current);
+console.log(add(a, b));
+console.log("----------------");
+
+/* 3-Write a program to calculate a and v in the following expression with the given a and v: 8/3(a^2 + va + b)*/
+let a = 8, b = 3, velocity = "v";
+let sum = 40 + a * a;
+let subtract = 5 / 3;
+let result = (velocity.match(/^v/gm) === null? (a ** 2 + subtract * velocity + b) : velocity);
+console.log(result);
+console.log("----------------");
+
+/* 4-Write a program to calculate the first term of series:  2k + 3*/
+let i = 0;
+while (true) {
+  i++
+  console.log(2 * i + 3);
+  if (i > 8) {
+      break;
+  }
+}
+console.log("----------------");
+
+/* 5-Write a small program which takes a string, and reverses the order of its words*/
+// split splits on whitespace or if specified using the arguement as separator
+let sentence = 'The quick brown fox jumps over the lazy dog';
+let reverse = sentence.split(' ').reverse();
+console.log(reverse);
+console.log("------------");
+
+/* 6-Write a small program to check if a number or a letter is given and print an integer or a character*/
+// char is a single character string
+let s = "-213qA%";
+if (!isNaN(+s)) { // isNaN() return true if value is not a number
+  // typeof will return the type of variable
+  console.log(parseInt(s));
+} else {
+  console.log(s.charAt(0));
+}
+console.log("----------------");
+
+/* 7-Write a small program to create a random number between 50 and 75*/
+const randomNumber = () => Math.floor(Math.random() * (46 + 3)) + 38;
+console.log(randomNumber());
+console.log("----------------");
+
+/* 8-Write a small program to ask for username and email and print a greeting, name and phone number*/
+console.log("Please enter your name and email");
+var name = prompt("What is your name? ");
+var email = prompt("Please enter your email address? ");
+console.log("Hello " + name + ", thanks for signing up you can reach me at "+email);
+console.log("-------------------------------------");
+
+/* 9-Write a small program that displays the temperature on a specific day of a week*/
+let weatherList = [15, 18, 22, 15, 13, 21, 18, 19, 21, 12, 14, 19];
+const max = Math.max(...weatherList);
+console.log("Maximum temperature is " + max + " ° Fahrenheit");
+console.log("------------------");
+
+/* 10-Write a small program that displays the smallest number found in the list of numbers
+Display the smallest number in the list*/
+let numbers = [-1, 4, 5, 6, -4, 3, 2, 8, -3, 10, 12, 11];
+const min = Math.min(...numbers)
+console.log("Smallest number: " + min);
+console.log("------------------");
+
+/* 11-Write a small program that displays the index of the last occurrance of the item 'dog' in the list of words*/
+let words = ['cat', 'dog', 'horse', 'dog', 'cat', 'fish', 'dog'];
+let index = words.lastIndexOf('dog')
+console.log(Number(index) + 1);
+console.log("------------------");
+
+/* 12-Write a small program that prints "True" if 1 is given as argument, "False" otherwise. Use if statement*/
+let x = 1;
+console.log((x > 0)? "True" : "False");
+console.

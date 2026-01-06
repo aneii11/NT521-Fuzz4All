@@ -1,0 +1,11 @@
+"use strict";
+const data251 = new Uint8Array([245, 131, 196, 43]);
+console.log(data251.toBase64());
+const data252 = new Uint8Array([245, 131, 196, 43, 97, 110, 100, 101, 122]);
+const urlEncoded = data252.toBase64({ alphabet: "base64url", pad: false });
+const decoded = Uint8Array.fromBase64(urlEncoded, { alphabet: "base64url", loose: true });
+ 
+console.log(data251.toBase64());
+ 
+console.log(data252.toBase64());
+/* If you were previously unfamiliar with DataViews, this is not necessary but might interest you in this exercise. As a reminder, DataView is described in the spec, and is used throughout this course. The Data

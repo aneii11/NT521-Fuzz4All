@@ -1,0 +1,7 @@
+"use strict";
+ 
+const base64 = "43845632362c6d747470733a2f2f7777772e77696467666c6f2e636f6d2f6361636e2f776c6f6368766979";
+const array = Uint8Array.from(base64, { alphabet: "base64", pad: "strict" });
+console.log(array.toBase64());  
+
+ 

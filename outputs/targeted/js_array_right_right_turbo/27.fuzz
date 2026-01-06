@@ -1,0 +1,9 @@
+'use strict';
+
+
+ 
+function f() {
+  return Array.isArray([]);
+}
+
+assertThrows(f);

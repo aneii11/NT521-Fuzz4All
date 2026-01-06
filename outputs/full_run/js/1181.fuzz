@@ -1,0 +1,6 @@
+"use strict";
+"use future syntax";
+console.log("Wörlig");
+console.log("Welt");
+ 
+console.log("Hello, world!");

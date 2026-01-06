@@ -1,0 +1,20 @@
+"use strict";
+const data2 = new Uint8Array([2, 5, 19, 2]);
+const b64 = data2.toBase64();
+const urlb64 = data2.toBase64({ alphabet: "base64url", pad: false });
+const back = Uint8Array.fromBase64(b64, { alphabet: "base64url", loose: true });
+const utf8 = data2.toBase64({ alphabet: "utf-8", pad: false });
+const restored = Uint8Array.fromBase64(urlb64, { pad: false, alphabet: "utf-8", loose: true });
+console.log(restored);
+console.log(restored.toString());
+ 
+"use strict";
+import { arrayBuffer2base64ToString, arrayBuffer2stringTobase64 } from "./lib/base64";
+var blob2String = (blob) => { return window.btoa(String.fromCharCode.apply(void 0, new Uint16Array(blob))) };
+var blob = new Blob([arrayBuffer2base64ToString(arrayBuffer2stringTobase64("hello, world"))], { type: "text/plain" });
+console.log(blob.type);
+window.open(window.URL.createObjectURL(blob));
+/* **Base64 to ArrayBuffer**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|

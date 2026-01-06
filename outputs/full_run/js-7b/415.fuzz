@@ -1,0 +1,9 @@
+
+
+let name = "John";
+let job = "teacher";
+let isNew = true;
+console.log(`${name}'s job is ${job} ${isNew === true? 'and he is a new teacher' : 'and he is old teacher'}`);
+function add(a, b) {
+    return a + b;
+}

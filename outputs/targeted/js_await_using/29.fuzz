@@ -1,0 +1,6 @@
+"use strict";
+
+
+async using (var x, y) {
+    var my_async_code = await y + 1;
+}

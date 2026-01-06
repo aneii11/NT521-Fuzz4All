@@ -1,0 +1,22 @@
+"use strict";
+
+let bytes = new Uint8Array([0x01, 0x02, 0x03]);
+let text = new TextEncoder().encode("this must be encoded");
+
+console.log('Original string:'+ text.toString());
+
+console.log('To base64 (ascii encoding):    '+ bytes.toBase64().toString());
+console.log('To base64 (url-safe encoding): '+ bytes.toBase64({ alphabet: "URL" }).toString());
+
+console.log('Data view:            '+ bytes.buffer);
+console.log('Typed array (bytes):  '+ bytes.buffer.slice(0, 2).toString());
+
+console.log('Base64 decoded:        \033[36m' + bytes.toBase64().toString().replace(/\033/g, "\\033"));
+
+ 
+let data = new Uint8Array(new Int8Array([0x0F, 0x20, 0x2D, 0x2D]));
+let text = new TextEncoder().encode(`0x${data.toBase64().substr(-6).replace(/./g, s => s.charCodeAt(0).toString(16))} - 0x${data.toBase64().substr(-6)}`);  
+
+ 
+ 
+ 

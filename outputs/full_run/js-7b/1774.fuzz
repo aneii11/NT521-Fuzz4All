@@ -1,0 +1,16 @@
+/
+
+class Puppy {
+  constructor(name, breed, weight) {
+    this.name = name;
+    this.breed = breed;
+    this.weight = weight;
+  }
+
+  bark() {
+    alert('Beep! Beep!');
+  }
+}
+
+let tom = new Puppy('Tom', 'Terrier', 11);
+tom.bark();

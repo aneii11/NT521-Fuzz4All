@@ -1,0 +1,6 @@
+'use strict';
+new World().push.length;  
+for (var i = 0; i < 100000; i++) {
+    new newWorld().push.length;
+}  
+new World().push.length;  

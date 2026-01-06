@@ -1,0 +1,17 @@
+'use strict';
+ 
+ 
+function reseed(bool, seed) {
+     
+    function rnd() {
+        var r = Math.random() * Math.pow(2, 31) - Math.pow(2, 31);
+        return (bool? r : 2147483647 - r);
+    }
+     
+    function random() {
+        var q = (bool? r : 2147483647 - r);
+        seed = bool? (seed * 4294967294 + q) : (q * 4294967296 + seed);
+        return seed;
+    }
+    return random;
+}

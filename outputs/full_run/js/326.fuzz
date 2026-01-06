@@ -1,0 +1,4 @@
+"use strict";
+const greetV8 = function(myParam  ) {
+  return greetV8.toString();
+}

@@ -1,0 +1,19 @@
+"use strict";
+const bytes = new Uint8Array(['a', 'b', 'c'].map(x => x.charCodeAt(0)));
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+const data = enc.encode("hello, world");
+const base64 = data.toBase64();
+const restored = Uint8Array.fromBase64(base64);
+console.log(dec.decode(restored));  
+ 
+ 
+/* **Uint8Array.prototype.concat()**
+
+Creates a new `Uint8Array` with its elements concatenated.
+
+Example :
+
+```js
+const a = new Uint8Array([1, 2, 3]);
+const b = new Uint8Array([4, 5, 

@@ -1,0 +1,7 @@
+"use strict";
+for (const i of ["a", "b", "c", "d", "e", "f"]) {
+  console.log(i);
+}
+ 
+"use strict";
+for (let i = 10; i > 0; --i) { console.log(i); }

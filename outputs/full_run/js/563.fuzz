@@ -1,0 +1,42 @@
+"use strict";
+l0:
+"use strict";
+l2:
+l1:
+break l1;
+break l2;
+switch (a) {
+  case 1:
+     
+  case 2:
+    break l0;
+  default:
+    print(""c 2/a);
+    print(""c 2/b);
+    print(""c 2/c);
+    print(1/d);
+    break l0;
+}
+switch (!a) {
+  case 1:
+     
+  case 3:
+    break l0;
+  default:
+    print(2+3);
+    print(2+4);
+    print(2+5);
+    break l0;
+}
+switch (d) {
+  case -1:
+     
+  case 0:
+    break l0;
+  default:
+    print("true");
+    print("true");
+    print("true");
+    break l0;
+}
+print(3+5);

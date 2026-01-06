@@ -1,0 +1,10 @@
+
+const object = {a: 1, b: [{c: 2}, 2], d:3, e:40}
+
+for ( let a of object ) {
+  const bb = a.b?? 1000
+  const bc = bb.c?? 2000;
+  console.log(bc);
+}
+```
+

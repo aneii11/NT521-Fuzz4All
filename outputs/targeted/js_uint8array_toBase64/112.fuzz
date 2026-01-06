@@ -1,0 +1,12 @@
+"use strict";
+
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+bytes.toBase64();  
+"hello, world".encode().toBase64({ alphabet: "base64url", pad: false });  
+
+ 
+"use strict";
+const Base64 = require("buffer").Base64;
+const decBuffer = Buffer.from("aHR0cHM6Ly9qYXRoLmpwZw==", "base64");
+decBuffer.toString("utf-8");  
+```

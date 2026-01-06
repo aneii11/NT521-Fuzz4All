@@ -1,0 +1,5 @@
+"use strict";
+let myObject = Object.create(null); 
+result = Symbol(); 
+myObject.__proto__ = result;
+console.log(myObject.__proto__);

@@ -1,0 +1,37 @@
+"use strict";
+  
+
+ 
+
+ 
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const b64 = bytes.toBase64();           
+
+ 
+const decoded = Uint8Array.fromBase64("3q2+7w==");  
+
+ 
+const enc = new TextEncoder();      
+const dec = new TextDecoder();      
+const data = enc.encode("hello, world");
+const base64 = data.toBase64();
+const restored = Uint8Array.fromBase64(base64);
+console.log(dec.decode(restored));  
+
+ 
+const urlB64 = data.toBase64({
+    alphabet: "base64url",
+    pad: false
+});
+const back = Uint8Array.fromBase64(urlB64, {
+    alphabet: "base64url",
+    loose: true
+});
+
+const base64url = data.toBase64({
+    alphabet: "base64url"  
+});
+const backurl = Uint8Array.fromBase64(base64url, {
+    alphabet: "base64url"  
+});
+```

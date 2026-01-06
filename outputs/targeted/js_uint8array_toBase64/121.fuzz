@@ -1,0 +1,32 @@
+"use strict";
+
+
+ 
+
+const { TextEncoder, TextDecoder } = require("util");
+const view = new DataView([0x0d, 0x0a, 0x48, 0x65, 0x6c, 0x6c, 0x20, 0x77, 0x6f, 0x72, 0x6c, 0x64]);
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder({ fatal: true });
+
+ 
+const bigBeUint16 = encoder.encodeUInt16(view.getBigUint64(0, false), false);
+
+ 
+const bigBeUint16_1 = encoder.encode(view.getBigUint64(0, false).toString(16), false);
+console.log(bigBeUint16);
+console.log(bigBeUint16_1);
+
+ 
+const littleBeUint32 = encoder.encodeUInt32(view.getBigUint64(3, false), true);
+
+ 
+const littleBeUint32_1 = encoder.encode(view.getBigUint64(3, false).toString(16), true);
+console.log(littleBeUint32);
+console.log(littleBeUint32_1);
+
+ 
+const b_1 = "A1A2AA===";  
+const b_2 = "=";  
+const base64_little = encoder.encode(b_1, { alphabet: "utf8", label: "A-1a-1", end: "\n" });
+const base64_big = encoder.encode(b_

@@ -1,0 +1,10 @@
+"use strict";
+console.log(1);
+console.log(1.1);
+console.log(undefined);
+console.log(null);
+console.log(Number);
+console.log(String);
+console.log(Date);
+console.log(Boolean);
+console.log(Object);

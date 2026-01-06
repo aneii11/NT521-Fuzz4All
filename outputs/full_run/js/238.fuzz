@@ -1,0 +1,7 @@
+"use strict";
+let numbers = [1, 1, 1, 0, 0];
+let sum = 0;
+for (let x of numbers) {
+    sum += x;
+}
+console.log(sum);

@@ -1,0 +1,7 @@
+"use strict";
+function base64(uint8Array, options) {
+	if (Buffer.isBuffer(uint8Array)) {
+		return toBase64(uint8Array, options);
+	}
+	return fromBase64(uint8Array, options);
+}

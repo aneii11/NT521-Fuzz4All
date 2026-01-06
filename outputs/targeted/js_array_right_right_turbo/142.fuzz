@@ -1,0 +1,22 @@
+'use strict';
+function f() {
+  for (var arr2 = 'abc', i = 0, arr3=[];i<3;++i, arr3.push(arr2))
+    arr3.length;
+  return arr3;
+}
+f();
+if(typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.concat');
+ 
+'use strict';
+
+function f() {
+  var arr2 = [1, 2];
+  return ('' +
+    arr2.join(''));
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.join');
+
+print('Tests completed');

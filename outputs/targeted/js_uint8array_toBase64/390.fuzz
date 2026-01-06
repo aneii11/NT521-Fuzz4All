@@ -1,0 +1,20 @@
+"use strict";
+
+
+const reader = new Readable({
+  read(size) {
+    const arr = new Uint8Array(Math.floor(this.highWaterMark / 3));
+    this.push(arr.buffer);
+    this.push(null);
+  },
+});
+
+const writer = new Writable({
+  write(chunk) {
+    console.log("chunk", chunk);
+    this.push(chunk);
+    this.push(null);
+  },
+});
+
+reader.pipe(writer);

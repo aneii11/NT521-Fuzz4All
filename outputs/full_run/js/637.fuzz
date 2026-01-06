@@ -1,0 +1,7 @@
+"use strict";
+const y = "2";
+let x = "1";
+let yz = y * x;  
+ 
+let yx = y ** x;  
+ 

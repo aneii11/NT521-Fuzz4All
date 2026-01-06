@@ -1,0 +1,8 @@
+"use strict";
+const b;
+b.prop3 = '5';
+ 
+"using (const a = 100; a < 5; a++); /* This shouldn't be allowed */ "  
+ 
+ 
+"using (const b = 1; const e; let b = 2; break) /* This shouldn't be allowed*/"  

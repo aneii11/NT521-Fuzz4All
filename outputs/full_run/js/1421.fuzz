@@ -1,0 +1,63 @@
+"use strict";
+var x = 1;
+function f(y) {
+  switch (y) {
+    case 1:
+    case false:
+    case "a":
+     
+    return;
+  }
+  let x = 2;
+  x = "b";
+  return;
+}
+f(true);
+console.log(x);
+ 
+"use strict";
+function f(a, b, c) {
+  console.x = {
+    a,
+    b,
+    c,
+    d: Math.c / Math.sin(a) * a * b * c
+  };
+  var [g, h, i] = [function x(j) {
+    var k = j * a;
+    return k + "e_" + [k, k + 5, k - 5].join("");
+  }, function x(j) {
+    return a * Math.sin(j);
+  }, function x(j) {
+    return a * f3((f2 + j), a);
+  }];
+  return;
+}
+var [f2, f3] = [2, 1 * a].map(g).filter(a =>!!a);
+f(2, 3 - 99, 4 / 93);
+ 
+"use strict";
+console.log(c.x);
+ 
+"use strict";
+function f(a) {
+  return a;
+}
+f(Math.sin(10 - a));
+f(2 * Math.PI);
+ 
+{
+  g();
+  function c() {}
+  
+  class C {}
+  const fn = x => x;
+  
+  fn().x();
+  fn().(a => a + 1).call(1, 2);
+  
+  const x = (y = 22);
+  x().y = 22;
+  x(3).y = 22;
+  
+  const fn = () => {

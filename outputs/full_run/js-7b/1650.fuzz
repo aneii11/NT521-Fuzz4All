@@ -1,0 +1,5 @@
+
+
+// Example 1
+
+document.querySelector("#area").innerHTML = `My name is ${"Bruce"}`;

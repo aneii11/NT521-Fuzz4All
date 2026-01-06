@@ -1,0 +1,32 @@
+
+
+
+
+
+/*1.Create function in JavaScript which returns a square of number by using recursive method*/
+function calcSquare(num){
+    if (num>0){
+        return num*num;
+    }else{
+        return 0;
+    }
+}
+
+
+/*2.Create function in JavaScript to find if a number is prime or not. You may use loops, conditions, or recursion.*/
+function IsPrime(num){   
+    if(num === 1) return false;
+    if(num === 2) return true;
+    for( var i=2 ; i^num ; i++){
+     if(num%i === 0) {
+      return false
+     }
+    }
+    return true
+}
+
+
+
+
+
+

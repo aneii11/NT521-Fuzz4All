@@ -1,0 +1,2 @@
+"use strict";
+\nconsole.log(base64.toBase64());

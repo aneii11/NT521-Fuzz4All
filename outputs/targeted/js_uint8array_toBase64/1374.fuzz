@@ -1,0 +1,19 @@
+"use strict";
+let a = "base62";
+while (a == "base62") {
+  a = a.padStart(6);
+}
+console.log(a);
+
+"use strict";
+ 
+let b = "base62";
+while (b == "base62") {
+  b = b.repeat(4);
+}
+console.log("new: " + b);
+
+const bytes = new Uint8Array(new Array(1e5).fill("\0"));
+console.log(bytes);
+
+ 

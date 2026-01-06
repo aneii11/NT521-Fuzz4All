@@ -1,0 +1,11 @@
+"use strict";
+console.log("World");
+console.x = 123;
+console.x = undefined;
+function f() {
+ console.x;
+}
+for (let x = 0; x < 6; x++) {
+  console.log(x);
+  f();
+}

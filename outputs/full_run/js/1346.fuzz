@@ -1,0 +1,33 @@
+"use strict";
+console.log("World");
+console.x = [];
+console.x = [];
+console.log("Hello")
+ 
+const output = `
+console.x = [];
+console.x = [];
+console.log("Hello")
+`;
+console.log(output);
+"use strict";
+console.log("World");
+ 
+const output = `
+console.x = [];
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.x = [];
+`
+console.log(output);
+
+ 

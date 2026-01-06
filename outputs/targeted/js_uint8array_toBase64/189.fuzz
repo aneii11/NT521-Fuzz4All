@@ -1,0 +1,10 @@
+"use strict";
+ 
+function toBase64(a) {
+    var b64 = a.slice(0);
+    for (b64.push(String.fromCharCode(-1)); b64.length % 4;) {
+        if (a.readUInt8(b64.length - 1) === 0) return undefined;  
+        b64.push(String.fromCharCode(parseInt(a.getUint8(b64.length - 1).toString(2), 8)));
+    }
+    return b64.join("=");
+}

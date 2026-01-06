@@ -1,0 +1,20 @@
+
+/* You need to create a program with a DOM as follows,
+	Please write a JS file. 
+	When the user clicks on the “Click me.!” button, the color of the <h2> must change to Red.
+	If the user clicks again, the color must change to Yellow. 
+	However, if the user keeps clicking the “Click me.!” button, the color must stay the same (in this scenario, the style must not change).
+	Please do this for 50 times.
+	<body>
+		<button id="btn1">Click me.! - style: color: #f00;</button>
+	</body>
+	Use CSS to style the following elements: 
+	<h2>The quick brown fox jumps over the lazy dog. style: color: #00f;</h2>
+	If the class “green_text” is used when the user presses “Click me.!” 10 times,
+	<text style="color: #00f">I love the color green!</text>
+	Must appear.
+Hint: Use “var counter = 0;”*/
+
+const button = document.querySelector('#btn1');
+const h2 = document.querySelector('h2');
+const text = document.querySelector('text');

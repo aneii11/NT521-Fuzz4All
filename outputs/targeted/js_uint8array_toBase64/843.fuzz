@@ -1,0 +1,27 @@
+"use strict";
+const b64 = data.toBase64({ pad: true, alphabet: "base64" });
+ 
+const buffer = new ArrayBuffer(20);
+const view = new DataView(buffer);
+view.setUint8(0, 0xe9);
+view.setUint8(1, 0x6d);
+view.setUint8(2, 0x67);
+view.setUint8(3, 0x2d);
+view.setUint8(4, 0x2d);
+view.setUint8(5, 0x62);
+view.setUint8(6, 0x2b);
+view.setUint8(7, 0x77);
+view.setUint8(8, 0x76);
+view.setUint8(9, 0x62);
+view.setUint8(10, 0x71);
+view.setUint8(11, 0x6c);
+view.setUint8(12, 0x68);
+view.setUint8(13, 0x63);
+view.setUint8(14, 0x69);
+view.setUint8(15, 0x67);
+view.setUint8(16, 0x2b);
+view.setUint8(17, 0x2b);
+view.setUint8(18, 0x30);
+view.setUint8(19, 0x30);
+const base64 = btoa(view.buffer.slice(0));
+const base32 = base64ToBase3

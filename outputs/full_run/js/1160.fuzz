@@ -1,0 +1,13 @@
+"use strict";
+"use future syntax";
+for (let x = 0;x < 10;x += 1) console.log("World");
+ 
+
+"use strict";
+"use future syntax";
+eval("foo");
+ 
+"use strict";
+"use future syntax";
+setTimeout(()=>console.log(arguments.callee))
+<fim_middle>

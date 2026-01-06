@@ -1,0 +1,19 @@
+
+
+export function teste(){
+    console.log('Teste do JavaScript Moderno - Falsy Values');
+    console.log(7 == false);
+    console.log(7 === false);
+    true + true;
+    false - 0;
+    true * 1;
+    true / 0;
+    true % 1;
+    true ** 1;
+    console.log('Falso:'+ undefined)
+    console.log('Outro: '+ null);
+    console.log('Ternario:'+ (5 >= 6? '5 é maior que 6' : 'é menor que 6'))
+    console.log('Nullish Coalescing:'+ 10?? 11 * 11 * 11);
+}
+
+teste()

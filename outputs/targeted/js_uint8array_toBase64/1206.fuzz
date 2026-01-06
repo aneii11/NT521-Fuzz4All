@@ -1,0 +1,41 @@
+"use strict";
+/* **Error Handling**
+
+**What happens when...**
+```js
+try {
+  const bytes = Uint8Array.fromBase64(base64, options);
+   
+} catch {
+   
+}
+```
+is the following:
+```js
+const bytes = Uint8Array.fromBase64(base64, options);
+const options = {... };
+if (!bytes || (!bytes.length &&!base64)) {
+  throw new Error("Error decoding base64");
+}
+```
+*options* is provided to the decoder as input.
+
+The **options** object must have at least one supported property (**alphabet**, **pad**, or **relax**), and optional properties (**strict**, **pad**) whose names match the relevant `base64` options.
+
+The **throw** statement must be present in order to **abort** decoding, as described in the [error handling](#error-handling) section.
+
+The **throw** statement aborts all input or output processing, and returns with a rejection‑based error.
+```js
+const decoded = Uint8Array.fromBase64(base64, { alphabet: "base64url", base64url: true });
+```
+
+**What will the output be when...**
+```js
+const bytes = Uint8Array.fromBase64(base64, options);
+const options = {... };
+const thrower = () => {
+   
+  throw new Error("Error");
+};
+if (!bytes || throw()) {
+  console.error("Error decoding base64

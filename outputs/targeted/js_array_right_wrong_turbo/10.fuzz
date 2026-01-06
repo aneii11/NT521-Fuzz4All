@@ -1,0 +1,52 @@
+'use strict';
+
+try {
+    var f;
+    function callF() {
+        f();
+        f();
+        f();
+    }
+    f = f || function() {
+        return callF();
+    };
+    function f() {
+        f = f.f = null;
+        (f = f.f)();
+    }
+    function f() {}
+    function f() {}
+    function f() {}
+    callF? %PrepareFunctionForOptimization(f) : %FreezeFunction(f);
+    var d = f = function() {
+        Object.defineProperty(f, 'f', {
+            enumerable: false,
+            configurable: false,
+            writable: true,
+            value: f
+        });
+        f.f = f.f.f;
+        return f.f === 'foo';
+    };
+    d = d || 'foo';
+    function f() {
+        return f.f;
+    }
+    Object.defineProperty(f, 'f', {
+        enumerable: false,
+        configurable: false,
+        writable: true,
+        value: f
+    });
+    f.f = f.f.f;
+    f = f || 'foo';
+    f();
+} catch (crush) {
+    function crush() {}
+}
+%OptimizeFunctionOnNextCall(f);
+try {
+    f() && f();
+} catch (crush) {
+}
+ 

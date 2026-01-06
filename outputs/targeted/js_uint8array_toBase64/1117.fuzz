@@ -1,0 +1,9 @@
+"use strict";
+ 
+const originalData = new Uint8Array([0x1, 0x2, 0x3, 0x4]);
+ 
+const originalDataEncoded = toBase64(originalData);
+ 
+const mutatedData = toBase64(originalData, { alphabet: "utf8" });
+ 
+ 

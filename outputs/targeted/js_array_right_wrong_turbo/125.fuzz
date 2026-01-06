@@ -1,0 +1,10 @@
+'use strict';
+ 
+function f(x) {
+  function g(x) {
+    function h() {
+      g(42);
+    }
+  }
+  h()
+}

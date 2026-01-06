@@ -1,0 +1,17 @@
+"use strict";
+let x = "abc";
+let y = 15;
+y = 2;
+"use strict";
+console.log(x, y);
+ 
+
+ 
+"use strict";
+let x = 42;
+let y = "abc";
+```
+```js
+ 
+```
+

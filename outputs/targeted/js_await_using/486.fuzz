@@ -1,0 +1,2 @@
+"use strict";
+"async function g() { let x = 1; return function* _2() { let y = 0; while (x++ < 5) yield y++; try { x++; return* _2(); } catch (e) { return e; } finally { return y; } }; }";

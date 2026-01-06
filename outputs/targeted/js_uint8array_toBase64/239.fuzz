@@ -1,0 +1,22 @@
+"use strict";
+function base64Encode(buf) {
+    return btoa(buf);
+}
+function base64URLEncode(str) {
+    return encodeURIComponent(str);
+}
+function base64Decode(str) {
+    return atob(str);
+}
+ 
+console.log(new Uint8Array([0, 120, 109, 105, 32, 117, 110, 99]).toBase64url());    
+console.log('Hello'.toBase64url());  
+const bufferSource = new URLSearchParams("hello=one&more=two");
+ 
+console.log(bufferSource.toBase64url());       
+const buffer = new ArrayBuffer(2), view = new Uint8Array(buffer);
+view[0] = 171  ; view[1] = 31  ;
+console.log(new Uint8Array(buffer).toBase64url());   
+console.log(new Uint8Array([122, 238]).toBase64url());  
+ 
+const buf = Buffer.

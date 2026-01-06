@@ -1,0 +1,10 @@
+
+
+let foo = {
+    "name": "foo",
+    "version": "1.0.1b",
+    "build": "1.0.0.163",
+    "repository": "github:foo/core/stable.bar.git",
+    "description": "Simple JS OO structure build on classes based on ES6 and 10k-line (ES6+10%) core files.",
+    "author": "Foo-Labs 2021"
+}

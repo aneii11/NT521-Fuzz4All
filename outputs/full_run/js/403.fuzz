@@ -1,0 +1,6 @@
+"use strict";
+"hello";
+" ";
+"world";
+console.log("hello");
+console.log(1);

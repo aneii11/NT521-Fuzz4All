@@ -1,0 +1,7 @@
+"use strict";
+
+
+for (let [x, y] of new Map([[x, y - Math.PI], [y, y - Math.PI]])) {
+  x = y = 0;   
+}
+print(x == Math.PI);

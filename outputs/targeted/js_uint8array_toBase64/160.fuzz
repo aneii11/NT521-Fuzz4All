@@ -1,0 +1,3 @@
+"use strict";
+
+console.log("This generation will break in new releases. Please use this specific version for security fixes.");

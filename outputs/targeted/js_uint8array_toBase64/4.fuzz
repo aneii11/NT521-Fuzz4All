@@ -1,0 +1,13 @@
+"use strict";
+
+
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+console.log(bytes.toBase64());  
+
+ 
+const ba = bytes.__proto__  
+console.log((ba.slice(1))).toString().charCodeAt(1);  
+const baView = new DataView(ba);
+const baView2 = baView.__proto__  
+console.log(baView2.getUint8(1));  
+```

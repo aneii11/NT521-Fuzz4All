@@ -1,0 +1,19 @@
+
+
+
+let peter = {
+	name: "<NAME>",
+	age: 21
+};
+
+peter["address"] = "Piazza del Popolo, 14";
+peter["city"] = "Milano";
+peter["zip"] = 20129;
+peter["phone"] = 330;
+let { name, age, [nameSymbol]: name, city, zip, address, phone } = peter;
+peter.phone **= 10;
+console.log(address);
+console.log(city);
+console.log(zip);
+console.log(phone);
+console.log(nameSymbol, name);

@@ -1,0 +1,7 @@
+
+    console.log("Hello World")
+}
+
+// Main entry point for application.
+// This code will be executed on startup.
+init()

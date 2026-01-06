@@ -1,0 +1,21 @@
+"use strict";
+function toBase64(buffer, options) {
+	if (!isBase64(buffer))
+		return buffer.toString("base64");
+	if (typeof options === "undefined")
+		options = {};
+	if (typeof options.alphabet === "undefined")
+		options.alphabet = "base64";
+	if (typeof options.pad === "undefined")
+		options.pad = true;
+	if (typeof options.escapePad === "undefined")
+		options.escapePad = false;
+	if (typeof options.lines === "undefined")
+		options.lines = "strict";  
+	if (options.escapePad!== true && options.escapePad!== false) {
+		throw new TypeError("Expected escapePad to be 'true' or 'false'.");
+	}
+	const alphabet = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P",
+		"Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p",
+		"q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "-"].join("");
+	const digits = ["0", "1

@@ -1,0 +1,17 @@
+"use strict";
+const arr = new Uint8Array([65, 68, 70, 73, 115, 97, 115, 107, 58, 111, 102, 35, 93]);
+function reverseAll(arr) {
+  arr[0] = arr[3];
+  arr[3] = arr[0];
+  arr[1] = arr[2];
+  arr[2] = arr[1];
+  arr[4] = arr[5];
+  arr[5] = arr[4];
+  arr[6] = arr[7];
+  arr[7] = arr[6];
+  arr[8] = arr[4];
+  arr[9] = arr[3];
+  arr[10] = arr[2];
+  arr[11] = arr[1];
+}
+console.log(arr);

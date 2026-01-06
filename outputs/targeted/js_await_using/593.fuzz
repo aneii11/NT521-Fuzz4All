@@ -1,0 +1,2 @@
+"use strict";
+"async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) { d++; continue; } yield d; } finally { d++; } }; function g(h) { return h % 6 == 0? 0 : *new Set([...g(h - 1)]); }";

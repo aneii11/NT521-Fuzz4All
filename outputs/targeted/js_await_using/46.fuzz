@@ -1,0 +1,67 @@
+"use strict";
+
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var bannedWords = [0, 0.0];
+var uncensored = function (word) { return word; };
+var censored = function (word) { return bannedWords.indexOf(parseFloat(word)) === -1?'*'+ word +'*': word; };
+var print = function (word) { return console.log(word); };
+var printAsync = function (word) { return __awaiter(void 0, void 0, void 0, function () { return __generator(this, function (_a) {
+    switch (_a.label) {
+        case 0: return [4  , word];
+        case 1: return [2  , _a.sent()];
+    }
+}); }); };
+var asyncTask = function (word) {
+    return __awaiter(this, void 0, void 0, function () {
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0: console.log("asyncTask"); return [4  , printAsync(word)];
+                case 1: return [2  , _a.sent()];
+            }
+        });
+    });
+};
+ 
+ 
+ 
+async function fAsyncTask() {
+    console.log("fAsyncTask");
+    return 0xffeedd1;
+}
+ 
+var fAsyncFunc = function () { return __awaiter(void 0, void 0, void 0, function () {
+    return __generator(this, function (_a) {
+        return [2  , 0xffffeedd];
+    });
+}); };
+ 
+var fAsyncUsing = function () { return __awaiter(void 0, void 0, void 0, function () {
+    return __generator(this, function (_a) {
+        return [2  , fAsyncFunc()];
+    });
+}); };
+ 
+var fIIFE1 = (function () {
+    return function () { };
+})();
+ 
+var fFuncExprOrStrict = function (arg) {
+    if (bannedWords.indexOf(parseFloat(arg)) === -1)
+        return "* " + arg + " *";
+    else
+        return arg;
+};
+ 
+var fNonIIFE = function () { };
+ 
+var fNonIIFE2 = function () {
+    var num = 5;
+};

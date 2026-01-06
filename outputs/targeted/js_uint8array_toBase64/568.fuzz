@@ -1,0 +1,2 @@
+"use strict";
+console.log(Uint8Array.from("Hello World", "utf8"));

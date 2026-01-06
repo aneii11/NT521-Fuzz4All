@@ -1,0 +1,10 @@
+"use strict";
+const num = 64;  
+console.log(`${num}^2 = ${num}, ${2 * num}:${num.toString(2)}`);
+console.log(`~${num} = ~${~num}`);
+ 
+"use strict";
+let n = 55;
+console.log(Math.pow(n, 1/n));
+
+ 

@@ -1,0 +1,97 @@
+
+
+/*
+const obj = {
+    firstname: "Hans",
+    lastname: "Müller"
+};
+const clone = {
+   ...obj
+};
+console.log(obj, clone);
+
+import { Person, Employee } from "./person.js";
+import { Person as E_Person, Employee as E_Employee } from "./person.js";
+const person = new Person("Joe");
+console.log("person", person);
+console.log("person.lastname", person.lastname);
+if("firstname" in person){
+    console.log("in");
+}
+const employee = new Employee("Bert", 5);
+console.log("employee", employee);
+
+const obj2 = {...person, age: 19 };
+console.log(obj2);
+const obj3 = { age: 19,...employee };
+console.log(obj3);
+
+console.log(person.__proto__);
+console.log(Employee.constructor);
+console.log(Employee.prototype);
+*/
+// const person2 = { firstname: "Joe", lastname: "Doe" };
+// person2.age = 19;
+// Object.defineProperty(person2, "age", {
+//     get: function () {
+//         return 19;
+//     },
+//     set: function (newVal) {
+//         console.log(`Setting name to ${newVal}`);
+//     },
+//     configurable: true,
+//     enumerable: true
+// });
+// console.log(person2);
+// console.log(Object.getOwnPropertyDescriptor(person2, "age"));
+// person2.age = 20;
+
+// const obj4 = Object.create({ name: "hans" }, {
+//     age: {
+//         value: 19,
+//         writable: true,
+//         configurable: true
+//     }
+// });
+
+// function Employee(...args) {
+//     const [firstname,...rest] = args;
+//     this.firstname = firstname;
+//     this.lastname = rest.join(" ");
+// }
+// const employee = new Employee("Bertram");
+
+class Person {
+    #firstname = "";
+    #lastname = "";
+    constructor(firstname, lastname) {
+        this.firstname = firstname;
+        this.lastname = lastname;
+    }
+    set firstname(firstname) {
+        console.log(`Setting firstname to ${firstname}`);
+        this.#firstname = firstname;
+    }
+    get firstname() {
+        return this.#firstname;
+    }
+    set lastname(lastname) {
+        console.log(`Setting lastname to ${lastname}`);
+        this.#lastname = lastname;
+    }
+    get lastname() {
+        return this.#lastname;
+    }
+    fullName() {
+        return this.#firstname + " " + this.#lastname;
+    }
+}
+
+const a = Person("Hans", "Müller");
+a.firstname;
+a.fullname();
+a.lastname = "meier";
+a.fullname();
+console.log(a.constructor === Person);
+console.log(Person.toString());
+console.log(Person.toString.toString());

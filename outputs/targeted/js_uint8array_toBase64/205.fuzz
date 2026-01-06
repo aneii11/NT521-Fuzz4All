@@ -1,0 +1,9 @@
+"use strict";
+const a = Uint8Array.from("AAAAB3NzaC1yc2EAAAADAQABAAABAAE=", { alphabet: "base64", pad: false });
+a[5] = 61;
+a[6] = 62;
+a[9] = 0;
+a.set("z", 6);
+console.log(a);  
+
+ 

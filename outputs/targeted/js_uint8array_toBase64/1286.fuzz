@@ -1,0 +1,10 @@
+"use strict";
+try {
+  const e = new TextEncoder();
+  const v = e.encode("Hello, World!");
+  console.log(v);
+  console.log(v.slice(0,64).toString("base64"));
+  console.log(new Uint8Array(v).toBase64());
+} catch (err) {
+  console.error("Error: ", err);
+}

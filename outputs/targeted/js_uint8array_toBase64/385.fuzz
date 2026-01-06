@@ -1,0 +1,30 @@
+"use strict";
+
+
+class Base64 {
+   
+  constructor(alphabet = null) {
+     
+    this.alphabet = alphabet == "base64"? "base64" : undefined;
+    this.decode = this.decode.bind(this);
+    this.encode = this.encode.bind(this);
+  }
+
+   
+  appendTo(dv) {
+     
+    const b64 = [];
+    for (let i = 0; i < 40; i += 3) {
+      const hi = ((dv.getUint8(i)) << 18) | ((dv.getUint8(i + 1)) << 12) | ((dv.getUint8(i + 2)) << 6) | dv.getUint8(i + 3);
+      const lo = ((dv.getUint8(i + 4)) << 2);
+      b64.push((hi >> 16) & 0b11111111);
+      b64.push((hi >> 2) & 0b111111);
+      b64.push((hi >> 4) & 0b1111);
+      b64.push((hi << 4) & 0b11110000);
+
+      b64.push((lo >> 6) & 0b111);
+      b64.push((lo >> 2) & 0b111111);
+      b64.push((lo << 4) & 0b110000);
+
+      b64.push(dv.getUint8(i + 5));
+      b64.push(dv.

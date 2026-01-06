@@ -1,0 +1,3 @@
+
+let p = { name: "K", surname: "Lazarov", company: "Microsoft", born: 1501 - 09 - 01, email: "<EMAIL>" };
+console.log(p);

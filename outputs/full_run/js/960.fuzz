@@ -1,0 +1,18 @@
+"use strict";
+const a = new BigInt(0x40000000)
+a.toString(2)
+a.toString(16)
+a.toString(8)
+a.toString(5)
+a.toString(10)
+console.log(a)
+let result = BigInt(
+a.toString(2) === "1100"
+   ? "11001110"
+    : a.toString(2) === "0110"
+       ? "01100110"
+        : a.toString(2) === "1001"
+           ? "10011001"
+            : "error\n")
+console.log(result)
+ 

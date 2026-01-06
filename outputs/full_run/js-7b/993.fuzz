@@ -1,0 +1,14 @@
+
+
+/*1. Create an empty array.
+2. Map through a new array and fill it with numbers from 0 to 6.
+3. Add the number 7 at the beginning of the array.
+4. Reverse the numbers in the array.
+5. Repeat the previous steps with the array from 0 to 100.
+*/
+
+let nums = [];
+let array = [
+  { name: 'Pesho' },
+  { name: 'Gosho' },
+];

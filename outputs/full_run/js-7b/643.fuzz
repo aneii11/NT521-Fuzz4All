@@ -1,0 +1,61 @@
+
+
+let firstPerson = { name: '<NAME>',
+    height: 170,
+    gender:'male'};
+
+firstPerson = {
+    name: '<NAME>',
+    height: 170,
+    gender:'male',
+    hair: {style: 'thin blond', length: 4}};
+
+let secondPerson = {...firstPerson, height: 165};
+
+const thirdPerson = {...firstPerson};
+thirdPerson.favoriteFood = 'Pizza';
+console.log(thirdPerson);
+
+let secondPersonArray = ['name','height','hair','favoriteFood',];
+
+const [firstName,secondName,thirdName,fourName,] = firstPersonArray;
+console.log(`${firstName} ${secondName} ${thirdName} ${fourName}`);
+
+const secondPersonObj = Object.fromEntries(secondPersonArray.slice(1));
+console.log(secondPersonObj);
+
+const h1 = 'h1';
+const h2 = 'h2';
+const h3 = 'h3';
+const h4 = 'h4';
+const h5 = 'h5';
+const h6 = 'h6';
+
+const elements = [
+    [[h1,'Hello World'],[h2,'Hello World'],[h3,'Hello World'],[h4,'Hello World'],],
+    [[h5,'Hello World'],[h6,'Hello World']],];
+
+const firstElements = [
+    [[h1,'Hello World'],[h2,'Hello World'],[h3,'Hello World']]
+];
+
+const headingsElements = [
+    ['h2', 'h3'],
+    ['h4', 'h5','h6']
+];
+
+const secondElements = [
+    [['h4','Hello World'],['h5','Hello world'],['h6','Hellow World']]
+];
+
+const [headingTagElement,subHeadingTagElement] = headingsElements;
+const [[firstHeadingElement,...firstSubHeadingElement],] = firstElements;
+const [[[firstHeadingFirstChildElement,...firstSubHeadingFirstChildElement],],] = firstHeadingElement;
+const [[firstSubHeadingFirstChildElement],] = firstSubHeadingElement;
+const [[subHeadingFirstChildElement,],] = subHeadingTagElement;
+const [lastHeadingElement] = secondElements;
+const [[[firstHeadingFirstChildElementAndLast,]] = firstHeadingElement;
+
+console.log(`First Heading Element ${firstHeadingFirstChildElement} and last sub heading is ${subHeadingFirstChildElement} and the Last Heading Element is ${lastHeadingElement}`);
+// const [a = 1, b = 2] = [];
+// console.log(a + b);

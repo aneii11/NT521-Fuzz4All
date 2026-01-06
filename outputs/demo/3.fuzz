@@ -1,0 +1,33 @@
+#include <iostream>
+  
+
+class Rectangle
+{
+public :
+
+     
+    Rectangle(int w = 0, int h = 0) : w(w), h(h) {}
+
+    constint& GetWidth() const { return w; }
+    constint& GetHeight() const { return h; }
+
+    int Area() const { return w * h; }
+    void Area(int a){ w = a*0.5; h= a; }
+
+private:
+    int w;
+    int h;
+};
+
+
+
+int main ()
+{
+    Rectangle r(3,5);
+     
+
+    Rectangle r2;
+    r2.Area();  
+    r2.Area(5);  
+    return 0;
+}

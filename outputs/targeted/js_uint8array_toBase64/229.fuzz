@@ -1,0 +1,14 @@
+"use strict";
+function toBase64(buf) {
+    return base64.from(buf);
+}
+ 
+function toBase64url(str) {
+    return base64url.encode(str);
+}
+"use strict";
+function fromBase64URL(str) {
+    return base64url.to(str);
+}
+ 
+ 

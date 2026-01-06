@@ -1,0 +1,5 @@
+"use strict";
+<fim_middle>
+ 
+const data = Uint8Array.from("hello, world");
+ 

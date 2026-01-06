@@ -1,0 +1,130 @@
+
+
+//variables and operators
+
+let x = 11;
+const y = 3;
+const pi = 3.14;
+
+if (x > y) {
+    console.log(`x is greater than y`);
+    const text = 'Text';
+}
+x += 10;
+const text2 = 'Hello';
+
+console.log(text === text2);
+console.log(x);
+console.log(10 / 2);
+console.log(10 % 3);
+
+const z1 = text!.toLowerCase();//nullish coalescing
+console.log(z1);
+
+let z2 = 10;
+(z2 &&= 15)//logical assignment
+console.log(z2);
+
+let z3 = 1;
+(z3 ||= 5);//logical assignment
+console.log(z3);
+
+String.prototype.repeat = function (num) {
+    let output = '';
+    let z = 0;
+    while (z < num) output += this;
+    return output;
+}
+
+const z4 = 'Hello';
+console.log(z4.repeat(3));
+
+
+//classes inheritance
+class Circle {
+    radius = 0;
+
+    constructor(r = 1) {
+        this.radius = r;
+    }
+
+    get diameter() {
+        return 2 * this.radius;//accessor property
+    }
+
+    set diameter(value) {
+        this.radius = value / 2;//setter property
+    }
+}
+
+class Square extends Circle {
+    constructor(r = 1) {
+        super(r);
+    }
+    get sideLength() {//auto-implemented property
+        return super.diameter;//explicitly calls an accessor property
+    }
+
+    set sideLength(value) {
+        super.diameter = value * 2;//explicitly calls a setter property
+    }
+}
+
+
+//object composition
+const point1 = {
+    x:5,
+    y:5
+}
+
+const point2 = {
+    x:5,
+    y:5
+}
+
+Object.assign(point1, point2)
+
+
+//Promises Async
+const promise1 = 42;
+//const promise2 = Promise.resolve(42);
+console.log(promise1);
+const promise3 = () => 42;
+//run promise3 in parallel:
+Promise.all([promise1, promise3()]).then((res) => console.log(res))
+
+//async
+const myAsyncFunction = async () => 42;
+myAsyncFunction().then(res => 43).catch(err => 44);
+
+const myAsyncFunction2 = async() => {
+    return 42;
+}
+
+//generator
+
+function* generator() {
+    yield 1;
+    yield 3;
+    yield 5;
+}
+
+const gen = generator();
+console.log(gen.next());
+console.log(gen.next());
+const array = 1;
+for (const num of generator()) {
+    array += num;
+}
+console.log(array);
+
+//async
+console.log(await myAsyncFunction2())
+
+for await (const number of gen) {
+
+}
+
+console.log(`for of`);
+
+

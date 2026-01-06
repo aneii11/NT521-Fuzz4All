@@ -1,0 +1,25 @@
+"use strict";
+const data = new Uint8Array([0xDEAD]);
+const encoder = new TextEncoder();
+const base64 = encoder.encode(
+	"A valid Base64-encoding of this string: abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+);
+console.log(base64);
+"use strict";
+const data = new Uint8Array([0xDEAD]);
+const encoder = new TextEncoder();
+const { read } = encoder.encode(
+	"A valid Base64-encoding of this string: abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+);
+console.log(read);
+
+ );
+const ab = data.toArrayBuffer();
+*/
+/* **TypedArrayHelper**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint8Array.prototype.set(value, offset)` | Sets a byte, signed or unsigned (default). |
+| `Uint8Array.prototype.clamp(lowValue, highValue)` | Clamps all the value to an explicit range. |
+| `new Uint8Array([127

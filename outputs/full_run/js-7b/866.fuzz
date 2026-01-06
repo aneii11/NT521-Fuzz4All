@@ -1,0 +1,4 @@
+
+  let nama = 'Jenny';
+  console.log(`Hi ${nama}!`);
+}

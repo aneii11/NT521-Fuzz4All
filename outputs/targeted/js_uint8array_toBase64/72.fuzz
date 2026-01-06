@@ -1,0 +1,18 @@
+"use strict";
+
+
+const bytesA = [...new Uint8Array([45, 111, 208])];
+const bytesB = [...new Uint8Array([225, 230, 52])];
+const bytesC = [...new Uint8Array([219, 206, 253, 82])];
+const b64A = bytesA.toBase64();           
+
+console.log(b64A);                            
+
+const b64B = bytesA.toBase64({ alphabet: "base64url" });    
+console.log(b64B);                            
+
+var arrayBuffers = [...new Uint8Array([ 0x88, 0xed, 0xff ])];
+var u8AarrayBuffer = Uint8Array.from(arrayBuffers);
+var base64 = ArrayBuffer.prototype.slice.call(u8AarrayBuffer).toBase64();
+var expected = "MTIxJy4yJy4x";
+console.log(base64 === expected);

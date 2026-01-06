@@ -1,0 +1,29 @@
+
+
+let x = 1;
+
+console.log(typeof x);
+x = "str";
+console.log(typeof x);
+x = Symbol("sym");
+console.log(typeof x);
+x = true;
+console.log(typeof x);
+
+let x1 = {
+  prop: 2,
+  get prop() {
+    return this.prop;
+  }
+};
+
+console.log(x1);
+console.log(x1.prop);
+x1.prop = "new";
+console.log(x1);
+console.log(x1.prop);
+console.log(x1.prop.split.length);
+console.log(x1.prop.split("m", 2)); // split with 2-nd argument
+console.log(x1.constructor); // x.constructor is constructor function for x object
+const Carr1 = new x1.constructor(2);
+console.log(Carr1.toString()); // x's.constructor function creates new object for Carr1

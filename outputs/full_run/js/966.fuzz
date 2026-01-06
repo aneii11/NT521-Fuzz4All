@@ -1,0 +1,10 @@
+"use strict";
+a = BigInt("100");
+b = BigInt("10000");
+console.log(b.toString());
+console.log(a * b);
+console.log(b + a);
+var c = BigInt("1000000000000000000000000000000000000000000000000000000000000000000000000000000");
+var d = BigInt("200000000000000000000000000000000000000000000000000000000000000000000000000000000");
+console.log(c.toString());
+console.log(BigInt(d / c).toString());

@@ -1,0 +1,77 @@
+"use strict";
+console.log('Hello World!');
+
+var test = 'test',
+    func = 'func';
+function f() { func = func + 1 }
+function g() { g = g + 1 }
+
+setTimeout(f, 1);
+setTimeout(g, 2);
+
+console.log(func, g);
+
+ 
+console.group('function calls');
+console.log(f);
+console.log(g);
+console.groupEnd();
+
+ 
+console.time('Time');
+console.log('Hello');
+console.timeEnd('Time');
+
+ 
+var o = {};
+console.trace();
+
+console.clear();
+console.log('Hello');
+
+o.a = 1;
+o.b = 2;
+o.c = function() {
+    console.trace();
+    console.log('Hello');
+}
+
+ 
+console.log(() => console.log('Hello'));
+
+function test() { console.log('Hello'); }
+
+test();
+
+console.log(typeof Object.create);
+console.log(typeof Symbol());
+console.log(typeof Object(null));
+
+ 
+
+function getFunc () {}
+
+console.log(typeof getFunc());  
+
+function getFunc() {}
+
+console.log(typeof getFunc());  
+
+var fn = new Function('x', 'y', 'return x + y');
+console.log(typeof fn);  
+
+console.log(test);  
+
+ 
+
+ 
+
+var v = new Promise((function(resolve, reject) {
+    resolve();
+}));
+
+console.log(typeof v);  
+v.then(function() { console.log('Hi!', 'Promise'); });
+console.log(typeof v);  
+
+ 

@@ -1,0 +1,1 @@
+%PretenureAllocationSite(512);

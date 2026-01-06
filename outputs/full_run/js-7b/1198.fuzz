@@ -1,0 +1,92 @@
+
+
+
+/**** PROMISE ****/
+let myPromise = new Promise((resolve, reject) => {
+  try {
+    setTimeout(() => {
+      resolve("Promise resolved");
+    }, 1000);
+  } catch (error) {
+    reject(error);
+  }
+});
+
+// The promise is resolved
+myPromise.then((value) => console.log(value));
+
+console.log(new Array(4).fill(2).map((item, idx) => console.log('My for loop'+ idx)));
+
+
+/**** FETCH API ****/
+
+/*
+const postsUrl = 'https://jsonplaceholder.typicode.com/posts';
+*/
+
+const postsUrl = 'https://jsonplaceholder.typicode.com/posts/1';
+
+
+const fetchPosts = async () => {
+
+  try {
+    const res = await fetch(postsUrl);
+    
+    if (!res.ok) {
+      throw new Error('Error while fetching posts!');
+    }
+    const posts = await res.json();
+
+    console.log(posts);
+    
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+/**** ASYNC/AWAIT ****/
+let task1 = async (arg) => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(arg + 227);
+    }, 1000);
+  })
+};
+
+let task2 = async (arg) => {
+  return new Promise((resolve) => {
+
+    setTimeout(() => {
+      resolve(arg + 34);
+    }, 0);
+  })
+};
+
+let asyncResult = 0;
+let asyncArg = 0;
+
+for (let i = -2203; i <= 712; i++) {
+  asyncArg = i;
+
+  asyncResult = await task2(await task1(asyncArg));
+  
+  console.log(asyncResult);
+}
+
+
+/**** MAP ****/
+
+async function init() {
+
+    const res = await fetch(postsUrl);
+
+    const posts = await res.json();
+
+    const postContent = posts.map((post) => {
+      return `<div style="color: #15488e; font-size: 14px; text-align: right; text-align: left; font-weight: bold; padding: 27px 0px; display: inline-block;">${post.title}<p style="margin-top: 5px; margin-bottom: 0px;">${(new Date(post.createdAt)).toDateString()}</p></div><div style="padding: 27px 0px; display: inline-block;"><p style="margin-top: 30px;margin-bottom: 0px; padding-top: 30px; padding-bottom: 0px; text-align: justify"> ${post.body} </p></div><br><br> `
+    })
+
+    console.log(postContent);
+}
+
+init();

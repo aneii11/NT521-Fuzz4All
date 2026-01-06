@@ -1,0 +1,4 @@
+"use strict";
+let e = 0;
+function h() { for (;;) { e++; var r = (yield + 1) + 1; try { var r = e++ + 1, r = h(); } catch (r) { ; } finally { e++; } } }
+try { var s = 0; var a = 0; while (a++ < 2) { var o = h(); if (o === e + 1) s++, console.log("Good!"); else console.log("Bad!"); } } catch (s) { ; } finally { console.log(e); }

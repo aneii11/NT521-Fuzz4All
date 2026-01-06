@@ -1,0 +1,14 @@
+
+
+function findFirstIndexInString(obj, key) {
+
+}
+
+let string = `1234`;
+let number = 1234;
+
+findFirstIndexInString(string, number) //undefined
+findFirstIndexInString(number, string) //undefined
+
+console.log(string?.length) //undefined
+console.log(number?.length) //undefined

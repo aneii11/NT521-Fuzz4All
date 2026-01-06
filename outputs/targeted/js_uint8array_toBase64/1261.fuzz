@@ -1,0 +1,12 @@
+"use strict";
+try {
+  const encoder = new TextEncoder();
+  const data = encoder.encode("This …is … a …test");
+  const encoded = data.toBase64("base64url", { loose: false });
+  const decoded = Uint8Array.fromBase64(encoded, { alphabet: "base64url", loose: true })
+  console.log(data.every((x) => x === '='));    
+  console.log(encoded.every((x) => x === '='));   
+  console.log(decoder.decode(decoded).every((x) => x === '='));   
+} catch (err) {
+  console.error("Error: ", err);
+}

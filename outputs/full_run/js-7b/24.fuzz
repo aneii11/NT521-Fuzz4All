@@ -1,0 +1,139 @@
+// which detects the platform and displays either mobile.html or desktop.html files.
+
+// ---
+// ES5 features which are not used in the modern JavaScript.
+
+// ===
+// Variable Declaration:
+var name = "Kostis"; // can be globally accessed
+var name, surname; //can be declared without initialization and can't be accessed if not initialized
+
+// ===
+// Operator Precedence:
+var x = 5 == 4 + 1;
+
+// ===
+// Operator Chaining:
+var y = (6 > 3 + 1) && (2 == (5 + 3) / 2);
+(5 == 6)
+   .toString()
+   .trim();
+console.log(null?? "hello");
+
+// ===
+// Assignment Operator:
+var userSurname = "";
+var name = "Kostis";
+if (name) {
+  userSurname = "Kostis";
+}
+var userSurname = "";
+userSurname = name && "Kostis";
+
+console.log(JSON.parse("{}".replaceAll(/'([^']+)/g, `"$1"`)));
+
+// ===
+// Regular Expression:
+/[\w.]{30,}$/.test("test234567890.txt");
+
+const text = '["Kostis","Test","Kostis"]';
+const array = JSON.parse(`[${text}]`);
+console.log(array.map(text => text.trim()));
+
+var date = new Date();
+console.log(date.getDate());
+console.log(date.getFullYear());
+console.log(date.getMonth());
+
+// ===
+// Array:
+
+var array = [4, 5, 6];
+console.log(array[0]);
+console.log(array.pop());
+var item = array.pop();
+console.log(item);
+
+console.log(array[array.length - 1]);
+
+var array = ['Kostis', 'Test', 'Kostis'];
+var item = array.shift();
+console.log(item);
+console.log(array[1]);
+
+console.log(array.indexOf('Kostis'));
+console.log(array.lastIndexOf('Kostis'));
+
+console.log(array.reduce((prev, current) => prev + current));
+console.log(array.reduceRight((prev, current) => prev + current));
+console.log(array.forEach((item) => (item.length > 5? (item = 'Long name') : (item = 'Short name'))));
+console.log(array.includes('K'));
+
+// ===
+// Maps & Sets:
+
+const data = new Map();
+data.set('firstName', 'Kostis');
+data.set('age', 39);
+console.log(data);
+data.delete('firstName');
+console.log(data);
+console.log(data.has('firstName'));
+console.log(data.values());
+
+var items = new Set();
+items.add(1);
+items.add(true);
+items.add('hi');
+console.log(items);
+
+// ===
+// String
+
+console.log('Hello'.includes('Hell'));
+var text = 'Kostis';
+var newText = text.substring(0, 3);
+console.log(newText);
+console.log(newText.concat('nasty.com'));
+console.log(text.replace(/s/g, 'j'));
+
+// ===
+// Math
+
+var randomNumber = Math.floor(Math.random() * 10);
+console.log(randomNumber);
+
+// ===
+// Date
+
+var date = new Date();
+console.log(date.getDate());
+console.log(date.getMonth());
+console.log(date.getFullYear());
+
+// ===
+// Error:
+
+const error = new Error('Cannot read property '
+ .concat('"firstName"')
+ .concat(' of undefined'));
+console.log(error);
+
+function createError(text) {
+  if (typeof text!=='string') {
+    this.message = 'Error';
+  } else {
+    this.message = text;
+  }
+}
+createError.prototype.name = 'ValidationError';
+createError.prototype = Object.create(Error.prototype);
+// ===
+// Control Flow:
+
+const item = {
+  type: 'book',
+};
+if (item.type == 'book') {
+  console.log('Book has name and surname fields');
+} else

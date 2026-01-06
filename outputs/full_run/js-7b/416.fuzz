@@ -1,0 +1,13 @@
+
+
+const arrayCountByValue = (arr) => {
+  let counter = {};
+   (arr.map(val => {
+    counter[val] = (counter[val]?? 0) + 1;
+   }));
+   return counter;
+};
+
+  const arr = [1, 2, 3, 3, 3, 4, 5, 5, 5];
+  console.log(arrayCountByValue(arr));
+  // {1: 1, 2: 1, 3: 3, 4: 1, 5: 3};

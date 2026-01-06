@@ -1,0 +1,12 @@
+"use strict";
+const data16 = new Uint16Array([
+    0xEE, 0xFE, 0xBE, 0xD1
+]);
+const b16 = data16.toString();
+console.log(b16.charCodeAt(1));
+console.log(data16.toBase64());
+const data16b = data16.reduce((string, w, i) => `${string}${i? "-" : null}${w.toString(16)}`, "");
+ 
+"use strict";
+const view8 = new DataView(new Uint8Array([
+    0x00, 0x01, 

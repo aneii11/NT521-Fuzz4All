@@ -1,0 +1,28 @@
+"use strict";
+
+let mutated = new Uint8Array(500);
+let i = 0;
+let start = Date.now();
+
+for (i = 0; i < 5; i++) {
+    mutated = mutated.slice(0, mutated.length);
+}
+
+let end = Date.now();
+
+let duration = end - start;  
+
+console.log("Mutated program: duration ", duration);
+console.log("Original: duration", (end - start));  
+
+let original = new Uint8Array(5000);
+start = Date.now();
+
+for (i = 0; i < 5; i++) {
+    original = original.slice(0, original.length);
+}
+end = Date.now();
+duration = end - start;
+
+console.log("Original: duration", duration);
+console.log("Mutated program: duration ", duration);

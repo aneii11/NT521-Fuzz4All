@@ -1,0 +1,2 @@
+"use strict";
+"let v = 1111; await using (let mut v++) v++;";

@@ -1,0 +1,16 @@
+"use strict";
+let data = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+console.log(data.toArray());
+console.log(data.toBase64());
+ 
+ 
+"use strict";
+class Buffer {
+     
+    static byteLength(input) {
+        return byteLength;
+    }
+     
+    static isBuffer(input) {
+        return isBuffer;
+   

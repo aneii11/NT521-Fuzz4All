@@ -1,0 +1,26 @@
+"use strict";
+result6 = 12323;
+ 
+ 
+ 
+ 
+`var inputString = "Hello World"`;
+ 
+`alert(inputString.match(/l+o/g));`
+"use strict";
+console.log([ "apple", 1 ][1]);
+console.log(result6);
+console.log(123);
+console.log(!!true);
+console.log(!!0);
+console.log(typeof 0);
+console.log(typeof "apple");
+console.log(typeof undefined);
+console.log(typeof null);
+console.log(typeof NaN);
+console.log(typeof new Date);
+console.log(typeof new TextDecoder("utf-8"));
+console.log(function foo() {
+    console.log(true);
+}());
+console.log(Object("apple"));

@@ -1,0 +1,12 @@
+"use strict";
+function toBase64() {
+    return base64;
+}
+var bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+var b64 = bytes.toBase64();           
+console.log(b64);
+bytes = toBase64();
+console.log(bytes);
+```
+
+

@@ -1,0 +1,7 @@
+"use strict";
+let i = 0;
+function f(a, b) {
+  return a + addNumbersOf(b, b - 1, i++)
+};
+console.log(f(x, x), addNumbers(x, x));
+```

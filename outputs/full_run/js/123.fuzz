@@ -1,0 +1,11 @@
+"use strict";
+let myObject = {};
+let result = (Math.random()).toFixed(10);
+myObject[result.a] = 0;
+console.log(myObject[result.a]);
+ 
+"use strict";
+let myObject = {};
+let result = (Math.random()).toFixed(10);
+myObject[result.a] = 0;
+console.log(myObject[result.a]);

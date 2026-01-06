@@ -1,0 +1,42 @@
+"use strict";
+"use strict";
+let myNumber = new Number(true);
+let myArray = [ "a", 0.5, 3,...Array(10).keys() ];
+let myObject = {};
+for (let i in myArray) if (i) myObject["string_" + i] = "string content";
+myArray.push(myObject);
+myArray.pop();
+myArray.reverse();
+myArray.shift();
+myArray.unshift(myArray);
+myNumber.toFixed();
+myNumber.toPrecision();
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

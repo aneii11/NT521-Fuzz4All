@@ -1,0 +1,11 @@
+"use strict";
+let decoder = new TextDecoder();
+let b64str = "R29vZ2xlLmNvbS5sZWFzc2lmaWMtdG9rZW4=";
+const resbytesView = decoder.decode(b64str);  
+const resbytes = Uint8Array.from(resbytesView);  
+let b64dec = resbytes.toBase64();
+
+"use strict";
+let bytes = new Uint8Array([0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e]);
+let b64url = bytes.toBase64({ alphabet: "base64url" });
+let b64pad = bytes.toBase64

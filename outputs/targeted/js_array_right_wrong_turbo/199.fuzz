@@ -1,0 +1,4 @@
+'use strict';
+((function () {
+    console.log({ 'length': Array.prototype.length });
+}).call(this));

@@ -1,0 +1,5 @@
+'use strict';
+function concatWithMutation() {
+}
+Array.prototype.push.length;
+'use strict';

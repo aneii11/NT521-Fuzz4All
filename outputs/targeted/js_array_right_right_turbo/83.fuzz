@@ -1,0 +1,7 @@
+'use strict';
+f = [1];
+f.splice(0, 0);
+if (typeof reportCompare === 'function')
+  reportCompare(1, f.size);
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');

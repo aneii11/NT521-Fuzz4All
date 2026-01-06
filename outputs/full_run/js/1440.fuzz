@@ -1,0 +1,14 @@
+"use strict";
+console.x = "abc";
+console.x = undefined;
+console.log("World");
+console.x = [];
+console.x[0] = 1;
+console.x;
+console.x.push(...["a", "b", "c"]);
+console.warn("Warning"); 
+console.x;
+console.x.push(...["a", "b", "c"]);
+console.x;
+console.x.push(...["a", "b", "c"]);
+console.x; 

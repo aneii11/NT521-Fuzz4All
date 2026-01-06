@@ -1,0 +1,5 @@
+'use strict';
+var g=new Proxy([].constructor.prototype);
+g.p=1;
+g.q=2;
+console.log(g.p);

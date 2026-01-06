@@ -1,0 +1,39 @@
+"use strict";
+let result, encoder, decoder;
+try {
+	encoder = new TextEncoder();
+	decoder = new TextDecoder();
+	result = fromBase64(decoder.decode(toBase64(encoder.encode("hello, world"))));
+} catch (e) {
+	console.log(e instanceof TypeError);
+	console.log(e instanceof RangeError);
+}
+console.log(result);  
+
+/* **TextEncoder API**
+
+The class is a reference implementation of the text encoding algorithm.
+
+It does not implement security guarantees. Use a different text encoding algorithm for
+production use, or use a different algorithm if you want
+full protection from a security related vulnerability.
+
+Constructors and static methods on TextEncoder implement the encoding algorithm
+defined in RFC 4648, but do not yet provide security guarantees. Therefore, such an encoding
+algorithm should always be used together with a cryptographic algorithm like AES and
+GCM (Google Cloud Messaging), and should not be used against a cryptographic key.
+
+Example of an encoding:
+
+```
+let enc = new TextEncoder();
+let buf = encoder.encode('Hello world!');
+assert_equals(buf.byteLength, 14);
+assert_equals(buf, encoder.encode('Hello world!'));
+```
+
+**Reference**  
+JavaScript Encoding: https: 
+
+**Reference**  
+Web Cryptography API - Node.js, Chrome,

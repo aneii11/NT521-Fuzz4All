@@ -1,0 +1,3 @@
+"use strict";
+let z = 2;
+z = 1;

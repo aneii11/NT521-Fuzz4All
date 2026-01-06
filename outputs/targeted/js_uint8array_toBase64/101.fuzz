@@ -1,0 +1,34 @@
+"use strict";
+const buffer1 = new ArrayBuffer(1);
+const buffer2 = new Uint8Array(buffer1);
+const buffer3 = new ArrayBuffer(8);
+const buffer4 = new Uint8Array(buffer3);
+console.log(buffer2);
+console.log(buffer3);
+console.log(buffer4);
+"use strict";
+const d = "Hello, world!";
+const arrayBuffer = new TextEncoder().encode(d);
+console.log(arrayBuffer);
+const typedArray = new Uint8Array();
+typedArray.set(new Uint8Array(arrayBuffer));
+console.log(typedArray);
+ 
+ 
+console.log(new Uint8Array(arrayBuffer));
+ 
+"use strict";
+const a = new Uint8Array(new Uint8Array([88, 97, 105, 110]));
+const b = new Uint8Array(a.buffer);
+console.log(a);
+console.log(b);
+ 
+const arrBuffer = new ArrayBuffer(8);
+const typedArray = new Uint8Array(arrBuffer);
+console.log(arrBuffer);
+console.log(typedArray.buffer);
+const slice = arrBuffer.slice(2, 8);
+console.log(slice);
+ 
+ 
+/* https: 

@@ -1,0 +1,6 @@
+"use strict";
+
+ 
+```
+
+An array like this can also be created with `TypedArray.prototype.subarray()`. */

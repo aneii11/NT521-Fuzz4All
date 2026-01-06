@@ -1,0 +1,30 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+data[4]++;
+const b64 = data.toBase64({
+     
+     
+     
+     
+     
+    alphabet: "base85",
+    pad: true,
+});
+console.log(b64);
+ 
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+data[4]++;
+const b64 = data.toBase64({
+     
+     
+     
+     
+     
+    alphabet: "base64url",
+    pad: false,
+});
+console.log(b64);
+/* **Uint8Array Byte Order**
+
+A `Uint8Array` is a sequence of **Uint8** values and is used to represent both binary data and other textual, numeric data. In a JavaScript environment, a `Uint8Array` is a single-dimensional

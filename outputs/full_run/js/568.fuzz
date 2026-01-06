@@ -1,0 +1,9 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+let d = 4;
+let e = 6;
+const addNumbers = (x) => parseInt(a) * Math.pow(x, 2) + parseInt(b) * c + 123;
+const print = console.log; 
+print(Math.pow(d, -5));

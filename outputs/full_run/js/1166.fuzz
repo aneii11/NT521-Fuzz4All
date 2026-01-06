@@ -1,0 +1,8 @@
+"use strict";
+console.log("Hello");
+console.log("Hello");
+ 
+"use strict";
+"use future syntax";
+console.log(123);
+console.log(123);

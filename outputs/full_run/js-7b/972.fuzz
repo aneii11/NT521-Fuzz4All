@@ -1,0 +1,36 @@
+
+
+/*Object Oriented Programming & Interfaces*/
+/*Create a class with public, protected, private methods & access modifiers.*/
+class Person {
+  constructor(name) {
+    this.name = name
+  }
+
+  nameTalk() {
+    console.log(`${this.name} says "Hello World!"`)
+  }
+}
+
+
+/*Classes. Inheritance & Overriding*/
+class Programmer extends Person {
+  constructor(name, language) {
+    super(name)
+    this.language = language
+  }
+
+  programCode() {
+    console.log(`${this.language} is my favourate language.`)
+  }
+
+  speakToParent() {
+    super.nameTalk()
+    console.log(`${this.name} says that there is another language than ${this.language}.`)
+  }
+}
+
+const programmer = new Programmer("<NAME>", "JavaScript")
+programmer.programCode()
+programmer.nameTalk()
+programmer.speakToParent()

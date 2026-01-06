@@ -1,0 +1,8 @@
+"use strict";
+try {
+  const b64 = "A128";
+  const bObj = { alphabet: "a128", pad: true };
+  const rest = Uint8Array.fromBase64(b64, bObj);  
+} catch (error) {
+  console.log("Error", error);
+}

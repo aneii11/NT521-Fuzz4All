@@ -1,0 +1,8 @@
+"use strict";
+let a = true;
+let b = false;
+let c = "ABC";
+let d = "a";
+const printSomethingAsync = async (something) => await something;
+const printSomething = (...something) => something.toString();
+ 

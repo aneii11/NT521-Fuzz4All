@@ -1,0 +1,6 @@
+"use strict";
+let o = { count: 0 };
+while (o.count < 10) {
+  console.log("Count => " + o.count);
+  o.count++;
+}

@@ -1,0 +1,8 @@
+"use strict";
+let myObject = {};
+myObject.__proto__ = Math.random();
+let myArray = [];
+myArray.__proto__ = Math.random();
+let result = Math.random();
+myObject.__proto__ = result;
+console.log(myObject.__proto__);

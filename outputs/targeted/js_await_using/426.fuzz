@@ -1,0 +1,8 @@
+"use strict";
+"async function* gen() { d += 1; yield d; using ( var (x) { x += 1; }) x += 1; }";
+ 
+"use strict";
+try { var __result1 = gen().next(), __expect1 = false; }
+catch (e) { throw e; }
+try { var __result2 = gen().next(), __expect2 = true; }
+catch (e) { throw e; }

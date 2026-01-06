@@ -1,0 +1,24 @@
+"use strict";
+
+
+ 
+
+class Calculator {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    getA() {
+        return this.x + this.y;
+    }
+}
+
+ 
+(async function example() {
+    let calculator = new Calculator(3, 4);
+     
+    await calculator.usingA();
+})().catch(x => {
+    console.log(String(x.stack));
+});

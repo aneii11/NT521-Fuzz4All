@@ -1,0 +1,21 @@
+'use strict';
+
+
+if (__DEV__ && typeof printJS === 'undefined') {
+  printJS = (...args) => console.log(...args);
+}
+
+(function () {
+  function f(a, b, c) {
+    Array.prototype.slice.call(arguments).forEach((_x) => { });
+    return 'a';
+  }
+
+  let a = f('11', 'xyz', 42, 'abc');
+  printJS('%PrepareFunctionForOptimization(f)', a, f);
+  for (let i = 0; i < 100; ++i) a = f(...arguments);
+  printJS('%OptimizeFunctionOnNextCall(f)', a, f);
+   
+   
+   
+})();

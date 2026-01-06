@@ -1,0 +1,2 @@
+"use strict";
+"var __generator = {}; Object.defineProperty(__generator, \"return\", {value: function(m) { return m.ret; }}); var d = 0; yield* gen();";

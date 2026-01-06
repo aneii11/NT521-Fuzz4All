@@ -1,0 +1,34 @@
+"use strict";
+let i = 0;
+let x = 3;
+const increment = (n = x) => ++n;
+const addNumbers = (a, b) => addNumbersOf(a, b, i++);
+const addNumbersOf = (a, b, i) => {
+  if (!a)
+    return b;
+  if (!b)
+    return a;
+  return addNumbersOf(a * 2 - 1, b * 2 - 1, increment(i + 1));
+}
+console.log(x, addNumbers(x, x));
+ 
+ 
+ 
+ 
+ 
+```
+
+## Next
+
+If you read this far, there are still some rough edges that have to be ironed out before we can fully support all modern JS. Here are some quick fixes:
+
+| Description                                                                                                                                                    |
+|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| _*No support or support for `async` and `await`.*_                                                 |                                                                                                       |
+| You could support `async`‑functions by _wrapping them with a Promise_ as the first line in your snippet, then awaiting/chaining your snippets, but you'll never be sure that the code works. |
+| **Add explicit `console.log()` calls that always output values.**                                                                                            |                                                                                                       |
+| `NaN` is still a `number` object and can be used directly. The `isNaN()` function can be used to test if a value is a `NaN` (not a number) |                                                                                                       |
+| _*Do not use `let` for variables that have side-effects._                                                                                                      |
+| Use variables whose names have the same meaning, but are different‐sized memory locations.                                                                                   |
+| Try to avoid using `var`. It’s a pain in JS.                                                                                            |
+| Try to avoid using `const` and `let`, and to reassign variables to different values. It’s an advanced concept that takes you down

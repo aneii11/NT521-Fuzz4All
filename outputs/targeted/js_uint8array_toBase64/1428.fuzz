@@ -1,0 +1,32 @@
+"use strict";
+try {
+  const bytes = new Uint8Array;
+  const b64 = bytes.toBase64({ alphabet: "a128", pad: true });
+} catch (err) {
+  console.log("Error", err);
+}
+try {
+  const b64 = "A128";
+  bytes.fromBase64(b64, { alphabet: "128" });
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+"use strict";
+try {
+  const bytes = new Uint8Array([17, 23, 3, 4]);
+  const b64 = bytes.toString().split("").map((x) => x.charCodeAt(0).toString(2)).join("");
+  const encoded = Uint8Array.fromBase64(b64);
+  const decoded = Uint8Array.from(encoded);
+} catch (err) {
+  console.log("Error", err);
+}
+/* **Base64 Helper Example Code**
+<details open><summary>Click to View Base64 Helper Code</summary>
+
+```js
+/* **Uint8Array Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint8

@@ -1,0 +1,13 @@
+"use strict";
+<fim_middle>function decodeBase64(base64String) {
+    var decoder = new TextDecoder();
+    var string = decoder.decode(new Uint8Array([parseInt(base64String.charAt(4), 36)]).buffer);
+    return string;
+}
+ 
+"use strict";
+function test() {
+    var base64 = "fHlkY3RhbXBfMjAxOSB0YWkifQ==";
+    var decoded = decodeBase64(base64);
+    console.log(decoded);
+}

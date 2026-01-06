@@ -1,0 +1,16 @@
+"use strict";
+
+
+ 
+console.log("Hello, world!");
+
+ 
+console.log('function f() {}');
+
+function g() {}
+
+document.onclick = g;
+document.body.onchange = (function() {})();
+window.onload = "some stuff here";
+console.log(g === document);
+console.log(g === document.getElementById("myid"));

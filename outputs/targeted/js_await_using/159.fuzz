@@ -1,0 +1,28 @@
+"use strict";
+await using (const b = { prop: '1', subProp: '2' }) {
+    await b.subProp();
+    b.prop();
+    b.prop ='modified';
+}
+ 
+"use strict";
+var a = await using (const b = { subProp: '123' });
+a.subProp();
+a.subProp = '567';
+a();
+a();
+ 
+ 
+ 
+ 
+"use strict";
+ 
+ 
+ 
+(async () => {
+    await using (const variable = "use strict") {
+        variable = "using";
+    }
+    const result = variable;
+    console.log(result);
+})();

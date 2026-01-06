@@ -1,0 +1,16 @@
+"use strict";
+const { a, b, c } = [0, 1, 2];
+a.push(...b, c);
+b.push(...c);
+ 
+"use strict";
+const oldProgram = document.getElementById("oldProgram");
+const newProgram = document.getElementById("newProgram");
+newProgram.innerText = "";
+newProgram.appendChild(oldProgram);
+ 
+ 
+"use strict";
+if (true) newProgram.innerText = "";
+ 
+export {};

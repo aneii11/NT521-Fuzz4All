@@ -1,0 +1,7 @@
+"use strict";
+let x = 2;
+for (i = 0; i <= 1; i += 1) {
+  x += addNumbers(x, x);
+  console.log(x);
+}
+console.log(x);

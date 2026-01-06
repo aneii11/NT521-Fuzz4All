@@ -1,0 +1,8 @@
+"use strict";
+"use strict";
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+console.log(
+	encoder.encode("Hello, world!\n"),
+	decoder.decode(encoder.encode("Hello, world!\n")),
+);

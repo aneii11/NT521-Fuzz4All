@@ -1,0 +1,26 @@
+"use strict";
+
+{
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+const base64Tests = [
+new TextEncoder().encode("hello, world"),                          
+new TextEncoder().encode(["a","b","c","d"]),                        
+new TextEncoder().encode(["H","e","l","l","o"]),                     
+new TextEncoder().encode(["H","e","l","l","o"," ","W","o","r","l","d"]),  
+new TextEncoder().encode("H\xe2\x80\xa2"),                          
+new TextDecoder().decode("YWRtaW4=")                                 
+];
+
+testAll(t => {
+    const { encode, decode } = t;  
+
+    const str = "0123456

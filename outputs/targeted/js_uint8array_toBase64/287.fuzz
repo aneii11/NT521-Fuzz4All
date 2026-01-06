@@ -1,0 +1,15 @@
+"use strict";
+function toBase64() {  
+    let output = [];  
+    let input = new TextEncoder();  
+    while (input.encode("Hello, world!!!")[0]!== 0) {  
+        output.push(input.encode(String.fromCharCode(input.encode("Hello, world!!!")[0])));  
+    }  
+    return Uint8Array.from(output);  
+}
+}  
+</code></pre>
+</body>
+</html>
+
+

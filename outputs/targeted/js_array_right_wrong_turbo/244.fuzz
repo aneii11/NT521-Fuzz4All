@@ -1,0 +1,13 @@
+'use strict';
+var obj = {
+    'length': Array.prototype.push.length
+};
+console.log(obj, 'length', obj.length);
+var arr = [];
+(function () {
+    arr[obj.length - 1] = arr;
+})();
+console.log(arr);
+Array.from(arr).map(function (val) {
+    return val[obj.length - 1];
+});

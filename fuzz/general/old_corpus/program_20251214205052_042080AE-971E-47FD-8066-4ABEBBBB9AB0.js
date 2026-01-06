@@ -1,0 +1,1 @@
+("obje🙌🏿t").lastIndexOf();

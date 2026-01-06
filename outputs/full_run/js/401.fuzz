@@ -1,0 +1,8 @@
+"use strict";
+let i = 0;
+let x = 2;
+let f = t => t? `The number is odd: ${t}`.trim() : x;
+let g = f => t => `The number is even: ${t}`.trim();
+console.log(f(x), g(f(x))(x), g(f(0))(0), g(f(5))(5), f());
+ 
+ 

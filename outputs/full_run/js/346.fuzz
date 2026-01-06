@@ -1,0 +1,9 @@
+"use strict";
+const friday = new Date(Date.UTC(2021, 6, 5));
+console.log("Current week is " + friday.getDay());
+const friday2 = new Date(Date.UTC(2021, 6, 5) + 1);
+console.log("Next week is " + friday2.getDay());
+const aMessageString = "My {weekName} is {dayOfMonth}, {dayOfWeek}";
+let fridayMessage = new Intl.MessageFormat(aMessageString);
+fridayMessage.dayOfWeek = "Tuesday";
+console.log("My {weekName} is {dayOfMonth}", fridayMessage.format({ weekName: "Tuesday", dayOfMonth: "8" }));

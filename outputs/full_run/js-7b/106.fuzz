@@ -1,0 +1,12 @@
+
+const obj={
+    a:1,
+    b:2,
+    add(){
+        return this.a+this.b;
+    }
+
+}
+let {name, age} = {name:"Ehtisham", age:33};
+console.log(name, age);
+    

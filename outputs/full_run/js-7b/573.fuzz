@@ -1,0 +1,33 @@
+
+
+var user = {
+  fullName: "<NAME>",
+  email: "<EMAIL>",
+};
+
+let { email,...info } = user;
+console.log(email, info);
+
+const add = (a, b) => {
+  return a + b;  // Returning values with the return statement.
+};
+
+const sub = (a, b) => {
+  return a - b;
+}
+let multiply = (a, b) => {
+  return a * b;
+}
+ let divide = function (a, b) {
+  return a / b;
+}
+let square = (a) => {
+  return a * a;
+}
+let log = (a, b) => {
+  console.log("This is my first javascript Programm");
+}
+let sumall = (a, b) => {
+  return a + b
+}
+console.log(sumall(1,2))

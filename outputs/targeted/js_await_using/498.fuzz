@@ -1,0 +1,2 @@
+"use strict";
+"async function() { async using(let d = 0, f = 1; ) { d = 1; yield 1; await using (let d = 0, s = new Function("return yield d;"); return s()); f++ } }();";

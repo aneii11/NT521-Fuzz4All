@@ -1,0 +1,13 @@
+"use strict";
+const myParam = "Hello";
+const myParam2 = "World";
+const messageString = myParam + " " + myParam2;
+const formattedString = new Intl.MessageFormat(messageString);
+formattedString.format({ name: "World" });
+ 
+"use strict";
+const myParam = "Hello";
+const myParam2 = "World";
+const messageString = myParam + " " + myParam2;
+const formattedString = new Intl.MessageFormat(messageString);
+formattedString.format({ name: "Worl" });

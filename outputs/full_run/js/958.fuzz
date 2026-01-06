@@ -1,0 +1,30 @@
+"use strict";
+var g = 10;
+var h = 17;
+g = 15;  
+console.log(g, h);
+
+ 
+
+
+  },
+  function(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+ 
+ 
+ 
+ 
+ 
+
+if (typeof window.jQuery === "undefined" || typeof window.jQuery.fn === "undefined") {
+  throw new Error(
+    "There is no jQuery. Please include it before including jQuey.js"
+  );
+}
+
+
+  })
+  ]);
+});
+ 

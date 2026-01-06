@@ -1,0 +1,66 @@
+"use strict";
+
+
+const { print } = {
+	"class": (value, name) => {
+		console.log("class %s", name || "anonymous");
+	},
+	"function": (value, name, context) => {
+		if (context) {
+			console.log("function %s: context %s", name || "anonymous", context);
+		}
+		else {
+			console.log("function %s", name || "anonymous");
+		}
+	},
+	"let": (value, name) => {
+		console.log("let %s", name || "anonymous");
+	},
+	"do": (value, name, context) => {
+		print(value, "do", context);
+	},
+	"for": (value, name, context) => {
+		print(value, "for", context);
+	},
+	"return": value => {
+		print(value);
+	},
+	"throw": (e) => {
+		e = JSON.stringify(e, null, 2);
+		console.log("throw: %s", e);
+	},
+	"default": () => console.log("default"),
+	"null": () => console.log("null"),
+	"boolean": (v) => console.log("%s", v),
+	"number": (v) => console.log("%d", v),
+	"string": (v) => console.log("%s", v),
+	"symbol": (name) => console.log("\\s%s", name)
+};
+
+class MyClass {}
+const myClassObject = new MyClass();
+const MyClassFunction = function * MyClassFunction() {};
+
+class MyClassStatic {
+	constructor() {
+		console.log("inst");
+	}
+}
+
+console.log(print);  
+
+print(print(false, "null"));  
+print(print(false, "undefined"));  
+print(print(undefined, "undefined"), undefined, true);
+
+print(print("a"));  
+print(print("a", "myClassObject", 1));  
+print(print("a", MyClassStatic, 2));  
+print(print("a", MyClassStatic, 2), MyClassStatic, false);
+
+print(print(1, "number", false));  
+print(print(Number.POSITIVE_INFINITY, "number", false), true, false);
+print(print(1n, "number", false), true);
+
+print(print("b", { Symbol() { return Symbol.iterator; } }));  
+print(print("foo", { ["@@iterator"]

@@ -1,0 +1,8 @@
+"use strict";
+const data16 = new Uint16Array([1]);
+const hexData16 = new Uint16Array(data16);
+const b64Url16 = hexData16.toBase64({ alphabet: "base64url", pad: false });
+console.log(b64Url16.charCodeAt(2));
+const str16 = Array.from(new Uint16Array([0x00, 0x02]));
+const binary2 = str16.reduce((string, b) => string + b.toString(2), "");
+/* Please create a very short JavaScript program that uses Uint8Array.prototype.toBase64(), combined with other JS features (TextEncoder/TextDecoder, DataView, etc.) — the `binary1` example above could have been done in

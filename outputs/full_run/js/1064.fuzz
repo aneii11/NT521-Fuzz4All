@@ -1,0 +1,23 @@
+"use strict";
+
+
+console.log('Hello World!');
+console.log(3 * 5 + 9);
+console.log(3 ** 5);
+console.log('a'.startsWith("ac"));
+console.log(''.includes('ac'));
+console.log(''.indexOf('ac'));
+console.log(''.repeat(100));
+console.log(''.padEnd(5));
+console.log(''.padStart(5));
+console.log(''.slice(1,1));
+console.log(''.slice(1, 5));
+console.log(''.slice(-5));
+console.log((function(){ return this; })());
+console.log(Math.log());
+console.log(Math.random());
+console.log(''.toUpperCase());
+console.log(''.toLowerCase());
+
+ 
+ 

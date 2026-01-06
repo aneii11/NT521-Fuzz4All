@@ -1,0 +1,13 @@
+"use strict";
+result = 0;
+let result2 = 0;
+function testFunc(x) {
+    if (x > result) {
+        result = x;
+    }
+    result2 = x;
+}
+testFunc(3);
+testFunc(3);
+console.log(result);
+console.log(result2);

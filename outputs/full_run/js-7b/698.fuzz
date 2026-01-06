@@ -1,0 +1,12 @@
+
+
+let person = { // Object literal
+    firstName: 'Vladimir',
+    lastName: 'Kharlampidi',
+    age: 23,
+    get fullName () {
+        return `${this.firstName} ${this.lastName}`;
+    }
+};
+
+console.log(person.fullName);

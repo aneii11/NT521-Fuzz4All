@@ -1,0 +1,41 @@
+
+
+        function isOddOrEven(number) {
+            if (number % 2) {
+                return "Odd";
+            } else {
+                return "Even";
+            }
+
+        }
+
+        isOddOrEven(543);
+
+    }
+
+    test()
+
+
+    /**
+ * 
+ * @description ES6
+ * Arrow Functions: 
+ * Class with inheritance, private/public fields, static blocks, private methods/accessors, generators (function*), async/await, async generators.
+ * 
+ * Strings & Templates: Template literals, 
+ * padStart, padEnd, trimStart, trimEnd, replaceAll
+ * 
+ * Objects & Arrays: 
+ * Destructuring, rest/spread, Object.values, Object.entries, Object.fromEntries
+ * 
+ * Modules: 
+ * import/export, dynamic import(), export * as namespace
+ * 
+ * Arrays:
+ * Array methods: includes, flat, flatMap, findLast, findLastIndex, toReversed, toSorted, toSpliced, with, Array.prototype.values, Array.prototype.keys, Array.prototype.entries.
+ * 
+ * 
+ */
+
+
+})()

@@ -1,0 +1,22 @@
+"use strict";
+let result = Math.random();
+let mutated = { a: result === 0 }
+let result2 = mutated.a;
+mutated.a = false;
+console.log(result2);
+```
+---
+
+## Living a Prayer for Climate Shocks
+
+---
+
+## The New World – Extras
+
+---
+
+# Conclusion
+
+---
+
+# Thank You!

@@ -1,0 +1,8 @@
+"use strict";
+console.log("Hello, World!");
+ 
+
+if (0) {
+    console.log(false);
+}
+ 

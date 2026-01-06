@@ -1,0 +1,14 @@
+"use strict";
+const view = new DataView(new Uint8Array([245, 131, 196, 42]))
+console.log(view.getUint8(0));
+"use strict";
+const base64 = "3q2+7w==";
+const buffer = new ArrayBuffer(base64.length);
+const view = new DataView(buffer);
+for (let i = 0; i < base64.length; i++) {
+    const offset = i * view.BYTES_PER_ELEMENT;
+    view.setUint8(offset, base64.charCodeAt(i));
+};
+console.log('View:');
+console.log(view);
+console.log("\nOriginal: " + base64);

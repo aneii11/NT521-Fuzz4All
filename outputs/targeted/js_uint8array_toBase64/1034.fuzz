@@ -1,0 +1,8 @@
+"use strict";
+function toBase64(arrayBuffer) {
+	const { BYTES_PER_LINE, BYTES_PER_BLOCK } = {
+		BYTES_PER_LINE: 4,
+		BYTES_PER_BLOCK: 3  
+	};
+	const base64 = new Uint8Array(arrayBuffer.byteLength);
+	for

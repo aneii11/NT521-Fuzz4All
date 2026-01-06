@@ -1,0 +1,10 @@
+"use strict";
+let f = "710";
+function printAnswer(f) {
+    printAnswer("710");
+    f++;
+    printAnswer(f-1);
+    f--;
+    printAnswer(f+1); 
+}
+printAnswer(10);

@@ -1,0 +1,19 @@
+
+const add = (a, b) => a + b;
+const subtract = (a, b) => {
+  let result = a - b;
+  return result;
+};
+
+//  7.
+// const name = 'Adam';
+// const age = 25;
+// const sum = (a,b) =>a+b ;
+// const sub = (a,b) => a-b  ;
+// const multiply = (a,b)=>(a*b);
+
+// multiply(2,4);
+// console.log(name, age, age>0, sub(5,3)); //Adam "25" true "2"
+
+console.log(add(3, 2));
+console.log(subtract(3, 2));

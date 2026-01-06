@@ -1,0 +1,33 @@
+"use strict";
+let m = "";
+function mutate() {  
+     
+    m = y + new TextEncoder("utf-8").encode("!");
+     
+}
+ 
+"use strict";
+let x = "";
+function y() {  
+     
+    x = "Hello, ";  
+}
+y();  
+mutate();  
+console.log(x + m);  
+
+ 
+/* **Encode/decode a message with Node.js API**
+
+The Node.js API uses a subset of Base64 algorithm. It supports only a few characters out of the subset:
+
+- `A` —– `a` (65) —–`A` (65)
+- `B` —– `b` (66) —– `B` (66)
+- `C` —– `c` (67) —– `C` (67)
+- `D` —– `d` (68) —– `D` (68)
+- `E` —– `e` (69) —– `E` (69)
+- `F` —– `f` (70) —– `F` (70)
+
+Other characters are replaced with `A`–`Z` (97)–`Z` (122) or `a`–`z` (97)–`z` (122). These replacements are done during encoding (not when decoding).
+
+Node.js API: https: 

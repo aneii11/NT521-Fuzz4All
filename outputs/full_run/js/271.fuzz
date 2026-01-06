@@ -1,0 +1,14 @@
+"use strict";
+let result = 0;
+result = Math.random();
+result = Math.ceil(result);
+result = Math.trunc(result);
+result = Math.max(result, Math.min(result, Math.random()));
+ 
+'use strict';
+let i = Symbol('i');
+console.log(i);
+let value = Symbol.iterator;
+```
+
+

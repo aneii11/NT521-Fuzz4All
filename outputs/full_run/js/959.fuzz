@@ -1,0 +1,32 @@
+"use strict";
+a = 10;
+a = 9;
+console.log(a, b);
+ 
+"use strict";
+function print() {
+  var i, result = 0;
+  for (i = 0; i < +(Math.random() * 100); i++) {
+    result = a + b;
+    console.log('a:'+ a + ', b:'+ b + ', result:'+ result);
+  }
+}
+print();
+ 
+"use strict";
+function print(message) {
+  console.log(message);
+}
+print('hello there');
+document.querySelector('h2').textContent = print(print, 'world!');
+ 
+"use strict";
+function print1() {
+  console.log('This string from a V8 function, no-V8');
+}
+function print2() {
+  console.log('This string from a native non‑V8 function');
+}
+print1();
+print2();
+ 

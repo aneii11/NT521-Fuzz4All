@@ -1,0 +1,7 @@
+"use strict";
+"var foo = new Foo(); foo.a = 123;");
+
+if (this.__optimize)
+    (function (__loader) {
+        __loader.run("Foo", undefined, Foo, [], undefined);
+    })(this);

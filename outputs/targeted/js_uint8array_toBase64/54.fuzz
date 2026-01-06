@@ -1,0 +1,28 @@
+"use strict";
+
+
+ 
+
+"use strict";
+const text = "Hello world!";
+const data = new TextEncoder().encode(text);           
+const b64 = data.toBase64();                               
+
+const uint8Array = Uint8Array.from(b64);         
+console.log(utf8(uint8Array));            
+
+function utf8(array) {
+    
+   const bytes = [];
+   for (let i = 0; i < array.size; i += 3) {
+      const v = ((array[i + 2] & 0xf) << 18) |
+         ((array[i + 1] & 0x3f) << 12) |
+         ((array[i] & 0x3f) << 6) |
+         (array[i + 1] >>> 2);
+      bytes.push((v >>> 16) >= 0x80? (v >> 16) + 0x10000 : v);
+      bytes.push((v >>> 8) & 0xFF);
+      bytes.push(v & 0xFF);
+   }
+   const str = bytes.map((ch) => String.fromCharCode(ch)).join("");
+   return unescape(encodeURIComponent(str));
+}

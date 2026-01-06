@@ -1,0 +1,13 @@
+"use strict";
+function mutate() {  
+    var input = new Uint8Array([55, 97, 116, 97]);  
+    var output = toBase64();
+    var length = input.length - 1;
+    input.set(output, 5);
+    input[length] = charCode;  
+    var output2 = toBase64();
+    console.log(escape(input));  
+    console.log('decoded =', dec(escape(output2)), '\nExpected decodings =', escape(output));
+    return;
+}
+console.log(escape(toBase64()));  

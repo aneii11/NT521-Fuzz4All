@@ -1,0 +1,30 @@
+
+let x=10;
+let y=5;
+let z=x > y? 'X' : 'Y'
+console.log(z);//Z
+let age=50;
+// if-else
+if(age>18){
+    console.log('You are human!');
+} else {
+    console.log('You are not human!');
+}
+//switch case
+switch(z.toLower()){
+    case 'x': 
+        console.log('X');
+    case y: 
+        console.log('Y');
+    default:
+        console.log('other');
+}
+
+/*
+Ternary Operator
+The ternary operator is one of JavaScript's conditional operators, and it's a two-character operator that replaces the ternary operator (?:) found in other languages. The three operands are evaluated from left to right. If it produces any falsy (false, null, undefined, NaN, 0, empty string "") value, the return value is the result of the expression immediately after the question mark. If not, it is the result of the expression immediately after the colon.
+
+let x=1;
+console.log(x>0? 'Yes':'No'); //Yes
+
+*/

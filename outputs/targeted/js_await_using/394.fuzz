@@ -1,0 +1,2 @@
+"use strict";
+"var g = gen(); d += 1; expect(await g).to.equal(25); g.next(); g.next(); g.next(); expect(await g).to.equal(26); g.next(); g.return();";

@@ -1,0 +1,16 @@
+"use strict";
+
+"use strict";
+
+"use strict";
+
+const dec = new TextDecoder("utf-8");
+let code = 89, decText = "";
+for (let i = 0; i < 4; i++) {
+  const iCodePoint = String.fromCodePoint(code);
+  
+  decText = (decText + iCodePoint).codePointAt(0) + " ";
+  if (iCodePoint.length === 1) continue;    
+  code++;
+}
+console.log("Decoded: \"" + dec.decode(decText) + "\"");

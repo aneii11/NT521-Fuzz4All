@@ -1,0 +1,25 @@
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+const b64Url = data.toBase64({ pad: false, alphabet: "base64url" });
+console.log(b64);  
+console.log(b64Url);  
+
+ 
+const d = new DataView(data.buffer);
+const base64_array = d.getUint8Array(0, 8);
+const out = d.setUint8(0, b64Url.charCodeAt(0), 8);
+console.log(out);
+const data2 = new Uint8Array(8);
+data2.set(base64_array);
+console.log(data2.toBase64());
+/* **String Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `String.prototype.toBase64(options?)` | Returns a Base64 string representation of the string. |
+| `String.fromBase64(base64, options?)` | Creates a `String` from a Base64 string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default

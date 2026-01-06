@@ -1,0 +1,31 @@
+
+
+/*******************************************************
+2.	Create a new file called numbers.js
+
+    Create 4 variables and assign some numbers to them. Write a console log message with their value, do not assign the value of them to a constant.
+
+    Now, log the sum of all numbers: 4 + 9 + 7 + 2.
+
+    Now log the sum of even numbers: 4 + 9 + 7 + 2.
+
+    Now multiply all numbers: 4 * 9 * 7 * 2.
+
+    Now, subtract 1 from every number.
+
+
+*******************************************************/
+
+let a1 = 10;
+let a2 = 8;
+let a3 = 3;
+let a4 = 11;
+
+console.log(a1 * a4 + a2 – a3);
+console.log(a1 % a2 * a3 + a4);
+console.log(a1 && a2 ^ a3);
+console.log((a1 >> a2) * a3 + a4);
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////

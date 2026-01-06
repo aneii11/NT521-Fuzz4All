@@ -1,0 +1,13 @@
+"use strict";
+const Generator = require("@saberhq/tiny-types").default.Generator;
+const AsyncGenerator = require("@saberhq/tiny-types").default.AsyncGenerator;
+"async function* gen() { return d++; }";
+"async function* gen() { return await d++; }";
+ 
+const f = async function* () { return d++; };
+let x;
+async function f() { return x += 1; }
+const x2 = 1;
+console.log(await x2);        
+console.log(await x);         
+console.log(await x2);        

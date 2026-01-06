@@ -1,0 +1,17 @@
+"use strict";
+
+export class Base64 {
+    constructor() {
+    }
+
+    toJSON() {
+        return {};
+    }
+
+    toBase64() {
+         
+    }
+}
+
+export default Base64;
+

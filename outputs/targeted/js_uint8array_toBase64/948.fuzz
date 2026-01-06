@@ -1,0 +1,13 @@
+"use strict";
+const data2 = new Uint8Array([245, 131, 196, 43]);
+console.log(data2.toString("base64", "URL-SAFE"));
+ 
+"use strict";
+const data3 = new Uint8Array([245, 131, 196, 43]);
+console.log(data3.toString('base64', { padding: 'zero' }));
+ 
+"use strict";
+const urlB64 = data2.toBase64({ alphabet: 'base64', pad: false });
+const back = Uint8Array.fromBase64(urlB64, { alphabet: 'utf8' });
+ 
+ 

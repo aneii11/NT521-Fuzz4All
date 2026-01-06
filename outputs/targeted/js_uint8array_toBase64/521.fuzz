@@ -1,0 +1,11 @@
+"use strict";
+const bytes8 = new Uint8Array([0xdb, 0xFF]);
+let result = bytes8.map((b) => (b ^ 1) | 0);
+console.log(1);
+result.reverse();
+console.log(2);
+console.log(0);
+console.log(result.toBase64({ alphabet: "base64url", pad: "++", loose: true }));
+
+ 
+ 

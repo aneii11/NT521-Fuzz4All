@@ -1,0 +1,27 @@
+"use strict";
+console.log("Hello");
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+```
+<!-- end syntax -->
+
+When trying to write programs that end up looking good and understandable, make sure to check:
+
+- **[ECMAScript’s Standards](https: 
+- **[ECMAScript/L2](https: 
+- **[V8’s `d8` shell](https: 
+

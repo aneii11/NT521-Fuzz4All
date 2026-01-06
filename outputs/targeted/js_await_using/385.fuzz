@@ -1,0 +1,5 @@
+"use strict";
+"function foo() { let s = 0; for (yield;;) s += 1; }"
+
+;
+

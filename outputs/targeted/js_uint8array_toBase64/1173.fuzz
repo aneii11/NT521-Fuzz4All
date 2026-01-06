@@ -1,0 +1,15 @@
+"use strict";
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);      
+b64 = bytes.toBase64({ base64url: false });
+back.toString();
+ 
+/* **Uint8Array Base64URL Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint8Array.prototype.toBase64url(options?)` | Returns Base64url string representation of the byte array. |
+| `Uint8Array.fromBase64url(b64, options?)` | Creates a `Uint8Array` from a Base64url string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set.  
+- `pad`: `true` (default) or `false` – include or omit padding (`

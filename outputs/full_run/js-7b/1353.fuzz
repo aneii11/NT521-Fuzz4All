@@ -1,0 +1,50 @@
+
+
+
+let a = [1, 2, 3]
+a.reverse()
+console.log(a)
+
+let s=new Set([1, 2, 3])
+console.log(s)
+s.add(3)
+console.log(s)
+
+let map=new Map([['a', 10], ['b', 20]])
+console.log(map)
+map.set('c', 30)
+console.log(map)
+
+let obj={a: 1, b: 2}
+let {a: aa, b: bb} = obj
+console.log(aa, bb)
+
+class Person {
+    constructor(name, age) {
+        this.name = name
+        this.age = age
+    }
+    say() {
+        console.log(`My name is ${this.name}, I am ${this.age} years old`)
+    }
+}
+
+let s1 = Symbol()
+
+let obj2 = {
+    [s1]: 20,
+    name: 'Marc',
+    age: 42,
+    hobbies: ['singing', 'dancing']
+}
+console.log(s1 in obj2)
+
+let o3 = new Person('Marc', 42)
+o3.say()
+Reflect.ownKeys(Person.prototype).forEach(k => {
+    if (k!== 'constructor') {
+        let a = 1
+        console.log(k)
+    }
+})
+

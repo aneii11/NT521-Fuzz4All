@@ -1,0 +1,12 @@
+"use strict";
+ 
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const text = bytes.toBase64();
+console.log("text: " + text);
+const bytes2 = Uint8Array.fromBase64(text);
+console.log("original: " + bytes2);
+ 
+"use strict";
+ 
+let text = "//hello, world";
+let bytes2 = Uint8Array.fromBase64(text, { alphabet: "binary" });

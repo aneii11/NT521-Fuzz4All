@@ -1,0 +1,10 @@
+"use strict";
+```
+
+## Why
+
+`esquery` is a tool to easily write and understand JavaScript code. It does so by providing a powerful abstraction layer over the syntax of JavaScript, using modern JavaScript (ES2015+) and Babel.
+
+## Compatibility
+
+Node.js 8.0.0 and higher for the `esquery` CLI. Node.js 6 is no longer supported.

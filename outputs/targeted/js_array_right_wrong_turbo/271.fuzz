@@ -1,0 +1,24 @@
+'use strict';
+function createAndCall() {
+}
+'use strict';
+
+ 
+'use strict';
+var o = {
+    o1: {
+        id:5,
+        arry:[1,2,3]
+    }
+};
+function getSubContext(key) {
+    var id = o.o1.id;
+    var arr = o.o1.arry;
+}
+
+ 
+'use strict';
+function useLocal(key) {
+    var id = o.o1.id;
+    var arr = o.o1.arry;
+}

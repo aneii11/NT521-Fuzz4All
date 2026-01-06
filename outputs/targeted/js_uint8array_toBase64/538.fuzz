@@ -1,0 +1,10 @@
+"use strict";
+const result_2 = Uint8Array.fromBase64("ewJjY291cGggIGltYWdlIGV4cGVyaW5nIGlzIGFuY2hvciBmcm9tIGxldmVs");
+console.log(result_2);
+ 
+"use strict";
+const base64 = "aGVsbG8sIFJlc3Qgb3VyIGhhckB0ZXIgYSBmb3JjZQ==";
+const b64 = Uint8Array.fromBase64(base64);
+const result = Uint8Array.fromBase64("aGVsbG8sIFJlc3Qgb3VyIGhhckB0ZXIgYSBmb3JjZTo=");
+ 
+

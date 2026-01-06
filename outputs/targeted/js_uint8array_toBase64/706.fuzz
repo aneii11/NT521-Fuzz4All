@@ -1,0 +1,23 @@
+"use strict";
+const original = new Uint8Array([3, 4, 7, 9, 5, 2, 8, 4, 9, 8, 3, 2, 4, 9, 8, 10, 11, 4, 7, 5, 9, 8]);
+console.log(original);
+ 
+const originalCopy = original.slice();
+console.log(originalCopy);
+ 
+originalCopy[1] = 142;
+console.log(originalCopy);
+console.log(original);
+ 
+const originalArrayBuffer = original.buffer;
+const newIndex = 0;
+const intValue = 239;
+originalArrayBuffer[newIndex++] = intValue;
+console.log(originalArrayBuffer);
+originalArrayBuffer[originalArrayBuffer.length - 1 - newIndex] &= 248;
+console.log(originalArrayBuffer);
+ 
+ 
+ 
+ 
+ 

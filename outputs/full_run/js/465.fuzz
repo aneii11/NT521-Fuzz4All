@@ -1,0 +1,5 @@
+"use strict";
+let a = 2;
+let b = 0;
+const addNumbers = (a, b) => ((b = (b > 0)? b - 1 : 0), (a = (a < 10)? a + 1 : a), addNumbersOf(a, b, 0));
+console.log(a, addNumbers(a, a));

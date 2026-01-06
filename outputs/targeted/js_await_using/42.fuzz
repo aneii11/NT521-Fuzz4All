@@ -1,0 +1,8 @@
+"use strict";
+
+var Promise = require("bluebird");
+if (await Promise.resolve(true).then(() => ({ ok: true })).ok) {
+     
+     
+}
+ 

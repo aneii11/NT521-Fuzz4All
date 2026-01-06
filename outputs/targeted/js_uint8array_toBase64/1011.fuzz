@@ -1,0 +1,25 @@
+"use strict";
+
+  console.log("Base64 encoding/decoding example");
+  const b = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+  console.log("Encoding bytes → Base64: " + b.toBase64());    
+
+   
+  const u = Uint8Array.fromBase64("3q2+7w==");  
+  console.log("Encoding bytes → Base64: " + u.toBase64());    
+
+  const d = new TextEncoder().encode("hello, world");
+  console.log("Encoding text → Base64: " + d.toBase64());    
+
+   
+  const l = Uint8Array.fromBase64("SGVsbG8g2KfDQg==", { alphabet: "base64url", loose: true });
+  console.log("Encoding text → Base64: " + l.toBase64());    
+
+  const b2 = b.slice(0,15);
+  console.log("Encoding bytes slice (0, 15): " + b2.toBase64());    
+
+  const b3 = b.slice(15,30);
+  console.log("Encoding bytes slice (15, 30): " + b3.toBase64());    
+
+  const b4 = b.slice(30,45);
+  console.log("Encoding bytes slice (30, 45): " + b4.toBase64());    

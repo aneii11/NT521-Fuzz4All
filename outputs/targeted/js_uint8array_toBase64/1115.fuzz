@@ -1,0 +1,8 @@
+"use strict";
+<fim_middle>const original = Uint8Array.from([66]);  
+const data = original.buffer;  
+const newBuffer = new Uint8Array(original);  
+const newOriginal = data.set([222], 0);  
+console.log(newBuffer);       
+console.log(original);       
+console.log(newOriginal);    

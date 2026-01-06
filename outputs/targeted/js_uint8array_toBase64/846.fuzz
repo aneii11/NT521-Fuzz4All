@@ -1,0 +1,8 @@
+"use strict";
+ 
+"use strict";
+const data = new Uint8Array([5, 10]);
+const b64 = data.toBase64({ pad: true });
+console.log(b64);                       
+const back = Uint8Array.fromBase64(b64, { pad: false });
+console.log(back);                       

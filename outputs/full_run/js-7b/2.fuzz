@@ -1,0 +1,10 @@
+
+
+  /* const obj = {
+    foo: 42,
+    bar: 99,
+  };
+
+  Object.keys(obj).forEach(key => {
+    console.log(`${key}: ${obj[key]}`);
+  }); */

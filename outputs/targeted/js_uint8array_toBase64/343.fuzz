@@ -1,0 +1,7 @@
+"use strict";
+function fromBase64(b64String) {  
+  var encoder = new TextDecoder();  
+  var bufferView = encoder.decode(b64String);  
+  var decodedArrayBuffer = new Uint8Array(bufferView.buffer, bufferView.byteOffset, bufferView.byteLength);
+  return decodedArrayBuffer;  
+}

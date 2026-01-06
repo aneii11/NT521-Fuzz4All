@@ -1,0 +1,12 @@
+'use strict';
+"function f() { function g() { if (!this.b) { var h = Object.getOwnPropertyDescriptor(Array.prototype, 'push.length'); h = h.value.apply(this, arguments); console.log(%OptimizeFunctionOnNextCall(f)); return h.value;} else { return f.apply(this, arguments);} } this.b =!this.b; this.f.apply(h, g.arguments);} }";
+%PrepareFunctionForOptimization(f);
+Object.seal(Object);
+function p() { return f(); }
+Object.seal(p);
+ 
+"function f() { function g() { if (!this.b) { var h = Object.getOwnPropertyDescriptor(Array.prototype, 'push.length'); h = h.value.apply(this, arguments); console.log(%OptimizeFunctionOnNextCall(f)); return h.value;} else { return f.apply(this, arguments);} } this.b =!this.b; this.f.apply(h, g.arguments);} }";
+%PrepareFunctionForOptimization(f);
+Object.seal(Object);
+%OptimizeFunctionOnNextCall(f);
+f();  

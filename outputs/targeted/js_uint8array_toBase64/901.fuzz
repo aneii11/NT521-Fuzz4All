@@ -1,0 +1,17 @@
+"use strict";
+while (true) {
+	 
+}
+ 
+ 
+[
+  
+"JS",
+ "Promise",
+ "Set",
+ "Buffer",
+ "ArrayBuffer",
+ "FormData",
+ "WebAssembly",
+]
+ 

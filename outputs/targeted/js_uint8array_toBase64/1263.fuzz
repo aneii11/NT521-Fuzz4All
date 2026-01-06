@@ -1,0 +1,13 @@
+"use strict";
+try {
+  console.log(Uint8Array.of(1, 2, 4, 8, 16, 32).toBase64());
+} catch (err) {
+  console.error("Error: ", err);
+}
+"use strict";
+try {
+   
+  console.log(Uint8Array.of(1, 2, 4, 8, 16, 32).toBase64({ outsize: (byteLength) => byteLength * 2 }));
+} catch (err) {
+  console.error("Error: ", err);
+}

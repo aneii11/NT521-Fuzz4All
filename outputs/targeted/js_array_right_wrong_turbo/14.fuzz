@@ -1,0 +1,71 @@
+'use strict';
+
+
+var a = [];
+
+function f() {
+    function get(arr, idx) {
+        return arr[idx].data;
+    }
+
+    function set(arr, idx, val) {
+        arr[idx].data = val;
+    }
+
+    function append(arr, val) {
+        arr.push({ data: val });
+    }
+
+    function prepend(arr, val) {
+        arr.unshift({ data: val });
+    }
+
+    function sort(arr) {
+        var arr2 = [];
+        do {
+            var i = 0;
+            while (i < arr.length && arr[i].data == arr[i+1].data) {
+                i++;
+            }
+            arr[0] = arr[i];
+        } while (i < arr.length);
+        return arr;
+    }
+
+    get.length = 2;
+    append.length = 2;
+    set.length = 3;
+    prepend.length = 2;
+    sort.length = 1;
+
+    a.push({
+        name: '<NAME>',
+        get: a,
+        get_data1: a,
+        set: a,
+        set_data1: a,
+        append: a,
+        append_data1: a,
+        prepend: a,
+        prepend_data1: a,
+        sort: a,
+        sort_data1: a
+    });
+}
+
+for (var i = 0; i < 1_000; ++i) {
+    f();
+}
+
+for (var i = 0; i < 1_500; ++i) {
+    a[1].get();
+}
+
+ 
+String(a);
+String(a[1]);
+
+ 
+String(a[1].get_data1);
+String(a[0].get);  
+String(a[2].get);

@@ -1,0 +1,7 @@
+"use strict";
+function *gen2() {
+    let d = 0;
+for (;;) yield ++d + 1;
+try { yield* gen2(d++); await gen2(d++); }
+finally { d++; }
+}

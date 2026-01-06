@@ -1,0 +1,10 @@
+"use strict";
+  
+
+ 
+console.log(42);
+
+ 
+print(await 42);  
+
+ 

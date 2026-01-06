@@ -1,0 +1,20 @@
+'use strict';
+
+
+function wrap(f) {
+    return function () {
+        var args = arguments;
+        %PrepareFunctionForOptimization(wrap);
+        for (var i = 0; i < 100; ++i)
+            try {
+                %OptimizeFunctionOnNextCall(wrap);
+                f.apply(this, args);
+            } finally {
+                %PrepareFunctionForOptimization(wrap);
+            }
+        print('Done:'+ f.apply(this, args));
+    }
+}
+
+function f() { Array.prototype.sort.call(arguments); }
+var o = wrap(f); o(); o(); o(); o(); o(); o(); o(); o(); o(); o(); o(); o(); o();

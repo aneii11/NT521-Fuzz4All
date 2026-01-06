@@ -1,0 +1,4 @@
+"use strict";
+let text = new TextEncoder().encode("hello, world!");
+let b64 = text.encode("base64");                        
+let back = Uint8Array.fromBase64(b64);

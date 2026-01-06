@@ -1,0 +1,39 @@
+"use strict";
+
+(function() {
+    'use strict';
+
+     
+     
+
+    var extendStatics = Object.setPrototypeOf ||
+        ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+        function (d, b) { for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p]; };
+
+    function __extends(d, b) {
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null? Object.create(b) : (__.prototype = b.prototype, new __());
+    }
+
+    var Buffer = function() {
+        function Buffer(arg, encodingOrOffset, length) {
+            if (!(this instanceof Buffer)) { return new Buffer(arg, encodingOrOffset, length); }
+
+            switch (typeof arg) {
+                case 'number':
+                    if (typeof encodingOrOffset!== 'undefined' && typeof length === 'undefined') {
+                        length = encodingOrOffset;
+                        encodingOrOffset = void 0;
+                    }
+
+                    if (length > Buffer.poolSize) {
+                        throw new TypeError('The value'+ length +'is invalid for option "size"');
+                    }
+                    this.length = length;
+
+                    if (length) {
+                        this.parent = this.constructor = Buffer;
+                        this.fill(undefined, encodingOrOffset);
+                    }
+                   

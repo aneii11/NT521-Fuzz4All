@@ -1,0 +1,20 @@
+"use strict";
+try {
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const data = enc.encode("こんにちは世界!".trim());
+  const { value: str, byteLength: len } = data;
+  const { alphabet, pad, loose } = { 
+    alphabet: "base64", 
+    pad: true, 
+    loose: true
+  };
+  let b64 = b = data.toBase64({ alphabet, loose });
+  let result = Uint8Array.fromBase64(dec.decode(b64), { alphabet, len, pad, loose });
+  b64 = str.toBase64({ alphabet, len, pad, loose });
+  console.log(b64);
+  console.log(b64 === result.toString());
+} catch (err) {
+  console.error("Error", err);
+}
+console.log(Uint8Array.prototype);

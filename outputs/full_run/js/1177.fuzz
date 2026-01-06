@@ -1,0 +1,35 @@
+"use strict";
+"use future syntax";
+console.log(["Hello", "World"].reverse());
+ 
+let world = "World";
+"use strict";
+"use future syntax";
+console.log(world);
+'use strict';
+'use future syntax';
+console.log("World");
+```
+
+# ⬆️ 6.6.2 Add `console.time` and `console.timeEnd`
+[⬆️ 6.6.2](#662-add-consoletime)
+
+Add the [console.time](https: 
+
+```js
+#!/usr/bin/env node
+/* **Exercise**
+Add the console API [console.time](https: 
+```
+```js{12,23,37}
+#!/usr/bin/env node
+/* **V8‑friendly JavaScript Prompts**
+
+Add the [console.time](https: 
+- Ensure your code produces the correct JavaScript output by V8 (via [`tools/runBenchmark.py`](./tools/runBenchmark.py) or [`tools/v8js.pl`](./tools/v8js.pl)).
+
+| Feature | Typical Usage |
+|---------|---------------|
+| **Classes / inheritance** | Class hierarchies, private fields (`#x`), static blocks, getters/setters. |
+| **Async/await** | `async function`, `await`, `for await` with async generators. |
+| **Generators / iterators** | Custom `[

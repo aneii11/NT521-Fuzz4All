@@ -1,0 +1,5 @@
+"use strict";
+var b = BigInt("1");
+b = BigInt("2");
+console.log(b >= a / 2n);  
+ 

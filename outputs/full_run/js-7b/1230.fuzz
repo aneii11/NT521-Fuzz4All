@@ -1,0 +1,144 @@
+
+/*let url = 'https://example.org/my/page';
+const url = 'https://example.org/my/page';
+
+let myVar = 'global variable';
+function myFunc() {
+  // let variable = 'local variable'
+}
+class MyObj {}
+*/
+
+// let name = 'Ryan';
+// const name = 'Klaus';
+// console.log('Hello, I am', name);
+
+/*console.log(`This is some string text
+that can be split into multiple lines
+with no problem.
+`);
+*/
+
+/*const { name, age = 100 } = { name: 'Ryan', age: 29 }; // Destructuring
+console.log(`Hello, I am ${name}, and I have
+${age} years old.`);*/
+
+/*const name = ['First', 'Second'];
+console.log(name[0]);
+console.log(name[1]);*/
+
+/*const [n1, n2] = ['First', 'Second'];
+console.log(n1);
+console.log(n2);*/
+
+/*const firstName = 'Ryan';
+const lastName = 'Klaus';
+const fullName = `${firstName} ${lastName}`; // Template
+console.log(fullName);*/
+
+/*const name = '<NAME>';
+const split = name.split(' ');
+console.log(split.length);
+console.log(split[0]);
+console.log(split[1]);*/
+
+/*const text = 'This is some text';
+const replace = text.replaceAll('some', 'another');
+const match = text.matchAll(/some/g);
+console.log(replace);
+console.log(text);
+console.log(match);*/
+
+/*const value = name?.[0];
+if (typeof value === 'undefined') {
+  throw new Error('Name not found.');
+}
+console.log(value);*/
+
+/*const number = 1000;
+const numberString = number.toString();
+console.log(numberString);*/ 
+
+/*const text = 'this is a string';
+for (let char of text) {
+  console.log(char);
+}*/
+
+/*const data = 'hello,how are.';
+console.log(isWellFormed.call(data));
+function isWellFormed() {
+  return /^[\s\S]+$/.test(this);
+}
+console.log(isWellFormed.call(data));
+*/
+
+// import * as myModule from './my-module';
+/*import { sum } from './my-module';
+console.log(sum(10, 20));*/
+
+/*const name = null?? 'Klaus';
+console.log(name);*/
+
+/*const text = 'hello';
+const result = text.padEnd(11, '#');
+console.log(result);*/
+
+/*const text = 'hello';
+console.log(text.padStart(11, '#'));*/
+
+/*const text ='  hello    ';
+console.log(text.trimStart());
+console.log(text.trimEnd());*/ 
+
+/*try {
+  throw new Error(null);
+} catch (err) { // Optional catch binding
+  if (err.cause) {
+    console.log(`Error caused: ${err.cause}`);
+  }
+}*/
+
+/*const number = 100000000;
+console.log(number.toLocaleString('en-US'));*/
+
+/*async function someFunction() {
+  console.log('Before');
+  await new Promise((resolve) => {
+    setTimeout(() => {
+      console.log('Promised log');
+      resolve();
+    }, 2500);
+  });
+  console.log('After');
+}
+
+someFunction();*/
+
+/*const value = await someFunction();
+
+console.dir(value);
+
+function* generateNumbers(data) {
+  for (let num of data) {
+    yield num;
+  }
+}*/
+
+// const sequence = generateNumbers([3, 1, 4]);
+// for (let num of sequence) {
+//   console.log(num);
+// }
+
+/*async function* generateNumbers(data) {
+  for (let num of data) {
+    yield num;
+  }
+}*/
+
+// generateNumbers([3, 1, 4]).next().then((value) => {
+//   console.dir(value);
+// });
+
+/*const items = ['first','second', 'third'];
+for await (const item of withResolvers(items)) {
+  console

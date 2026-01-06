@@ -1,0 +1,10 @@
+"use strict";
+let a = "abc";
+let b = 3;
+let c = 4;
+let d = 6;
+let e = "a";
+let f = true;
+const addNumbers = (x) => parseInt(parseInt(a.toString()) + x.toString()) * parseInt(c.toFixed() + b.toString());
+const print = console.log; 
+print(addNumbers("b"));

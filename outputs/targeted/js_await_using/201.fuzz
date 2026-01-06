@@ -1,0 +1,4 @@
+"use strict";
+let v = 0;
+"using (let v = v + 42;)";
+ 

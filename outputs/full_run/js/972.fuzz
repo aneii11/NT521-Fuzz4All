@@ -1,0 +1,4 @@
+"use strict";
+a = BigInt("200");
+a--;
+console.log(a);

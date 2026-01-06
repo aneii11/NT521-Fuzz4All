@@ -1,0 +1,30 @@
+"use strict";
+const f = Symbol();
+const g = Symbol();
+const value = 1234n;
+let a = {
+    [g]: "helloWorld"
+};
+a[g] = "world";
+console.log(a[g]);
+const key = Symbol("key");
+for (let v of a) {
+    const value2 = a[v];
+    a[v] = 1234;
+}
+console.log(a[key]);
+console.log(a[key] = 12345);
+console.log(a[key] = 1234);
+console.log((a[key] = 1234), a[key], key);
+console.log(a[key2] = "new value");
+console.log(a[key2] = "value");
+console.log(a[key] = 1234);  
+console.log(a);
+"use strict";
+ 
+(f.toString = () => "Hello World!");
+console.log(f);  
+const b = f;
+b[g] = "Bye World!";
+console.log(f);  
+console.log(b);  

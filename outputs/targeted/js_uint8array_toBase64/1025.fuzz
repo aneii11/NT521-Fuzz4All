@@ -1,0 +1,6 @@
+"use strict";
+function decode(base64String, options) {
+	options = options || {};
+	const { alphabet = "base64", pad, loose } = options;
+	const decoded = new Int8Array(alphabet === "base64"? Buffer.from(base64String, "base64").toString("binary") : fromCharCode(base64String));
+	let padding = pad

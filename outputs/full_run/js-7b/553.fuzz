@@ -1,0 +1,4 @@
+;
+
+console.log("The new features of JavaScript are:")
+console.log(featureList)

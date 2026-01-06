@@ -1,0 +1,16 @@
+"use strict";
+const a = 3;
+const b = 4;
+const c = 5;
+addNumbers1(a, b, c);
+setTimeout(
+  0,  
+  1,  
+  1);  
+ 
+"use strict";
+const a = 3;
+const b = 4;
+const c = 5;
+console.log(addNumbers1(a, b,c));
+console.log( addNumbers2(a, b, c) );

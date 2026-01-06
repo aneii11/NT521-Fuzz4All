@@ -1,0 +1,38 @@
+"use strict";
+
+function byteToCharCode(value) {
+    return value;
+}
+
+function uint8ToCharCode(value) {
+    return value;
+}
+function charToByte(value) {
+    return value;
+}
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+/** * * Array * ** Functions are a powerful tool that allows you to implement a huge variety of functionality (manipulation, searching, filtering, etc.) without the need for lots of separate code. Instead, by providing an interface to that functionality, you can easily re-use your work.
+
+**Functions**  
+For a quick look at its syntax, the [Wikipedia article](https: 
+
+| Method |

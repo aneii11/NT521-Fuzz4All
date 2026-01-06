@@ -1,0 +1,46 @@
+"use strict";
+var x = [1, 2, 3];
+console.log(x + x);
+
+ 
+ 
+
+function compare(a, b, expected) {
+   
+   
+  if (a!== b) {
+    console.log(
+      JSON.stringify({
+        success: b!== undefined,
+        actual: b,
+        expected: expected
+      })
+    );
+  }
+
+  console.log(JSON.stringify({
+    success: a === undefined,
+    actual: a,
+    expected: expected
+  }));
+
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+
+  if (b!== undefined) {
+    if (a === undefined) return false;
+    return JSON.stringify(expected, null, 2) === JSON.stringify(a, null, 2);
+     
+     
+     
+     
+  }

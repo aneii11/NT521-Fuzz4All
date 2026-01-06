@@ -1,0 +1,20 @@
+"use strict";
+fetch("your-data.csv").then(function(response) {
+  return response.arrayBuffer();
+}).then(function(body) {
+  const bytes = new Uint8Array(body);
+  return bytes.toBase64({
+    alphabet: "base64",
+    pad: false,
+     
+    url: "url"
+  });
+}).then(function(base64) {
+  const restored = Uint8Array.fromBase64(base64, {
+    alphabet: "base64", url: "none"
+  });
+  const expected = "SGVsbG8gaW4=";
+  console.log("Actual", base64);
+  console.log("Restoring with", restored);
+  console.log(expected == base64 || new Uint8Array(base64).compare(restoring));
+});

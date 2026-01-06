@@ -1,0 +1,49 @@
+"use strict";
+
+
+ 
+var a = [1, "1"];
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+var p = new Proxy(a, {});  
+ 
+
+var p = new Proxy(a, {
+  get(o, key) {
+     
+     
+    if (!new.target) {  
+      if (o[key] === 1 || key === 1) return 2;   
+      else return 1;
+    }
+
+    console

@@ -1,0 +1,8 @@
+"use strict";
+const { name, version } = require("package.json");
+let result = Math.random();
+if (result > 0) {
+}
+else {
+    result = 0;
+}

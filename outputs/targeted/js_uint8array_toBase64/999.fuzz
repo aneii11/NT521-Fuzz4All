@@ -1,0 +1,27 @@
+"use strict";
+
+/* **Uint8Array Encoders/Decoders**
+
+| Kind | Signature | Purpose |
+|------|-----------|---------|
+| `Uint8Array.prototype.encode(encoding)` | Returns a Base64 or Base64url string encoding for the `encoding` or default encoding. |
+| `Uint8Array.prototype.decode(encoding)` | Returns the byte array with a different `encoding` (for example, a UTF‑8 string). |
+| `Uint8Array.prototype.subarray(start, end)`, `Uint8Array.from(data, start, end)` | Returns a new byte array starting at `start` and ending anywhere up‑to, but not including, `end`. |
+| `Uint8Array.prototype.toString([encoding])` | Retuns the UTF‑8 (or `encoding`) text representation of the `Uint8Array` (i.e., `'utf-8'`). |
+| `Uint8Array.from(arrayLike)` | Returns a copy of an array-like object (such as a string). |
+
+This table shows the kind of encoding and conversion that each method returns.
+
+| Kind | Base64  | Base64 URL | UTF-16 | UTF-32 |
+|------|---------|------------|--------|--------|
+| **String** | Yes     | Yes        | No     | No     |
+| **Buffer** | Yes, w/o padding | Yes, w/o padding | Yes, w/ padding | Yes, w/ padding |
+| **Numbers** | Yes, w/o padding | Yes, w/o padding | Yes, w/ padding | Yes, w/ padding |
+| **Boolean** (except ASCII strings) | Yes, w/o padding | Yes, w/o padding | Yes, w/ padding | Yes, w/ padding |
+| **DataView** | Yes, w/o padding | No            | No     | No     |
+| **Uint8Array** | Yes, w/o padding | No            | Yes   | Yes   |
+
+**Typical usage**
+
+ 
+const bytes

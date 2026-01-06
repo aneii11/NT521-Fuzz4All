@@ -1,0 +1,37 @@
+"use strict";
+try {
+  const bytes = new Uint8Array();
+  const b64 = bytes.toBase64();
+  bytes.length = 1024;  
+  console.log(b64);
+} catch (err) {
+  console.log("Error", err);
+}
+  {
+  const bytes = new Uint8Array();
+  bytes.length = 4106;
+  bytes.set([127, 0, 0, 1], 1);
+  const buf = bytes.buffer;
+  console.log(buf, new Uint8Array(buf));
+}
+"use strict";
+try {
+  const bytes = new Uint8Array();
+  bytes.set([127, 0, 0, 1], 1);
+  console.log(bytes.subarray(1));
+} catch (err) {
+  console.log("Error", err);
+}
+"use strict";
+try {
+  const bytes = new Uint8Array();
+  bytes.set([127, 0, 0, 1], 1);
+  console.log(bytes.subarray(5), bytes.subarray(5, 20), bytes.subarray(bytes.byteLength - 20));
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+ 
+ 
+ 
+"use strict";

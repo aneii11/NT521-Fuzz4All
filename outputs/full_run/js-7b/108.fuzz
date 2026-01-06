@@ -1,0 +1,115 @@
+
+
+let array = [7, "apple", [], {c: 8}, null];
+
+const [a, b, c, d, e] = array;  // Destructering
+/*
+const {a, b, c, d, e} = array;  // Also Destructering
+const [,,c] = array;
+a + " " + b + " " + e[2];  // With nullish coalescing
+array[3].c = 7;  // With read-only properties (no setter)
+let x = a + b + c + d;
+x *= 2;
+
+let obj = {
+    a: 8,
+    c: 9,
+    d: 16,
+    e: 17,
+};
+
+let {a, c,...x} = obj;  // With rest/spread
+
+String.raw`Hi \u0065\u{20b4}`;
+String.raw({raw:`Hi`});
+String.raw({rawValue:`Hi`})  // Same as above
+String.raw({0:`Hi`, 1: `e`, 2:String.fromCodePoint(10198)})  // Template literals
+
+// Arrow Functions
+let sum = (a, b) => a + b;
+
+(a, b) => {
+    console.assert(a === 1, `${a} is not 1`);
+    console.assert(b === 2, `${b} is not 2`);
+}
+sum(1, 2);
+a + b;  // Not arrow function!
+
+// Classes
+class Point {
+    
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+    }
+    
+    get dist() {
+        return Math.hypot(this.x, this.y);
+    }
+}
+
+class Line {
+    
+    constructor(point1, point2) {
+        this.start = point1;
+        this.end = point2;
+    }
+    
+    get length() {
+        return this.start.dist + this.end.dist;
+    }
+}
+
+// Private/Protected fields and accessors with static blocks
+class Car {
+    static #wheels = 4;
+    
+    #engine = 1800;
+    #color = "#123456";
+    
+    static {
+        assert(Car.#wheels === 4, "Wrong number of wheels");
+    }
+    
+    constructor(public make, model) {
+        this.model = model;
+    }
+    
+    start() {
+        console.log("Moving");
+    }
+    
+    info() {
+        console.log(`Model: ${this.model}, Engine: ${this.#engine}, Color: ${this.#color}`);
+    }
+}
+Car.start = () => console.log("Doing it.");  // Static methods or properties
+Car.#engine = 1999;  // Won't work
+Car.prototype.start = () => console.log("Doing it.");  // Non-static methods or properties
+Car.prototype.#engine = 1999;  // Works, will be attached to all instances
+assert(Car.#wheels === Car.wheels === 4, "Wrong static properties or methods");
+
+// Generators
+function* aGenerator() {
+    yield "Hello";
+    yield "World";
+	return "Done";
+}
+
+[...aGenerator(), 7, false];  // Iterator
+for (const e of aGenerator()) {
+    console.log(e);
+}
+
+// Async/await
+(async () => {
+    let res = await (async () => "Hello")();
+    assert(res === "Hello", "Wrong async return");
+    console.log("Done");
+})();
+
+// Top-level await
+(async () => {
+    assert(await import("./foo") === true, "Wrong import");
+    console.log("Done");
+})();

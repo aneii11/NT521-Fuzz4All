@@ -1,0 +1,27 @@
+"use strict";
+
+ 
+const base64 = "The quick brown fox jumps over the lazy dog"
+   
+ 
+ 
+const base64Enc = new TextEncoder().encode(base64);
+ 
+ 
+const base64ToDataView = new DataView(
+  new Uint8Array(base64Enc).buffer, 0, base64Enc.length
+);
+console.log(base64ToDataView.getUint32(0, true));  
+ 
+
+ 
+const arrayLength = 1e7;  
+const encoded = new Uint8Array(arrayLength);  
+const chunkSize = 2 * 0x40;  
+for (let i = 0; i < encoded.length; i += chunkSize) {
+  encoded.set(String.fromCharCode(...randomBytes(chunkSize)).split(""), i);
+}
+const base64Enc = new TextEncoder().encode(
+  Utf16.fromCodeUnits(String.fromCharCode(...array))),
+);
+ 

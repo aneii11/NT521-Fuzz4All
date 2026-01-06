@@ -1,0 +1,16 @@
+
+const n = 1,
+    sum = () => {
+        return (n += n), n;
+    },
+    max = (x, y) => x > y? x : y,
+    getFirstElement = collection => collection[Object.keys(collection).values().next().value],
+    checkOdd = number => number % 2;
+console.log(sum());
+console.log(max(14, -3));
+console.log(getFirstElement({
+    a: 42,
+    b: 102,
+    c: 152
+}));
+console.log(checkOdd(3));

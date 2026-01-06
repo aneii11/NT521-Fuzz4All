@@ -1,0 +1,22 @@
+"use strict";
+
+ 
+
+ 
+
+import "https://deno.land/std@0.52.0/testing/asserts.ts";
+ 
+
+interface TestMethods {
+    runTest: (name: string, method: () => void, title: readonly [string, number, number], testFunction?: (this: TestingController, controller: TestingController) => any) => any
+}
+Deno.test(
+    {
+        name: "toBase64",
+        timeout: 1000,
+        fn: () => {
+            return assert(false, {message: "ToBase64 method needs work."});
+        },
+    } as TestMethods
+)
+

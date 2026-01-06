@@ -1,0 +1,24 @@
+"use strict";
+const mutated = new Uint8Array(10);
+const origBase64url = new Uint8Array(10);
+origBase64url.set([55, 139]);
+const orig = "Hello World".codePointAt(0);
+const orig2 = Uint8Array.from(orig.codePoints());
+orig2[0] = orig2[0] + 10;
+origBase64url.set(origBase64url);
+console.log(origBase64url);
+console.log(origBase64url.toString());
+console.log(origBase64url.toBase64({ pad: false }));
+console.log(origBase64url.toBase64({ alphabet: "base64url", pad: false }));
+console.log("done");
+/* **Array Buffer Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `ArrayBuffer.prototype.toBase64(options?)` | Returns a string representation of the array buffer as Base64. |
+| `ArrayBuffer.prototype.fromBase64(base64String, options?)` | Creates an array buffer from a Base64 string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set.  
+- `pad`: `true` (default) or `false` — include or omit padding (`=`).  
+- `strict`: `false` (default) or `true` — fail if the input `ArrayBuffer`

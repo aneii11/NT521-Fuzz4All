@@ -1,0 +1,52 @@
+
+
+var a = { }; //{}
+var b = 'abc';
+
+var obj = {
+    a: 1,
+    b: false,
+    c: null,
+    d: undefined,
+    method1() {
+
+    }
+}
+
+//
+
+let a1 = 1;
+let a3 = a1++; // a3 = 2
+
+
+let a2 = [2,1,3,4,5,67,3,4,2,9,0,42];
+
+let index = 0;
+let x;
+while (x = a2[index], index < a2.length) {
+    console.log(x); //2 //1 //3 //4 //5 //67 //3 //4 //2 //9 //0 //42
+}
+
+for (let a of a2) {
+    console.log(a); // 2 // 1 // 3 // 4 // 5 // 67 // 3 // 4 // 2 // 9 // 0 // 42
+}
+
+const a4 = a2[1]+a2[a2.length-1];
+console.log(a4); //33
+
+const a5 = a2[1]+a2[a2.length-2];
+console.log(a5); //32
+
+a2.every((num, idx) => {
+    console.log(`${num}/${idx}`);
+    return num >= 30;
+});
+
+// let str = '012345';
+// for (let num of str.matchAll(/(\d)/g)) {
+//     console.log(num); //'1' // '2' // '3' // '4' // '5'
+// }
+
+// var str = 'JavaScript is fun'; //string
+// console.log(str[^3]); //v
+// console.log(str[0] + str[^3]); //JavaScript is f

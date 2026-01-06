@@ -1,0 +1,41 @@
+"use strict";
+
+
+var encode = function(data, options = {}) {
+    var text = data.toString();
+    var alphabet = options.alphabet || "base64";
+    alphabet = alphabet.trim().toLowerCase();
+    if (alphabet!== "base64" && alphabet!== "base64url") throw Error("Invalid alphabet: " + alphabet);
+    alphabet = alphabet.toUpperCase();
+    var pad =!!options.pad;
+    var loose =!!options.loose;
+    if (pad &&!loose) {
+        text = text.replace(/(/g, "\\(").replace(/\)/g, "\\)");
+        text = text.replace(/\*/g, "\\*");
+    }
+    return [...text].map(function (b) {
+        return alphabet.charAt(b);
+    }).join("");
+};
+
+[ 
+"3q2+7w==",
+"aGFuZ2U=",
+"ZXhhbXBsZQ==",
+]
+ 
+.map(function(bytes) {
+    bytes = new Uint8Array(bytes);
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}).map(console.log)  
+<fim_middle>
+};
+
+encode("hello, world", { alphabet: "base64url", pad: true })  
+ 
+
+encode(new Int32Array([255, 255, 255, -1, 8]));  
+encode(new Int32Array([0xFFFFFFFF]), { alphabet: "base64url", pad: true });  
+encode(new Int32Array([8, 19, 20]), { alphabet: "base64", pad: true }) === "cHgy"  
+
+encode(new Uint8Array([1, 2, 3]), { alphabet: "base64", pad: true })  

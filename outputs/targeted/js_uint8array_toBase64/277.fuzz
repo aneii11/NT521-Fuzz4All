@@ -1,0 +1,7 @@
+"use strict";
+let u = "";
+function fromBase64() {  
+    return new TextDecoder("utf-8").decode(u);  
+}
+ 
+"use strict";

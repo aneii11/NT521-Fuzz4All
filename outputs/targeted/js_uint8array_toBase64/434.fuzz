@@ -1,0 +1,28 @@
+"use strict";
+
+
+class Base64Utils {
+    static generateBase64String = (bytes) => {
+        const data = new Uint8Array(bytes);
+
+         
+        const b64 = data.toBase64();
+
+        return b64;
+    }
+
+    static decodeBase64String = (b64String, { alphabet = "base64", pad = true } = {}) => {
+         
+        if (!pad) {
+            if (alphabet == "base64") b64String += "=".repeat(4 - b64String.length % 4);
+            else b64String += "=".repeat(4 - b64String.length % 4);
+        }
+
+         
+        const bytes = decodeURIComponent(escape(b64String));
+        const data = new Uint8Array(bytes);
+
+        return data;
+    }
+}
+export { Base64Utils }

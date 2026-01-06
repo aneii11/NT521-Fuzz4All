@@ -1,0 +1,35 @@
+"use strict";
+const bytes = new Uint8Array([
+    0x5a, 0x76, 0xde, 0xad, 0xbe, 0xef
+]);
+bytes[7]++;
+ 
+const bundle = require("bundle");
+ 
+const view = bundle.create(bundle.import(Uint8Array, true));
+ 
+view.bytes[7]++;      
+
+const view = new Uint8Array(2);
+view.set(bytes);
+view[7]++;
+console.log(view);  
+
+console.log(view);  
+
+const view = new Uint8Array([
+    0xde, 0xad, 0xbe, 0xef
+]);
+view.clamp(0, 7);  
+console.log(view);  
+view[7]++;
+console.log(view);  
+
+var reader = new TextEncoder().encode("hello, world");
+while (reader.read()) {
+    console.log(reader.getUInt16());
+}
+ 
+ 
+ 
+ 

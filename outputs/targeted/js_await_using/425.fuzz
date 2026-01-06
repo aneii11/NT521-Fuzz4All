@@ -1,0 +1,2 @@
+"use strict";
+"var gen = gen(); var x = ""; for await (var (y) of gen) { x = y.toString(); } console.log(x);";

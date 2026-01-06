@@ -1,0 +1,9 @@
+"use strict";
+async function get(name) {
+    for (let i = 0; i < 3; ++i) {
+        name = await name;
+    }
+    console.log(`${name} is done`);
+}
+get(`world`);
+

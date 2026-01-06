@@ -1,0 +1,35 @@
+"use strict";
+let d = 0;
+async function gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;) f++; yield d; } finally { d++; } };
+ 
+
+
+ 
+function *gen2() {
+  yield 0;
+  yield 1;
+}
+
+ 
+function* gen3() {}
+
+function* gen4() {
+  yield 0;
+  yield 1;
+
+  function gen5() {
+    yield *gen2();
+    yield *gen3();
+    yield *gibberish(gen2);
+    yield *gibberish(gen3);
+  }
+
+  yield *gen5();
+}
+
+const generator = gen4();
+
+while (true) {
+  if (await generator.next())
+    d++;
+}

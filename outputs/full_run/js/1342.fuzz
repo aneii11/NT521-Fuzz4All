@@ -1,0 +1,67 @@
+"use strict";
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+ 
+let i = 0;
+for (let e of [1, 1, 1]) {
+    if (i == 5) break;
+    i++;
+}
+let x = document.createElement("x");
+x.x = document.createElement("x");
+x.x.name = "hi";
+console.log(x);
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.log("World");
+
+ 
+console.log("Hello");
+console.log("World");
+
+let o = {
+    a: {b: {b: {b: {b: document}}}}
+};
+console.log(...Object.keys(o.a.b));
+console.log(...Object.keys(o.a.b.b));
+console.log(...Object.keys(o.a.b.b.b));
+console.log(...Object.keys(o.a.b.b.b.b));
+
+ 
+let a = 7;
+while (a--) {
+    console.log(a);
+    console.log("Hello");
+    console.log("World");
+}
+
+ 
+let i = "";
+try {
+    if (!i) console.log(1 / 0);
+} catch (e) {}
+console.x = "World";
+let j = i;
+
+ 
+let o = {
+    a: 1,
+    b: 2
+};
+let a;
+switch (o) {
+    case 0: a = 2.5; break;
+    case 1: a = 5; break;
+    default: a = 4; break;
+}
+
+console.log(a);
+
+function foo()
+{
+}

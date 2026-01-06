@@ -1,0 +1,115 @@
+`
+
+/*
+    -   Write down all the ways how you’d rewrite a for...of loop.
+
+        for (let index of array.entries()){
+            //do smth
+        }
+        for (let index = array[array.length - 1]; index > 0; index--){
+            //do smth
+        }
+
+        for (index of array) { //loop through array
+            //do smth
+
+        }
+        for (j = n-1;j >= 0;j--){
+            //do smth
+        }
+
+    -   Use reduce() and filter() to remove values (numbers) and keep the names.
+
+        let firstNames = array.reduce(function(acc, current){
+            if(typeof current === "string"){
+                acc.push(current);
+            }
+            return acc;
+        }, []);
+
+
+
+
+    -   Write a function which finds the longest word in an array of words (array of strings).
+     */
+
+
+ // var array = ['one', 'two', 'three', 'four', 'five','six','seven','eight'];
+//
+// console.log(array.sort(function (a, b) {
+//     if(a.length > b.length) {
+//         return -1;
+//     }
+//     if(a.length < b.length) {
+//         return 1;
+//     }
+//     return 0;
+// }));
+//
+
+// console.log(firstObject());
+// console.log(secondObject());
+// function firstObject() {
+//     return { name : "Maria", age : 43, job : "Designer"};
+// };
+//
+// function secondObject() {
+//     return { name : "Vasily", age : 45, job : "Programmer"};
+// };
+
+
+
+
+//
+//
+// console.log(array.sort(function (a, b) {
+//     if(a.age > b.age) {
+//         return 1;
+//     }
+//     if(a.age < b.age) {
+//         return -1;
+//     }
+//     return 0;
+// }));
+//
+// function Person(name,age) {
+//     this.name=name;
+//     this.age=age;
+// }
+//
+//
+// console.log(new Person( "Vasiliev","45"));
+//
+// function max (a, b) {
+//     if(a > b){
+//         return a;
+//     }else {
+//         return b;
+//     }
+// }
+//
+//
+//
+// max (1,10);
+
+
+
+// /*
+//     Замени введённый текст на следующий пример:
+        Взеши с собачки на бегу.
+         Пятна. Зацепи.
+         На лошадь двигайся.
+          Пять шагов, десять — пять шагов, сто — сто шагов.
+         Беги. Зацепи. Четыре пальца в каждой руке.
+          Пять шагов, десять — пять шагов, сто — сто шагов.
+         Удари. Потеря с собаки. Зацепи.
+         Вперед, вперед, вперед.
+
+
+//    Текст
+
+//   */
+
+
+
+

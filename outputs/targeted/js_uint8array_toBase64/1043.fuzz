@@ -1,0 +1,5 @@
+"use strict";
+ 
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);                      
+console.log(toBase64(bytes));   
+const b64 = toBase64(bytes

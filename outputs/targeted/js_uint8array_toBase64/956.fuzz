@@ -1,0 +1,17 @@
+"use strict";
+console.log(Uint8Array.fromBase64("3q2+7w==", { padding: { decode: "URL-SAFE" } }));
+"use strict";
+const d = new DataView(new Uint8Array([104, 101, 108, 108, 111, 45, 119, 97, 115, 107]));
+console.log(d.getUint16(0, true));  
+console.log(d.getUint8(2, true));  
+console.log(d.getUint16(2, false));  
+console.log(d.getUint8(4, true));  
+console.log(d.getUint16(4, false));  
+console.log(d.getUint8(6, true));  
+console.log(d.getUint16(6, false));  
+console.log(d.getUint8(8, true));  
+console.log(d.getUint16(8, false));  
+console.log(d.getUint8(9, true));  
+console.log(d.getUint16(9, false));  
+console.log(d.getUint8(10, true));  
+console.log(d.getUint16(10, false));  

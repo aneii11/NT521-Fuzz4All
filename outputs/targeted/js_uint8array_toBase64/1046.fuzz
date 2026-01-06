@@ -1,0 +1,8 @@
+"use strict";
+const base64 = {
+	toBase64(uint8Array, options) {
+		if (typeof uint8Array[0] === "undefined") throw "invalid Uint8Array";
+		options = options || {};
+		const { alphabet = "base64", pad, loose } = options;
+		const base64 = alphabet === "base64"
+			? Buffer.

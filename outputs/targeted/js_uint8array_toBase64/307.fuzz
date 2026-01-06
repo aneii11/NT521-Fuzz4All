@@ -1,0 +1,21 @@
+"use strict";
+function fromBase64() {  
+    var decoder = new TextDecoder("utf8");
+    var text = decoder.decode(atob("<KEY>));
+}
+function fromBase64Url() {
+    var charCode = parseInt(atob(argString), 36);
+    var decoder = new TextDecoder("utf8");
+    console.log(decoder.decode(charCode)[0]);
+}
+/* To reduce memory consumption: consider doing conversions between Uint8Array and DataView / DataView to/from binary, JSON, etc. */
+"use strict";
+function asBinary() {
+    var dataView = new DataView(new Uint8Array([0xde, 0xad, 0xbe, 0xef]));
+     
+}
+function asJSON() {
+     
+}
+function asBinaryFromUint16() {
+    var dataView = new DataView(

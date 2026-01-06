@@ -1,0 +1,21 @@
+"use strict";
+const base64url = 'f<KEY>';
+const base64 = base64url.replace(/-/g, "+").replace(/_/g, "/");
+
+const view = new DataView(new Buffer(base64, "base64"));
+const uint8 = view.getUint8();
+console.log(uint8);
+ 
+
+console.log(Uint8Array.fromBase64(base64, { padding: { decode: "ISO-8859-1" } }));
+ 
+"use strict";
+const badText = "§¶®ÂÃ©";
+const b64 = Uint8Array.fromBase64(badText, { alphabet: "base64", pad: false, padEnd: true } );
+<fim_middle>console.log(0x245);  
+
+"use strict";
+ 
+"use strict";
+const data = new Uint8Array([255, 196, 131, 53]);
+console.log(Uint8Array.fromBase64(data.toBase64(), { padding: { encode: "NO-WRAP"

@@ -1,0 +1,2 @@
+"use strict";
+"class Foo { get v() { return 1234; } async* asyncStuff(); await using (const v = await using (const v = 1234) yield v; await using (yield v; yield v) yield) yield { await v = 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999; yield 1234; }; }; await foo.asyncStuff().next();";

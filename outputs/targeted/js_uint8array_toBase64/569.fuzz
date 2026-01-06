@@ -1,0 +1,11 @@
+"use strict";
+const b64Data = "3y4k50545461746102610322656404666f6f05";
+const urlB64 = b64Data.toBase64({ alphabet: "base64url" });
+console.log(b64Data === urlB64);
+console.log(b64Data);  
+console.log(urlB64);  
+"use strict";
+"use strict";
+"use strict";
+"use strict";
+/* **Uint8Array

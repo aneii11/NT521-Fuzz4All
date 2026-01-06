@@ -1,0 +1,39 @@
+"use strict";
+
+
+ 
+
+ 
+const x = 0xf0;
+console.log(new Uint8Array([x]).toBase64());       
+console.log(new Uint8Array([0xf0]).toBase64());      
+console.log(new Uint8Array([0x12, 0x34]).toBase64());  
+console.log(new Uint8Array([0x08, 0x08, 0x08]).toBase64());   
+
+ 
+function fromBytes(b) { return new Uint8Array([b]); }
+console.log(fromBytes(0x67).toBase64());        
+console.log(fromBytes(0x6D).toBase64());        
+console.log(fromBytes(0x49).toBase64());        
+
+ 
+var x = new Uint8Array([0xf0, 0x12, 0x34]);
+console.log(x.toBase64());  
+
+ 
+var y = fromBytes(0x67);
+console.log(y.toBase64());      
+
+ 
+const str = "Lorem ipsum dolor sit amet";
+const xBytes = fromBytes(97);  
+console.log(fromBytes("Hello").toBase64());   
+
+ 
+const str2 = "RmFyQmFyZQ==";
+const yChars = fromBytes("Hello".codePointAt(0));  
+console.log(yChars.toBase64());     
+
+ 
+const str3 = "Lorem ipsum";
+const yBytes = new TextEncoder().encode(str3);  

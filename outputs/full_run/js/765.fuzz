@@ -1,0 +1,8 @@
+"use strict";
+const a = (() => 2);
+console.log(a());
+ 
+```
+
+In addition, this test verifies that if a non‑standard JS object has a `[Symbol.isConcatSpreadable]` method, it’s used as fallback for `toString`, which is usually in-efficient because most objects have no `toString` method.  (For example, `JSON.parse({ "key_x" : "value" })` results in a `JSON.stringify` equivalent of `JSON.parse({ "key_x" : "[object Object]" })`).  If it has no method, then `toString` is called on the result of the `Object.prototype.toString` method.
+

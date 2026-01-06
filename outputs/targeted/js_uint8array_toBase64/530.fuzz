@@ -1,0 +1,20 @@
+"use strict";
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const bytesHex = new Uint8Array([
+    0xDE, 0xAD, 0xBE, 0xEF
+]);
+console.log(Uint8Array.from([
+    0x01, 0x02, 0x03, 0x04
+]));
+console.log(UInt8Array.from([
+    0xFF, 0xFF, 0xFF, 0xFF
+]));
+console.log(encoder.encode("hello", { throwIfSurrogate: false }));
+console.log(decoder.decode(encoder.encode("hello", { throwIfSurrogate: true })));
+console.log(encoder.encode("hello", { flush: true }));
+console.log(decoder.decode(encoder.encode("hello", { flush: true })));
+ 
+ 
+ 
+ 

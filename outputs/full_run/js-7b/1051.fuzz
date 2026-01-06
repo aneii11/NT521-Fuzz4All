@@ -1,0 +1,7 @@
+
+let i,j,arr=new Array(10);
+for(i=0;i<10;i++){
+  arr[i]=137;
+}
+j=(arr[3]++)*114;
+ 

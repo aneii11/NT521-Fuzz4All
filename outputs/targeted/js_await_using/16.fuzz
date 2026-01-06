@@ -1,0 +1,8 @@
+"use strict";
+
+var asyncTest = (function () {
+     
+});
+var test = 2;
+asyncTest();
+setTimeout(function () { return console.log(test); }, 500);

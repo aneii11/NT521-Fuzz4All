@@ -1,0 +1,7 @@
+"use strict";
+function mutate() { "a" += "a";  } 
+generateAndPrint(x => x);
+ 
+"use strict";
+var gen = generateAsync(x => x);
+gen.next();  

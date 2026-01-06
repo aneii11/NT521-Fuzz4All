@@ -1,0 +1,19 @@
+"use strict";
+
+
+(function (asyncUsing) {
+     
+    let numberArray = [];
+    let i;
+    for (i = 0; i < 10000; ++i) {
+        numberArray.push(i);
+    }
+
+    asyncUsing(numberArray, async function iterator(element) {
+        console.log(element);
+        return element;
+    }).then(function (arrOfResults) {
+        console.log("Results", arrOfResults);     
+        console.log(typeof (arrOfResults));    
+    });
+}(asyncUsing));

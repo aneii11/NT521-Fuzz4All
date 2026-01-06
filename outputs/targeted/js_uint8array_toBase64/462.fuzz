@@ -1,0 +1,2 @@
+"use strict";
+console.log(Uint8Array.fromBase64("eJwVZ44e12Q2/g0n0z4/4f18v9fC63ZfU="));

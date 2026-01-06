@@ -1,0 +1,2 @@
+"use strict";
+"function* gen() { for (let d of [...(yield 0)]) yield d; try { for (let d of [...(yield d++ + 1)]) yield d; } finally { --d; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";

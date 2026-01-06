@@ -1,0 +1,29 @@
+"use strict";
+data = new Uint8Array([
+    51, 68, 117, 109, 101, 86, 111, 95, 89
+]);
+data[7]++;
+const restored = Uint8Array.fromBase64(b64, { alphabet: "base64" });
+console.log(restored[7]);
+
+var x = new Uint8Array(5);
+String.fromCharCode(0xA1);  
+x.copyWithin(1, 1);  
+x[1] = 97;  
+console.log(x[0] + ", " + String.fromCharCode(x[1]));  
+console.log(x.toString(), x.toString(36));  
+
+ 
+ 
+ 
+"use strict";
+var data = new Map( [
+         ["abc", "YmFy"],
+         ["123", "MTMw"],
+         ["é", "e"],
+         ["0123456789", "AQo="]
+    ] );
+var x = [];
+data.forEach(( e ) => x.push(encodeURIComponent(e)));
+ 
+ 

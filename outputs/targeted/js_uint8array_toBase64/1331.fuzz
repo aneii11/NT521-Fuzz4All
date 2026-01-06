@@ -1,0 +1,9 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from("こんにちは世界!".split(""));
+  const b64 = bytes.toBase64({ alphabet: "base64 url safe" });
+  const d = window.atob(b64);
+  console.log(String.fromCharCode(...new Uint8Array(d)));
+} catch (err) {
+  console.error("Error", err);
+}

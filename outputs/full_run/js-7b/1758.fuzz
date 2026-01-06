@@ -1,0 +1,169 @@
+
+
+// Using let and const
+const name='Rizwan'
+let age=45
+
+const greet=()`Hello there ${name}, you're ${age} old`
+let message=greet()
+console.log(message)
+age=36
+message=greet()
+console.log(message)
+
+// optional chaining (?.)
+var getInfo=function(obj){
+  return obj?.info?.age || "No info for this user"
+}
+console.log(getInfo())
+console.log(getInfo({info:{age:55}}))
+console.log(getInfo({info:{friend:-1}}))
+
+// nullish coalescing (??)
+var getInfo=function(obj){
+  return obj?.info?.age?? "No info for this user"
+}
+console.log(getInfo())
+console.log(getInfo({info:{age:55}}))
+let data= "Hello JS"
+console.log(`Escaped new line character: ${data.replaceAll("\n","\\n")}`)
+
+// logical assignment (&&=, ||=,??=)
+let age=15
+age += 10
+age && (age += 1)
+console.log(age)
+age ||= 60
+console.log(age)
+
+// numeric separators (1_000_000)
+for(let i=0; i<1_000_000; i++){
+ console.log(i)
+}
+
+// Arrow functions 
+let greet=name=>`Hello there ${name}`}
+console.log(greet('Rizwan'))
+let name='Rizwan'
+let capitalize=name=>{
+    name=name.toLowerCase()
+    const str=name.split('').map(letter=>letter.toUpperCase()).join('')
+    return str
+}
+
+console.log(capitalize())
+
+let capitalize=name=>
+    name.toLowerCase()
+       .split('')
+       .map(letter=>letter.toUpperCase())
+       .join('')
+console.log(capitalize('Rizwan'))
+
+class Animal{
+    constructor(){
+     this.legs=3
+     this.speak=function(){
+        console.log('Grrrrr')
+     }
+    }
+}
+class Cat extends Animal{
+   constructor(){
+      super()
+      this.age=10 
+   }
+}
+let cat=new Cat()
+cat.speak()
+console.log(cat.age)
+
+// Classes with inheritance
+class Animal {
+    constructor(legs ='4', age=3){
+        this.legs=legs
+        this.age=age
+    }
+    speak(){
+        console.log("I don't want to speak")
+    }
+}
+
+class Cat extends Animal{
+    constructor(){
+       super()
+       this.name='Mex'
+    }
+}
+let cat=new Cat()
+console.log(cat.age)
+console.log(cat.name)
+
+// private fields & methods
+class Animal{
+   constructor(legs,age,gender){
+      this.legs=legs
+      this.age=age
+      this.gender=gender
+   }
+
+   _privateMethod(){
+   console.log('I am a private method')
+   }
+
+   publicMethod(){
+      console.log('I am a public method')
+   }
+
+   set age(age){
+      if(typeof age!== 'number')
+       throw new Error("age must be a number")
+      this._age=age
+       console.log('A setter was called')
+   }
+
+   get age(){
+       return this._age
+   }
+}
+let cat=new Animal(2,12,'male')
+console.log(cat.age)
+cat.age=true
+console.log(cat.age)
+cat._privateMethod()
+cat.publicMethod()
+console.log(cat._age)
+
+const {name,legs}=cat
+// const {name}=cat
+console.log(name)
+console.log(legs)
+
+// static blocks
+class Animal{
+   static defaultLegs='4'
+   static defaultAge=3
+   constructor(){
+      this.legs= Animal.defaultLegs
+   }
+}
+
+let animal=new Animal()
+console.log(animal.legs)
+
+// private fields & accessors
+let name='James'
+class Animal{
+   constructor(legs= Animal.defaultLegs){
+      this._legs=legs
+   }
+
+   set legs(value){
+       if(typeof value!= 'number')
+       throw new Error('Legs must be numeric')
+       this._legs=value
+   }
+
+   get legs(){
+       return this._legs
+  

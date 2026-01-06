@@ -1,0 +1,2 @@
+"use strict";
+"let v = (async function() { return 1234; })(); v++; await using (v++) throw 1234;";

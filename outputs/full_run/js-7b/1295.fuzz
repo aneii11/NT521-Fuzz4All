@@ -1,0 +1,168 @@
+
+
+  let  a ='abc'
+  console.log(
+    a?.[0]
+    )
+  console.log(
+    a?[0]
+    )
+  console.log(
+    a[0]?? 'abc'
+    )
+  console.log(
+    a?? 'abc'
+    )
+  console.log(
+    100_000
+    )
+  console.log(
+    `abc${123}`
+    )
+  console.log(
+    'abc'.padStart(4)
+    )
+  console.log(
+    'abc'.padEnd(4)
+    )
+  console.log(
+    'abc'.trimStart()
+    )
+  console.log(
+    'abc'.trimEnd()
+    )
+  console.log(
+    'abc'.replaceAll('ab', '12')
+    )
+  console.log(
+    // 'abc'.matchAll('abc')
+    3
+    )
+  console.log(
+    Object.values({
+      123: 321
+    })
+    )
+  console.log(
+    Object.entries({
+      123: 321
+    })
+    )
+  console.log(
+    Object.fromEntries([
+      [123, 321]
+    ])
+    )
+  console.log(
+    Object.hasOwn({
+      123: 321
+    }, 123)
+    )
+  console.log(
+    Object.groupBy([
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ], () => 1)
+    )
+  console.log(
+    [1, false, 2, null].includes(2)
+    )
+  console.log(
+    [1, false, 2, null].flat()
+    )
+  console.log(
+    [1, false, 2, null].flatMap((e) => [123, e])
+    )
+  console.log(
+    [1, 2, 3].findLast((e) => e < 3)
+    )
+  console.log(
+    [1, 2, 3].findLastIndex((e) => e < 3)
+    )
+  console.log(
+    [1, 2, 3].toReversed()
+    )
+  console.log(
+    [1, 2, 3].toSorted()
+    )
+  console.log(
+    [1, 2, 3].toSpliced(1, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    )
+  console.log(
+    [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ].with(() => 1)
+    )
+  console.log(
+    2 ** 3
+    )
+  console.log(
+    BigInt(321)
+    )
+  console.log(
+    /(?<=xy)z/.test('xyz')
+    )
+  console.log(
+    /(?<name>[A-Z][a-z]*)/.test('FirstName')
+    )
+  console.log(
+    /(?<name>[A-Z][a-z]*)/g.exec('FirstName')
+    )
+  console.log(
+    /(?<name>[A-Z][a-z]*)/d.exec('FirstName')
+    )
+  console.log(
+    /(?<name>[A-Z][a-z]*)/v.exec('FirstName')
+    )
+  console.log(
+    /(?<!^)(?!$)abcd/.test('abcd')
+    )
+  console.log(
+    (p = {
+      get x() {
+        throw new Error('x!')
+      }
+    }).x!
+    )
+  console.log(
+    ({
+      get x() {
+        throw new Error('x!')
+      }
+    }).x!
+    )
+  console.log(
+    Promise.allSettled([new Promise(function (resolve, reject) { throw new Error('abc') }), new Promise(function (resolve, reject) { return resolve('') })]).finally((e) => Promise.reject(e)).catch((e) => e)
+    )
+  console.log(
+    Promise.any([new Promise(function (resolve, reject) { throw new Error('abc') }), new Promise(function (resolve, reject) { return resolve('') })]).finally((e) => Promise.reject(e)).catch((e) => e)
+    )
+  console.log(
+    Promise.withResolvers({}, (r) => {
+      return Promise.reject(new Error('abc'))
+      r.resolve('')
+    }, null, false)
+    )
+  console.log(
+    [for (

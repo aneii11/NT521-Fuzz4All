@@ -1,0 +1,27 @@
+"use strict";
+const foo = function () {
+    const name = "John";
+    name.toString();
+    x;
+};
+let x = foo();
+ 
+"use strict";
+const v8 = new V8(function () {
+    const v0 = new Uint8Array([1, 32]);
+    v0.fill("\0");
+}, {
+  globalData: [],
+  globalNames: [],
+  globalPropertyNamesLength: 0,
+});
+var v1 = v8.execute(1);
+ 
+"use strict";
+let m = 14;
+class B {
+    [Symbol.foo](a) {
+    }
+    [Symbol.foo]() {
+    }
+}

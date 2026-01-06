@@ -1,0 +1,35 @@
+"use strict";
+
+
+class U8b {
+   
+  toBase64(value, options = {}) {
+    const b64 = new TextEncoder().encode(toString.call(value));
+    const b64Url = (options.alphabet === "base64url")? b64 : encode.toUtf16(b64);
+
+    if (options.pad) {
+      return padStart(`${b64Url}`, b64Url.length % 3, "=");
+    }
+     
+    return b64Url;
+  }
+
+   
+  static fromBase64(base64, options = {}) {
+    base64 = base64.replace(/[^A-Za-z0-9\-\+]/g, "");
+
+    const b64 = [];
+    const alph = options.alphabet || "base64";
+    if (alph === "base64url") {
+       
+      base64 = `${base64}==`;
+    }
+    for (let i = 0; i < base64.length;) {
+      const next = base64.charAt(i++) + (i === base64.length && base64.length!== 4? "=" : "");
+      const a = alphabet.indexOf(next);
+      if (a < 0) {
+        throw new RangeError("Invalid base64 chunk");
+      }
+      b64.push(a);
+    }
+    let

@@ -1,0 +1,41 @@
+"use strict";
+
+
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const b64 = bytes.toBase64();           
+
+const decoded = Uint8Array.fromBase64("3q2+7w==", { alphabet: "base64", pad: false });
+console.log(decoded.reduce(function (a, b) { return a ^ b;}));  
+
+const data = new Uint8Array([0xba, 0x81, 0x04, 0x03]);
+const b64 = data.toBase64();           
+const data2 = Uint8Array.fromBase64(b64, { alphabet: "base64" });
+console.log(data2.length);               
+console.log(data2[0]);                    
+console.log(data2[1]);                    
+console.log(data2[2]);                    
+console.log(data2[3]);                    
+console.log(data2[4]);                    
+console.log(data2[5] === 208);               
+console.log("hello" === data2.toView().getUint16(5, true));  
+
+ 
+const buffer = new ArrayBuffer(8);
+const view = new Uint32Array(buffer);
+view[0] = 0xdeadbeef;
+
+const b64 = data.toBase64({
+  alphabet: "base64",
+  pad: false,
+  loose: false
+});
+
+const data2 = Uint8Array.fromBase64(b64, {
+  alphabet: "base64",
+  pad: false,
+  loose: false,
+   
+});
+
+const view2 = new Uint32Array(buffer);
+console.log(new

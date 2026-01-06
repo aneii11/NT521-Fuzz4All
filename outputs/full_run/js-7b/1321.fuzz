@@ -1,0 +1,6 @@
+
+const square = function (number) { // (1)
+  return number * number; //(2)
+};
+//(1) Function Definition
+//(2) Function Call

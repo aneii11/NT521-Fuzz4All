@@ -1,0 +1,19 @@
+"use strict";
+
+
+const buffer = [0xCA, 0xFE, 0xBA, 0xBE, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F];  
+const uint8a = new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength);  
+
+const text = Uint8Array.from(buffer).toString("utf8");  
+const utf8a = new TextEncoder().encode(text);      
+const b64a = uint8a.toBase64();               
+
+console.log(utf8a);                
+console.log(b64a);                 
+
+const view = new DataView(new ArrayBuffer(32));
+const slice = Buffer.from("74657374", "utf-8");
+const byteOffset = Buffer.from("01234567", "hex").byteOffset;  
+const byteLength = Buffer.from("08070605", "hex").byteLength;  
+const b64Array = Buffer.from("74657374", "utf-8").toString("base64");  
+view.setUint8(byteOffset, slice.readUInt8(0));        

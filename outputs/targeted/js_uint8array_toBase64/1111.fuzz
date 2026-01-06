@@ -1,0 +1,6 @@
+"use strict";
+const data = Uint8Array.from([0xff, 0xfd, 0x00, 0x01]);
+ 
+new Uint8Array(6).set([...data,...data]);  
+ 
+ 

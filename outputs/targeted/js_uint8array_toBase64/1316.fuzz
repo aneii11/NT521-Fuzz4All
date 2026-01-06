@@ -1,0 +1,18 @@
+"use strict";
+const obj = new Uint8Array();
+obj[1] = 0x74;  
+const b64 = bytes.toBase64();
+obj[1] = 0;   
+const b641 = bytes.toBase64();
+console.log(b64, b641);             
+console.log(obj.buffer, b64, b641);   
+console.log(String.fromCharCode(...b64));   
+console.log(String.fromCharCode(...b641));  
+
+ 
+const [base64, bytes1] = bytes.toBase64();
+const [base641, bytes2] = bytes.toBase64({ pad: false });
+/*
+ 
+ 
+const b64urlStr = "eyJhcHBDb2libGUiOiJodHRwOi8vbWFyZG9tZS5vcmcvZ2x5bWVudCIsIOki

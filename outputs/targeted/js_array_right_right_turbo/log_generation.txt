@@ -1,0 +1,2393 @@
+[VERBOSE] /* Implement function f() that uses Array methods. Phase1: correct warm-up (stable numeric arrays), then %PrepareFunctionForOptimization(f); warm-up calls; %OptimizeFunctionOnNextCall(f); Phase2: optimized call also correct usage. Print observable result; avoid infinite loops; keep <= 40 lines. */
+'use strict';
+[VERBOSE] /* Implement function f() that uses Array methods. Phase1: correct warm-up (stable numeric arrays), then %PrepareFunctionForOptimization(f); warm-up calls; %OptimizeFunctionOnNextCall(f); Phase2: optimized call also correct usage. Print observable result; avoid infinite loops; keep <= 40 lines. */
+'use strict';
+[VERBOSE] /* Implement function f() that uses Array methods. Phase1: correct warm-up (stable numeric arrays), then %PrepareFunctionForOptimization(f); warm-up calls; %OptimizeFunctionOnNextCall(f); Phase2: optimized call also correct usage. Print observable result; avoid infinite loops; keep <= 40 lines. */
+'use strict';
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+function f() {}
+module['exports'] = f;
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+var N = 40;
+var n = 0;
+function f() {
+    console.log(new Promise(function (resolve) {
+        var array = [];
+        for (var i = 0; i <= N; i++) {
+            array[i] = 'foo';
+        }
+        array[i] = 'bar';
+        resolve(array);
+    }).then(function (res) {
+        for (var i = 0; i <= N; i++) {
+            if (res[i] === 'foo') {
+                n++;
+            }
+        }
+    }));
+}
+f();
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+function f() {};
+
+ 
+f.prototype = {};
+f();
+
+ 
+
+function f() {}
+
+let result = f();
+assert.sameValue(result, f);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+ const {codePointAt} = require('./_string-get-regex-exec'); const global = new Function('return this;')();
+let ERROR = (key) => `Unexpected argument: ${String(key)}`;
+const $d = /(?:[^.]*?)\1|\[(?:[^[\]]*?]|['"])(?:\\(?:\r\n|[\s\S]))*?\2/g;
+$d.lastIndex = -1;
+const runTimes = 300_000;
+let result = 0;
+for (let i = 0; i < global.Array.length; i++) {
+    let val = global.Array[Symbol.iterator]();
+    $d.lastIndex = -1; // Clear index to iterate over new string
+    let str = '';
+    while (!val.done) {
+        str += String.fromCodePoint(codePointAt(val, i));
+        val = $d.exec(str);
+    }
+    if (str === '') {
+        val = $d.exec(val.value);
+        if (val) {
+            ++result;
+            break;
+        }
+        return;
+    }
+    let [_, x, y] = val;
+    let marr = /^([A-Za-z])$/.exec(x);
+    if (marr) {
+        ++result;
+        [x] = [y];
+         
+    }
+    if (x === y) {
+        continue;
+    }
+    $d.lastIndex = y + x.length;
+    val = $d.exec(y);
+     
+    const match = $d.exec(y);
+    let flag = 2;  
+    while (match) {
+        marr = /^([A-Za-z])$/.exec(match[1]);
+        if (marr) {
+            global.Array[Symbol.iterator] = () => {
+                yield match[1];
+                flag = flag? 3 : 2;
+            };
+            let targ; val = $d.exec(y);
+            while (val) {
+                 
+                 
+                 
+                 
+                 
+                if (flag >= 2) {
+                    targ = val[1].length + val[1].split("").length;
+                    if (targ === match[1].length + match[1].split("").length) {
+                        yield val[1];
+                    }
+                }
+                val = $d.exec(y);
+            }
+            return;
+        }
+        ++result;
+        [_, x, y] = match;
+    }
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+if (!this) {
+    throw new Error('Cannot call optimized function on top-level.');
+}
+function f(a) {
+    a[a].constructor === Array;
+    a.length === undefined;
+    const [x] = a;
+    x === 0;
+    0 / x === NaN;
+}
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+var a2 = [];
+var b2 = [10, 10];
+var c2 = [];
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+var x;
+[...x][0] = x = x.length? undefined: Object;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+function f() {
+}
+
+f();
+%OptimizeFunctionOnNextCall(f);
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+var a;
+var b;
+function funWithoutSideEffects() {
+    var lengthArr = [];
+    var size = 100;
+    for (b = 0; b < 10000; b++) {
+        lengthArr.push(b);
+    }
+    console.log("lengthArr: ", lengthArr);
+    console.log("lengthArr[1]: ");
+    lengthArr[1];
+}
+funWithoutSideEffects();
+if(!isNaN(arguments){
+    for (a = 0; a < 200; a++) {
+        (function (a) {
+            %PrepareFunctionForOptimization(funWithoutSideEffects);
+            funWithoutSideEffects();
+            %OptimizeFunctionOnNextCall(funWithoutSideEffects);
+            a = 3;
+        })(a);
+    }
+}
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+assertEq(f(), 3);
+assertEq(f(1), 1);
+assertEq(f(2, 3), 2);
+assertEq(f(1, 2), 2);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+Array.prototype.reverse = function() {
+  this.length;  
+  return Array.prototype.reverse.call(this);
+};
+
+Object.defineProperty(Array.prototype,'subarray', {
+  value: function(begin, end) {
+    return Array.prototype.subarray.call(this, begin, end);
+  }
+});
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+function f() {
+    let array = [];
+
+    Object.setPrototypeOf(array, Array.prototype);
+
+     
+    (0, _helpers.forIn)(_ARRAY, (index, value) => {
+        array[index] = value;
+    }, () => {
+        for (let i = 0; i < 10 * 40; i++) {
+            array[array.length] = i;
+        }
+        return true;
+    }, {
+        value: 1
+    });
+}
+
+_helpers.printResults(f);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+function f() {
+  this[2] = 0;
+}
+f();
+f.length = (40);
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+function f() {
+    let i = 0;
+    let arr = [1, 2, 3, 4, 5];
+    while (i < 40) {
+        i++;
+        console.log(arr.push(Array(2)));
+        if (arr[i][0] > 2) {
+            break;
+        }
+    }
+    return arr;
+}
+
+%PrepareFunctionForOptimization(f);
+console.log(f());
+console.log('After optimizing');
+%OptimizeFunctionOnNextCall(f);
+console.log(f());
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+function f() {
+     
+    let data1 = [1, 2, 3, 4, 5, 6, 7];
+    let data2 = data1.filter(v => v <= 3);
+    data2[0] = 4;
+    let data3 = data1.filter(v => v > 3);
+    let data4 = data1.every(item => item <= 3);
+    data3[0] = 9;
+    let data5 = data1.some(item => item > 3);
+    data4[0] = true;
+
+     
+    let data6 = data5? [true, false, true, null] : [null, null, null, false];
+    let data7 = data5? [true, false, true, null] : [null, null, null, false];
+    let data8 = data5? [true, false, true, null] : [null, null, null, false];
+    let data9 = data5? [true, false, true, null] : [null, null, null, false];
+
+    return [data1, data2, data3, data4, data5, data6, data7, data8, data9];
+}
+
+function check(value) {
+    assert.isFunction(value, 'isFunction');
+     
+     
+     
+    assert.throws('function returned', TypeError, value);
+    assert.return(value);
+}
+
+ 
+check(f);
+done();
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+function f(values) {
+    return Math.max(...values);
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+ 
+ 
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+function f(n) {
+   
+}
+
+f(4);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+function f(r1, r2, r3) {
+   console.log('r1=' + r1);
+   console.log('r2=' + r2);
+   console.log('r3=' + r3);
+   return r3 ** 2 * r1 + r2;
+}
+
+f([1]);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+const assertAsmJs = require("../testRuntime/assertions/asmjs");
+
+function testArrayPrototypeMethods() {
+  let f = function () {
+    assertAsmJs.assertTrue("method name", this.name === "Array.prototype.reduce");
+    assertAsmJs.assertEquals(0, this.length - 1 + parseInt(this.__proto__ === Array.prototype? "1" : "0"));
+
+    assertAsmJs.assertEquals("", this.reduce((p, c) => {
+      return p + c + " |";
+    }, ""));
+  };
+
+   
+  %PrepareFunctionForOptimization(f);
+  f();
+  %OptimizeFunctionOnNextCall(f);
+
+   
+  f();
+
+   
+  f();
+  f();
+  assertAsmJs.assertFalse(f);
+}
+
+testArrayPrototypeMethods();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+function f(a, b, f, i) {
+  a.foo[i] = 2 + i;
+  if ("bar" in a) a.foo[i] += 3;
+  if ("quz" in a) {
+    if (f) a[f]++;
+    else a["quz"]++;
+  }
+  return a;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+var array = [4, 2, 6, 1, 0];
+
+function main() {
+   
+  var arr = [];
+  var i = 0;
+  arr.length = 20;
+  for (; i < 21; ++i) arr[i] = (function() {
+    try {
+       
+      return ++i;
+    } catch (e) {
+      return e;
+    }
+  }());
+  print(arr);
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+ 
+function test(array) {
+    var str = '';
+    array.forEach(function(el) {
+        str += el.toPrecision(2) +'';
+    });
+    return str;
+}
+
+noInline(test);
+
+ 
+ 
+
+function print(array, array2) {
+    array.forEach(function(el) {
+        print('%g ', el);
+        if (array2) {
+            print("%g:", array2[el-1]);
+        }
+    });
+    print('\n');
+}
+
+ 
+var array = [5, 6, 7, 15];
+var array2 = [12, 22, 32];
+
+print(test(array), array2? test(array2) : '');
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+function f() {
+  var arr = [];
+  Array.prototype.push.apply(arr, arguments);
+   
+   
+}
+f();
+
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+
+
+var valueOf = require('./utils').valueOf;
+
+function foo(array) {
+
+	var len = array.length;
+
+	 
+	let sum = array.reduce(function(x, y) { return x + y; }, 0);
+
+	 
+	return valueOf(sum);
+}
+
+
+if (typeof assert === 'undefined') {
+	var assert = require("assert");
+	var check = require("check-more-types");
+}
+
+ 
+
+['reduce','reduceRight'].forEach(function(method) {
+	Array.prototype[method] = function f() {
+		return Array.prototype[method].apply(this, arguments).apply(this, arguments.length > 0? arguments : [0]);
+	};
+});
+
+Object.assign(Array.prototype, require('./f'));
+check(foo, "f(array)(int)", [[]]);<fim_middle>
+
+
+ 
+var checkObservable = require("./common");
+
+it('returns 42', checkObservable.property(foo, [], 42));
+
+
+ 
+Object.assign(Array.prototype, {
+	indexOf: function(value)  {
+		return Array.prototype.indexOf.apply(this, arguments).apply(this, arguments.length > 0? arguments : [0]);
+	}
+});
+it('detects indexes that change at end', function() {
+	assert(!Array.prototype.indexOf.apply(this, [2,1]));
+});
+it('detects indexes that change at beginning', function() {
+	assert(!Array.prototype.indexOf.apply(this, [1,2]));
+});
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+ 
+function f() {
+  return Array.isArray([]);
+}
+
+assertThrows(f);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+var a = [];
+function f() {
+    a.push(a.length);
+    return a[a.length - 1];
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+let f = function f(a,b) { return a.length + b.length; }
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Implement function f() that uses Array methods. Phase1: correct warm-up (stable numeric arrays), then %PrepareFunctionForOptimization(f); warm-up calls; %OptimizeFunctionOnNextCall(f); Phase2: optimized call also correct usage. Print observable result; avoid infinite loops; keep <= 40 lines. */
+'use strict';
+function f() {
+  var arr = [];
+  Array.prototype.push.apply(arr, arguments);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+/* Please create a semantically equivalent program to the previous generation */
+'use strict';
+
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  f();
+  Array.prototype.push.apply(arguments, arguments);
+}
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = [];
+  arr.push.apply(arr, arguments);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+var g = function() {};
+function f(a, b, c) {}
+ 
+f(1, 2, 3);
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  return Array.prototype.push.apply(undefined, arguments);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply (undefined)');
+ 
+'use strict';
+function f() {
+  var arr = [];
+  var args = [].slice.call(arguments);
+  for (var i = 0; i < args.length; i++)
+    arr.push(args[i]);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+<fim_middle>function f1() {
+    var arr = [];
+    ['b', 'c'].forEach(function(e) {
+        arr.push(e);
+    });
+}
+f();
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+function f(){}
+f.prototype = Array.prototype;
+var array = [];
+array.push(f);
+ 
+'use strict';
+function g(f) {
+  f.field_called = true;
+}
+function f() {
+  g(array);
+}
+if (typeof reportCompare === 'function')
+  reportCompare(2, f.field_called, 'Function called as a field with non-function prototype (not supported)');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = [];
+  for (var i = arguments.length - 1; i >= 0; --i)
+    arr[i] = arguments[i];
+  for (i = 0; i <= 40; ++i) {
+    Array.prototype.push.apply(arr, arguments[]);
+  }
+}
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+let i = 1; var arr = [];
+while (true) {
+  if (++i < (2? 3 : 4)) {
+    arr[0] = null;
+  }
+  else {
+    break;
+  }
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = new Array(3, 4);
+  arr.__proto__ = Array.prototype.constructor.prototype;
+  arr.__proto__.__proto__ = Object.getPrototypeOf(arr);
+  arr.__proto__.__proto__.__proto__ = Object.getPrototypeOf(arr);
+  arr.__proto__.__proto__.__proto__.__proto__ = Object.getPrototypeOf(arr);
+}
+f();
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+var foo = f;
+function innerBar(array) {
+  var bar = array.concat();
+  bar[0] = bar;
+}
+innerBar(new Array(1));
+if (typeof reportCompare === 'function')
+  reportCompare(EXPECTED, actual, 'Array.prototype.concat');
+function foo() {
+  var outerArr = new Array(2);
+  outerArr[0] = outerArr;
+  var innerArr = [];
+  innerArr[0] = innerArr;
+
+  for (var i = 0, x = foo, y = x; i < 50; i++) {
+    if (x instanceof Array) {
+      y = x.concat();
+    }
+    if (x instanceof Array) y = foo.call(x);
+    x = y;
+  }
+
+  if (typeof reportCompare === 'function')
+    reportCompare(EXPECTED, actual, 'Array#concat');
+}
+foo();
+if (typeof reportCompare === 'function')
+  reportCompare(EXPECTED, actual, 'Array#concat as a function');
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  Array.prototype.push.apply(arguments, arguments);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f()
+{
+  function g() {}
+  var arr = [];
+  Array.prototype.push.apply(arr, arguments);
+  eval("function t(){};t.prototype = Array.prototype")
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+ 
+'use strict';
+function f() {
+  function g() {}
+  var arr = [];
+  function h(){}
+  1234567[h] = "hi";
+  eval("function t(){};t.prototype = Array.prototype")
+}
+assertEquals(typeof t, 'object');
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+<fim_middle>function f() {
+  var arr = [];
+  [...arr] = arguments;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype[Symbol.iterator].apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+<fim_middle>function f() {
+  var arr = new Array(1);
+  arr.push = function() {};
+  arr.push.apply(arr, arguments);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.push.apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = new Array();
+  arr.push.apply(arr, arguments);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+var f = function() { };
+f.prototype.x = 0;
+f.prototype.y = 1;
+new f.prototype;
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'new f.prototype');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = [];
+  arr = Array.prototype.unshift.apply(arr, arguments);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.unshift.apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  return args[0];
+}
+var arr = [1];
+var args = [2, 3];
+arr.push.apply(arr, args);
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = [];
+  arr.push(...arguments);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+
+}
+ 
+if (typeof reportCompare === 'function')
+  reportCompare(Error(expected), typeof f(), 'Object.prototype.f does not return a boolean or an object');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = [];
+  arr.push(17);
+  return arr;
+}
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+Object.prototype.a = 0;
+ 
+f();
+if (typeof reportCompare === 'function') reportCompare(expected, actual, 'Object');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = {};
+  Object.prototype.push.apply(arr, arguments);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Object.prototype.push.apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+ 
+var arr = [];
+Array.prototype.push.apply(arr, arguments);
+ 
+if (typeof reportCompare === 'function')
+  reportCompare(expected, arr, 'Array.prototype.push.apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+var testArr1 = Array.prototype.concat.call([], arguments);
+var testArr2 = testArr1.concat.apply([], arguments);
+if (typeof reportCompare === 'function') {
+  reportCompare(expected, testArr1, 'Array.concat.call');
+  reportCompare(expected, testArr2, 'Array.concat.apply');
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  return Array.prototype.foo.apply(this, arguments);
+}
+var o = function () {
+  var arr = [];
+  Array.prototype.push.apply(arr, arguments);
+  return f.apply(-5);
+}
+"use strict";
+var c = false;
+try {
+   
+  f.apply(-5);
+} catch (e) {
+  c = (e instanceof RangeError);
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = [];
+  arr.indexOf.apply(arr);
+}
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+Array.prototype.push.apply(a, arguments);
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+Array.prototype.pop = function() {
+  throw'msg';
+};
+function testCall(f) {
+  return f.apply(null, arguments);
+}
+function f() {
+  testCall([1, 2, 3]);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.pop');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [];
+  arr1[0] = 1;
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Implement function f() that uses Array methods. Phase1: correct warm-up (stable numeric arrays), then %PrepareFunctionForOptimization(f); warm-up calls; %OptimizeFunctionOnNextCall(f); Phase2: optimized call also correct usage. Print observable result; avoid infinite loops; keep <= 40 lines. */
+'use strict';
+function f() {
+  var arr1 = [];
+  arr1[0] = 1;
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+/* Implement function f() that uses Array methods. Phase1: correct warm-up (stable numeric arrays), then %PrepareFunctionForOptimization(f); warm-up calls; %OptimizeFunctionOnNextCall(f); Phase2: optimized call also correct usage. Print observable result; avoid infinite loops; keep <= 40 lines. */
+'use strict';
+
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  if (true)
+    return 4242;
+  return 42;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array (length)');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [];
+  arr2[0] = 1;
+  arr2.splice(0, 1)[0];
+  arr2[0]++;
+  arr2[0]++;
+  arr2[0]++;
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [];
+  for (var i = 0; i < kLoopIterations; i++) {
+    arr2[i] = i;
+  }
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.reduce');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [];
+  arr1.splice.apply(arr1, []);
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+ 
+'use strict';
+var arr1;
+function f() {
+  arr1 = [];
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var b;
+  var result = new Array();
+  return (b = result)[0] = 42, result;
+}
+expect(f()).to.deep.equal(new Array(42));
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.concat');
+ 
+'use strict';
+function f(n) {
+  return n.concat([]);
+}
+f(new Array(2));
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.concat');
+ 
+'use strict';
+function f(n) {
+  return n.concat([]);
+}
+f(new Array(0));
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = [];
+  for (var i = 0; i < 256 | 0; ++i)
+    arr[i] = 1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.sort');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [];
+  arr2.splice(0, 1);
+  arr2 = arr2.splice(0, 1);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.forEach');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [];
+  arr2[0] = 1;
+  return arr2.splice(1, 0);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(
+    '[[Prototype]],__proto__',
+    'Array.prototype.splice.call(arguments, "2")',
+    'Array.prototype.splice.call(arguments, "1")'
+  );
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [];
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(1, 0, 'Array.prototype.push');
+function f() {
+  var i;
+  var arr3 = [];
+  for (i = 0; i < 3; ++i) arr3[i] = 0;
+  arr3[2] = 1;
+  return arr3;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare('3', '0', 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [];
+  arr1.splice(0, 3);
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [];
+  arr2.push.apply(arr2, arguments);
+  return arr2;
+}
+f([], 2, [3]);
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+
+ 
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var a = [1, 2];
+  return a.splice(0, a.length);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [];
+  for (var i = 0; i < Number(arguments[0]); i++)
+    arr1.push(i);
+  return arr1;
+}
+f(5, 4);
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.concat');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [];
+  var arr2 = [25];
+  arr1.splice(0, arr2.length, arr1);
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push and Array.prototype.unshift');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [];
+  for (var i = 1; i < 40; i++)
+    arr1[5 * i] = arr1[5 * i - 1] + arr1[5 * i - 2] + arr1[5 * i - 3] +
+                 arr1[5 * i - 4] + arr1[5 * i - 5];
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.sort');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [];
+  arr1[0] = 1;
+  return arr1.pop();
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.pop');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [];
+  arr1[0] = 1;
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [1];
+  var arr2 = [1];
+  arr1.splice(2,1);
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [];
+  arr1.length = 0;
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.length');
+ 
+'use strict';
+var called = 0;
+(function() {
+  var arr1 = [23];
+  arr1[24] = 2;
+  try {
+    arr1.splice(24);
+  } catch (ex) {
+    if (called++ == 0)
+      reportCompare(expected, String(ex), 'Array.prototype.splice with negative index');
+  }
+  if (called!= 1) {
+    throw "Expected exception thrown (called = " + called + ")";
+  }
+  reportCompare(true, true, 'Array.prototype.splice with negative index')
+})();
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [42];
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [];
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.map');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [];
+  arr1[1] = 1;
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = {};
+  arr1[0] = 1;
+  return arr1;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+f = [1];
+f.splice(0, 0);
+if (typeof reportCompare === 'function')
+  reportCompare(1, f.size);
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [];
+  arr1[0] = [4];
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [];
+  if (!('length' in arr1)) {
+    arr1.length = 0;
+    arr1.push(0);
+  }
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.reverse');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [];
+  var idx = arr2.length;
+  var o = arr2.splice;
+  o.call(arr2, idx);
+  return o;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [1, 2];
+  arr2[0] = arr2[1];
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  return Array(0, 1, 2);
+}
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+var arr1 = new Array(1);
+var n = 1024;
+
+for (var i = 0; i < n; i++) {
+  var arr1 = new Array(1);
+  arr1.length = 1;
+  arr1[0] = 0;
+  (function() {
+    arr1.splice(0, 5, 1);
+  })();
+}
+
+ 
+'use strict';
+'var obj = {};'
+'obj.length = 0;'
+'obj.foo = "bar";'
+'eval("obj.fizzbuzz()");'
+'console.log(obj);'
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Implement function f() that uses Array methods. Phase1: correct warm-up (stable numeric arrays), then %PrepareFunctionForOptimization(f); warm-up calls; %OptimizeFunctionOnNextCall(f); Phase2: optimized call also correct usage. Print observable result; avoid infinite loops; keep <= 40 lines. */
+'use strict';
+function f() {
+  var arr2 = [1, 2];
+  arr2[0] = arr2[1];
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+/* Please create a semantically equivalent program to the previous generation */
+'use strict';
+
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+var array = [];
+for (var i = 0; i < 5; ++i) { array.push(i) }
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [1, 2, 3, 4, 5, 6];
+  arr1[2] = arr1[0];
+  return arr1;
+}
+f();
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = [1, 2];
+  var n = 20;
+  var i;
+  var x;
+  if (n < 0) {
+    n = Math.max(0, ar.length + n);
+    x = arr[0];
+    for (i = 0; i < n - 1; i++) {
+      arr[i] = arr[i + 1];
+    }
+    arr[n - 1] = x;
+    return arr;
+  }
+  for (i = 0; i < n - 1; i++) {
+    if (n-1 == arr[i+1]) {
+      arr[i] = arr[i+1];
+      arr.length--;
+      n--;
+    }
+    else
+      arr[i] = n-1;
+  }
+  return arr;
+}
+function g() {
+  return f().splice(0, 40);
+}
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice(n)');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = [];
+  arr.splice(0, 0, 3);
+  return arr;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  function arr2() {}
+  arr2[0] = arr2;
+  return arr2;
+}
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [true, function () {});
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.filter');
+ 
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f(x, y, z) {
+  return x || y || z;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Function.prototype.call');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+return true;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+return {};  
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = [1, 2];
+  arr[1] = arr[2];
+  return arr;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f(a) {
+  a.splice(0, 1);
+}
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+var arr = [1, 2, 3];
+arr.splice(0, 1);
+arr.splice(1, 4);
+arr.splice(2, 0, 'a');
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.join');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+var expected = [1, 2, 1, 2];
+function f() {
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, f());  
+ 
+'use strict';
+Array.prototype.filter.call(undefined);
+var actual = Array.prototype.filter.call([5, undefined], function() { return false; });
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.filter supports non-numeric elements and/or non-indexes');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [1, 2];
+  arr2[0] = arr2;
+  arr2.splice(1, 1);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+<fim_middle>function f() {
+  var arr2 = [1, 2];
+  arr2.splice(0, 1, 3, 4);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+var f1 = function f1(a) {
+  a.splice(0, 1);
+  var b = a || [];
+  b.splice(0, 0,'s');
+  b.splice(1, 0, 1)[0];
+  return a === b;
+};
+if (typeof reportCompare === 'function')
+  reportCompare(expected, f1({}), 'Array.prototype.splice');
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var b = 0;
+  while (!isNaN(b) && ~b.toString().indexOf('-')) {
+    b = +b - 1;
+  }
+  return b;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'NaN check');
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'parseFloat conversion');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+    var arr2 = [1, 2];
+    arr2[0] = 3;
+    try {
+        arr2[1] = arr2.splice(0, 1);
+    } catch (e) {
+        r = 1;
+    }
+    return arr2[0];
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push');
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr1 = [1, 2, 3];
+  arr1[1] = 4;
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  function splice() {
+    function new_arguments() {
+      var new_array = new Array(arguments.length);
+      while (arguments.length--) {
+        new_array[arguments[arguments.length]] = arguments[arguments.length];
+      }
+      return new_array;
+    }
+    var arguments_ = new_arguments(arguments);
+    return arguments[0] === undefined? arguments : (arguments[0] + '').split(',').map(function(x) {
+      return parseInt(x) || 0;
+    });
+  }
+  return splice;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice (arguments)');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = new Uint16Array(1)[0];
+  arr2 = arr2;
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Uint16Array');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [1, 2];
+  arr2.splice(1, 0, 3);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+ 
+'use strict';
+function f() {
+  var arr2 = [1, 2];
+  try {
+    arr2.splice(10);
+  } catch (e) {
+  }
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+var s = [];
+for (var i = 0; i < 5; i++) {
+  s[i] = i;
+}
+ 
+ 
+s[0] = 0.9;
+f(s);
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'for in (ES6-like)');
+ 
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  a[42] = a;
+  return a;
+}
+f();
+if (typeof reportCompare === 'function') {
+  reportCompare(expected, actual, 'Object.defineProperty');
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  return Array.prototype.splice.call([1], 1);
+}
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f(){ }
+f()
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f2() {
+  let arr2 = [1, 2];
+  arr2[0] = arr2[1];
+  return arr2;
+}
+f2();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    arr2++;
+  }
+  return arr2;
+}
+f();
+ 
+'use strict';
+function f() {
+  var arr2 = [1, 2];
+  arr2.splice(0,2,3);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Implement function f() that uses Array methods. Phase1: correct warm-up (stable numeric arrays), then %PrepareFunctionForOptimization(f); warm-up calls; %OptimizeFunctionOnNextCall(f); Phase2: optimized call also correct usage. Print observable result; avoid infinite loops; keep <= 40 lines. */
+'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    arr2++;
+  }
+  return arr2;
+}
+f();
+function f() {
+  var arr2 = [1, 2];
+  arr2.splice(0,2,3);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+/* Implement function f() that uses Array methods. Phase1: correct warm-up (stable numeric arrays), then %PrepareFunctionForOptimization(f); warm-up calls; %OptimizeFunctionOnNextCall(f); Phase2: optimized call also correct usage. Print observable result; avoid infinite loops; keep <= 40 lines. */
+'use strict';
+
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    arr2++;
+    arr2[1]++;
+  }
+  return arr2;
+}
+f();
+function f() {
+  var arr2 = [1, 2];
+  arr2[1] = 3;
+  arr2.splice(0,2,3,4);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+ 
+ 
+function f() {
+  return {};
+}
+f().length;
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+func2()
+var arr2 = f()
+function func2(){
+   
+}
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    arr2++;
+  }
+  return arr2;
+}
+f();
+function f() {
+  for (var arr2 in [1, 2]) {
+    arr2++;
+  }
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+if (typeof reportCompare === 'function')
+  reportCompare(expectedObject, obj, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = {length: 1024};
+  for (var i = 0; i < arr2.length; ++i)
+    arr2[i].y = i;
+  return arr2;
+}
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var arr1 in arr1) {
+    arr1++;
+  }
+  return arr1.join();
+}
+f();
+function f() {
+  var arr1 = arr1;
+  arr1.splice(0,1,1);
+  return arr1.join();
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.join');
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    arr2++;
+  }
+  return arr2;
+}
+f();
+function f() {
+  var arr2 = [1, 2];
+  arr2.splice(0,undefined,3);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    arr2.splice(0,2,3);
+  }
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  if (1) {
+    var _arr = [];
+    _arr.push(0);
+    _arr.push(1);
+    _arr[undefined]++;
+    return _arr;
+  }
+  var foo = new Date();
+  var bar = new Date();
+  if (foo < bar) return foo;
+  return bar;
+}
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr = [2, 1];
+  arr.splice(0,2,3);
+  return arr;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  let arr2 = [1, 2];
+  arr2.splice(0, 2, 3);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    arr2++;
+  }
+  return arr2;
+}
+f();
+function f() {
+  var arr2 = [1, 2];
+  arr2.splice(0, 1, 3);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.splice');
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    Array.prototype.push.call([obj]);
+  }
+  return obj;
+}
+ 
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    arr2--;
+  }
+  return arr2;
+}
+f();
+function f() {
+  var arr2 = [1, 2];
+  arr2.push(1);
+  arr2.splice(3,0);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [0];
+  arr2.fill(0);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.fill');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var a in ['a', 'b', 'c']) {
+    (function foo() {
+      a;
+      function bar() {
+        if (a === 'b') {
+          return 2;
+        }
+        function baz() {
+          bar();
+          return [1, 2].length;
+        }
+        return baz();
+      }
+      return bar();
+    }());
+  }
+  function f() {
+    for (a in ['a', 'b', 'c']) {
+      if (a === 'b') {
+        return 1;
+      }
+      function f(x) {
+        if (a === 'b') {
+          return x;
+        }
+        function f2(x) {
+          if (a === 'b' || x === 'b') {
+            return x;
+          }
+          function bar() {
+            if (a === 'b') {
+              return x;
+            }
+            function baz() {
+              bar();
+              return [1, 2].length;
+            }
+            return baz;
+          }
+        }
+        return f2;
+      }
+      bar();
+      return 5;
+    }
+  }
+  var a = f();
+  var bar = f();
+  var f2 = bar();
+  var baz = f2();
+  return [a, f2];
+}
+f();
+expected = [];
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Function.prototype.bind');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [1, 2];
+  arr2.splice(0,2,3);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  return arr1.pop();
+}
+f();
+function f() {
+  return arr1.slice(-2, -4);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.slice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  return Array.prototype.map;
+}
+f();
+function f() {
+  return Array.prototype.map.apply(Array.prototype, [Array.prototype.reverse.bind(Array.prototype)]);
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.map: with Array.prototype.reverse');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var arr3 in [1, 2]) {
+    arr3++;
+  }
+  return arr3;
+}
+f();
+function f() {
+  var arr3 = [1, 2];
+  arr3[0]++;
+  return arr3;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array methods with a write barrier');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+ 
+function f1() {
+  return ''.substr(-4);
+}
+assertThrowsInstanceOf(f1, RangeError);
+
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [1, 2];
+  arr2.splice.apply(arr2,[0,2,3]);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+ 
+'use strict';
+Object.call.call(Array.prototype, 'toString');
+for (var str in [1, 2]) {
+  str++;
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var arr2 = 'abc', i = 0, arr3=[];i<3;++i, arr3.push(arr2))
+    arr3.length;
+  return arr3;
+}
+f();
+if(typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.concat');
+ 
+'use strict';
+
+function f() {
+  var arr2 = [1, 2];
+  return ('' +
+    arr2.join(''));
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.join');
+
+print('Tests completed');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var i = 0; i < Number.MIN_VALUE; i++) {
+    i++;
+  }
+  return i;
+}
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [1, 2];
+  arr2.splice.apply(arr2, [2,1,3,2]);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice.apply');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var result = 0;
+  for (var arr2 in [1, 2]) {
+    arr2++;
+    result += arr2;
+  }
+  return result;
+}
+f();
+ 
+'use strict';
+function f() {
+  var arr = [1,2,3];
+  arr[1] = 4;
+  return arr;
+}
+f();
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [1, 2, 3];
+  arr2.length === 3 && (arr2.length++, arr2.push(arr2));
+  return arr2;
+}
+f();
+ 
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    arr2++;
+  }
+  return arr2;
+}
+f();
+function f() {
+  var arr2 = [1, 2];
+  var arr = [0];
+  arr.f();
+  delete arr2[0];
+  return arr;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+ 
+'use strict';
+%PrepareFunctionForOptimization(function() {
+  var x = [1, 2];
+  x.f();     
+  delete x[0];  
+}());
+
+if (evalAndReport('x.length').value == 2) {
+  print('All good');
+} else {
+  print('Not all good');
+}
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  var arr2 = [];
+  arr2[0] = 2;
+  arr2[1] = 3;
+  return arr2;
+}
+f();
+function f() {
+  var arr2 = [2, 3];
+  arr2.splice(0, 3, 10, 11);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] ========== sample =========
+[VERBOSE] 'use strict';
+function f() {
+  this['a'] = 'b';
+  this['b'] = true;
+  this['c'] = undefined;
+  delete this['b'];
+  Object.defineProperty(this, 'a', { get: function() { return 'd'; }, enumerable: true, configurable: true });
+  Object.defineProperty(this, 'b', { get: function() { return true; }, enumerable: true, configurable: true });
+  this.f();
+  return this.f();
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Object.defineProperty');
+expected = [];
+actual = '';
+if (Object.keys)
+  expected = ('b' in {})? ['a', 'b', 'c', 'f'] : [];
+actual = Object.keys(undefined).concat(Object.keys(null)).concat(Object.keys(false)).concat(Object.keys({ a: 'b' })).sort();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Object.keys');
+expected = 2000;
+actual = f();
+if (typeof reportCompare === 'function') reportCompare(expected, actual, 'f');
+
+[VERBOSE] ========== sample =========
+[VERBOSE] /* Implement function f() that uses Array methods. Phase1: correct warm-up (stable numeric arrays), then %PrepareFunctionForOptimization(f); warm-up calls; %OptimizeFunctionOnNextCall(f); Phase2: optimized call also correct usage. Print observable result; avoid infinite loops; keep <= 40 lines. */
+'use strict';
+function f() {
+  var arr2 = [];
+  arr2[0] = 2;
+  arr2[1] = 3;
+  return arr2;
+}
+f();
+function f() {
+  var arr2 = [2, 3];
+  arr2.splice(0, 3, 10, 11);
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+/* Please create a mutated program that modifies the previous generation */
+'use strict';
+

@@ -1,0 +1,17 @@
+'use strict';
+function f() {
+  for (var arr1 in arr1) {
+    arr1++;
+  }
+  return arr1.join();
+}
+f();
+function f() {
+  var arr1 = arr1;
+  arr1.splice(0,1,1);
+  return arr1.join();
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.join');
+}

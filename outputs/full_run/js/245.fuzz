@@ -1,0 +1,17 @@
+"use strict";
+1;
+(function (x) {
+    console.log(1, x);
+})(Math.random());
+ 
+;
+ 
+Array.isArray([]);
+[1].length;
+Array.isArray([]);
+[1].length;
+if (Array.isArray([1] * 5)) {
+    var a = [1] * 5;
+    a.length;
+}
+else console.log("Test failure");

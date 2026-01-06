@@ -1,0 +1,6 @@
+"use strict";
+let mutated = Object.freeze({foo: "bar"});
+console.log(1, mutated!== Object.prototype.hasOwnProperty,"true");
+ 
+ 
+ 

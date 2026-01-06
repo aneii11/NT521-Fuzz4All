@@ -1,0 +1,18 @@
+"use strict";
+
+console.log("This program demonstrates Uint8Array.prototype.toBase64().");
+ 
+const base64data = "SGVsbG8sIFRlYW0gbG93IHdpdGgKYXV0byB0byByZWFzdC4=";    
+const arr = Uint8Array.from(base64data, { alphabet: "base64", pad: false });  
+console.log(arr.toBase64());     
+
+ 
+const data = new TextEncoder().encode("Hello, world.");      
+const b64 = data.toBase64({ alphabet: "base64", pad: false });     
+const urlB64 = data.toBase64({ alphabet: "base64url", pad: false });   
+const restored = Uint8Array.fromBase64(b64, { alphabet: "base64" });     
+console.log(restored.toString());   
+
+ 
+```
+

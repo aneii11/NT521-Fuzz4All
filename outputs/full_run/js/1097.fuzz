@@ -1,0 +1,20 @@
+"use strict";
+console.log('Hello World');
+ 
+"use strict";
+console.log('Hello World');
+/* **Good JavaScript Design**
+
+- Consider using [`typeof`](https: 
+- Use [`Math.pow()`](https: 
+- When working with numbers, test against equality using [`===`](https: 
+- Check for NaN-like values: `isNaN(number)` or `isNaN('string')`, see [`Number.isNaN()`](https: 
+- If a value contains a `NaN` or `Infinity`, create a copy as `num.isNaN()`.  
+- If we need an infinite loop or unbounded recussion, use `for(;;);`, use [`Array.from()`](https: 
+
+**Goal**  
+Produce a self‑contained snippet, which shows how the following features can be used to make sure V8 is executing our snippet correctly:
+
+   - All types
+   - Basic arithmetic (`+`, `-`, `*`, `/`).
+   - `+` and `-`

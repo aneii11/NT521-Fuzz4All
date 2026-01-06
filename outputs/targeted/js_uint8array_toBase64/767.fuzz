@@ -1,0 +1,14 @@
+"use strict";
+const original = Uint8Array.from([1, 2, 3, 4, 5, 6]);
+original[3] = 127;    
+console.log(original);
+
+"use strict";
+const original = Uint8Array.from([1, 2, 3, 4, 5]);
+original[0] = 255;    
+console.log(original);
+
+"use strict";
+const original = Uint8Array.from([1, 2, 3, 4, 5]);
+original[0] = 127;    
+console.log(original);

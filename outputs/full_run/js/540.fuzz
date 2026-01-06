@@ -1,0 +1,9 @@
+"use strict";
+function add(x,y) {
+  let res = x + y;
+  return res;
+}
+
+let a = 3;
+let b = 4;
+print(add(a, b));

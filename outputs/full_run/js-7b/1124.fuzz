@@ -1,0 +1,5 @@
+;
+
+    expect(string).to.be.a.string;
+  });
+});

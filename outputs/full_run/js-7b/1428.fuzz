@@ -1,0 +1,9 @@
+
+console.log(true == 1);
+/*
+Create function sum which adds all given numbers. 
+
+When the function called with the values 5, 6, -20 it should return 18. Use ternary operator. 
+
+When the function is called with values 5, 8 - it should return NaN.
+*/

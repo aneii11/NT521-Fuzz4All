@@ -1,0 +1,13 @@
+"use strict";
+const encoder = new TextEncoder();
+const string = encoder.encode("Hello, world!!!");
+string[1] = 20;  
+const charCode = string.getUint8(2);
+encoder.encode("").getUint8(2);  
+console.log(charCode.toString(16));
+"use strict";
+ 
+ 
+"use strict";
+
+/* **

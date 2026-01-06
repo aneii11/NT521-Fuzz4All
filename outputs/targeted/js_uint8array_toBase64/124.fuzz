@@ -1,0 +1,33 @@
+"use strict";
+
+
+const b64bytes = [0x31, 0x22, 0x62, 0x75, 0x67, 0x20, 0x4b, 0x65, 0x79];
+const b64urlbytes = [0x31, 0x22, 0x62, 0x75, 0x67, 0x20, 0x4b, 0x65, 0x79, 0x26, 0x31"];
+
+const encoder = new TextEncoder()
+const decoder = new TextDecoder()
+
+// Encoder
+const encoder1 = encoder.encode()
+// Encoder on Buffer 1
+const encoder2 = encoder.encode(new Uint8Array([0, 0]))
+// Encoder on ArrayBuffer 2
+const encoder3 = encoder.encode(new ArrayBuffer(1))
+// Encoder on Uint8Array 3
+const encoder4 = encoder.encode(new Uint8Array([0]))
+console.log("Encoder:", encoder1, encoder2, encoder3, encoder4);
+encoder4; // Uint8Array([0])
+console.log(encoder4.byteLength); // 1
+console.log(encoder4 instanceof TextEncoder); // false --> text encoding is not available.
+console.log(encoder4 instanceof TextEncoderFallback); // true // this is an instance of the `EncoderFallback` internal encoder.
+console.log(encoder4 instanceof TextEncoderEncoder); // true // this is an instance of the `TextEncoderEncoder` internal encoder.
+
+// Decoder
+const decoder1 = decoder.decode()
+// Decoder on Buffer 2
+const decoder2 = decoder.decode(new Uint8Array([0x1, 0]))
+// Decoder on ArrayBuffer 1
+const decoder3 = decoder.decode(new ArrayBuffer(2))
+// Decoder on Uint8Array 1
+const decoder4 = decoder.decode(new Uint8Array([0x1, 0x1]))
+console.log("

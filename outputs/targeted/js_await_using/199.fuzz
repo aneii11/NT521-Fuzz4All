@@ -1,0 +1,2 @@
+"use strict";
+"using (let v = 1234;) /* Do not modify this */\nlet v = 132 /* Modify previous generation */";

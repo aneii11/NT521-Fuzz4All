@@ -1,0 +1,23 @@
+
+    // console.log("Hello, world!");
+}
+
+function isPrime(value) {
+    if (value === 0 || value === 1) return false;
+    for (let i = 2; i <= Math.sqrt(value); i++) {
+        if (value % i === 0) return false;
+    }
+    return true;
+}
+
+let value = 35;
+if (isPrime(value)) {
+    let stringValue = String(value);
+    let firstDigit = stringValue.charAt(stringValue.length - 1);
+    console.log(`First digit: ${firstDigit}`);
+}
+else {
+    console.log('Not prime');
+}
+
+// console.log();

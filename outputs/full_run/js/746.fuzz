@@ -1,0 +1,29 @@
+"use strict";
+switch(typeof(x)) {
+  case "number":
+    console.log("Numbers");
+    x = "bar";
+    break;
+  case "string":
+    console.log("Stings");
+    x = "bar";
+    x = "baz";
+    break;
+  case "boolean":
+    console.log("Booleans");
+    x = 1;
+    x = "bar";
+    break;
+  case "symbol":
+    console.log("Symbols");
+    x = Symbol();
+    break;
+  default:
+    console.log("Other");
+    x = 1;
+    x = "bar";
+    x = 123;
+    x = { bar: "baz" };
+    console.log({ bar: "baz" });
+}
+ 

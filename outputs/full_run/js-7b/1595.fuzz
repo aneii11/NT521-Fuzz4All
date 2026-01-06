@@ -1,0 +1,15 @@
+
+
+    const obj = {
+        val: 5,
+        printVal: () => this.val,
+        printArgsObj: function() { return arguments },
+        [this.val]: "hello " + this.val,
+        printFnProp: ()=> this.val,
+        printGetAccessorProp: Object.getOwnPropertyDescriptor(this, "printVal").get,
+        printSetAccessorProp: Object.getOwnPropertyDescriptor(this, "printVal").set
+    };
+
+    let objPrintVal = obj.printVal;
+    return objPrintVal();
+}

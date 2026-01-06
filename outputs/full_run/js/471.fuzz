@@ -1,0 +1,13 @@
+"use strict";
+let a = 2;
+let res = addNumbers(a, a);
+a += 1;
+console.log(a, res);
+ 
+ 
+ 
+/* **What you’ll have to think about**
+
+- I assume you’ll write a high‑performance version of your snippet, because you need to run and benchmark it regularly.  
+- Remember that the source code for your snippet should be fully **stable**.  
+- What happens in regular V8 evaluations? What happens during an unwind/debug session? How can you tell about the code you wrote? The name of the function/variable should be clear, and it would also be helpful for you just to

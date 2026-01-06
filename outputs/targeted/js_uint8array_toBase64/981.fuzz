@@ -1,0 +1,17 @@
+"use strict";
+const data = new Uint8Array([178, 198, 10, 28, 218, 121]);
+data.set([73, 83, 71]);
+data.set([111, 114, 103], 1);
+data.set([69, 108, 108, 101], 3);
+console.log(data.toBase64({ pad: false }));
+
+"use strict";
+console.log(new TextEncoder().encode("Hi").toBase64());
+"use strict";
+
+ 
+const dv = new DataView(data.buffer);
+console.log(dv.getUint8(0));
+dv.setUint8(0, 127);
+console.log(dv.getUint16(0));
+ 

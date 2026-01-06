@@ -1,0 +1,12 @@
+"use strict";
+const buffer = [0x00, 0x01];
+const bytes = new Uint8Array(buffer);
+bytes[0] = 0xf1;
+toBase64(bytes);  
+buffer[0] = 0x9f;
+toBase64(bytes);  
+/* **Base64URL Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint8Array.prototype.toBase64url(options?)` | Returns a Base64URL string representation of the byte array. |

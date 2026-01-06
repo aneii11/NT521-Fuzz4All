@@ -1,0 +1,23 @@
+"use strict";
+"a";
+console.log("a");
+new Foo();
+new Bar();
+
+ 
+class Bar {
+    constructor() {
+    }
+    static b() {
+        return 1;
+    }
+}
+
+function new Bar() {}
+Bar.a = Bar.b;
+Bar.b = "A string";
+Bar.c = Bar.b;
+Bar.d = Bar.c;
+var p = function () {
+    return Bar;
+};

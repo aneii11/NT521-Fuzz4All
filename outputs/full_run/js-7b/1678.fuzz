@@ -1,0 +1,150 @@
+
+
+let a = 10;// declaration
+let b = 20;
+a = b// assignment
+let [x,y,...arr]= [a,b,3,4,5,9]
+let [a,b,c] = ["red","orange","blue"]
+let [a=24,[b="black",c=[[1]]]] = [25,[26,"white",[3,4]]];// Destructuring
+let obj = {a};
+let {x:i,y:j} = obj;
+console.log(i);
+console.log(j);
+console.log(1..toString());
+console.log()
+console.log(String.raw(`
+line 1 - backtick
+line 2
+line 3
+line 4
+line 5`.trim()));
+
+// strings
+console.log('hello'.slice(0,1));
+console.log('hello'.lastIndexOf('h'));
+console.log('hello'.localeCompare("hello"));
+console.log('hello'.replaceAll("l","n"));
+
+// functions
+
+function printHi(name){
+    console.log(`Hi, ${name}`);
+}
+printHi("Mike");
+
+// classes
+
+class Animal{
+    
+    constructor(name,color){
+        this.name = name;
+        this.color = color;
+    } 
+
+    printHi = () => {
+        console.log(`Hi, I am ${this.name}`);
+        if(this.color){
+        console.log(`My favourite color is ${this.color}`)
+        } 
+    }
+    greet = ()=> {
+        console.log(`My name is ${this.name}`);
+    }
+
+}
+
+let animal = new Animal("lion","brown");
+animal.showHi();
+animal.greet();
+animal.color = "pink";
+animal.greet();
+
+// objects
+
+var obj = {
+    name:"Victoria",
+    age: 21,
+    printInfo(){
+        console.log(`${this.name}, ${this.age}`);       
+    },
+    printInfo: function(){// or add function keyword
+        console.log(`${this.name}, ${this.age}`);    
+    }
+}
+obj.printInfo()
+obj.printInfo()
+delete obj.printInfo
+console.log(obj.printInfo)
+try{
+    console.log(obj.printInfo())//TypeError Cannot read property 'printInfo' of undefined
+}catch(err){
+    console.log(err.message) // message -> [Function: printInfo] is not a function
+}
+
+
+const objectAges = new WeakMap
+objectAges.set(obj,22)
+console.log(objectAges)
+console.log(objectAges.get(obj));
+
+class Person {
+    constructor(name){
+        this.name = name;
+    }
+    get age(){
+        return 39
+    }
+    set age(age){
+        console.log(`Sorry, you cant set my age to ${age}.`);
+    }
+}
+
+const person = new Person("Jonas");
+(person.age = 3);
+const person2 = {
+    
+    name: "Jas",
+    get age(){
+        console.log("Accessing age property");
+        return 32;
+    },
+    set age(age) {
+        console.log(`Sorry, you cant set me to age ${age}`);
+    }
+}
+person.age
+
+// functions
+
+function sum(a,b,c){
+    return a + b;
+}
+console.log(sum(1,2,3));
+function sum(a = 1,b = a,c){
+    return a + b;
+}
+console.log(sum(1))
+console.log(sum(1,2))
+console.log(sum(undefined,undefined,2))
+
+console.log(Math.max(1,2,3))
+console.log(Math.pow(4,3))
+console.log(Math.random())
+// console.log(Math.random(1,2))
+console.log(Math.round(Math.random() * 3));
+console.log(Math.trunc(Math.random() * 3));
+
+console.log(Infinity);
+console.log(-Infinity);
+
+console.log(Number.isNaN(NaN));
+console.log(Number.isNaN(false));
+console.log(Number.isNaN(null));
+// console.log(Number.isNaN() )
+console.log(Number.isNaN(undefined));
+console.log(Number.isNaN("Hello"))
+
+
+
+// loops
+console.log("while

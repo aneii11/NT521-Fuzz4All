@@ -1,0 +1,9 @@
+"use strict";
+const original = "Hey, I'm Bob!";
+const newInput = "hey, it's Marco.";
+const newBytes = new Uint8Array(original.length);
+for (let i = 0; i < original.length; ++i) newBytes[i] = original.charCodeAt(i);
+function transform(uint8Array, input, out, from, to, i) {
+	for (let j = from, k = i, l = 0; j < to; ++k, l += 1) out[k] = input.charCodeAt(j);
+}
+for (let i =

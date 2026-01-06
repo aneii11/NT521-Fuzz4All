@@ -1,0 +1,5 @@
+"use strict";
+let f = [f  ];
+let g = [];
+f = g;  
+console.log(f.length);

@@ -1,0 +1,12 @@
+"use strict";
+const oldGreeting = greetV8();
+const newGreeting = "Hello";
+const newParam = "World";
+console.log(oldGreeting);
+console.log(newGreeting);
+console.log(newParam);
+const oldGreeting2 = greetV8("Hello", "World");
+console.log(oldGreeting2);
+console.log(newParam);
+```
+

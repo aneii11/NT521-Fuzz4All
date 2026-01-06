@@ -1,0 +1,8 @@
+"use strict";
+"class Foo { constructor() { this.x = 123.0; } get v() { return 1234.0; } set v(val) { this.x = val; } get w() { return this.x + this.y; } set w(val) { this.x = val - this.y; } } var foo = new Foo(); foo.y = 0.0;
+foo.v = 567.0;
+foo.w = 10.0 / foo.v;
+foo.x = 0.0;
+foo.y = 0.0;
+foo() { console.log(foo.v) }
+}";

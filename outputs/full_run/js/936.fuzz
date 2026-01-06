@@ -1,0 +1,44 @@
+"use strict";
+console.log(3);
+a = 100;
+b= 175;
+ 
+var A = (function () {
+function A() {
+}
+A.prototype.toString = function () {
+return "A";
+};
+A.prototype.valueOf = function () {
+return "A";
+};
+return A;
+}());
+ 
+var A = new A();
+Object.freeze(A);
+console.log(A instanceof A, A instanceof A == A.valueOf());
+ 
+"use strict";
+"use strict";
+ 
+ 
+ 
+ 
+console.log(new A());  
+var A;
+(function (A) {
+    function A() {
+    }
+    A.prototype.toString = function () {
+        return "A";
+    };
+    A.prototype.valueOf = function () {
+        return "A";
+    };
+    A = A.valueOf();
+    A.default = null;
+})(A || (A = {}));
+var A = A.default;
+var a = new A();
+console.log(a);

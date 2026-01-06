@@ -1,0 +1,18 @@
+"use strict";
+let result = Math.random();
+let result2 = 0;
+function f() {
+    if (result.a) {
+        result2 = 0;
+    }
+}
+f();
+console.log(result2);
+ 
+"use strict";
+console.log("Hello World");
+ 
+ 
+ 
+"use strict";
+ 

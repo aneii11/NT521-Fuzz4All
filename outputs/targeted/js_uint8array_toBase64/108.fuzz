@@ -1,0 +1,3 @@
+"use strict";
+if (!!Uint8Array.fromBase64) {
+}

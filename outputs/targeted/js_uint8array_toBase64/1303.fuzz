@@ -1,0 +1,30 @@
+"use strict";
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+const text = 'Zm9vcm1hbC1hIGNsb3NlcmQi';
+const buf = Buffer.from(text, "base64");
+console.log([buf.toString("utf-8"), btoa(text) + "_modifed"].join("\n"));
+
+ 
+ 
+"use strict";
+
+const decoder = new TextDecoder("utf-8");
+ 
+const encoder = new TextEncoder("utf8");
+let result = "";
+ 
+for (let j = 0; j < buf.length; j++) {
+    result += decoder.decode(buf[j]);
+}
+ 
+console.log(encoder.encode(result));
+console.log([encoder.encode(result)].join("\n"));
+
+ 

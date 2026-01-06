@@ -1,0 +1,68 @@
+
+
+const text = `In JavaScript, an object literal consists of a set of zero or more comma-separated name / value pairs within braces ({}). The name (property key) is separated from the value by a colon (:). JavaScript allows multiple assignments in a single literal by comma-separating each entry; all except the last entry are separted by commas (,,) and must end with a comma. A comma is neither a delimiter for array elements, nor any other syntactic purpose (such as trailing commas in function parameter lists). Multiple semicolons (;) are permitted anywhere (as in regular JavaScript), except where used after the end of a statement.
+17.2 Block-level declarations
+In addition to function declarations, statements other than expressions may appear at the top-level of a module. These are block-level declarations, and consist of all the declarations (including variable or function declarations) and a terminator(;, {, or function), within a block.
+
+var s ='static';
+17.3 Module code
+Function definitions, variable declarations, and import/export statements may appear within the code of a module, but other kinds of statements are not allowed.
+
+export {
+    name,
+    // (…)
+};
+class
+class expression
+class statements
+class name
+const
+let
+17.4 Script code
+    In addition to the syntax permitted at module top-level, script code further restricts statements which may appear at top-level:
+
+Generators and async/await
+Yield and await statements
+With statements
+17.5 Non-strict code
+Code compiled without the --use-strict flag is similar to module code with a few notable exceptions:
+
+Not allowed: module, import, export, class, function, this, switch, case, default, enum, await, yield, and let that are not at the beginning of a statement; arguments
+Restricted: catch
+No longer allowed: implements, public, private, interface, extends
+17.6 Code for Web Workers
+Web Worker code is also similar to module code, with the following exceptions:
+
+No allowed: import, export, class, async, await, or private.
+Allowed: const, functions, generators, arrow functions, default- and rest parameters, and the arguments keyword, as specified by Web Workers.
+Restricted: module, arguments (this is disallowed by Web Workers), interface
+Non-strict: let, implements, public, private, interface, extends
+17.7 Modules as scripts
+At the global level (outside any function or block), script code is treated as module code, but there are two additional restrictions:
+
+Importing a module that defines a non-default export must be accompanied by a import * as name from 'themodule' statement.
+export * can no longer export bindings with the same name; previously, this was allowed, but now this could lead to confusion about the set of bindings ultimately exported, resulting in bugs that are difficult to track down. To ensure that the bindings in question are exported, use the syntax export { name } from … to specifically export them.
+The remainder of this chapter describes the specific semantics of writing scripts as if they were module code. Note, however, that these are differences from the precise restrictions which must be enforced at runtime.
+
+// This will fail unless imported from other module
+function fail() {
+    alert("this should never alert, as it would lead to a TypeError");
+}
+// This will fail with a runtime error, so it will be caught by the Promise
+function failPromise() {
+    return Promise.reject();
+};
+// This will catch the Error and alert "Error"
+try { throw new Error(); } catch (error) { alert(error); }
+// This will alert "hello"
+var a = "hello";
+// This will export "name" from othermodule.js
+export const name = "export";
+// Module with default export as script
+console.log(name, exports.name, typeof default);
+17.8 Script loading
+Scripts are loaded as a sequence of UTF-16 code units, with each unit representing a character; this means that scripts are text, not data. Scripts are not compiled into internal byte code; that is, the parser, resolver, and code generator only see text rather than bytes.
+
+Scripts are parsed and evaluated from left to right (except for labelled statements which are excluded from sequencing), similarly to normal JavaScript.
+
+Parsing is done in two phases (discussed further in the next chapter): first, the code is divided into UTF-16 code units; second, the code is divided into tokens, which are smaller substrings of characters (such as identifiers and operators). Each pair of matching curly brackets () counts as one token, and each pair of matching square brackets [] counts

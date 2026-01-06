@@ -1,0 +1,33 @@
+"use strict";
+
+
+/* **Uint8Array.prototype.toBase64**
+
+Returns a Base64 string representation of the byte array.
+
+The Base64 standard restricts characters to US‑ASCII, numbers, plus and/or minus, and the equals sign (=).
+
+The alphabet is `"base64"` (default) or `"base64url"`.
+
+The result may contain characters beyond the ASCII alphabet, plus or minus, and the equals sign (=).
+
+The padding is `"noPadding"` (default) or `"samePadding"`.
+
+The output is not padded or truncated – in other words, the Base64 string may contain fewer equal signs than the input array.
+
+The string encoding is UTF‑8.
+
+If provided a number as the second argument, will include enough equal signs to make the output equal to a Base64 URL query parameter:
+`toBase64(0, 0)` returns `A` if `DataView.prototype.getUint8` returns 0 (see above).
+`toBase64(1, 0)` returns `7`.
+`toBase64(1, 26)` returns the letter `l` if `DataView.prototype.getUint8` returns the character `l` (see above).
+`toBase64(26)` returns `l`.
+
+The output can be provided optionally as the first argument with an additional number indicating whether the input is a URL-safe Base64.
+
+If the input is a URL‑safe Base64, the returned Base64 will always be URL‑safe, and hence equal to the input.  In the absence of a third argument, the algorithm will return a URL‑safe Base64 representation.
+
+If the string contains more characters than equal signs, there will be an error. It is recommended, but not required, to always use an alphabet of equal signs (base64 or base64url) whenever possible.
+
+The maximum input length of a Base64 string is 2‐114 bytes.
+In most encodings, this results in an input string

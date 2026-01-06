@@ -1,0 +1,13 @@
+"use strict";
+console.log(a)
+let arr1 = [1, 2, 3, 4]
+let arr2 = [4, 4, 7, 9]
+log(a, addNumbers(arr2, arr2));  
+log(a, addNumbers(arr1, arr1));  
+log(a, addNumbers(arr1, arr2));  
+a = 5
+a = JSON.parse(JSON.stringify(a))
+let arr4 = [4]
+let arr3 = [arr4, arr1]
+a = JSON.parse(JSON.stringify(arr4))
+let str = String.raw`3 ${a} ${addNumbers(

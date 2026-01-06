@@ -1,0 +1,55 @@
+"use strict";
+let x = 5;
+function fn() {
+  x = sum(x, x);
+}
+fn();
+console.log(x);
+ 
+"use strict";
+let sum = function (a, b) {
+  return a + b;
+}
+let number = new Number(sum(5, 5));
+number.toFixed();
+ 
+number.toExponential();
+ 
+number.toPrecision();
+ 
+number.toString();
+ 
+number.toLocaleString();
+ 
+number.toLocaleString().includes("Sum of");
+ 
+number.toLocaleString().includes((5 in 1)? 1 : 0);
+ 
+console.log(number);
+ 
+"use strict";
+let mySum = function mySum(a, b, fn) {
+  return fn(a, b);
+}
+console.log(mySum(3, 5));
+ 
+console.log(mySum(3, 5, function (a, b) {
+  return a + b;
+}));
+ 
+console.log(mySum(3, 5, function (a, b) {
+  return a * b;
+}));
+ 
+ 
+let x = function (a, b) {
+  return Number.parseFloat(a) + Number.parseFloat(b);
+}
+function y(x) {
+        return Number.parseFloat(x);
+}
+console.log(x(2, "3"));
+ 
+console.log(y("4"));
+ 
+ 

@@ -1,0 +1,25 @@
+#include <iostream>
+
+#include <climits>  
+#include <list>  
+#include <csignal>  
+#include <chrono>  
+#include <thread>  
+
+void testCppFeatures() {
+    static auto thread1 = std::thread([i = 0] {
+        std::cout << i << std::endl; });
+    auto thread2 = std::thread([i = 0] {
+        std::cout << i << std::endl; });
+    thread1.join();
+    thread2.join();
+}
+
+int main() {
+    auto start = std::chrono::high_resolution_clock::now();
+    testCppFeatures();
+    auto end = std::chrono::high_resolution_clock::now();
+    std::cout << "time: " << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count() << "ms"
+      << std::endl;
+    return 0;
+}

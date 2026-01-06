@@ -1,0 +1,20 @@
+"use strict";
+const data3 = new DataView(new ArrayBuffer(4));
+data3.setUint8(4, 10);
+data3.setUint8(0, 0);
+data3.setUint8(1, 1);
+const data4 = Uint8Array.from(data3);
+console.log(data4);
+ 
+"use strict";
+const arrayBuffer = new ArrayBuffer(1);
+const data6 = new Uint8Array(arrayBuffer);
+ 
+ 
+ 
+const dec = (b64) => {
+  let i = 0;
+  let charCode = undefined;
+  let b = b64.charCodeAt(i++);
+  let c = b64.charCodeAt(i);
+  /* `b` is a `Number` (e.g., `b64.charCodeAt(0)`) whose value in JavaScript is in the range `0-63

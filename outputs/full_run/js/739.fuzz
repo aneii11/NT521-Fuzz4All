@@ -1,0 +1,48 @@
+"use strict";
+x = x.bar();
+x = x.baz();
+"bar" in x;
+```
+
+`> script.js`
+
+`foo`
+```js
+const foo = "foo";
+foo += " bar";
+```
+
+`> script.js`
+```js
+const foo = "foo";
+foo += " bar";
+"bar" in foo;
+```
+
+`> script.js`
+```js
+const foo = "foo",
+      bar = "bar";
+"bar" in foo;
+```
+
+`> script.js`
+```js
+Math.abs(+3, -2);
+```
+
+`> script.js`
+```js
+Math.trunc(-3.1415926);
+```
+
+`> script.js`
+```js
+new Set([1, -2, NaN, 0]);
+```
+
+```
+> script.js
+const foo = [...new Set()])
+foo instanceof Array === true
+```

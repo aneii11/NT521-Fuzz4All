@@ -1,0 +1,6 @@
+"use strict";
+const a = {foo:{},bar:{},baz:};
+a.foo.bar = a.bar.baz = {qux:[1,2]}.qux[2];
+console.log(a.foo);
+console.log(a.baz);
+console.log(a.bar);

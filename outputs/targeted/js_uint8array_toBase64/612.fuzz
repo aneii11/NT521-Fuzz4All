@@ -1,0 +1,13 @@
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+data[9] = 116;
+const encoded = data.toBase64();
+const decoded = new Uint8Array(encoded, { alphabet: "base64" });
+ 
+"use strict";
+const encoded = [
+    22, 68, 117, 109, 101, 69, 114, 97
+].map(b => b.toString(2));
+const decoded = new Uint8Array(encoded, { alphabet: "base64" });

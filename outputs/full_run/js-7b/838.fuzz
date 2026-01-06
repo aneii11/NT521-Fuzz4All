@@ -1,0 +1,11 @@
+
+
+
+//Example
+let count = 0;
+while (count++ < 3) { // The "++" operator is not valid
+  if(count === 2)
+    continue; // "continue" isn't a reserved keyword (but "Break" is)
+
+  console.log(count);
+}

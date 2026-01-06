@@ -1,0 +1,91 @@
+"use strict";
+
+(function () {
+   
+  /*
+  var print = (x, y) => {};
+  function noop() {}
+
+  Object.freeze(print);
+  Object.freeze(noop);
+
+  class MyClass {
+    constructor() {}
+  }
+
+  const obj = new MyClass();
+
+  print(obj);
+  print(obj.foo);
+  print(obj.hasOwnProperty("foo"));
+  print(obj[Symbol.iterator]());
+
+  print(obj[Symbol.toPrimitive]);
+
+  print(MyClass);
+  print(MyClass.foo);
+  print(MyClass.hasOwnProperty("foo"));
+  print(MyClass[Symbol.hasOwnProperty]);
+
+  print({
+    obj,
+    Symbol.iterator,
+    "default": (obj),
+  });
+  print({...obj });
+  print([obj]);
+
+  const v8_v8 = new Proxy({
+    a: 1,  
+    b: 2,  
+  }, {
+    set(target, property, value, receiver) {
+      Object.defineProperty(target, property, { enumerable: false, configurable: true, writable: false, value });
+      return true;
+    },
+  });
+
+  Object.getPrototypeOf(v8_v8).a = 4;
+  Object.getPrototypeOf(v8_v8).b = 8;
+
+  print(v8_v8);
+  print(v8_v8.hasOwnProperty("a"));
+  print(v8_v8.a);
+
+  const v8_x_x = Symbol.asyncIterator();
+  Object.defineProperty(v8_x_x, Symbol.toStringTag, { value: undefined, writable: false });
+
+  function generator() {}
+
+  print(Symbol.asyncIterator);
+  print(new Set());
+  print(Set.prototype.has);
+  print(Set.prototype.toSource);
+
+  print(String.raw);
+  print(Symbol.toStringTag);
+  print(Symbol.toPrimitive);
+  print(Symbol.toStringTag === "Symbol");
+
+  const v8_xx_x = 11;
+
+  const v8_y_x = Symbol();
+  Object.getOwnPropertySymbols(v8_y_x);
+
+  Object.getOwnPropertySymbols(v8_y_x[Symbol.asyncIterator]);
+  print(v8_y_x[Symbol.asyncIterator]);
+
+  const v8_zz_xx = "1";
+
+  const f_xx = "f";
+
+  const v8_f_xx = Symbol();
+
+   
+  ;(async function () {
+    console.timeEnd("end");
+  }());
+  ;(async function () {
+    console.timeEnd("end");
+  }());
+  ;(async

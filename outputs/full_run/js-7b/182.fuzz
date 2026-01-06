@@ -1,0 +1,36 @@
+
+
+/*let babies = new Map(
+    [
+        [1, "a"],
+        [2, "b"],
+    ])
+    console.log(babies);
+    console.log(babies[2]);
+let list = [1,2]; 
+let newList = [...list, 3]; 
+console.log(list); 
+console.log(newList); 
+console.log([...list, 3]); 
+
+const array2d = [[1, 2, 3],
+                [4, 5, 6]];
+const [row1, row2,...others] = array2d;
+console.log(row1, row2, others); 
+console.log("hello"); 
+console.log(new Array("hello").join(" "));*/ 
+/*globalThis.baby = 2;
+let myArr = [1, [2,3]]; 
+const foo6 = myArr[1][1]; 
+console.log(foo6); 
+/*globalThis.x*/
+
+/*let babies = new Map(
+  [
+    [1,"a"],
+    [2,"b"],
+  ]
+);
+console.log(babies);
+console.log(babies[2]);
+*/

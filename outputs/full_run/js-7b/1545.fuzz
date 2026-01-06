@@ -1,0 +1,65 @@
+
+
+// #1
+const result = document.querySelector('#result')
+const input = document.querySelector('#input')
+
+
+input.addEventListener('keyup', () => {
+  const inputText = input.value
+if (inputText === 'error') {
+    result.innerText = inputText
+}
+});
+
+// #2
+const numbers = [4, 1, 3, 4, 1, 2, 3]
+
+const newNumbers = numbers.filter((number) => number!== undefined);
+result.innerText = JSON.stringify(newNumbers);
+
+// #3
+const numbers = [4, 1, 3, 4, 1, 2, 3]
+const numbersA = numbers.find((num) => num % 3 === 0)
+
+const add = (a, b) => {
+  return a + b;
+};
+
+result.innerText = add(numbersA, 4);
+
+// #4
+const numbers = [4, 1, 3, 4, 1, 2, 3]
+const newNumbers = numbers.map((number) => number * 3);
+result.innerText = JSON.stringify(newNumbers);
+
+
+// #5
+const words = 'Mars is the red planet. Between Mars and Mercury you can go to Pluto. Pluto has 82,276 different moons';
+
+
+const result = words.split(' ');
+
+/* You should output:
+result: Mars
+result: is
+result: the
+result: red
+result: planet.
+result: Between
+result: Mars
+result: and
+result: Mercury
+result: you
+result: can
+result: go
+result: to
+result: Pluto
+result: Pluto
+result: has
+result: 82
+result: 276
+result: different
+result: moons
+*/
+console.dir(result);

@@ -1,0 +1,10 @@
+'use strict';
+((function () {
+    return Array.prototype.push.call();
+     
+    var f = (function () {
+        if ('foo' in Array.prototype)
+            return Array.prototype.indexOf.call(Array.prototype, 'foo');
+    })();
+     
+}).call(this));

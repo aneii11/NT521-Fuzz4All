@@ -1,0 +1,8 @@
+"use strict";
+const data8 = new Uint8Array([22, 68, 117, 109, 101]);
+const b64 = data8.toBase64({ alphabet: "base64", pad: false });
+console.log(b64.charCodeAt(1));
+console.log(new Uint8Array([0x02, 0x03, 0x04]).toBase64({ pad: true }));
+const binary2 = data8.reduce((string, b) => string + b.toString(2), "");
+console.log(binary1.charCodeAt(1));
+console.log(binary2.charCodeAt(1));

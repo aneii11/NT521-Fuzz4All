@@ -1,0 +1,8 @@
+"use strict";
+try {
+  const b64 = btoa("This is a test.");
+  const b64dec = atob(b64).slice(0, 3);
+  console.log(b64, "→", b64dec);
+} catch (err) {
+  console.error("Error: ", err);
+}

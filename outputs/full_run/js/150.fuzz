@@ -1,0 +1,19 @@
+"use strict";
+if (result.a) {
+    return;
+}
+console.log(result2);
+ 
+"use strict";
+result = Symbol();
+if (result.a) {
+     
+}
+console.log(result2);
+"use strict";
+if (result.a) {
+    result2 = Symbol();
+}
+console.log(result2);
+ 
+"use strict";

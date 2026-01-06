@@ -1,0 +1,2 @@
+"use strict";
+"async function gen() { var d = 5; yield d; try { await using var x = d = 6; x++); yield d; } finally { d++; } };";

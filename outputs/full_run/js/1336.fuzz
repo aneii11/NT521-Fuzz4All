@@ -1,0 +1,10 @@
+"use strict";
+let foo = [];
+foo = [];
+console.log("Hello");
+foo = [];
+console.log("Hello");
+foo = [];
+console.x = "";
+console.x = "";
+console.log("Hello");

@@ -1,0 +1,30 @@
+"use strict";
+const randomString = (length = 12) => new Array(length + 1).fill("").map((n, i) => String.fromCharCode((~~(Math.random() * 256))))
+const foo = (bar = (123)) => `foo${bar}`;
+const bar = {
+  baz: 456
+};
+console.log(`randomValue: ${randomString()}`, randomString, foo, bar);
+ 
+"use strict";
+const originalVariable = () => 123;
+const myVariable = { x: 456 };
+const myVariable2 = originalVariable;
+const newVariable = () => ({ originalVariable: originalVariable, myVariable: myVariable, myVariable2: myVariable2 });
+myVariable2 = myVariable;
+console.log(originalVariable() === newVariable().myVariable(), `originalVariable(123) === newVariable().myVariable(456)`)
+ 
+"use strict";
+console.log(1 + 1 > 2? 2 : 3);
+ 
+"use strict";
+console.log(1 === 1 + 1);
+ 
+const createSomeVariable = () => {
+  if (1) {
+    throw Error('No Throw');
+  } else {
+    throw Error('Throw');
+  }
+}
+console.log

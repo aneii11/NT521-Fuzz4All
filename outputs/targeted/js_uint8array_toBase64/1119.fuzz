@@ -1,0 +1,13 @@
+"use strict";
+function toBase64(uint8Array, options) {
+	const alphabet = options === undefined? "utf8" : options.alphabet;
+	const pad = options === undefined? true : options.pad;
+	const loose = options === undefined? true : options.loose;
+	const result = [];
+	if (alphabet) {
+		let buffer;
+		if (alphabet === "base64") {
+			while ((buffer = uint8Array.shift())) {
+				if (!buffer) break;
+				if (!String.fromCharCode(buffer)) {
+					buffer = buffer.toString(alphabet).replaceAll("-

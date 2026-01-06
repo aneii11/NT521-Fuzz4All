@@ -1,0 +1,48 @@
+"use strict";
+let arr = [];
+let num = [];
+let data = "2+2";
+let op = "add";
+function foo() {
+	console.log(`foo - ${op}`);
+	return `${data}+`;
+}
+function bar() {
+	console.log(`bar - ${op}`);
+};
+foo();
+bar();
+ 
+"use strict";
+const obj = {
+    a: 3,
+    b: 4,
+    [true]: false
+};
+const arr = [];
+const num = [];
+let data;
+let op;
+const subNumber = (x) => 10;
+print(subNumber(arr));
+console.log(3 - 10);
+ 
+"use strict";
+const arr = [1, 5, "s", 7];
+const num = [5000, 5000, "s", 0];
+const obj = { x: new Array(arr.length) };
+for (let i = arr.length - 1; i >= 0; --i) {
+	obj['x'][i] = arr[i];
+}
+for (let i of arr) {
+	let res = subNumber(i + num[i]);
+	num[res] += 2;
+}
+ 
+"use strict";
+const bigInt = BigInt(0);
+print(0).valueOf();
+print(bigInt).toString(2);  
+print("123" + bigInt);
+print(bigInt - 2);
+/* Please create a V8‑friendly JavaScript function which demonstrates the V8‑friendly JS `Proxy` interface, demonstrating the following usage scenarios: `get` / `set` hooks, `delete` hooks, and `ownKeys` hook.

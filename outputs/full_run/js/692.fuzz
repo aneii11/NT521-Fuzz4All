@@ -1,0 +1,19 @@
+"use strict";
+let x;
+let y = 5;
+y = x;
+ 
+ 
+"use strict";
+let x = 0xBF;
+let y = parseInt("0x" + x.toString(16));
+ 
+'use strict';  
+ 
+ 
+ 
+
+(function printFunction(value) {
+  console.log(`This is ${value}!`);
+})('I have never printed before!');
+ 

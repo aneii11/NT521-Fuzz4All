@@ -1,0 +1,9 @@
+"use strict";
+function mutate() {
+    var encoder = new TextEncoder();
+    var string = encoder.encode("Hello, world");
+    var charCode = string.getUint8(2);
+    charCode += 1;
+    encoder.encode(new Uint8Array([charCode]).buffer);
+}
+ 

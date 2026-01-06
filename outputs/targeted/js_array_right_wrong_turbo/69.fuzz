@@ -1,0 +1,58 @@
+'use strict';
+ 
+'use strict';
+if (typeof Array.prototype.splice == "undefined") {
+    Array.prototype.splice = function(index, deleteCount, value) {
+        if (arguments.length == 0) {
+            throw TypeError();
+        }
+        if (index < 0)
+            index = Math.max(0, this.length + index);
+        if (index >= this.length)
+            return this;
+        if (index < this.length - deleteCount) {
+            var array = [array];
+            return arguments.length == 1? array[0].splice(index) : Object.defineProperty(array[0], index, Object.getOwnPropertyDescriptor(this, index))
+        }
+        var r = Object.create(this.__proto__), a =!value;
+        r.length = this.length, r.type = this.type;
+        var i;
+        if (a) {
+            for (i = 0; i < this.length; ++i)
+                Object.defineProperty(r, i, Object.getOwnPropertyDescriptor(this, i));
+        }
+        for (; deleteCount > 0; --deleteCount) {
+            var u = Object.getOwnPropertyDescriptor(this, i);
+            if (!u ||!u.configurable) {
+                if (!a && i in this) {
+                    r[i] = this[i];
+                    continue;
+                }
+                a? Object.defineProperty(r, i, u) : delete r[i];
+                continue;
+            }
+            Object.defineProperty(r, i, a);
+            if (deleteCount === 1)
+                continue;
+            --i;
+        }
+        return a? this : r
+    };
+}
+ 
+'use strict';
+ 
+'use strict';
+if (!('captureStackTrace' in {})) {
+    Object.defineProperty(Function.prototype, 'captureStackTrace', {
+        value: function(target) {
+            if (this!= Function.prototype)
+                throw new TypeError();
+            target = target || this.caller;
+            this.stack = (target + 2) >>> 0 + '\n' + this.stack;
+            return this
+        }
+    });
+}
+ 
+'use strict';

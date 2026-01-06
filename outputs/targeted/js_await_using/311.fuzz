@@ -1,0 +1,27 @@
+"use strict";
+function FOO() {
+    return yield 1;
+}
+foo = new FOO();
+ 
+"use strict";
+async function BAZ(arg) {
+    if (arg == undefined) {
+        return yield 1;
+    }
+    else {
+        return yield 2;
+    }
+}
+baz = BAZ();
+ 
+"use strict";
+function QUIET(arg) {
+    if (arg == undefined) {
+        return promise.resolve(1);
+    }
+    else {
+        return promise.resolve(2);
+    }
+}
+let quintessence = QUIET(undefined);

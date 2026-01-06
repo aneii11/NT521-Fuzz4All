@@ -1,0 +1,14 @@
+"use strict";
+const encoder = new TextEncoder();
+const bytes = encoder.encode("This …is … a …test");
+const binary = encoder.encode(bytes).buffer;
+encoder.decode(new Uint8Array(binary));
+try {
+  const decoder = new TextDecoder();
+  const binaryA = new Uint8Array(binary);
+  const base64 = decoder.decode(binaryA);
+  const rest = decoder.decode(base64);
+  console.log(rest == bytes);
+} catch (err) {
+  console.error("Error", err);
+}

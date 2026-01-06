@@ -1,0 +1,7 @@
+'use strict';
+var arr = [1, 2, 3];
+arr.splice(0, 1);
+arr.splice(1, 4);
+arr.splice(2, 0, 'a');
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.join');

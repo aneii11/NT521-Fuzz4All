@@ -1,0 +1,74 @@
+
+    /* Variables & Operators */
+    //Variables: const, var
+    //let
+    var myVar;
+    console.log(myVar);
+    console.log(myLet); //undefined
+    let myLet;
+    //const
+    const myConst = 14;
+    console.log(myConst);
+    myConst = 12;
+    console.log(myConst); //error: assignment to constant variable.
+    // Optional chaining Operator (?.)
+    // const myObj = { a: 5, b: 12 }
+    // // myObj.myProp is not available in strict mode
+    // console.log(myObj.a)
+    // // myObj.myProp?.myProp is undefined or null
+    // console.log(myObj.a?.b)
+    // console.log(myObj.b?.myProp)
+    // nullish coalescing Operator (??)
+    const myObj1 = null;
+    console.log(myObj1?.myProp);
+    const myObj2 = { b: 13 };
+    console.log(myObj2?.b);
+    myObj2.b = 100;
+    console.log(myObj2?.b?.toUpperCase);
+    const myObj3 = null;
+    console.log(myObj3?.b?.toUpperCase());
+    // Logical assignment Operators (&&=, ||=,??=)
+    // const myObj4 = {}
+    // console.log(myObj4)
+    // myObj4.b??= 2
+    // myObj4.a??= 10
+    // console.log(myObj4)
+    // Numeric separators: 1_000_000
+    const num1 = 1000000; // 1000000
+    const num2 = 100_000_000n; // 1000000000000000000n
+    // Numbers: Exponentiation (**)
+    let powerCounter = 0; // 0
+    const pow = (x, y) => {
+        // let power = 1;
+        // for (let i = 0; i < y; i++) {
+        //     power *= x;
+        // }
+        powerCounter = 0;
+        return **(x, y);
+    };
+    pow(2, 3);
+    console.log(`Number of power operations: ${powerCounter.toLocaleString()}`);
+    // BigInt
+    const bigintNum1 = 130000000000000000000000000000000000000000000000000n; // 13000000000000000000000000000000000000000000000000n
+    const bigintNum2 = 1.4525e21n; // 1452500000000000000000n
+    // String Templates: Template literals, padStart, padEnd, trimStart, trimEnd, replaceAll, matchAll, isWellFormed, toWellFormed
+    // Template literals
+    const myString1 = `This is my ${"string"}`; // \` is a replacement character here
+    const myString2 = "Template literals " + `are really ${myString1}.`;
+    console.log(myString2);
+    // PadStart & padEnd
+    const fullStr1 = "Full string";
+    const fullStr2 = fullStr1.padEnd(10);
+    const fullStr3 = fullStr1.padStart(10);
+    // console.log(fullStr2); // Full string0000000000
+    // console.log(fullStr3); // 000000Full string
+    // TrimStart & trimEnd
+    const str1 = "String with spaces at both ends";
+    const str2 = str1.trimStart();
+    const str3 = str1.trimEnd();
+    console.log(str2); //With spaces at both ends
+    console.log(str3); //String with spaces at both ends
+    // RegExp
+    const regexp1 = "1.4525e21"
+    console.log(/1.4525e21/.exec(regexp1));
+    console.log("1.4525e21".match(/1\.4{1}[25]{1}[e]{1}\d\d/

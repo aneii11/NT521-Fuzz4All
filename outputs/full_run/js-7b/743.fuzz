@@ -1,0 +1,27 @@
+
+let n = "1234"
+let arr = []
+for (let el of n){
+  arr.push(el * 2)
+}
+
+const sum = x => x * 2
+arr.map(sum)
+
+
+const n = 4
+const arr = []
+for (let i = 0; i < n; i++){
+  arr.push(i);
+}
+
+const sum = (a, b) => a + b
+const arrCopy = arr.map(value => sum(value, value))
+
+
+const fibonacci = (n, memo = [0, 1]) => {
+  if (memo[n]!== undefined) return memo[n]
+  return (memo[n] = fibonacci(n - 1, memo) + fibonacci(n - 2, memo))
+}
+
+fibonacci(10)

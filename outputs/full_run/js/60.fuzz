@@ -1,0 +1,9 @@
+"use strict";
+let myObject = {};
+myObject.__proto__ = Symbol();  
+let myArray = [];
+myArray.__proto__ = Symbol();  
+let result = 2/myObject.__proto__;  
+ 
+ 
+ 

@@ -1,0 +1,27 @@
+"use strict";
+b = BigInt("100");
+b = BigInt(BigInt(10,0)+BigInt(20,0));
+a = b;  
+console.log(a);
+ 
+"use strict";
+function toBn(bigNum) {
+	return new BigInt("1" + BigInt(bigNum));
+}
+ 
+var bn = toZn(8435971024n);
+console.log(bn.value);  
+ 
+function toZn(n) {
+	return { value: n };
+}
+var num8Zn = toZn(8n);
+console.log(num8Zn.value);  
+ 
+function toDn(n) {
+	return n? n*Math.pow(10,3) : 0;
+}
+console.log(toDn(1));
+
+console.log(toDn(BigInt(1)));
+console.log(toDn(BigInt("3")));

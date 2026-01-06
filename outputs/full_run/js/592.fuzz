@@ -1,0 +1,37 @@
+"use strict";
+const addNumber = (x) => c + x;
+const print = console.log; 
+print(45 + a + addNumber(b));
+```
+```js run
+ 
+ 
+ 
+```
+```js run
+ 
+console.log(a + b);
+```
+```js run
+ 
+console.log("hello".repeat(10));
+```
+```js run
+ 
+window.undefinedFunction();
+```
+```js run
+ 
+const a = new Error("a");
+"console" + "log".repeat(a);
+```
+
+---
+
+```text-center
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+```
+```text-center
+> <NAME>
+***
+```

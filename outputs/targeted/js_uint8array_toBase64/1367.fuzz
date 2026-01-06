@@ -1,0 +1,20 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from("こんにちは世界!".split(""));  
+  bytes.toBase64((options) => {
+    options["alphabet"] = "base62";
+    options["pad"] = true;
+  });
+  console.log(bytes);
+} catch (err) {
+  console.log("Error", err);
+}
+"use strict";
+try {
+  const data = [166,182,89,61,227,10,86,57];
+  const base64 = Uint8Array.from(data).toBase64();
+  const restore = Uint8Array.fromBase64(base64, { alphabet: "base64", pad: false });
+  console.log(restore);
+} catch (err) {
+  console.log("Error", err);
+}

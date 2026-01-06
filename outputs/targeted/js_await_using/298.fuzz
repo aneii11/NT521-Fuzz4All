@@ -1,0 +1,2 @@
+"use strict";
+"class Foo { get v() { return 1234; } }" + "var foo = new Foo(); foo = { v: 1567 }; foo = await foo; console.log(foo.v);";

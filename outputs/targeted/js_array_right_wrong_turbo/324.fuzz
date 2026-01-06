@@ -1,0 +1,9 @@
+'use strict';
+let foo = 3 % 2;
+var foo = () => 4;
+foo = () => true;
+ 
+'use strict';
+class Foo {
+    static bar() { }
+}

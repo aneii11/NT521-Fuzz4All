@@ -1,0 +1,18 @@
+"use strict";
+console['log']('Hello World');
+ 
+"use strict";
+ 
+```
+
+## Additional resources
+<!--
+- [Standard-compliant ECMAScript](http: 
+- [JavaScript features that are widely supported by various browsers](http: 
+- [ECMAScript features in V8 (part 1)](https: 
+- [ECMAScript features in V8 (part 2)](https: 
+- [ECMAScript specification table (ECMAScript Reference)](https: 
+- [JavaScript reference — ECMAScript reference](https: 
+
+-->
+

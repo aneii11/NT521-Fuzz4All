@@ -1,0 +1,2 @@
+"use strict";
+"if (await using (await (0); yield)", "throw new Error", (1));

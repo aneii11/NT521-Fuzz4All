@@ -1,0 +1,23 @@
+"use strict";
+const encoder = new TextEncoder();
+const data = encoder.encode("This …is … a …test");
+const b64 = data.toBase64({ pad: false });
+
+ 
+console.log(b64.every((x) => x === "="));
+
+ 
+const b64url = data.toBase64({ alphabet: "base64url" });
+console.log(b64url.every((x) => x === "="));
+
+ 
+const b64pad = data.toBase64({ pad: "false" });
+console.log(b64pad.every((x) => x === "="));
+
+ 
+console.log(b64pad === data.toBase64());  
+
+/** **Web Crypto API**
+
+- The Web Crypto API provides API's for encrypting or decrypting files or messages, similar to PKCS11.  
+

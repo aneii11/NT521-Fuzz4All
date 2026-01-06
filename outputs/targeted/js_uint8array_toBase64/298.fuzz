@@ -1,0 +1,21 @@
+"use strict";
+var original;  
+original.byteLength = 13;
+var encoder = new TextEncoder();
+var string = encoder.encode(original);
+var charCode = string.getUint8(4);
+charCode = charCode.toString(16);
+original.byteLength % 4 === 1
+    56
+string.getUint8(0) = 42;  
+string.getUint8(4) = charCode;  
+"Hello, world!!!"
+ 
+"use strict";
+var original = "Hello, world!!!"
+function toBase64() {
+    var encoder = new TextEncoder();
+    var string = encoder.encode(original);
+    return string.pipe(encoder.getStream(original.length));
+}
+ 

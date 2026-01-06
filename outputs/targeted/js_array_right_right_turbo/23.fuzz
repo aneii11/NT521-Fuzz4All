@@ -1,0 +1,20 @@
+'use strict';
+
+
+var array = [4, 2, 6, 1, 0];
+
+function main() {
+   
+  var arr = [];
+  var i = 0;
+  arr.length = 20;
+  for (; i < 21; ++i) arr[i] = (function() {
+    try {
+       
+      return ++i;
+    } catch (e) {
+      return e;
+    }
+  }());
+  print(arr);
+}

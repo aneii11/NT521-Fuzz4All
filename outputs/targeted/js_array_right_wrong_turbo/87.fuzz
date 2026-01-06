@@ -1,0 +1,19 @@
+'use strict';
+if (Array.isArray(Symbol.iterator))
+    Array.prototype[Symbol.iterator] = function () {
+        for (var s = -1, n = {}, r = this.length; ++s < r)
+            n[s] = s;
+        return {
+            next: function () {
+                if (++s >= r)
+                    return {
+                        value: undefined,
+                        done:!0
+                    }
+                return {
+                    value: n[s],
+                    done:!1
+                }
+            }
+        }
+    };

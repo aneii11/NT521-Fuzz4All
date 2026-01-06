@@ -1,0 +1,16 @@
+"use strict";
+
+function foo(a, b, c, d, e) {
+   
+}
+ 
+ 
+var i = 0;
+function bar() {
+  function foobar() {
+    console.log(foo(1, 2, i++, true, 2) && String.prototype.trim);
+  }
+  foobar();  
+}
+bar();
+ 

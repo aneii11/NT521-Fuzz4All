@@ -1,0 +1,12 @@
+
+
+
+    // Variables & Constants
+    const fruit = 'kiwi'; // Immutable string
+
+    console.log(`fruit is ${fruit}`);
+    
+    fruit = 'apple';
+
+    console.log(`fruit is ${fruit}`);
+}

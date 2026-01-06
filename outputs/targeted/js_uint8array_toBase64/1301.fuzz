@@ -1,0 +1,16 @@
+"use strict";
+class Mutated {
+  static toBase64(str) {
+    const data = new Uint8Array(btoa(str).length);
+    let i = 0;
+    for (i = 0; i < str.length; i++) {
+      data[i] = str.charCodeAt(i);
+    }
+    return btoa(data);
+  }
+
+  static fromBase64(base64) {
+    return atob(base64);
+  }
+}
+console.log(Mutated.toBase64("こんにちは世界"));  

@@ -1,0 +1,8 @@
+"use strict";
+"async function* foo() {" +
+  " let v;" +
+  " yield await using(v = 0) { v += 1; } yield await using(v = 0) { v += 1; };" +
+  " yield 1; yield v = await 1;) { yield v = await x; }" +
+  " yield 2; yield v = await 1; yield v = await 3;) { yield v = await x; }" +
+  " yield 3; yield v = await 1; yield v = await 3; }" +
+  " yield 4; yield v = await 1; yield v = await 2; }\n";

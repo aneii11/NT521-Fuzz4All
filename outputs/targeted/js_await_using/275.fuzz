@@ -1,0 +1,20 @@
+"use strict";
+var _a, _b, _c;
+(() => {
+    try {
+        throw 1234;
+    }
+    catch (error) {
+        console.log(error);
+    }
+    try {
+        throw 1234;
+    }
+    catch (error) {
+        console.log(error);
+        try {
+            throw (Object.prototype.toString.call((_a = (_b = this) === null || _b === void 0? void 0 : _b.super) === null || _a === void 0? void 0 : _a.call(_b)) === '[object Object]');
+        }
+        catch (error2) { }
+    }
+})();

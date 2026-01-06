@@ -1,0 +1,17 @@
+'use strict';
+function mutatedConcat() {
+}
+Array.prototype.concat.constructor;
+'use strict';
+var myArray = {
+  'a': 'This is the array a',
+  0: 'And this is the array 0',
+ 'slice': 'And this is the array slice()'
+};
+var myArray2 = new Array();
+myArray2.push(2);
+ 
+'use strict';
+function mutatedConcat() {
+}
+Array.prototype.concat.length;

@@ -1,0 +1,9 @@
+
+
+var a = require('../modules/a.js');
+
+try {
+  console.log(a.square(3)); // 9
+} catch (e) {
+  console.error(`ERROR: `, e.message);
+}

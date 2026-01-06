@@ -1,0 +1,25 @@
+"use strict";
+const greet = function(name) {
+  console.log(`Hello ${name}`);
+  console.log(`My name is ${name}`);
+}
+const originalFunction = greet;   
+greet("bob");
+console.log(originalFunction("bob").toUpperCase());
+ 
+ 
+"use strict";
+{
+   
+  const start = 0;
+} 
+ 
+console.log(start);
+{
+   
+  const start = 0;
+} 
+console.log(start); 
+ 
+function greet(name) {
+  console.log(`

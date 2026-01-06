@@ -1,0 +1,35 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from("こんにちは世界!".split(""));  
+  bytes.toString({ alphabet: "base62", pad: true });
+  console.log(bytes);
+} catch (err) {
+  console.log("Error", err);
+}
+/* **DataView Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `DataView.prototype.toBase64(options?)` | This method encodes the DataView instance to a base64 string. |
+| `DataView.prototype.fromBase64(base64, options?)` | This method decodes a string that was originally encoded using DataView::toBase64(). |
+
+**Options (common)**  
+- `alphabet`: `"base64"` – selects the character set.  
+- `pad`: `true` or `false`  – include or omit padding (`=`), default is `true`.  
+- `strict`: `false` or `true` – allows whitespace or non‑standard padding when decoding.
+
+**Typical usage**
+
+ 
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const b64 = bytes.toBase64();
+  console.log(b64);
+
+ 
+const decoded = DataView.fromBase64("3q2+7w==");
+
+ 
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+const data = enc.encode("hello, world");
+const base64 = data

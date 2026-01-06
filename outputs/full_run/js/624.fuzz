@@ -1,0 +1,22 @@
+"use strict";
+"use strict";
+let y = "1.0";
+y = "2.0";
+ 
+"use strict";
+"use strict";
+let y = "1.0";
+y = "new Date('May 28')"  ;
+ 
+"use strict";
+ 
+const assert = require('assert');
+const n = "My String Number";
+n.toLowerCase  
+assert(n.toLowerCase === n.toLocaleLowerCase, `${n.toLocaleLowerCase} & ${n.toLowerCase} should be the same`);
+ 
+ 
+"use strict";
+let n = "My String Number";
+n  
+assert(n === n.toLocaleLowerCase, `Same as previous version`);

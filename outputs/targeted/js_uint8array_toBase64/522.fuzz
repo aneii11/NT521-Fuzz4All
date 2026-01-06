@@ -1,0 +1,21 @@
+"use strict";
+const bytes = new Uint8Array([0xdb, 0xFF]);
+console.log("base64.fromUint " + bytes.toBase64({   }));
+ 
+"use strict";
+console.log(0);
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const bytes = new Uint8Array([0xdb, 0xFF]);
+console.log(1);
+console.log("base64.fromUint " + bytes.toBase64({  pad:"++"}));
+ 
+"use strict";
+var encoder = new TextEncoder();
+var decoder = new TextDecoder();
+var bytes = new Uint8Array([0xdb, 0xFF]);
+console.log("base64.fromUint " + bytes.toBase64({  pad:'', loose: true}));
+console.log(1);
+console.log(0);
+*/
+ 

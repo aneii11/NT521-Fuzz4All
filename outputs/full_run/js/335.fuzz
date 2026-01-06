@@ -1,0 +1,15 @@
+"use strict";
+let myParam = "Hello";
+myParam += " World";
+console.log(myParam);
+console.log(myParam + " World");
+let messageString = "Hello";
+messageString = "Hello" + " World";
+console.log(messageString);
+console.log(myParam + messageString);
+let messageString2 = myParam + " World";
+messageString2 = myParam + messageString;
+console.log(messageString2);
+console.log(messageString);
+let messageString3 = messageString + messageString2;
+console.log(messageString3);

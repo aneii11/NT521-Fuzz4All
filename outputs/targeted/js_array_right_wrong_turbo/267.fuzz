@@ -1,0 +1,61 @@
+'use strict';
+console.log(Array.prototype.concat.length);
+function mutatedConcat() {
+}
+console.log({
+    'length': (function () {
+        return Math.abs(function () {
+            console.log({
+                'length': Array.prototype.push.length
+            });
+        }.bind(0).length === Array.prototype.push.length && (console.log({
+            'length': Array.prototype.push.length
+        }));
+        return Array.prototype.concat.length;
+    })()
+});
+ 
+'use strict';
+console.log(Array.prototype.concat.length);
+console.log(new String(Array.prototype.concat), typeof void 0 === Array.prototype.concat);
+var x = 123,
+    y = 7268,
+    z = 0;
+console.log({
+    'length': Array.prototype.push.length,
+    Object.getOwnPropertyNames(y).length,
+    (function () {
+         
+        console.log({
+            'length': Array.prototype.push.length,
+            'length': Number(y).length
+        });
+        console.log('x', x++, y++, z++, y++, z++, x++, y++, z++);
+    })[0]
+});
+ 
+(function () {
+    console.log({
+        'length': Object.getOwnPropertyNames(453).length
+    });
+    console.log(Number(y).constructor);
+})();
+ 
+console.log({
+    'length': Array.isArray,
+    'length': Number(y).constructor.prototype === Number.prototype,
+    Number(y).constructor.prototype === Number.prototype
+});
+ 
+'use strict';
+console.log('mutatedString', 'Length: ', String.prototype.concat.length);
+var mutatedString = 'String value',
+    length = Math.abs(+String.prototype.concat.call(this, 1)),
+    i = 0,
+    j = 0,
+    stringLength = String.prototype.concat.call(this).length;  
+console.log('mutatedString', mutatedString, length, stringLength, 0);
+(function () {
+    try {
+        console.log(Array.prototype.valueOf);
+        return (Array.prototype.valueOf.length!= 1 || new Function('return Object.freeze("abc")!= "abc"')[].call(this)!= (new Function('return Object.freeze("abc

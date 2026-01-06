@@ -1,0 +1,4 @@
+"use strict";
+'use strict';
+var _yield;
+var a = (_yield = 0) + 1;

@@ -1,0 +1,6 @@
+"use strict";
+var foo;
+print(1);
+"use strict";
+var bar = 1;
+print(bar);

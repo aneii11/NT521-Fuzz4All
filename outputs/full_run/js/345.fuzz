@@ -1,0 +1,34 @@
+"use strict";
+const myString = "Hello World";
+const addSpaces = (myString2 = myString) => {
+  console.log(`Adding spaces to: `+ myString2);
+  return (" " + myString2).slice(-1)
+};
+console.log(addSpaces());
+ 
+"use strict";
+const myString = "Hello World";
+let spaces = 3;
+const addSpaces = (...myStringArr) => {
+  const formattedString = myStringArr.join(" ");
+  spaces+=2;
+  console.log(`Adding spaces to: `+ formattedString);
+  return (" " + formattedString).slice(-1,spaces);
+};
+console.log(addSpaces(myString));
+ 
+"use strict";
+const addSpaces = (myString2 = "Hello World") => {
+  const formattedString = myString2.replace(/./g, c => c.toUpperCase()); 
+  console.log(`Adding spaces to: `+ formattedString);
+  return (" " + formattedString).slice(-1);
+}
+console.log(addSpaces());
+ 
+ 
+ 
+const addSpaces = (myString2 = "Hello World") => {
+ const formattedString = myString2
+.replace(/./g, c => c.toUpperCase(),)
+.slice(-1);
+  console.log

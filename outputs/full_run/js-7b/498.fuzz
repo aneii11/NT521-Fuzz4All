@@ -1,0 +1,19 @@
+}
+    /* Advanced JavaScript Features
+
+Classes: static properties, protected methods, protected getters/setters, static private methods, abstract methods, static abstract methods, private methods only, inherited private methods.
+
+Strings and Unicode: String.prototype.codePoints, String.prototype.raw, escape/unescape, asymmetric match/replaceAll, String static methods: fromCodePoint, normalize.
+
+Promises: Promise.allSettled, Promise.any, Promise.try, and/or.
+
+Collections: WeakSet, WeakMap, FinalizationRegistry, new Set()/Map(), Symbol (including as WeakMap keys).
+
+Numbers: Number.isSafeInteger, Number.parseFloat, Number.parseInt (including the v flag), Number separators.
+
+RegEx: named capturing groups, Unicode Propertyes escapes, dotAll (s) & match indices (d).
+
+Misc: isSealed, isFrozen, Object.preventExtensions, unscopables, globalThis, hashbang (#!).
+
+Please create a short program using new JS features*/
+})();

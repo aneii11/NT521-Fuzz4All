@@ -1,0 +1,11 @@
+'use strict';
+function myFunction(x) {
+}
+Object.prototype.foo.length;
+function myFunction(x) {
+}
+function myFunction(x) {
+}
+function myFunction(x) {
+}
+Object.prototype.foo.length;

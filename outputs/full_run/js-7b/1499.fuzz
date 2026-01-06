@@ -1,0 +1,38 @@
+
+document.querySelector('#demo').innerHTML = arr.flatMap(x => x);	//FlatMap, flat, toFlatArray(), flatArray, flatArray2, flat_all_array, flatArray_reduce, flat_two, flatten_the_array, flatten_theArray_two, flatten_theArray_three, flatten_theArray_four, flatten_every_array, flatten_everyArray, flatten_everyArray_two;
+
+document.querySelector('.square-demo').innerHTML = arr.map(x => x ** 2); 		//Map, toMappedArray(), mappedArray, mappedArray2, mappedArray3, mapped_all_array, toMapped_everyArray;
+
+document.querySelector('.isZero-demo').innerHTML = arr.every(x =>!x ); 		//Every, allAllyArray, allAllyArray_allArray, allAlly_everyArray, allAlly_everyArray_two;
+
+document.querySelector('.isOdd-demo').innerHTML = arr.every(x => x % 2	);		//Every, everyAndArray, everyAndArray_allArray, everyAnd_everyArray, everyAnd_everyArray_two;
+
+document.querySelector('.isOdd-demo').innerHTML = arr.findLast(x => x % 2); 		//someOfArray, someOfArray_two, someOfArray_three, someOfArray_four, everyOf_everyArray;
+
+document.querySelector('.odd-demo').innerHTML = arr.findLastIndex(x => x % 2); 		//findLastIndex, findLastIndex_two;
+
+document.querySelector('.reverse-demo').innerHTML = arr.reversed(); 			//toReversed, reverseArray.
+
+document.querySelector('.sort-demo').innerHTML = arr.sorted(); 					//toSorted, sortThe_Array_by_one_character, sortTheArray_by_word, sortTheArray_by_word_two.
+
+document.querySelector('.slice-demo').innerHTML = arr.slice(10); 					//splicedArray, splicedArray_two, splicedArray_three, splicedArray_four, splicedArray_five, spliced_everyArray;
+
+document.querySelector('.combine-demo').innerHTML = [...arr.splice(2, 0, 99),...arr].slice(0, 9);		//Splice, splice_theArray, splice_theArray_two;
+
+document.querySelector('.concat-demo').innerHTML = arr.concat(arr, arr);		//ToSpliced, toSpliced_allArray, toSpliced_everyArray, toSpliced_everyArray_two;
+document.querySelector('.with-demo').innerHTML = arr.with(arr); 		//With, with_theArray, with_theArray_two;
+
+document.querySelector('.includes-demo').innerHTML = arr.includes(10); 		//includes, includes_theArray, includes_theArray_two, includes_theArray_three;
+
+document.querySelector('.lastIndexOf-demo').innerHTML = arr.lastIndexOf(2); 		//someIndexArray, someIndexArray_two, someIndexArray_third, someIndexArray_fourth, someIndexArray_fifth, lastIndex_everyArray;
+
+document.querySelector('.indexOf-demo').innerHTML = arr.indexOf(2); 		//someIndexArray, someIndexArray_two, someIndexArray_third, someIndexArray_fourth, someIndexArray_fifth, index_everyArray;
+
+document.querySelector('.map-demo').innerHTML = arr.map(x => x * 10); 		//Map_theArray, Map_the_Array_two;
+document.querySelector('.filter-demo').innerHTML = arr.filter(x => x % 2); 		//filter_theArray, filter_theArray_two;
+document.querySelector('.filterNot-demo').innerHTML = arr.filterNot(x => x % 2); 	//filterNot_theArray, fliterNot_theArray_two;
+
+document.querySelector('.every-demo').innerHTML = arr.every(x => x%2); 		//every_the_Array, every_the_Array_two;
+document.querySelector('.some-demo').innerHTML = arr.some(x => x%2); 		//someArray, someArray_two;
+document.querySelector('.join-demo').innerHTML = arr.join(' & '); 		//map_Array, map_Array_two, join_the_Array, join_the_Array_two;
+document.querySelector('.every

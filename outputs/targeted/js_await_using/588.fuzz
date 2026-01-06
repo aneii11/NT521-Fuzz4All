@@ -1,0 +1,2 @@
+"use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = g(d - 1)); yield d; } finally { d++; } }; let x = [...gen()]; let z = [await using (let g = x); g] = [await using (let f = await g) { return f; }]; x.push(await x.shift());";

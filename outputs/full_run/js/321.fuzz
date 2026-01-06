@@ -1,0 +1,11 @@
+"use strict";
+ 
+console.log("Hello");  
+```
+
+<script>
+function copyElement(e) {
+    document.getElementById(e).select();
+    document.execCommand("Copy");
+}
+</script>

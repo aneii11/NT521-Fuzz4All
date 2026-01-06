@@ -1,0 +1,15 @@
+
+
+var text = `
+    let a;
+    if (false) {
+        // no code here, but this line cannot be moved up
+        a = 1;
+    }
+    if (false) {
+        //no code here, and this line cannot be moved up
+        // also, there's no need to write a code for this if
+        for(let i = 0; i < text.length; ++i) {
+        }
+    }
+`;

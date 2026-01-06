@@ -1,0 +1,9 @@
+"use strict";
+function toBase64(uint8Array, options) {
+	options = options || {};
+	const { alphabet = "base64", pad, loose } = options;
+	const base64 = alphabet === "base64"
+		? (uint8Array
+			.map(byte => String.fromCharCode(byte))
+			.join("")
+			.replace(/\+/g

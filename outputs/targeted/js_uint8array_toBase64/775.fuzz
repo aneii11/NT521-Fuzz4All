@@ -1,0 +1,16 @@
+"use strict";
+let bytes = new Uint8Array([73, 67, 119, 111, 114, 115, 32, 118, 101, 99, 116, 87, 101, 97, 99, 104]);
+bytes[5] = bytes[5] + 1;
+console.log(bytes.toBase64());
+ 
+"use strict";
+let alphabet = "base32";
+let text = "Hello, World";
+let slice = text.slice(3, 256);
+text = slice + alphabet[slice.length];
+console.log(text);
+ 
+"use strict";
+let hash = new DataView(new Uint16Array([0x6366, 0x6577, 0x7277, 0x7974, 0x65, 0x20, 0x6b65, 0x79]));
+hash[0] = hash[0] + 1;
+console.log(hash[0]);

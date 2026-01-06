@@ -1,0 +1,8 @@
+'use strict';
+var args;
+'use strict';
+function mutatedArrayPrototypeForEach() {
+    this.forEach(Array.prototype.push.length);
+}
+ 
+console.log(mutatedArrayPrototypeForEach());

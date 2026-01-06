@@ -1,0 +1,16 @@
+"use strict";
+console.log("World");
+console.x = [];
+console.x[0] = 1;
+console.x;
+console["x"][0] = 69;
+console.x;
+console["x"][0] = 123456789;
+console.x;
+console["x"][0] = 67;
+console.x;
+console["x"][0] = "abc";
+console.x;
+console["x"][0] = [];
+console.x[0].push(...["a", "b", "c"]);
+console.x;

@@ -1,0 +1,16 @@
+"use strict";
+let d = 0;
+function* gen() {
+    for (;;) yield d++;
+    for (;;)
+        yield* g(d++);
+    try {
+        for (;;) yield* g(d++);
+        await using (let f = d++;) f++;
+        yield ++d;
+    } finally { yield ++d; }
+}
+function g(h) {
+    return h % 2 == 0? 0 : *new Set([...g(h - 1)]);
+}
+"let x = *gen(); x++; x.next().value = 3;";

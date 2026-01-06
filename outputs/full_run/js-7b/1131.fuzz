@@ -1,0 +1,34 @@
+
+
+let message = 'Hello World!',
+value = '123';
+
+const obj =  {
+    value,
+    toString() {
+        console.log(this.value);
+    }
+};
+
+function sum(x)  {
+    return typeof x === 'number'? x + value : 0;
+}
+console.log(sum(1));
+
+function  sum2(x, y) {
+    return typeof y === 'number'?  x + y : 0;
+}
+console.log(sum2(2, 'a'));
+
+const log = (...args) => {
+    for (let arg of args) {
+        console.log(arg);
+    }
+};
+log(sum(5));
+
+log('string1','string2','string3');
+
+log({value});
+
+export {sum, sum2};

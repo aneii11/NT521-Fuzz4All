@@ -1,0 +1,26 @@
+"use strict";
+try {
+  const bytes = new Uint8Array(10);
+  bytes[48] |= bytes[48] >> 16;
+  bytes[55] |= bytes[55] >> 8;
+  const b64 = bytes.toBase64();         
+  console.log(b64);
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+"use strict";
+try {
+  for (let i = 0; i < 256; i++) {
+    const octets = new Uint8Array(1, 0xFF);
+    const base64 = octets.toBase64();
+    console.log(i.toString(16), base64);
+  }
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+"use strict";
+try {
+  const bytes = new Uint8Array(4);
+ 

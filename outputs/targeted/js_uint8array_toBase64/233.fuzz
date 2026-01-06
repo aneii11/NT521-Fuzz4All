@@ -1,0 +1,16 @@
+"use strict";
+ 
+var enc = new TextEncoder();
+var data = enc.encode("This should be ASCII without BOM and null bytes");
+var encoded = toBase64(data.buffer);  
+ 
+var dec = new TextDecoder();
+var decoded = fromBase64URL(enc.decode(encoded));
+console.log(dec.decode(data));  
+ 
+var enc2 = new TextEncoder();
+var data = enc2.encode("Hello, world!");
+var b64 = data.toBase64();
+var restored = Uint8Array.fromBase64(b64);
+console.log(dec.decode(restored));  
+"use strict";

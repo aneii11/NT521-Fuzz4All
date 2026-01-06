@@ -1,0 +1,156 @@
+
+
+import React, { useState } from "react";
+import $ from "jquery";
+import { Link } from "react-router-dom";
+import {
+  Button,
+  Card,
+  Form,
+  FormGroup,
+  Label,
+  Input,
+  FormText,
+  Container,
+  Row,
+  Col,
+} from "reactstrap";
+
+function Register(props) {
+  const [fname, setFname] = useState("");
+  const [lname, setLname] = useState("");
+  const [nickname, setNickname] = useState("");
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleChange = (e) => {
+    if (e.target.name === "fname") {
+      setFname(e.target.value);
+    } else if (e.target.name === "lname") {
+      setLname(e.target.value);
+    } else if (e.target.name === "nickName") {
+      setNickname(e.target.value);
+    } else if (e.target.name === "username") {
+      setUsername(e.target.value);
+    }else if (e.target.name === "email") {
+      setEmail(e.target.value);
+    }else if (e.target.name === "Password") {
+      setPassword(e.target.value);
+    }
+  };
+  // const validateEmail= (email)=> {
+
+  // };
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!fname ||!lname ||!nickname ||!username ||!email ||!password) return;
+    let data = {
+      fname,
+      lname,
+      nickname,
+      username,
+      email,
+      password,
+    };
+    $.ajax({
+      url: "/api/register",
+      type: "POST",
+      data: data,
+    }).then((res) => {
+      console.log(res)
+      props.history.push('/')
+    });
+  };
+  return (
+    <Container>
+      <Row>
+        <Col>
+          <Card body>
+            <Card style={{ fontWeight: 900 }}>Register</Card>
+            <Form onSubmit={handleSubmit}>
+              <FormGroup>
+                <Label for="exampleEmail">First Name</Label>
+                <Input
+                  type="fname"
+                  name="fname"
+                  id="exampleEmail"
+                  value={fname}
+                  onChange={handleChange}
+                />
+              </FormGroup>
+              <FormGroup>
+                <Label for="examplePassword">Last Name</Label>
+                <Input
+                  type="lname"
+                  name="lname"
+                  id="examplePassword"
+                  value={lname}
+                  onChange={handleChange}
+                />
+              </FormGroup>
+              <FormGroup>
+                <Label for="examplePassword">Nickname</Label>
+                <Input
+                  type="nickName"
+                  name="nickName"
+                  id="examplePassword"
+                  value={nickname}
+                  onChange={handleChange}
+                />
+              </FormGroup>
+              <FormGroup>
+                <Label for="exampleEmail">User Name</Label>
+                <Input
+                  type="username"
+                  name="username"
+                  id="examplePassword"
+                  value={username}
+                  onChange={handleChange}
+                />
+              </FormGroup>
+              <FormGroup>
+                <Label for="exampleEmail">Email</Label>
+                <Input
+                  type="email"
+                  name="email"
+                  id="exampleEmail"
+                  value={email}
+                  onChange={handleChange}
+                />
+                <FormText color="muted">
+                  A valid email form should look like "<EMAIL>"
+                </FormText>
+              </FormGroup>
+              <FormGroup>
+                <Label for="examplePassword">Password</Label>
+                <Input
+                  type="password"
+                  name="Password"
+                  id="examplePassword"
+                  value={password}
+                  onChange={handleChange}
+                />
+                <FormText color="muted">6 or more characters.</FormText>
+              </FormGroup>
+              <FormGroup>
+                <Button type="submit" color="primary" block>
+                  Register
+                </Button>
+              </FormGroup>
+            </Form>
+          </Card>
+          <Card style={{ fontWeight: 900 }}>
+            <Link to="/login">
+              <Button color="primary" className="float-right">
+                Already Registered? Click here to login
+              </Button>
+            </Link>
+          </Card>
+        </Col>
+      </Row>
+    </Container>
+  );
+}
+
+export default Register;

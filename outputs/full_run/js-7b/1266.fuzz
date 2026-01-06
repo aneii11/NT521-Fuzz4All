@@ -1,0 +1,84 @@
+
+
+// const name = "Daher";
+// const user = {
+//   firstname: "Saim",
+//   surname: name[0],
+//   name, // using name as a property of user object
+// };
+// const obj1 = ["Saim", "Khalid", 29, "<EMAIL>", "Mohammad"];
+// const obj11 = new Set(obj1);
+// const test11 = {};
+
+// console.log(test11[Symbol.iterator]());
+
+// [undefined x20]
+// function* myFunc() {
+//   yield 1;
+// }
+
+// function* myOtherFunc() {
+//   yield 2;
+// }
+
+// const it = myFunc();
+// const it2 = myOtherFunc();
+
+// console.log(myOtherFunc().next());
+
+//   console.log(user.name); //Daher
+
+// const obj2 = {
+//   name: "Daher",
+//   age: 25,
+// };
+
+// const { name } = obj2;
+// console.log(name, "This is name"); // This is name
+
+// const { age } = obj2;
+// console.log(age, "This is age"); // This is age
+
+// const obj3 = {
+//   name: "Daher",
+//   age: 25,
+// };
+
+// const { name: foo, age } = obj3;
+// console.log(foo, age);
+
+// const [first,...rest] = ["Saim", "Khalid", 29, "<EMAIL>", "Mohammad"];
+// console.log(first, rest);
+
+// console.log(new Set([1,2,3,1,3,4]));
+// console.log(obj11);
+// console.log(obj11.has("Mohammad"));
+// console.log(obj11.size);
+
+// const x = {n:6}
+// const y = {n:6}
+// console.log('x===y ', x===y);
+
+// let set = new Set()
+// for(let i=0; i<5; i++){
+//     set.add(new Date())
+// }
+// console.log([...set])
+
+const { log } = console;
+
+function myFunction(word) {
+  if (word!== "first string") {
+    return word;
+  }
+}
+
+try {
+  myFunction("first string"), "myFunction() didn't work correctly!";
+  myFunction();
+  myFunction(1);
+  myFunction(0);
+  myFunction("");
+} catch (error) {
+  log(error);
+}

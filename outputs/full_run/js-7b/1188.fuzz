@@ -1,0 +1,6 @@
+
+
+"use strict"
+
+let x = 255.0022 ;
+console.log("x", typeof x, x, BigInt(x));

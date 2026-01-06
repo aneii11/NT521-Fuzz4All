@@ -1,0 +1,4 @@
+"use strict";
+"var a = 1234;";
+a = 12;  
+console.log(a);

@@ -1,0 +1,17 @@
+"use strict";
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);        
+let b64 = bytes.toBase64();                                 
+let back = Uint8Array.fromBase64(b64);
+
+ 
+const data = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);    
+const dv = new DataView(data.buffer);                  
+ 
+ 
+dv.getUint8(0);
+/* **Other JS examples**  
+See [the list of JavaScript features](https: 
+
+**Tip:** A list of [common JS helpers](https: 
+
+**Tip:** An overview of [ES2015](https: 

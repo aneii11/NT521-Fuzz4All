@@ -1,0 +1,4 @@
+"use strict";
+console["x"].push(42)[0] = 43;
+console.log(console["x"][0]);
+ 

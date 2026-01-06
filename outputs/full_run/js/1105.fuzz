@@ -1,0 +1,37 @@
+"use strict";
+console.log(1);
+ 
+ 
+
+new Map();
+new Map();
+ 
+
+new Set();
+new Set();
+/* **Non‑V8‑related features**
+
+- **Type conversion**
+  - Transparently implicitly convert to/from Strings, Numbers, Booleans, etc. by calling `toString`, `valueOf`, `toLocaleString`, `toLocaleNumber` and `toLocaleBoolean` methods, respectively.
+  - Transparently implicitly convert to/from other types and back by calling the appropriate `toString`, `valueOf`, `toLocaleString`, `toLocaleNumber` and `toLocaleBoolean` methods (e.g. a function passed to `.map()` or `.forEach()`).
+
+- **Object types**
+  - Objects can be converted to/from strings, numbers and booleans by calling the respective `toString`, `valueOf`, `toLocaleString`, `toLocaleNumber` and `toLocaleBoolean` methods.
+  - `Object` has methods `isArray()` and `keys()`, similar to the `Array` type.
+  - The `getPrototypeOf` method always returns the original object if given a non‑native object type like `Buffer`.
+  - The `toStringTag` property is inherited from `Object` to `Array` and `Function`.
+
+- **Number conversion** (e.g. `Number()` vs. `Number(s)` in JavaScript terminology)
+  - JavaScript `Number()` can accept the argument `value` of type `Infinity`, `-Infinity`, `NaN`, `'NaN'` and `""`.
+  - In the case of `NaN`, the method returns `Infinity`. If `parseInt()` is defined on the global object, as well as on the current object, it returns `-Infinity`.
+  - In the case of `"NaN"`, `Number()` returns `NaN`.
+
+- **Error objects vs. exceptions** 
+  - `throw` returns the thrown exception object to the caller, whereas `Error()` creates a new `Error()` object and returns that.
+
+- **Exception object properties**
+
+  - The `name` property of error objects is inherited from `Error` and has special meaning: if it returns a string value, it is used as error type name.
+  - Error objects have a `stack` property with its contents set to the stack of the call stack from where the program triggered execution (including the one from where it caused the error to be thrown).
+  - The `messageProperty` and `messageDataProperty` of all exceptions have the same value, `"Unknown Exception"`.
+  - All exception object

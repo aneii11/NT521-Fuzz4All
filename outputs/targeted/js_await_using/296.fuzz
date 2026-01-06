@@ -1,0 +1,2 @@
+"use strict";
+"class Foo { constructor() { this.bar = 123 /*foo*/; } get v() { return 1234; } async* asyncStuff() { await using (throw 1234) yield; } }; var foo = new Foo(); yield foo.asyncStuff().next();";

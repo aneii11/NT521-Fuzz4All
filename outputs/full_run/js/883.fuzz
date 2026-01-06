@@ -1,0 +1,56 @@
+"use strict";
+var a = 1;
+var x = 0;
+async function async() {
+    return 1000;
+}
+async function another() {
+    x = 1;
+}
+another();
+x = 44;
+ 
+"use strict";
+console.log(Math.random());
+function multiplyAndAdd() {
+    return a * b + c;
+}
+ 
+"use strict";
+const x = 9;
+console.log(Math.sqrt(x));
+ 
+"use strict";
+var a = 10;
+console.log(multiplyAndAdd());
+function myAdd(x, y) {
+    return x + y;
+}
+function myMultiply(x, y) {
+    return x * y;
+}
+function myAddOrMultiply(x, y) {
+    if (y > 0) {
+        return myAdd(x, y);
+    } else {
+        return myMultiply(x, -y);
+    }
+}
+ 
+"use strict";
+"const"
+ 
+"use strict";
+"let"  
+const map = new Map();
+for (let i in map) {
+}
+map.set(1, 2);
+console.log(map.get(2));
+ 
+"use strict";
+const map = new Map();
+for (let i in map) {
+}
+map.set(1, undefined);
+console.log(map.get(1));

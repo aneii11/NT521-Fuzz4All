@@ -1,0 +1,32 @@
+}
+/*
+var arr = [1, 2, 3, 4, 5, 5, 6, 7, 8, 9, 10 ];
+
+var x = 10;
+
+var obj = {
+    a: 10,
+    f: function(){
+        return ++obj.a;
+    }
+};
+
+var b = 20;
+var arr = [1,2,3,4,5];
+arr.toString();     // "1,2,3,4,5"
+
+// Array.from -> converts collection -> array
+console.log(Array.isArray(arr)) // false
+console.log(Array.from(arr)) // [1,2,3,4,5]
+
+
+
+
+
+
+
+
+
+
+
+*/

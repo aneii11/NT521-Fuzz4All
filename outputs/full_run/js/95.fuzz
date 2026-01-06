@@ -1,0 +1,9 @@
+"use strict";
+myObject = {};
+myObject.a = result.a;  
+myObject = Object.create(result);
+myArray[Symbol.iterator] = Symbol.iterator;
+myArray = Object.create(myArray);
+myObject = new (Object.prototype.__proto__);  
+console.log(myObject.__proto__);
+ 

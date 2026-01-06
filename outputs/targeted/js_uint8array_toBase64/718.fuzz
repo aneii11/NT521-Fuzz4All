@@ -1,0 +1,5 @@
+"use strict";
+const data = new Uint8Array([26, 4, 7, 9, 5, 2, 8, 4, 9, 8, 3, 2, 8, 6, 7, 10, 8, 4, 7, 5, 9, 8]);
+data[4] = 17;
+data[25] = 10;
+console.log(data);

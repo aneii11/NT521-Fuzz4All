@@ -1,0 +1,12 @@
+"use strict";
+class MyAsyncGenerator {
+    constructor(gen) {
+    }
+    next(receiver) {
+    }
+    throw(err) {
+    }
+    return() {
+    }
+}
+"async function bar() { var gen = yield; for await (var value of gen) { await foo(); } }";

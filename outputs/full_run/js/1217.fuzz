@@ -1,0 +1,10 @@
+"use strict";
+console.log("X");
+console.log("Y");
+console.log("Z");
+ 
+ 
+ 
+"use strict";
+console.log("Hello");
+console.log("World");

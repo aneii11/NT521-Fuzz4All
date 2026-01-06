@@ -1,0 +1,43 @@
+"use strict";
+const original = [1, 2, 3];
+const [pHead,...pTail] = original;
+console.log(`pHead has value ${pHead}`);
+pHead++;
+console.log(`pHead has value ${pHead}`);
+pTail.shift();
+console.log(`pHead has value ${pHead}`);
+console.log(`pTail has value ${pTail}`);
+const reverse = [...pHead,...pTail].reverse();
+console.log(`pTail has value ${pTail}`);
+reverse.reverse();
+console.log(`pTail has value ${pTail}`);
+ 
+"use strict";
+const original = [0, 1, 2, 3];
+let result = 0;
+for (let index = 0; index < original.length; index++) {
+  result += original[index] * 3;
+}
+console.log(result);
+if (10 < 9) {
+  result = result + 2;
+}
+console.log(result);
+let a;
+function switchCase(value, param) {
+  a = value;
+  if (value? 1 : 2) {
+    a = param;
+  }
+  return a;
+}
+console.log("Case 1.");
+switchCase(true, "a");
+console.log("Case 2.");
+switchCase(false, "d");
+console.log("Case 3.");
+switchCase(true, "b");
+ 
+"use strict";
+const original = function(param = 9999, param2 = 8888) {
+  console

@@ -1,0 +1,7 @@
+
+
+// let message = 'I <3 JS';
+// console.log(message.padStart(50, '--'));
+// console.log(message.padEnd(50, '--'));
+// console.log(message.replaceAll(/I/g,'me'));
+// console.log(message.matchAll(/\w+/));

@@ -1,0 +1,48 @@
+"use strict";
+"use future syntax";
+console.log("Hello");
+console.log("Hello");
+
+console.log(1+1);
+ 
+console.log(5-1);
+ 
+console.log(5*2);
+ 
+console.log(5/2);
+ 
+console.log(0.5+2);
+ 
+console.log(0-1);
+ 
+console.log(0*2);
+ 
+console.log(0/2);
+ 
+console.log(10%2);
+ 
+console.log(10**3);
+ 
+console.log(Boolean(1));
+ 
+console.log("Hello" || "World");
+console.log("Hello" && "World");
+ 
+console.log('hello' === 'hello');
+console.log('1'!== '1');
+console.log(0n === 0n);
+ 
+console.log(Infinity === Infinity);
+console.log(NaN === NaN);
+console.log("Hello"!= "Hello" || "World");
+ 
+console.log(Boolean("Hello")!= Boolean("World"));
+ 
+console.log("Hello"!== "Hello" && "World"!== "World");
+ 
+console.log("Hello" || (true && "World"));
+console.log((!false && "World") || "Hello");
+console.log(!Boolean(false) && "World");
+ 
+console.log(String(!!true));
+console.log(String(!(!false)));

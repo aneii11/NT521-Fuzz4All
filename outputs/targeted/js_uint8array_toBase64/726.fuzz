@@ -1,0 +1,23 @@
+"use strict";
+let data2 = { bytes };
+data2.bytes[5] = 17;          
+data2.bytes[25] = 10;          
+data2.bytes[length] = data2.bytes[length] + 1;         
+console.log(data2);
+ 
+"use strict";
+let data3 = { bytes, copy(target) { target.set(this.bytes); } };
+data3.bytes[5] = 17;          
+data3.bytes[25] = 10;          
+data3.bytes[length] = data3.bytes[length] + 1;         
+console.log(data3);
+"use strict";
+const b64 = data3.toBase64();
+console.log(b64.length);  
+"use strict";
+let b642 = Uint8Array.fromBase64(b64, { alphabet: "base64" });
+console.log(b642[0]);
+console.log(b642.buffer);
+"use strict";
+let b643 = Uint8Array.fromBase64(b64, { alphabet: "base64url", pad: false, loose: true });
+console.

@@ -1,0 +1,40 @@
+"use strict";
+
+
+console.clear();
+
+const isOddOrEven = number => number % 2 == 0? 'even' : 'odd';
+
+const isNumber = val => typeof val === 'number';
+const isString = val => typeof val ==='string';
+const isBoolean = val => typeof val === 'boolean';
+
+const toNum = str => str.split('').reduce((accumulator, currentValue, index) => accumulator + currentValue * Math.pow(10, index), 0);
+
+const makeBigNumber = (numerator, denominator) => BigInt(numerator) / BigInt(denominator);
+ 
+
+let inputString = '';
+if (process.argv.length === 2) {
+   
+  inputString = process.argv[2];
+} else if (process.stdin.isTTY) {
+   
+  process.stdin.setEncoding('utf8').on('data', line => inputString += line).on('end', () => parseString());
+} else {
+   
+  process.exit(2);
+}
+
+function parseString() {
+  if (isString(inputString) === false) {
+    throw Error('Program requires only one required command-line argument of type string');
+  }
+  const num = toNum(inputString);
+  console.log(isOddOrEven(num)? isNumber(num) : isString(num));
+  console.log(BigInt(num) - (makeBigNumber(num, 2))) >> BigInt(8 * 2 * 3);  
+  console.log(isBigNumber(num));
+}
+function isBigNumber(val) {
+  return typeof val === 'bigint';
+}

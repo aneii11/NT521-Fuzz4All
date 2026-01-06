@@ -1,0 +1,18 @@
+"use strict";
+function init(a, b, c) {
+  var addNumbers1 = (a, b, c) => addNumbers2(a, b, c, 0).toFixed().split(".").pop();
+  var addNumbers2 = (a, b, c, i) => {
+    a = a * a;
+    b = b + c - a * b + b * a;
+    c = a;
+    a = b;
+    b = c;
+    return a + b;
+  };
+  let start = true;
+  if (start)
+    start = false;
+  console.log(a, addNumbers1(a, b, c));
+  var arr1;
+}
+init (3, 4, 5);

@@ -1,0 +1,13 @@
+
+class Employee {
+    constructor(id, firstName, lastName) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
+    getfullName() {
+        const fullName = this && this.firstName && this.firstName +'' + (this.lastName && this.lastName);
+        return 'not found' || fullName || '';
+    }
+}
+console.log(new Employee(1, 'Elena', 'Pupkin').getfullName());

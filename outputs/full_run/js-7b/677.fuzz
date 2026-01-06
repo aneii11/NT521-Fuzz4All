@@ -1,0 +1,12 @@
+
+
+let arr = [1, 2, 3, 4, 5];
+let n = 2;
+arr = arr.splice(0, n);
+console.log(arr);
+
+/*
+Use the array methods: flat, flatMap, findLast, findLastIndex, toReversed, toSorted, toSpliced, with.
+
+*/
+

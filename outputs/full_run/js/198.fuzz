@@ -1,0 +1,72 @@
+"use strict";
+if (1) {
+    let result7 = Math.random();
+    if (result7 > 0) {
+    }
+    else {
+        result7 = 0;
+    }
+}
+if (1) {
+    console.log(result7);
+}
+ 
+function modify() {
+    console.log("Hello, world!");
+}
+ 
+"use strict";
+if (0) {
+    var a = document.getElementById("foo");
+    if (a!== null) {
+    }
+    modify();
+}
+ 
+"use strict";
+if (0) {
+    let result14 = Math.random();
+    if (result14 > 0) {
+    }
+    else {
+        result14 = 0;
+    }
+}
+if (0) {
+    console.log(result14);
+}
+ 
+"use strict";
+if (1) {
+    let result14 = Math.random();
+    if (result14 > 0) {
+    }
+    else {
+        result14 = 0;
+    }
+}
+if (1) {
+    console.log(result14);
+}
+ 
+"use strict";
+if (1) {
+    let result14 = Math.random();
+    if (result14 > 0) {
+    }
+    else {
+        result14 = 0;
+    }
+}
+if (1) {
+    console.log(result14);
+}
+ 
+ 
+/* **V8-friendly JavaScript Prompts in action**
+
+- Adopt the format in the comment above or [see our other examples here](https: 
+- Run the output in a code editor.
+- What is the output?
+- Is the output deterministic?
+-

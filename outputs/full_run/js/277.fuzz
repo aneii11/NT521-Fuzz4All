@@ -1,0 +1,19 @@
+"use strict";
+function mutate() {
+    let result = Math.random();
+    while (result > 50) result = 0;
+}
+mutate();
+mutate();
+function mutate2() {
+    let result = Math.random();
+    while (result++ > 50) result = 0;
+}
+mutate2();
+mutate2();
+ 
+ 
+ 
+"use strict";
+console.log(String.fromCharCode(10, 5));
+/* Please

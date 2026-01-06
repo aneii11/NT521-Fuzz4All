@@ -1,0 +1,26 @@
+"use strict";
+const bytes = new Uint8Array([0x80, 0xFF]);
+bytes[0] = bytes[0] << 1 ^ 1;   
+const encoded = bytes.toBase64();
+console.log("Encoded: \"" + encoded + "\"");
+bytes[0] = bytes[0] >> 0 ^ 128;
+console.log("Decoded: " + decodeURIComponent(encoded));
+/* **DataView Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `DataView.prototype.toBase64(options?)` | Returns a Base64 string representation of the data view. |
+| `DataView.fromBase64(base64, options?)` | Creates a `DataView` from a Base64 string. |
+
+**Typical usage**
+
+ 
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+bytes.setUint8(0xf5, 42);
+const d64 = new DataView(new Uint8Array(bytes));  
+
+ 
+for (let i = 0; i < d64.byteLength; ++i) {
+    d64.setUint8(i, bytes[i] ^ d64.getUint8(i)); 
+}
+console.log(d64.getUint8(0) + "" + d64.getUint8(1) + "" + d6

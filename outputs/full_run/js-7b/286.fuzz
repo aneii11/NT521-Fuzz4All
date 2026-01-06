@@ -1,0 +1,15 @@
+
+
+//variables & operators
+let myVariable = true;
+let myNumber = 42.6 * 100;
+let myText = 'Text';
+const myConst = null;
+
+const myEmptyConst = '';
+
+if (myVariable) {
+  console.log(myVariable);
+}
+
+// functions and classes

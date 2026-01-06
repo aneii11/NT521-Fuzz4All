@@ -1,0 +1,2 @@
+"use strict";
+"let b = 0; function* gen() { b++; for (;;) yield b++; yield* g(b++); yield 5; try { yield* g(b++); yield 5; } finally { b++; } }; function g(h) { h += 1; } yield* gen();";

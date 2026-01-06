@@ -1,0 +1,32 @@
+#include <iostream>
+
+
+ 
+
+#pragma once
+
+ 
+extern "C"{
+    int max(int a, int b);
+    void test(int);
+    std::ostream & operator<< (std::ostream &, char);
+    int func(){ return 3; }
+}
+
+#include <string>
+int main()
+{
+    std::cout << func() << std::endl;
+    test('x');
+
+    	 
+    	struct Person
+    	{
+    		std::string name;
+    		std::string surname;
+    	};
+
+    std::cout << "<NAME>, " << sizeof(struct Person) << std::endl;
+
+    return 0;
+}

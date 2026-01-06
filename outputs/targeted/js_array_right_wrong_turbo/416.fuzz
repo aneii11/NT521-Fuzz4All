@@ -1,0 +1,20 @@
+'use strict';
+Array.prototype.map.length;
+Array.prototype.every.length;
+Array.prototype.filter.length;
+Array.prototype.includes.length;
+Array.prototype.reverse.length;
+Array.prototype.reduceRight.length;
+Array.prototype.reduce.length;
+Array.prototype.forEach.length;
+Array.prototype.find.length;
+Array.prototype.findIndex.length;
+ 
+ 
+function arrayReduceRight(f, memo) {
+  var i = arguments.length - 2;
+  var k = arguments[0];
+  return function loop(i, k) {
+    return f(memo, k, i);
+  };
+}

@@ -1,0 +1,58 @@
+"use strict";
+
+let a = {};
+(function() {
+  console.log("Hello!");
+  console.log(class A {
+    static toString() {
+      return this.name;
+    }
+    toString() {
+      console.log("Hello!");
+      return this.constructor.toString();
+    }
+  }.toString());
+  a = new A('hi!');
+  console.log(a);
+}());
+```
+
+**Answer**
+
+```js
+ 
+let Person = {
+  name: 'Alice',
+  friends() {
+    console.log(this.name);
+  }
+}
+
+class B extends Person {
+  greet(name = this.name) {
+    console.log(`Hello, ${name}!`);
+  }
+}
+
+console.log(B.name, B.friends);
+
+ 
+ 
+async function logAsync() {
+  console.log(this);
+}
+
+ 
+function* g() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
+
+async function iter() {
+  let iter = g();
+  for await (let elem of iter) {
+    console.log(`${elem} `);
+  }
+}
+```

@@ -1,0 +1,30 @@
+"use strict";
+function fromBase64(b64, o) {
+    function pad(n, length) {
+        if (!length) {
+            if (n.length % 4 === 3) n += n.charAt(0);  
+            return 0.0;
+        }
+        var pad = length - n.length % length;
+        if (0 === pad) return 0.0;
+        if (pad > 0) {
+            return String.fromCharCode(0.0);           
+        var x = 0.0 - pad;   
+        for (var i = 0; i < pad; ++i) n += "=";
+        return n;
+    }
+    }
+    function popPad(n, length) {
+        if (!length) {
+            var index = n.length, pad = 0;
+            while (index > 0) {
+                if (n.charCodeAt(--index) === 34) return -pad;
+                if (n.charCodeAt(--index)!== 36) continue; pad = index + 1 - pad;
+            }
+            if (n.charAt(0) === 34) return -pad;  
+            return 0.0;
+        }
+        var pad = length - n.length % length;
+        if (0 === pad) return 0.0;
+        if (pad > 0) {
+            while (parseInt(n.charAt(--pad), 

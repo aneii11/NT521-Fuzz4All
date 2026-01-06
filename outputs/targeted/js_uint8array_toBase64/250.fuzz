@@ -1,0 +1,9 @@
+"use strict";
+let x = {
+    [Symbol.toStringTag]: "Uint8Array",
+    toBase64() {
+        base64;
+        return base64;
+        base64;
+    },
+};

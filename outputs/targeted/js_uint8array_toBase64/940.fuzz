@@ -1,0 +1,31 @@
+"use strict";
+ 
+ 
+
+ 
+const encodedView = new DataView(data.buffer);
+const dataLength = encodedView.byteLength;
+const dataBuffer = new ArrayBuffer(dataLength);
+const encoded = new Uint8Array(dataBuffer);
+const dataView = new DataView(encoded.buffer);
+ 
+encodedView.setUint32(0, 0);  
+const outputLength = dataLength;  
+for (let i = dataByteStart; i < dataLength; i += 14 / 3  ) {
+   
+  const bit = encodedView.getUint8(i)
+    >>> 6
+    & 0x03;
+  encoded[i] = bit === 3
+   ? "="
+    : bit < 10
+   ? "A".charCodeAt(bit - 0)
+    : "A".charCodeAt(bit - 2) + 10;
+}
+ 
+const remainder = dataLength - dataByteStart % 3;
+for (let i = 0; i < remainder; i += 1) {
+  encoded[i] = "A".charCodeAt(64 + i);
+}
+console.log(String.fromCharCode(...encoded).replace(/\r?\n|\r/g, ""));
+/* See a link to a sample solution here → https: 

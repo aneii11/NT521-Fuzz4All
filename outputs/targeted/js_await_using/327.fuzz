@@ -1,0 +1,2 @@
+"use strict";
+"async* asyncStuff() { return 0; } await asyncStuff().next();";

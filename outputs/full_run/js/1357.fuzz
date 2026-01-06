@@ -1,0 +1,32 @@
+"use strict";
+ 
+console.log("Hello");
+console.x = [];
+console.x = [];
+ 
+"use strict";
+console.log("World");
+ 
+console.log("Hello");
+console.x = [];
+console.x = [];
+ 
+"use strict";
+console.log("Hello world!");
+console.x = [];
+console.x = [];
+console.x = [];
+ 
+ 
+"use strict";
+ 
+console.x = [];
+console.x = [];
+ 
+process.stdout.write("Hello");
+process.stdout.write(" World!");
+process.stdout.write("!\n");
+ 
+"use strict";
+ 
+"use strict";

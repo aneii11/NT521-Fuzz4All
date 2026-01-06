@@ -1,0 +1,4 @@
+"use strict";
+const data = toBase64();   
+toBase64();               
+const view = new Uint8Array(data);

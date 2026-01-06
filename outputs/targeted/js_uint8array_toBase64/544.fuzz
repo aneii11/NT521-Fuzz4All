@@ -1,0 +1,17 @@
+"use strict";
+const data8 = new Uint8Array([
+    0xde, 0xad, 0xbe, 0xef, 0xBA, 0xAD, 0xDE, 0xAD,
+    0xF0, 0xC0, 0xFE, 0xBA, 0xBE, 0xF0, 0xC0, 0xFE,
+]);
+const outstr = "data:application/octet-stream;charset=utf-8,U1RGR0wgQUN3b30=,06wF";
+let result = "";
+for (let i = 0; i < 40; ++i) {
+    const slice = data8.slice(i, 40);
+    result += data8.substring(i, 40);
+    outstr +=",";
+    for (let j = 0; j < slice.length; ++j) {
+        let b = slice[j];
+        outstr+= b.toString(2)
+    }
+}
+document.getElementById("result").textContent = outstr;

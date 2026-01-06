@@ -1,0 +1,10 @@
+'use strict';
+function f() {
+  var arr2 = [true, function () {});
+  return arr2;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.filter');
+ 
+ 

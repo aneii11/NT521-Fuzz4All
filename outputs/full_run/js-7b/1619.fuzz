@@ -1,0 +1,10 @@
+
+const isEven = (number) => {
+        let answer;
+        if (number % 2 == 0){
+                answer = true;
+        } 
+        else answer = false;
+   return answer;
+}
+(isEven(3), isEven(7));

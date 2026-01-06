@@ -1,0 +1,55 @@
+"use strict";
+var x = 0;
+while (x  < 10) {
+  x++;
+}
+console.log(10 == x);
+x++;
+console.log(10 == x);
+x--;
+console.log(10 == x);
+x -= x++;
+console.log(10 == x);
+x = "ab";
+console.log(true == ~x.indexOf("a"), true ==!~x.includes("b"));
+x += `cd`;
+console.log(x);
+x = "abcd";
+console.log(true == x.startsWith("abcd"), true == x.endsWith("cd"));
+x = "abcde";
+console.log(true == x.includes("bc"));
+x = "abcde";
+console.log("cde".startsWith(new RegExp("c", "g")));
+x = "abcde";
+console.log("cde".endsWith(new RegExp("d", "g")));
+ 
+"use strict";
+{
+  var x = 3,
+      y = 8;
+  console.log(x + y * 4 + JSON.stringify(arguments[0]));
+  var x = 3;
+  {
+    try(console.log(x - 2), console.log(x - 2));
+    catch {
+      console.x = "error";
+    } finally {
+      console.log("last");
+    }
+  }
+}
+{
+  var args = [];
+  for (var x = 2, y = 4; x < y;) {
+    args.push(x, x++ * 2);
+  }
+  var x = 3;
+  for (var y = 7, z = 1; --x;) {
+    args[y] = (y-- + z) * 14;
+  }
+  console.log(JSON.stringify(args));
+  x = 3, y = 8;
+  do {
+    console.log("first");
+    ++args[y];
+  } while (--x && y

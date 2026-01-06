@@ -1,0 +1,19 @@
+"use strict";
+
+
+ 
+Uint8Array.prototype.toBase64 = function(options?) { };
+
+ 
+Uint8Array.fromBase64 = function(base64, options?) { };
+
+```
+
+</details>
+
+- [Array.prototype.copyWithin()](./array-prototype-copywithin)
+- [Object.assign()](./object-assign)
+- [Set.prototype.clear()](./set-prototype-clear)
+- [Number.isFinite()](./number-isfinite)
+- [String.prototype.includes()](./string-prototype-includes)
+

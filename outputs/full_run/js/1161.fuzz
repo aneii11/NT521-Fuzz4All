@@ -1,0 +1,7 @@
+"use strict";
+"use future syntax";
+function modify() {
+    console.log("Hello");
+    console.log("Hello");
+}
+modify();

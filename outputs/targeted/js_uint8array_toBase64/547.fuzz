@@ -1,0 +1,14 @@
+"use strict";
+ 
+const getDigits = (input) => String(input).split("").reduce((str, n) => str + n, "").length;
+ 
+const getLSB = (input) => {
+    const digits = getDigits(input);
+    const half = (digits / 2) - 1;
+    return Array(digits).fill(1).map((_, i) => input.slice(i * 2, (i * 2) + 2).reverse().reduce((result, byte, bit) => (result << 1) | ((byte & (1 << bit)) >> bit), 0));
+};
+ 
+const getMSB = (input) => {
+    const digits = getDigits(input);
+    const half = (digits - 1);
+    return Array(digits).

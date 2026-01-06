@@ -1,0 +1,7 @@
+"use strict";
+try {
+  console.log(Uint8Array.fromBase64("7H3+fM=").buffer);  
+  console.log(Uint8Array.fromBase64("7H3+fM=", { alphabet: "base64" }).buffer);  
+} catch (err) {
+  console.error("Error: ", err);
+}

@@ -1,0 +1,16 @@
+"use strict";
+let result3 = Math.random();
+let result4 = Math.random();
+result3 = 1234;
+result4 = 72842;
+console.log(result3 + result4);
+ 
+"use strict";
+let result6 = Math.random();
+result6 = 12323;
+if (0) {
+    console.log(0);
+}
+ 
+ 
+ 

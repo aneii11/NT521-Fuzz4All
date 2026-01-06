@@ -1,0 +1,150 @@
+#include <iostream>
+
+#include <cstdlib>
+#include <vector>
+#include <boost/iostreams/device/back_inserter.hpp>
+#include <exception>
+#include <utility>
+#include <iterator>
+#include <memory>
+#include <boost/filesystem.hpp>
+#include <boost/make_shared.hpp>
+#include <boost/optional.hpp>
+
+ 
+
+int print_number(int);
+void print_sum();
+void find_maximum();
+void check_if_odd(unsigned int);
+
+class ArithmeticException : public std::runtime_error
+{
+	public:
+		ArithmeticException(const std::string& message) : std::runtime_error(message), throw() { }
+		ArithmeticException(const char* message) : std::runtime_error(message), throw() { }
+		ArithmeticException() : std::runtime_error(""), throw() { }
+};
+
+int main()
+{
+	std::cerr<<print_number(5)<<"\n";
+	print_sum();
+	find_maximum();
+	check_if_odd(42U);
+	
+	return 0;
+}
+
+int print_number(int in)
+{
+	using boost::optional;
+	optional<int> opt;
+	if (in < 0)
+		opt = in;
+	else if (in > 0)
+		opt = optional<int>(in);
+	else
+		opt = in; 
+	
+	if (!opt)
+		std::cerr << "bad value" << std::endl;
+	else
+		std::cout << "int in=" << *opt << std::endl;
+	
+	int val = *opt;
+	
+	return val;
+}
+
+int find_maximum()
+{
+	typedef std::vector<int> vector;
+	vector vs;
+	typedef boost::optional<int> opt_int;
+	
+	 
+	 
+	 
+	opt_int opt;
+	
+	int val;
+	
+	try {
+		opt = 5;
+	}
+	catch (ArithmeticException& ex) {
+		std::cerr << ex.what() << std::endl;
+		return -1;
+	}
+	
+	for (unsigned int i = 0; i < 10; ++i) {
+		try {
+			val = opt();
+		}
+		catch (ArithmeticException& ex) {
+			std::cerr << ex.what() << std::endl;
+			return -1;
+		}
+		
+		if (val < 0) {
+			opt = 99999;
+			try {
+				val = opt();
+			}
+			catch (ArithmeticException& ex) {
+				std::cerr << ex.what() << std::endl;
+				return -1;
+			}
+			
+			if (val!= -1) {
+				opt = opt_int(&val); 
+			}
+			else {
+				opt = opt_int();
+			}
+		}
+		
+		 vs.push_back(val);
+	}
+	
+	while (opt) {
+		try {
+			val = opt();
+		}
+		catch (ArithmeticException& ex) {
+			std::cerr << ex.what() << std::endl;
+			return -1;
+		}
+		
+		if (val < 0) {
+			try {
+				opt = opt();
+			}
+			catch (ArithmeticException& ex) {
+				std::cerr << ex.what() << std::endl;
+				return -1;
+			}
+		}
+		else {
+			try {
+				opt = opt();
+			}
+			catch (ArithmeticException& ex) {
+				std::cerr << ex.what() << std::endl;
+				return -1;
+			}
+			break;
+		}
+	}
+	
+	try {
+		opt = 5;
+	}
+	catch (ArithmeticException& ex) {
+		std::cerr << ex.what() << std::endl;
+		return -1;
+	}
+	
+	vs.push_back(opt_int(&val));
+	vs

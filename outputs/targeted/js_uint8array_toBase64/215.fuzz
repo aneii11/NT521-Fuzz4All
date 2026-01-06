@@ -1,0 +1,19 @@
+"use strict";
+const data = [...new Uint8Array(1e11)];
+function mutate() {
+    const s = 8;
+    data.map(() => parseInt(Math.random().toString(2).padStart(s, "0"), 2));
+}
+mutate();
+console.log(toBase64(data));  
+/* **Data views**
+
+The byte array has length 128, so the maximum number of bytes that can be stored in a DataView is limited by the bit length of the underlying representation of the bytes.
+
+The bit length of an uint16 is 16 bits. But JavaScript allows for a much wider range, and the DataView can be used to extend this support to up to 32 bits (32 bits are the most commonly used, so JavaScript is the default data view implementation). Here's how the DataView is implemented:
+
+| Bytes                     | Base-10 | Decimal |
+|---------------------------|----------|---------|
+| unsigned 16-bit integer   | 11      | 22      |
+| signed 16-bit integer     | 19      | 33      |
+| unsigned 8-bit integer    | 10      |

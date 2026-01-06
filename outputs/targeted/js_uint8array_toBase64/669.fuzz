@@ -1,0 +1,11 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+data[4]++;
+console.log(new TextEncoder().encode(data.toBase64()));
+ 
+
+ 
+"use strict";
+const data = new Uint8Array([-97, 69, 57, 50]);
+console.log(new TextEncoder().encode(data.toBase64({ alphabet: "base64url" })));
+ 

@@ -1,0 +1,168 @@
+#include <iostream>
+
+
+class Point
+{
+	public:
+		Point(double x, double y)
+			: x_(x), y_(y)
+		{
+		}
+
+		double &operator[](std::size_t n) { return [n](double x, double y) { return x_[n]; }; }
+	    double operator[](std::size_t n) const { return [n](double x, double y) { return x_[n]; }; }
+
+	private:
+		double x_[2];
+		double y_[] = { 0.5, -0.5 };
+};
+
+class Foo {
+	public:
+	    Foo(const double* input, std::size_t size)
+			: values_(new double[size])
+	    {
+	        for (std::size_t i = 1; i < size; ++i) {
+				values_[i] = input[i];
+			}
+	    }
+
+	    Foo() = default;
+		virtual ~Foo() = default;
+
+	    Foo(const Foo&) = delete;
+	    Foo &operator=(const Foo& orig) = delete;
+
+	    double* values() noexcept {
+	        return values_;
+	    }
+	    const double* values() const noexcept {
+	        return values_;
+	    }
+	    Foo *operator->() {
+	        return this;
+	    }
+	    const Foo *operator->() const {
+	        return this;
+	    }
+
+	private:
+	    double *values_;
+};
+
+const char* concat(char* a, char* b)
+{
+    std::uintptr_t addr1(std::uintptr_t(a)), addr2(std::uintptr_t(b));
+    return (char*)addr1 + addr2;
+}
+
+std::uintptr_t concat(char *a, char* b)
+{
+    std::uintptr_t addr1(std::uintptr_t(a)), addr2(std::uintptr_t(b));
+    return addr1 + addr2;
+}
+
+class Fancy
+{
+	public:
+	    Fancy() = default;
+	    Fancy(double x);
+
+        Fancy(const Fancy& orig) = delete;
+        Fancy& operator=(const Fancy& orig) = delete;
+
+        template <typename T>
+        const T* ptr() const
+        {
+            return (const T*)this;
+        }
+
+		template <typename T>
+		const T& front() const
+		{
+			return values_.front();
+		}
+
+		template <typename T>
+		typename T::reference front()
+		{
+			return values_.front();
+		}
+
+	private:
+		std::deque<double> values_;
+};
+
+template <typename T>
+class List
+{
+	public:
+
+		template <typename Func>
+		class Iterator {
+			public:
+
+				ITERATOR(Func func, int ptr)
+					: func_(func)
+					, pos_(ptr)
+				{
+				}
+
+				ITERATOR() = default;
+
+				bool operator==(const Iterator& rhs) const
+				{
+					return pos_ == rhs.pos_;
+				}
+				bool operator!=(const Iterator& rhs) const
+				{
+					return pos_!= rhs.pos_;
+				}
+
+				T& operator*()
+				{
+					return func_(this->operator->()[pos_]);
+				}
+				const T& operator*() const
+				{
+					return func_(this->operator->()[pos_]);
+				}
+				T* operator->()
+				{
+					return this;
+				}
+				const T* operator->() const
+				{
+					return this;
+				}
+
+				Iterator &operator++()
+				{
+					++pos_;
+					return *this;
+				}
+				Iterator operator++(int)
+				{
+					auto ptr = *this;
+					++(*this);
+					return ptr;
+				}
+
+			private:
+				Func func_;
+				int pos_;
+		};
+
+		Iterator<List<T>> begin() const
+		{
+			return { [this](T el) { return el.front(); }, 0 };
+		}
+
+	private:
+		std::deque<T> values_;
+};
+
+int main()
+{
+    return 0;
+}

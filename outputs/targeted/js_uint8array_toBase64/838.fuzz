@@ -1,0 +1,28 @@
+"use strict";
+ 
+const big = new Uint8Array(5);
+big[3] = 5;
+big[2] = 3;
+const b64 = big.toBase64();
+console.log(b64.slice(120, 128));
+orig.set(mutated);
+console.log(orig);
+console.log(orig.toBase64({ pad: true }));
+console.log("done");
+"use strict";
+ 
+const utfB64 = "こんにちは、世界！";
+const b64 = utfB64.toBase64();
+console.log(b64.slice(120, 128));
+const b642 = Uint8Array.fromBase64(b64);
+console.log(b642.includes("ニ"));
+console.log("done");
+"use strict";
+ 
+const utfB64 = "こんにちは、世界！";
+const b64 = utfB64.toBase64();
+ 
+const b642 = Uint8Array.fromBase64(b64);
+console.log(b642.includes("ニ"));
+const decoded = utfB64.slice(0, b642.indexOf("ニ"));
+console.log(

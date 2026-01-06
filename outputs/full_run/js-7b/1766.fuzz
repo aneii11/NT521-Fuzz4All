@@ -1,0 +1,50 @@
+
+
+/*Classes*/
+class Car {
+  constructor ({ model }) {
+    this.model = model;
+  }
+
+  accelerate () {
+    console.log(`${this.model} accelerating`);
+  }
+
+  brake () {
+    console.log(`${this.model} braking`);
+  }
+}
+
+class BmwCar extends Car {
+  constructor () {
+    super({ model: 'Bmw 325i' })
+  }
+  get modelName () {
+    return  this.model.split(' ')[1];
+  }
+  get models () {
+    return [];
+  }
+}
+
+const bmwCar = new BmwCar();
+
+console.log(bmwCar.modelName);
+console.log(bmwCar.models);
+
+console.dir(bmwCar);
+
+/*Objects & Arrays*/
+  
+/*
+  Destructuring:
+  */
+const carsArray = ['BMW 325i', 'Mercedes C200', 'Audi A8']
+
+/*const [bmwi, c200, audi] = carsArray;*///Destructuring
+const [bmwi, c200] = carsArray;
+
+// for (const car of carsArray) {
+//   const [bmwi, c200, audi] = car.split(' ').filter((v) => v.match(/\w\w\w\w$/));
+//   console.log(`Car model: ${bmwi}, ${c200}, ${audi}`);
+// }

@@ -1,0 +1,22 @@
+
+{
+    function *test() {
+      yield { a: 1 };
+      yield { a: 2 };
+      yield { a: 3 };
+      yield { a: 4 };
+    }
+  
+    let c = 0;
+    for (let i of test()) {
+      for (let n of i) {
+        c += n;
+      }
+    }
+    console.log(c); // 10
+  }
+   
+  test(); // 10
+  
+
+

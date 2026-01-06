@@ -1,0 +1,137 @@
+
+// Example 1
+let i = 0;
+do{
+    console.log(i++);
+}while(i < 5);
+//////////////////////////////////////////////////
+// Example 2
+const x = 'I am a variable';
+console.log(x);
+//////////////////////////////////////////////////////////////////
+const y = 'I am a constant';
+// x = y; // Will throw TypeError and stop the execution from working
+//////////////////////////////////////////////////////////////////
+document.body.style.backgroundColor = 'coral';
+// document.body.backgroundColor = 'coral' // Will throw Reference error
+//////////////////////////////////////////////////////////////////
+const obj1 = {
+  name: '<NAME>',
+  class: 'XII',
+  rollno: 1994
+};
+console.log(obj1.class);
+console.log(obj1['class']);
+//////////////////////////////////////////////////////////////////
+const obj2 = {
+  data: [
+    {
+      name: '<NAME>',
+      age: 22,
+    },
+    {
+      name: '<NAME>',
+      age: 13
+    },
+    {
+      name: '<NAME>',
+      age: 14
+    }
+  ],
+};
+const names = obj2.data.map(x => x.name);
+console.log(names);
+console.log(JSON.stringify(names));
+///////////////////////////////////////////////////////////
+// Example 3
+if(true){
+    console.log('Inside if block');
+}
+if(false){
+    console.log('Inside if block');
+}
+/////////////////////////////////////////////////////
+for(let i=0; i < 5; i++){
+    console.log(i);
+}
+/////////////////////////////////////////////////////
+for(const element of ["Banana", "Orange", "Kiwi", "Apple"]){
+    console.log(element);
+}
+////////////////////////////////////////////////////////////////////
+const array = [12, 0, 16, 18, 1, 14, 5, 12, 3, 2];
+// const uniqueArray = new Set(array);
+const uniqueArray = [...new Set(array)];
+// console.log(uniqueArray);
+console.log(Array.from(new Set(array)));
+/////////////////////////////////////////////////////////////////////////////////////
+const obj = {
+    name: 'Pooja',
+    rollno: 1994,
+    age: 19,
+    marksPercentage: 75,
+};
+console.log(Object.keys(obj));
+console.log(Object.values(obj));
+console.log(Object.entries(obj));
+console.log(Object.getOwnPropertyNames(obj));
+console.log(Object.entries(Object.getOwnPropertyDescriptors(obj)));
+////////////////////////////////////////////////////////////////////////////////////////////////
+const obj = {
+    name: 'Pooja',
+    rollno: 1994,
+    age: 19,
+    marksPercentage: 75,
+};
+// const {name, rollno} = obj; // Only name and rollno will be defined in the next line
+const obj2 = {
+   ...obj,
+    age: 21
+}
+console.log(obj2);
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+// 10. Implement class Person which has a constructor and a method to print name of the person.
+class Person{
+    /**
+     * @param {*} name
+     */
+    static number_of_persion=0;
+
+    constructor(name){
+        this.name = name;
+        Person.number_of_persion = Person.number_of_persion+1;
+    }
+
+    printname(){
+        console.log(`The name of the person is ${this.name}`);
+    }
+}
+const p1 = new Person("<NAME>");
+const p2 = new Person("<NAME>");
+p1.printname();
+p2.printname();
+console.log("Number of Person is",Person.number_of_persion);
+
+class Student{
+    static number_of_persion=0;
+
+    constructor(name,class_,rollno){
+        this.name = name;
+        this.class_ = class_;
+        this.rollno = rollno;
+        Student.number_of_persion = Student.number_of_persion+1;
+    }
+
+    printname(){
+        console.log(`The name of the person is ${this.name}`);
+    }
+}
+const s1 = new Student("<NAME>","XII ",1994);
+const s2 = new Student("<NAME>","XII",1993);
+s1.printname();
+s2.printname();
+console.log("Number of Person is",Student.number_of_persion);
+
+///////////////////////////////////////////////////////////////////////////
+// 11. Implement a function, checkForPrimes, that will accept a number parameter and 
+// iterate from 2 to

@@ -1,0 +1,33 @@
+
+
+#include <cstdio>
+#include <numeric>      // std::accumulate
+#include <functional>   // std::multiplies
+
+using namespace std;
+
+/*
+ *
+ */
+const float PI = 3.1415926535897932384626433832795;
+
+
+double f() noexcept {
+  const vector v_data(10);
+  float f_data = 0;
+  int i;
+  for (i = 0; i < 20; i = i + 1) {
+    v_data.push_back(i);
+    f_data = f_data + powf(PI, i) / (v_data[i] * (i - 0.5) + 0.1);
+  }
+  f_data = 4.0 * std::accumulate(v_data.begin(), v_data.end(), 0, std::multiplies<float>());
+  return f_data;
+}
+
+
+void main() {
+  //
+  printf("%f\n", f());
+}
+
+

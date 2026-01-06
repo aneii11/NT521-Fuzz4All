@@ -1,0 +1,5 @@
+"use strict";
+var a = null;
+var b = 4 * a - 9;
+a = 3;
+console.log(a, b);

@@ -1,0 +1,36 @@
+"use strict";
+
+
+class Base64 {
+   
+   
+  static stringFromCharCode(bytes) {
+    return new TextEncoder('latin1').encode(String.fromCharCode.apply(String, bytes));
+  }
+  
+   
+   
+  static stringFromCharCode(dataView) {
+    return new TextDecoder('utf-8').decode(dataView.buffer);
+  }
+}
+
+ 
+
+const Base64 = loadHelper(Base64);
+
+const bytes = Uint8Array.from([0xde, 0xad]);  
+const base64 = Base64.stringFromCharCode(bytes);  
+const decoded = new Uint8Array(Base64.stringFromCharCode(bytes));  
+ 
+console.log("Encoded Base64:", base64);
+console.log("Decoded Base64:", decoded);
+console.log();
+
+ 
+const enc = new TextEncoder();
+const data = enc.encode("Hello, world");
+const base64 = data.toBase64();  
+console.log(bytes);  
+console.log(base64);  
+console.log(new Uint8Array(base6

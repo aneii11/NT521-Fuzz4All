@@ -1,0 +1,40 @@
+"use strict";
+let a = 2;
+let b = 3;
+const addNumbers = (a, b) => addNumbersOf(a, b, i++);
+const addNumbersOf = Function.prototype.bind(null, (a, b) => a + addNumbersOf(a, b, i + 1));
+console.log(a, b, addNumbers(a, b));
+ 
+"use strict";
+let loopOnInt = function(i) {
+  while (i) {
+    i = 1 / loopOnInt(i);
+  }
+  return i;
+}
+console.log(loopOnInt(-1));
+/* **Additional Notes**
+
+- JavaScript execution may block during I/O, if there is a risk that a JavaScript program tries to I/O but it fails.
+- It may also block waiting for some external event or other asynchronous task to finish.
+
+---
+**V8 and `d8`**  
+The [V8 JavaScript engine](https: 
+It’s [a monolithic engine with many small modules](https: 
+At this moment its main task is to run JavaScript programs, but not to compile them.  
+A common example is [V8’s implementation of V8 Function Proxying protocol](https: 
+For example, the V8 source:
+
+```js
+function ProxyExample() { }
+
+ProxyExample.prototype = {
+     
+    handleMessage: function(e) { return 'The original promise to be fulfilled by this chain got rejected'; },
+    handleException: function(e) { return 'An error occurred'; },
+
+     
+    onFulfilled: function() { },
+    onRejected: function() { },
+    onProgress: function()

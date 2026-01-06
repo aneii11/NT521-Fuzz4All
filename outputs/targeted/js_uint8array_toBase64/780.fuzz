@@ -1,0 +1,28 @@
+"use strict";
+let mutated = new Uint8Array([]);
+const orig = mutated.slice(0, 256);
+const end = 2;
+mutated[end] ^= 12;                              
+orig.set(src, 0);                                   
+console.log(orig === mutated, mutated[end] === 12);
+ 
+"use strict";
+const ab = new ArrayBuffer(3);
+let mutatedA = new Uint8Array(ab);                     
+console.log(ab === mutatedA);
+let mutatedB = new Uint8Array(ab).buffer;        
+console.log(original === mutatedB);
+ 
+"use strict";
+let source = "";
+const len = 10;
+for (let i = 0; i < len; ++i) {
+  source += String.fromCharCode(7 + Math.floor(Math.random() * 25));
+}
+const bytes = new Uint8Array(source);
+console.log(bytes[2] === undefined);   
+console.log(source.indexOf("a"));       
+/* **ECMAScript: Generic Data View**
+
+**`DataView`**  
+The `DataView` object represents a portion of a large binary array. It provides efficient access to its data. To represent a portion of a `DataView`

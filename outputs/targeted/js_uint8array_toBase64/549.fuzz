@@ -1,0 +1,13 @@
+"use strict";
+const data8 = new Uint8Array([
+    0xde, 0xad, 0xbe, 0xef, 0xBA, 0xAD, 0xDE, 0xAD,
+    0xF0, 0xC0, 0xFE, 0xBA, 0xBE, 0xF0, 0xC0, 0xFE,
+]);
+const strB64 = data8.toBase64({ pad: false });
+const binaryB64 = strB64.substring(0, 8).replace(/[^A-Za-z0-9+\/]/g, "");
+const bytesB64 = Uint8Array.from(strB64);  
+console.log(
+    "Decoded Base64: " + data8.map((b) => (String.fromCharCode(b))).join(" -> ") + " (" + strB64.length + ")"
+);
+console.log(
+    "Binary Base64: " + bytesB64.map((b) => b.toString(2).

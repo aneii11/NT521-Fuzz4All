@@ -1,0 +1,8 @@
+
+
+var x = 0;
+while (y < 10) {
+    x++;
+    console.log('y ='+ y + '\n');
+}
+

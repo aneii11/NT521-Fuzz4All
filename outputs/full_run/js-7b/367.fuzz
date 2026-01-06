@@ -1,0 +1,55 @@
+
+
+// Write a short program that uses new JS features in a complex way.
+
+function f1() {
+  let i, j, k, m, s;
+
+  i=1;
+  // const r=3;
+  // r=2;
+  let t=10;
+
+
+  while (t--) {
+    j=0;
+    break;
+
+    do {
+      k=0;
+      continue;
+      l=0;
+      for (let l=0; l<n; l++) i++;
+    }
+    while (++k<2)
+
+    m=1;
+    do {
+      ++j;
+      if (j>=7) {
+        j*=7;
+        j+=9;
+      }
+      for (let l=0; l<n; l++) {
+        while (m--) {
+          if (n) {}
+        }
+      }
+    } while (m++<3)
+
+    for (let l=0; l<n; l++) i++;
+  }
+
+  let o = [1,2,3];
+  // for(s of o) i++;
+
+  for (let l=0; l<n; l++) i++;
+
+  // for (const l in o) {
+  //   throw 'err';
+  //   if (l<n-1) ++l;
+  //   ++i;
+  // }
+
+  return { i, j, k, l, m, o, n, s };
+}

@@ -1,0 +1,14 @@
+
+
+const hello = () => 'hello';
+
+const obj = {
+    hello,
+    answer: 42,
+    nested: {
+        hello: undefined,
+        world: 123
+    },
+};
+
+console.log(obj.hello());

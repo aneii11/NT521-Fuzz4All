@@ -1,0 +1,17 @@
+"use strict";
+let sum = function (a, b) {
+  return a + b;
+}
+let originalNumber = new Number(sum(5, 5));
+let firstTwoArgumentsMutated = sum(6, 5);
+firstTwoArgumentsMutated;
+ 
+```
+
+
+**Examples**
+To run examples:
+
+- Install dependencies: `npm install`
+- Execute the script: `node examples/hello_world.js`
+

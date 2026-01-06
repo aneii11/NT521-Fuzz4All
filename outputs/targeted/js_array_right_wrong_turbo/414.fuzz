@@ -1,0 +1,23 @@
+'use strict';
+%PrepareFunctionForOptimization(f1);
+%PrepareFunctionForOptimization(f2);
+%FunctionFlags([1,9]);
+f1();
+f1(+1);
+f1(~1);
+f2(1,'');
+f2(1,1.0);
+f2(1,true);
+f1();
+f2(1);
+function f2(a,b,c)
+{
+        c++;  
+}
+function f1(a)
+{
+        a++;     
+}
+%OptimizeFunctionOnNextCall(f1);
+f1();  
+f2(1.0,1.0,1.0);

@@ -1,0 +1,6 @@
+"use strict";
+var a = 10;
+var b = 17;
+var c = ++a;
+var d = a++;
+console.log(a, b, c, d);

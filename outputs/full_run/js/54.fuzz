@@ -1,0 +1,44 @@
+"use strict";
+let array = [1, 1, 1];
+for (let i = 0; i < array.length; ++i) {
+  array[i] += 2;
+}
+console.log(array);
+ 
+"use strict";
+if (process.argv[2] === "threads") {
+   
+  new Worker('worker.js').onmessage = onMessage;
+  function onMessage(msg) {
+    const sum = () => {
+      if (msg.data === "sum") {
+        const [a, b] = msg.args;
+        return a + b;
+      }
+    };
+    if (msg.data === "done") {
+      msg.port.postMessage(sum());
+    }
+  }
+  postMessage("sum", ["1", "2"]);
+  postMessage("done");
+} else {
+  console.log("Please pass a \"threads\" argument to V8-friendly code");
+}
+ 
+"use strict";
+if (process.argv[2] === "threads") {
+  const sum = () => {
+    const [a, b] = arguments;
+    return a + b;
+  }
+  const port = new MessagePort();
+  new Worker('../threading-test.js').onmessage = onMessage;
+  function onMessage(msg) {
+    console.log(sum.apply(null, msg.data));
+    port.postMessage("done");
+  }
+  postMessage("sum", ["1", "2"]);
+}
+/* Your output should vary in the latest versions of Chrome, Firefox and Edge*
+/* Please create a script to run in Node.js that

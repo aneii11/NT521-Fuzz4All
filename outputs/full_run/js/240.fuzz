@@ -1,0 +1,4 @@
+"use strict";
+let result = Math.PI;
+if (result > 0) result = 0;
+result + result;

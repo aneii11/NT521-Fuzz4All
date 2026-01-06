@@ -1,0 +1,8 @@
+"use strict";
+function toUtf8() {  
+  var utf8Array = new Uint8Array([0x78, 0x65, 0x6c, 0x6c, 0x6f]);  
+  var startOffset = 0;
+  var endOffset = utf8Array.length;
+  var decodedUtf8String = "";
+  for (var i=startOffset ; i< endOffset; i++) {  
+    var singleByte

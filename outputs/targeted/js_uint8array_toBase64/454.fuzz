@@ -1,0 +1,13 @@
+"use strict";
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+const base64pad = "-";
+let chars = new Uint8Array([102, 111, 111].map(c=>c.toString(16).padStart(2, "0")));
+console.log("bytes: " + "00" + (new TextDecoder("utf-8")).decode(chars));
+chars = new Uint8Array([115, 105, 108, 101, 108, 101].map(c=>c.toString(16).padStart(2, "0")));
+const charsBase64 = Uint8Array.from(chars.buffer).map(c=>alphabet[c]);
+console.log("chars: " + (new TextEncoder("utf-8")).encode(charsBase64.join("")));
+const encode = (data)=> data.map(c=>alphabet[c]).join("");
+let encodeBase64 = encode('Hello World');
+console.log("encode: \"" + encodeBase64 + "\"");
+console.log("encode: " + encode(encodeBase64));
+let decodeBase64

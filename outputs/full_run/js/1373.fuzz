@@ -1,0 +1,45 @@
+"use strict";
+const __classPrivateFieldGet = (receiver, privateMap) => {
+  if (!privateMap.has(receiver)) {
+    throw new TypeError(`attempted to get private field on non-instance`);
+  }
+  return privateMap.get(receiver);
+};
+;
+const __classPrivateFieldSet = (receiver, privateMap, value) => {
+  if (!privateMap.has(receiver)) {
+    throw new TypeError(`attempted to set private field on non-instance`);
+  }
+  privateMap.set(receiver, value);
+  return value;
+};
+let Console;
+(function (Console) {
+  const logMap = new WeakMap();
+  const logValue = new WeakMap();
+  Console.log = () => {
+    const value0 = () => __classPrivateFieldGet(this, logValue)();
+    const index0 = Console.getLatestLogEntryIndex() + 1;
+    const value1 = Date.now();
+    const index1 = Console.getLatestLogEntryIndex() + 1;
+    const index2 = Console.getLatestLogEntryIndex() + 1;
+    __classPrivateFieldSet(this, logValue, console.log.bind(console, `Log ${index0}`));
+  };
+  Console.logObject = object => {
+    const value0 = () => __classPrivateFieldGet(this, logValue)();
+    const index0 = Console.getLatestLogEntryIndex() + 1;
+    const value1 = Date.now();
+    const index1 = Console.getLatestLogEntryIndex() + 1;
+    const index2 = Console.getLatestLogEntryIndex() + 1;
+    const index3 = Console.getLatestLogEntryIndex() + 1;
+    __classPrivateFieldSet(this, logValue, console.log.bind(console, `Log ${index0}`, object));
+  };
+  Console.getLatestLogEntryIndex = () => {
+    const value = __classPrivateFieldGet(this, logValue)();
+    return Array.isArray(value)? value.reduceRight((max, e) => max == null? null : max > e? max : e : max, null) : value;
+  };
+  const logLevelMap = new WeakMap();
+  LogLevel.VERBOSE = 'VERBOSE';
+  const logLevel = new WeakMap();
+  LogLevel.WARN = 'WARN';
+  LogLevel.ERROR = 'ERROR';

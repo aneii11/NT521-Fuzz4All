@@ -1,0 +1,26 @@
+"use strict";
+let myObject = [];
+myObject.__proto__ = Symbol();  
+let myArray = [];
+myArray.__proto__ = Symbol();  
+let result = Math.random();
+myObject.__proto__ = result;
+console.log(myObject.__proto__);
+ 
+"use strict";
+let a = 0;
+setInterval(function (b) {
+    a += b;
+}, 100);
+console.log(a);
+let b = 0;
+let c = 99;
+function f() {
+    if (b < 0) {
+        void (c = -(b -= -2));
+    } else {
+        void (b += -2);
+    }
+    return 123;
+}
+console.log(f());

@@ -1,0 +1,8 @@
+"use strict";
+
+function toText(uint8Array, options) {
+	const { alphabet = "base64", pad } = options;
+	let b64 = alphabet === "base64";
+	let result = "";
+	for (let i = 0; i < uint8Array.byteLength; i += 32) {
+		const chunk = ArrayBuffer.isView(uint

@@ -1,0 +1,15 @@
+"use strict";
+g = { d: 1 };
+(async function f() {
+    const h = gen();
+    g = { d: 2 };
+    const l = h.next();
+    l.done && (await l);  
+})();
+
+ 
+(async function() {
+    let n = new Promise(e => setTimeout(e, 100));
+    let m = Promise.all([n, new Promise(f => setTimeout(f, 400))]);
+    let r = await Promise.race([m, n]);
+})();

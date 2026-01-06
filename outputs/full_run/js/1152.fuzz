@@ -1,0 +1,26 @@
+"use strict";
+'World'.toUpperCase();
+ 
+ 
+ 
+"use strict";
+var num = 123;
+console.log(num > 456);
+var otherStuff = true;
+console.log(otherStuff && (num > 456));
+var x = {
+    y: 1,
+    z: [1, 2, 3, 4, 5],
+    t: () => 6,
+};
+console.log(x.z[0] + x.z.length);
+console.log(x.t());
+"y" in x;
+console.log(x["y"]);
+var a = { [Symbol.iterator](){ return [...Array(1)] } };
+a[Symbol.iterator]()();
+a;
+ 
+"use strict";
+(function(x){console.log(1)})({});
+ 

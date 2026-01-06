@@ -1,0 +1,12 @@
+"use strict";
+try {
+  const urlB64 = "<KEY>";
+  const rest = Uint8Array.fromBase64(urlB64, {
+    alphabet: "base64url",
+    loose: true   
+   });  
+ 
+  console.log(rest.constructor.name, rest.buffer);
+} catch (err) {
+  console.log("Error", err);
+}

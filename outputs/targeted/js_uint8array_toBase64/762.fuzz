@@ -1,0 +1,12 @@
+"use strict";
+let data = new Uint8Array([
+  4, 13, 9, 4,   13, 13, 7, 1,   10, 10, 5, 4,   5, 10, 3, 7,   4,  10, 5, 4,   5, 9,  2, 10,
+]);
+console.log(data.toBase64);
+console.log(data);
+data[8] = 255;
+console.log(data);
+data[9] = 255;
+console.log(data);
+data = new Uint8Array([5,0,0,0,0,0,0,0,0,0,2,4]);
+console.log(data.toBase64());

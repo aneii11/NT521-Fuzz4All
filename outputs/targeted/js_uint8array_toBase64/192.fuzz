@@ -1,0 +1,27 @@
+"use strict";
+class a {
+    constructor(b) {
+        this.b = b;
+    }
+}
+a.prototype.toString = function () {
+    return this.b;
+};
+a.fromString = function (b) {
+    return new a(b);
+};
+var d = new a("hello");
+var e = "hello";
+console.log(d.toString());  
+console.log(e);  
+console.log(toBase64(d.b));  
+console.log(a.fromString(toBase64(d.b)).b);  
+
+"use strict";
+ 
+ 
+"use strict";
+console.log(String.fromCodePoint(0x3042).codePointAt(0));  
+ 
+console.log(String.fromCodePoint.length);  
+console.log(String.fromCodePoint.name

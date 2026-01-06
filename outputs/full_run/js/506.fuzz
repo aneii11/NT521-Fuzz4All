@@ -1,0 +1,22 @@
+"use strict";
+arr1 = [1, 2, 3];
+let arr2 = {
+  0: 602,
+  1: 500,
+  2: 7
+}
+let num
+console.log(1, num)
+const arr3 = arr1.concat(arr1);
+console.log(2, arr3.toString);
+let x = "1";
+let y = "2";
+if (x == y) console.log(3, x == y);
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('').map(c => console.log(4, c.charCodeAt()));
+console.log(5, Array(64).join('X'));
+console.log(6, Array.isArray(x));
+let x = []; let f = (a, b) => x.push(a + b); if (y) [0, 1, 2].forEach(f); console.log(7, x);
+let x = { x : 500, y : 50, z : "foobar" }; console.log(8, x);
+Object.freeze(x);
+Object.preventExtensions(x);
+object.defineProperties(x, { x: new PropertyDescriptor(50, { enumerable: true }) });

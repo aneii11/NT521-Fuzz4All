@@ -1,0 +1,9 @@
+"use strict";
+<fim_middle>
+  const base64data = new TextEncoder().encode("ABCD");
+   
+  const b64 = daa.toBase64({ pad: false });
+  const dec = new TextDecoder().decode(d64);
+   
+  const b64u = daa.toBase64({ alphabet: "utf8", pad: true });
+  const decu = new TextDecoder().decode(d64u);

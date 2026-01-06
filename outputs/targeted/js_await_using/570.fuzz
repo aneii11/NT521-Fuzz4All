@@ -1,0 +1,3 @@
+"use strict";
+"let d = 0; async function* g(h) {" +  
+    " yield h; yield* gen()); return d++; }; function g(h) { d--; return 0; }";

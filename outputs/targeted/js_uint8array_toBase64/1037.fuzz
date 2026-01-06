@@ -1,0 +1,13 @@
+"use strict";
+
+function base64ToUint8Array(string) {
+	return atob(string);
+}
+function uint8ArrayToBase64(uint8Array) {
+	return btoa(uint8Array);
+}
+/* **WeakMaps Helper**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `new WeakMap()` | Constructs a `WeakMap`,

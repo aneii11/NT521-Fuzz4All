@@ -1,0 +1,29 @@
+"use strict";
+let i = 0;
+let x = 2;
+const addNumbers = (a = 0, b = 0) => { let c = a + b; addNumbersOf.c = a + b; c = c + b; return c + b; }
+addNumbers.c = null;
+const addNumbersOf = (a, b, i = 0) => {
+  if (!a)
+    throw new TypeError();
+  if (!b)
+    throw new TypeError();
+  const c = addNumbers.c + addNumbers.c;
+  return addNumbersOf(b - 2, b - 2, i + 1) + addNumbersOf(b - 1, 0, i + 1);
+}
+console.log(x, addNumbers(x, x));
+/* **V8’s default JavaScript prompt is unreliable (non-deterministic), but we can extend it**
+
+The source code below is intended to demonstrate a simple interactive code prompt, allowing the code to execute on a V8 virtual machine (V8‑friendly) without requiring V8 to be installed on the target machine.
+
+To make the prompt useful for your use case, please write *a very short, meaningful* JavaScript
+program which uses modern ES6 JS‑syntax that is portable and deterministic for the V8 virtual machine.
+It should have *five* different ways of displaying a value:
+
+| Type | Use case 1  | Use case 2 | Use case 3 | Use case 4 | Use case 5 | Meaningfulness |
+|-------|-------------|-------------|-------------|-------------|---------------|---------------|
+| Empty | ""          | "abc"       | 2           | 4           | NaN          | "" (zero)     |
+| Empty | "abc"       | []          | 2           | 4           | NaN          | Empty list     |
+| Empty | 2           | { a: 2 }     | 2           | 4           | NaN          | Empty object   |
+| Numeric | 2           | "abc"       | "abc"       | "abc"       | NaN          | Non‑numeric   |
+| Numeric | 2           | []          | 

@@ -1,0 +1,12 @@
+"use strict";
+<fim_middle>var a = 3;
+var b = 3;
+var c = 1;
+var d = 42;
+var e = [a, b];
+var f = 5;
+var g = "Hello World";
+var x = '123'.split('');
+e[0] = d;
+c = Math.atan(e);
+console.log(4, a += -1, [e, a], c, g,...x);

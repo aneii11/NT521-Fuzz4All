@@ -1,0 +1,28 @@
+"use strict";
+const toBase64B64 = btoa("Hello, world!!!");
+const toB64B = atob("SGVsbG8sIFdvcmxkIQ==");
+console.log(toBase64B64);   
+console.log(toB64B);        
+
+ 
+"use strict";
+const dv = new DataView(new ArrayBuffer(5));
+console.log(dv.byteLength);  
+console.log(dv.getUint8(0));    
+console.log(dv.getUint32(0));   
+
+const view =  
+dv.buffer.view;
+const uint32 = view.getUint32(0, true); 
+console.log(uint32);                
+const uint8 = view.getUint8(2, true);    
+console.log(uint8);                 
+console.log(view.getUint16(0, true));   
+
+ 
+console.log(ArrayBuffer.isView(new Uint32Array(0)));  
+ 
+ 
+
+/********************
+Additional readings:

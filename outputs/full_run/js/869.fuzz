@@ -1,0 +1,16 @@
+"use strict";
+var z = 42;
+var c = 2;
+z *= d * c;  
+console.log(z);
+ 
+"use strict";
+function* g() { yield * [1, 2, 3] }  
+var x = [];
+if (g.next()!= null) {
+    while (true) {
+        x.push(g.next())
+    }
+}
+console.table(x);
+ 

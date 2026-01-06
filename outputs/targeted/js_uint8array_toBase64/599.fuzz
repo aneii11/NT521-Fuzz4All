@@ -1,0 +1,11 @@
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const dataView = new DataView(encoder.encode(data));
+const base64Url = dataView.toJSON();
+return base64Url;  
+const encoded = dataView.toString({ type: 'base64', start: 0, end: 4 });
+return encoded;  

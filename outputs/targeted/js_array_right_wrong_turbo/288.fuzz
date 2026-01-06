@@ -1,0 +1,14 @@
+'use strict';
+var arr = [], f = function (a, b, c) {
+    arr.push(arguments);
+};
+function mutatedCall() {
+}
+ 
+(function () {
+    var a = [], i = 0, j = 5000;
+    while (i < j) {
+        a[i] = i++; i++; i++; i++; i++; i++; i++;
+        arr.push(a[0]);
+    }
+}());

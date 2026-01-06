@@ -1,0 +1,14 @@
+"use strict";
+let result = 5;
+let x = "Hello";
+let y = 42;
+let z = x + y;
+function hello () {
+    console.log(z);
+}
+hello();
+ 
+ 
+ 
+hello();
+ 

@@ -1,0 +1,19 @@
+"use strict";
+var x = {
+    "a": 26,
+    "b": 27,
+    "c": 26,
+    "d": 27,
+    "0": 30,
+    "#": 35
+}, b;
+for (let i = 0; i < 9; ++i) {
+     
+    console.log(x.a++, x.b++);
+}
+console.log("---");
+for (i = 0; i < x.length; ++i) {  
+    b = x[i];
+    x[i] = x[8];
+    x[8] = b;
+}  

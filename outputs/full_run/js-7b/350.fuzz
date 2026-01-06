@@ -1,0 +1,137 @@
+
+
+let hello = {
+  'class-1': 'hello.js',
+  constructor() {
+    console.log('constructor called!');
+  },
+  main() {
+    console.log(`Hello, ${this.class}-1!`);
+    // test functions
+    this.testFunctionArrow();
+    this.testFunctionBind();
+    this.testFunctionCall();
+    this.testFunctionApply();
+    this.testFunctionBindApply();
+
+    // test strings
+    const testStr = this.testStringMethods();
+    console.log(`Test string: ${testStr}`);
+
+    // test numbers (BigInt ^^ can use it instead of number, too)
+    const testNums = this.testNumberMethods(55);
+    console.log(`Test numbers: ${testNums}, ${typeof testNums}`);
+
+    // test objects, arrays
+    const testObj = this.testObjectMethods();
+    console.log(`Test object (keys): ${testObj}, ${typeof testObj}`);
+    const testArray = this.testArrayMethods();
+    console.log(`Test array: ${testArray}, ${typeof testArray}`);
+
+    // test async/await / Promises
+    const testPromise = this.testPromiseMethods();
+    console.log(`Test Promise: ${testPromise}, ${typeof testPromise}`);
+
+    // test collection methods
+    this.testCollectionMethods();
+
+    // test symbols
+    this.testSymbolMethods();
+
+    // test classes & modules
+    this.testModules();
+  },
+  /* Functions */
+
+  /* Arrow Functions
+  Arrow functions and rest parameters: no need to create a variable for parameters and to bind it in call,
+  because it's done automatically in function body when it's called*/
+  testFunctionArrow() {
+    const a = () => {
+      console.log('Arrow function without arguments or parameters; with single console.log in body.');
+    };
+    a();
+  },
+
+  /* Classes */
+
+  /* Default params
+  Default parameters are only valid in functions.
+  If you create a parameter outside the function's definition, it's treated as a default parameter.
+  The default parameters are not created dynamically. In other word, they're not created on the fly.
+  Default parameters are not available inside callbacks.
+  */
+  testFunctionBind() {
+    class Newclass {
+      constructor(a, b = 'b') {
+        this.a = a;
+        this.b = b;
+      }
+
+      myMethod() {
+        console.log(this.a, this.b);
+      }
+
+      myBind() {
+        const x = 'x';
+        const newBound = this.myMethod.bind(x);
+        console.log(newBound());
+      }
+    }
+
+    new Newclass(1).myBind();
+  },
+
+  /* Bind
+  In ES5, arguments and parameters in functions could be accessed as a 1-level object.
+  This also applies to class constructors. */
+  testFunctionCall() {
+    const f = (first, second) => {
+      console.log(first, second);
+    };
+
+    const args = {
+      foo: 'bar',
+      x: 4711,
+    };
+
+    f(); // 'undefined undefined'
+    f(...args); // 'bar 4711'
+    f.call(this,...args); // 'bar 4711'
+
+    // call & apply are used in different scenarios.
+    // In this case, I'll use apply:
+    args.num = 73;
+
+    f(); // 'undefined undefined'
+    f.call(this,...args); // 'bar 4711'
+    // ^ This is the preferred way of using call
+    // because it's faster than spreading via call.
+
+    f.apply(this, args); // 'bar 4711'
+    // ^ This is also OK
+    // this way the function has only got a single parameter,
+    // not multiple ones, which will create an array of parameters from the arguments object.
+
+    f.call(this); // TypeError: cannot call methods on f because it is a
+    // primitive
+
+    // Another alternative for bind and apply
+    args.num = 73;
+    const argsArray = [
+      args.foo,
+      args.x,
+    ];
+
+    f(...argsArray); // 'bar 4711'
+
+    // What about performance?
+    // Yes, it's slower than spreading using call.
+    f.call(this,...argsArray); // 'bar 4711'
+
+    // Btw, call also supports a variable amount of parameters.
+    console.log(f.length); // 2 - That's why it has only got two parameters.
+    f.apply(this, new Array(5)); // 'undefined undefined'
+    // So the arguments passed as a variable number of parameters
+    // is not an array, but a variable number of objects(which are, actually, objects),
+    // which will

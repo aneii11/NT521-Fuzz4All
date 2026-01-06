@@ -1,0 +1,11 @@
+
+
+var foo = 123;
+
+let bar = 456;
+
+// #1 let and const
+const baz = {
+    a: foo,
+    b: bar,
+};

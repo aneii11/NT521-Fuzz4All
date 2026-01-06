@@ -1,0 +1,6 @@
+"use strict";
+const f = async function (asyncIterator) {
+    while (asyncIterator.next().done === false) {
+    }
+};
+ 

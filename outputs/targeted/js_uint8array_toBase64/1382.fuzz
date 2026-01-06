@@ -1,0 +1,13 @@
+"use strict";
+let encoded = Uint8Array.fromBase64(
+  "9R0n48K4Q85O2y221QAA==",      
+  { clamp: false });                
+let binary = [...new Uint8Array([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A,
+   
+ 0x1A, 0x0D]).buffer]
+console.log([binary, binary.slice(1, binary.length - 1)]);
+ 
+new Uint8Array(5000).reduce(function (b64, current, i) {
+  const { toString } = current === 0xFF? base62 : base62[current];
+  return `${toString(b64)}${toString(current, 2).padStart(6, "0")}`;
+}, "");

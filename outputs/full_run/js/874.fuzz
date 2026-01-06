@@ -1,0 +1,56 @@
+"use strict";
+a++;
+typeof(a);
+b = 2;
+c = b++;
+b -= 2;
+c += 12;
+d -= 22;
+e[+a];
+typeof(c);
+b = f ** 2;
+console.log(1, f, e[c], g, a, b, g, d *= c);
+ 
+"use strict";
+ 
+do { x++ } while(x);
+d -= 21;
+ 
+ 
+ 
+ 
+ 
+x++;
+x--;
+x << 0;
+x * 0 === 0;
+x |= 1;
+x >>> 0;
+x >>> 0;
+x << 0;
+x << 0;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+"use strict";
+var x = 0;
+while(x > 5000) {
+  if (x > 7697) {
+    x = --x + 12 * x - 7697;
+    if (x == 0) {
+      x = 487;
+      if (x == 0) {
+        x = Math.pow(2, 8);
+      }
+       
+      x = -x + Math.sqrt(x * x) * Math.pow(2, 56);
+      if (x == 0) x = 1;
+    }
+    x--;
+  } else if

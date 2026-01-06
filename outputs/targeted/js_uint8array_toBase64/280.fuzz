@@ -1,0 +1,8 @@
+"use strict";
+function toBase64() {  
+    return Promise.resolve((new TextEncoder()).encode("Hello, world")).then(buf => buf.getUint8(5));  
+}
+function toBase64() {  
+    return Promise.resolve((new TextEncoder()).encode("Hello, world!!!").getUint8(4));  
+}
+ 

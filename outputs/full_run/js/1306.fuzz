@@ -1,0 +1,21 @@
+"use strict";
+const obj = new Proxy(console, {
+    get(target, key) {
+        target.x.push(key);
+        return console[key];
+    },
+});
+[obj, obj, obj, obj, obj, obj, obj, obj, obj].forEach(c => {
+    c.log("World");
+    c.log("Hello");
+    [c.log, c.log, c.log, c.log, c.log, c.log, c.log, c.log, c.log].forEach
+     
+});
+[console, console, console, obj, obj, obj, obj, obj, obj].forEach(c => {
+    c.log("World");
+    c.log("Hello");
+    [c.log, c.log, c.log, c.log, c.log, c.log, c.log, c.log, c.log].forEach
+     
+});
+```
+

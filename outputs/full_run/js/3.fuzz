@@ -1,0 +1,6 @@
+"use strict";
+
+
+console.log("This is a V8 friendly snippet (for v8.dev's only).\nIf you want to see a V8-friendly snippet, try one of these out:");
+console.log("https://gist.github.com/natefaubion/7c3b007adcecf13a10389ae7331e5c3d");
+console

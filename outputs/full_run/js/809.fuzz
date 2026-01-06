@@ -1,0 +1,24 @@
+"use strict";
+
+
+ 
+foo((x) => {
+   console.log("foo returned", x);
+   bar(x, y => {
+      console.log("bar returned", x, y);
+   });
+});
+
+function foo( ) {
+   console.log("foo called");
+   return true;
+}
+
+ 
+async function bar( ) {
+   console.log("bar called with", arguments);
+   return true;
+}
+
+ 
+console.log("\ntrials", process.title.match(/v8-node-[0-9|.]{7,64}\s*$/));

@@ -1,0 +1,24 @@
+"use strict";
+console.log(base64pad);
+console.log(alphabet);
+console.log(bytes.toBase64({ padding: base64pad}));
+const encodeBase64 = bytes.toBase64({ padding: base64pad });
+ 
+console.log(encodeBase64.charCodeAt(1));
+console.log("Encoded: \"" + encodeBase64 + "\"");
+console.log("Decoded: " + decodeURIComponent(encodeBase64));
+/*
+ **Type Conversions**
+
+| Convert from    | Convert to | Description
+|-----------------|-----------|--------------
+|`new Uint8Array()` | `new Uint8Array([1, 1])`|Creates a `Uint8Array` equivalent to 1.  
+|`[...bytes]`     | `Uint8Array(...bytes)`||
+
+* Convert to numbers
+
+| Function | Signature |
+|----------|------------|
+| `parseInt` | `parseInt(value, base)?` | Parses a number using base 10, hexadecimal, or decimal. |
+| `parseFloat` | `parseFloat(value?)` | Parses a number using [floating point arithmetic](https: 
+| `

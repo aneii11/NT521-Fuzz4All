@@ -1,0 +1,25 @@
+"use strict";
+function mutantItAll() {
+    const input = toBase64();
+    const mutated = new Uint8Array(input.buffer.slice(0));
+    const x = ["I", "am", "mutated"];
+    const r = ["am", "an"];
+    mutated.set(x);
+    mutated.splice(4, 0,...r);
+    return (
+        "Hello, world!\n\n" +
+        `${"I have to be mutated"
+         .replace(/./, (c) => x[Math.floor(Math.random() * x.length)])}\n` +
+        `${x.length} ${"characters changed"
+         .replace(/./, (c) => r[Math.floor(Math.random() * r.length)])}\n` +
+        `&mutated = ${JSON.stringify(mutated, null, " ")}`
+    );
+}
+/* **TextEncoder and TextDecoder**
+
+These types provide lossless and byte-oriented transformations of input data using a `TextEncoder` and `TextDecoder`.
+
+All you need to know is that, under the hood, these types provide a `Uint8Array (view)`, and that any data can be passed to these types:
+
+- `new TextEncoder("utf-8").encode("Hello, world!")` → `Uint8Array([97, 118, 101, 114, 32, 119, 104, 97, 110, 32, 104, 101, 108, 108, 111, 33])`
+- `new TextDecoder().decode(new Uint8Array([0x32, 0x97, 0x00, 0x44, 0x46

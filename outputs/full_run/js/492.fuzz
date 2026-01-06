@@ -1,0 +1,17 @@
+"use strict";
+let a = 3;
+const addNumbers = (a, b) => addNumbersOf(a, b, 0);
+const addNumbersOf = (a, b, i) => {
+  a = a * a
+  b = b + b * a
+  return a + b;
+}
+let start = true;
+const log = console.log
+if (start)
+  start = false;
+log(a, addNumbers(a, a));
+let arr1 = [1, 2, 3, 4]
+let arr2 = [4, 4, 7, 9]
+log(a, addNumbers(arr2, arr2));  
+log(a

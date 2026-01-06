@@ -1,0 +1,42 @@
+
+
+x = 5 // x = 7; // SyntaxError: Identifier 'x' has already been declared
+
+function myFunc(arg) {
+    var x = 5, // x = 7; // SyntaxError: Variable 'x' has already been declared outside of its nearest containing function (2:3)
+        myArr = {1, 2, arg};
+
+    if (myArr instanceof Array)
+        return myArr
+
+    else
+        return null
+}
+
+x = 5;
+
+if ([1, 2, 3].length > 0) {
+    x = x + 1;
+}
+
+if (false) {
+    x = x - 1;
+}
+
+class MyClass {
+    constructor() {
+        this.myVar = 10;
+    }
+
+    myMethod() {
+        return this.myVar;
+    }
+}
+
+myObj = new MyClass();
+
+const myFunc2 = (param1, param2) => {
+    return param1 + param2
+}
+
+myFunc2(2, 3);

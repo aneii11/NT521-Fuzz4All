@@ -1,0 +1,5 @@
+"use strict";
+let y = "";
+function toBase64() {  
+    return new TextEncoder("utf-8").encode("Hello, world!");
+}

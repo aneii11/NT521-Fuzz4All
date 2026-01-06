@@ -1,0 +1,11 @@
+"use strict";
+ 
+ 
+ 
+ 
+console.log(Uint8Array.from("hello, world", { alphabet: "base64", pad: false }).length);  
+const s = Uint8Array.fromBase64("R0J1cGxyaXZlIQ==", { alphabet: "base64", pad: false });
+console.log(s[s.length - 1]);  
+const a = Uint8Array.fromBase64("TWFwbWU=", { alphabet: "base64pad", pad: true });  
+console.log(a.length);  
+ 

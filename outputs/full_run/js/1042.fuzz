@@ -1,0 +1,12 @@
+"use strict";
+
+
+const x = "Hello world!";
+
+console.log(x);  
+
+function hello() {
+    console.log("Hello world!");
+}
+
+hello();

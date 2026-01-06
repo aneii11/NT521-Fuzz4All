@@ -1,0 +1,50 @@
+"use strict";
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console.warn("World");
+console.warn("Hello");
+console
+/*
+<script type="math/tex">\int_0^1 x^2 dx = \lim_{n\to\infty} x^n</script>
+<script type="math/tex">\int_0^1 c^n dx = \lim_{n\to\infty} c^\frac{n}{m}</script>
+<script type="math/tex">\int_0^1 e^x x dx = \lim_{x\to0} \frac{1}{e^x}</script>
+<script type="math/tex">c(\frac{x}{d}) = x/(x+d)</script>
+<script type="math/tex">c(d) = \frac{1}{d}</script>
+<script type="math/tex">f(x) = \frac{(x+1)^2}{2x}</script>
+<script type="math/tex">f(x)

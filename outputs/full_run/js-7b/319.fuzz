@@ -1,0 +1,170 @@
+
+if(true)
+{
+    var obj1
+    var obj2 = {
+        name:"prashant",
+        get name()
+        {
+            console.log(this);
+            return obj1.name
+        }
+    }
+
+    var obj3 = obj2;
+    obj3.name = 111;
+    
+    
+}
+
+/* 1). Destructuring
+    var obj1 = {name:"prashant", age:25};
+    var {name, age} = obj1;
+    console.log(name);
+    console.log(age);
+
+    var obj2;
+    obj2 = {age:30};
+    obj1 = {...obj1,...obj2};
+
+    2). Spreads
+    var obj1 = {name:"prashant", age:25};
+    var obj2 = {...obj1, age:30, address:"Punjab"};
+
+    3). Arrow function
+    var obj1 = {name:"prashant", age:25, address:"Punjab"};
+    var printAddress = ({address,:,}) =>{
+        console.log(address);
+    };
+
+    printAddress(obj1);
+
+    4) Classes
+
+    class Person{
+        constructor({name, age}){
+            if(new.target) // if the constructor is being called by a class constructor, new.target is set
+                return new Person(name,age);
+            this.name = name
+            this.age = age;
+        }
+
+        greet(){
+            console.log(`Helo ${this.name}, This person is ${this.age} years old`);
+        }
+    }
+
+    var obj1 = new Person({name:"prashant", age:25});
+    var obj2 = new Person({name:"vineet", age:22});
+
+    5) Generators
+
+    // create a generator
+    var myGenFunc = function* (){
+        var x = yield "*";
+        var y = yield "y";
+        var z = yield "z";
+        return `${x}${y}${z}`;
+    };
+    var myGenerator = myGenFunc();
+
+    // execute the generator
+    myGenerator.next(); // x = *, y = undefined;
+    myGenerator.next("A"); // returns { value: 'Ay', done:false }
+    myGenerator.next("B"); // y = B, z = undefined;
+    console.log(myGenerator.next("C").value);
+
+    6) Async
+    function myFunc(cb){
+        setTimeout(function(){
+            cb('a');
+            return;
+        },1000);
+    }
+    var myObj =  {
+        name: "prashant",
+        greet: () => console.log(`hello,${this.name}`)
+    };
+
+    myObj.greet();
+
+    7) Async Generators
+
+    // create a async generator
+    var myAsyncGenFunc = async function* (){
+        var x = yield '*';
+        var y = await someFunc();
+        console.log(y);
+        var z = yield 'z';
+        return `${x}${y}${z}`;
+    }
+
+
+    8) for-await-of
+
+    9) JSON
+
+    10) Top-level await
+    var obj1 = {
+        name:"prashant",
+        getAddress:async () =>{
+            await delay(10000);
+            return "232,Saiyadri Road,Vadodara,India";
+        }
+    }
+
+    function delay(t)
+    {
+        return new Promise((resolve)=>setTimeout(resolve, t));
+    }
+
+    console.log("hello ");
+    obj1.getAddress().then((address)=>{
+        console.log(address);
+    })
+
+
+    11) Promises
+    12) Awaitable iteration
+
+    //create a Promise
+    var promise1 = new Promise((resolve, reject)=>
+    {
+        var num = 1;
+        setTimeout(function()
+        {
+            resolve(2*num);
+        }, 2000);
+    })
+
+    async function runPromises()
+    {
+        console.log(await promise1);
+    }
+
+    12) Object Literals
+    13) Destructuring
+    14) Asynchronous JavaScript
+    15) Async Function
+    16) Await
+    17) Using async/await with non-async functions
+    18) Using Promises
+    19) Promise.allSettled
+    21) Promisify
+    22) Promisifying Other APIs
+    23) Async Iterator
+    24) Closures
+    25) Prototypes
+    26) Classes
+    27) Map
+    28) Set
+    29) WeakMap
+    30) WeakSet
+    31) WeakRef
+    32) FinalizationRegistry
+    33) Symbols
+    34) Promise
+    35) Iteration
+    36) Proxy
+    37) Proxy traps
+    38) Proxy

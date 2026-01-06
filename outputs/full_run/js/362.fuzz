@@ -1,0 +1,30 @@
+"use strict";
+let myNumber = 2;
+const myString = "Hello, " + new Date();
+const someArray = [1, 2, 3];
+const myBoolean =!myNumber;
+const myObject = { foo: 1, bar: "Hello" };
+const addOne = num => {
+  myNumber = num + myNumber;
+  return 1 + num;
+}
+let i = 0;
+if (new BigInt(3) == myNumber) {
+  console.log("myNumber is big enough");
+  myNumber = new BigInt(myNumber - 1).toString();
+  console.log("newBigInt: " + myNumber);
+}
+console.log("myNumber: " + myNumber);
+console.log("i: " + i);
+console.log("i + 1: " + (i + 1));
+console.log("(1 + Number(i)) = " + Number((1 + Number(i))));
+console.log("(-1 + Number(-i)) = " + Number((-1 + Number(-i))));
+console.log("+(1 + Number(1)) = " + Number((+(1 + Number(1)))));
+console.log("-(1 + Number(-1)) = " + Number((-(1 + Number(-1)))));
+console.log("+(-(1 + Number(1))) = " + Number((+(-(1 + Number(1))))));
+console.log("-(1 + (-Number(1))) = " + Number((-1 + Number((-(1 + Number(1)))))));
+console.log("addOne(1) = " + addOne(1));
+console.log("addOne(2) = " + addOne(2));
+console.log("addOne('1') = " + addOne('1'));
+console.log("someArray[myNumber] = " + someArray[myNumber]);
+console.log("myNumber + newBigInt =

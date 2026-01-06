@@ -1,0 +1,10 @@
+
+
+const result = await promiseWithOptionalError;
+const date = new Date(325312324123);
+const array = <[string, number][]>[["a", 1], ["b", 2], ["c", 3]];
+const myMap = new Map([["a", 1], ["b", 2], ["c", 3]]);
+const mySet = new Set(["a", "b", "c"]);
+function* idRange() {
+  yield* new Array(100000);
+}

@@ -1,0 +1,2 @@
+"use strict";
+"var foo = { get v() { return 1234; } async* asyncStuff(foo) { var v = await using (await new Promise(function (c) { c(0); })) return; yield foo; } };";

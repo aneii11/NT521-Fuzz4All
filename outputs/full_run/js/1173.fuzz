@@ -1,0 +1,68 @@
+"use strict";
+"use future syntax";
+let x = 3;
+let y = 4;
+let z = -5;
+console.log("\"World\"");
+console.log("1 + \"2\"");
+console.log(z + x);
+let w = Symbol('w');
+console.log(w);
+ 
+"use strict";
+function randseq() {
+    return {
+        next: () => randseq(),
+        return: () => randseq
+    }
+}
+console.log(randseq());
+ 
+"use strict";
+"use future syntax";
+console.log("Hello, %s", "World");
+ 
+"use strict";
+let gen = randseq();
+console.log(gen);
+console.log(gen());
+console.log(gen());
+console.log(gen());
+console.log(gen());
+console.log(gen());
+console.log(gen());
+ 
+function random(min, max) {
+    return Math.random() * (max - min) + min;
+}
+console.log(random(1, 10));
+console.log(random(101, 5));
+console.log(random(101, 1));
+console.log(random(101, 1) > 999.99);
+ 
+function sqrt(x) {
+    let gen = randseq();
+    console.log(gen());
+    console.log(gen());
+    console.log(gen());
+    console.log(gen());
+    console.log(gen());
+    console.log(gen());
+    console.log(gen());
+}
+console.log(sqrt(16));
+ 
+function randomnumber(len) {
+    let gen1 = randseq();
+    let gen2 = randseq();
+    console.log(gen1());
+    console.log(gen2());
+    console.log(gen1());
+    console.log(gen2());
+    console.log(len);
+    console.log(len + 10);
+    return Math.round(gen1()) + Math.round(gen2())
+}
+console.log(randomnumber(15));
+console.log(randomnumber(8));
+/*

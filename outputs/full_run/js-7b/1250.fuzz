@@ -1,0 +1,45 @@
+
+
+const promise = () => {
+    return new Promise((resolve, reject) => {
+        try {
+            var array = new Array(30);
+            for (let i = 0; i < array.length; i++) {
+                array[i] = 10000 * i;
+if(array[i] % Math.floor(array[i] / 10) === 0){
+    console.log(i, array[i]);
+}
+            }
+            resolve();
+        } catch (err) {
+            reject(err);
+        }
+    });
+};
+/*async function asyncFn () {
+    for await (const x of asyncIterable()) {
+        console.log(x);
+    }
+}
+asyncFn();*/
+/*async function run() {
+    try {
+        await promise;
+    } catch (reason) {
+    console.log(reason);
+    } finally {
+    console.log("This is a finally!!!");
+    }
+}
+*/
+/*import module from "module";
+
+for (let m of module) {
+    console.log(m.id);
+}*/
+async function asyncFn() {
+    const result = await Promise.resolve();
+    const log = result.log || console.log;
+    log(result);
+}
+asyncFn();

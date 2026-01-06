@@ -1,0 +1,15 @@
+"use strict";
+
+(() => {
+    const { Uint8Array } = Uint8Array.prototype;
+    const b64 = Uint8Array.from([0xc4, 0xef, 0xba, 0xbe]).toBase64();    
+    const bytes = Uint8Array.from("SGVsbG8geW91IHdpdGggYXNjZXN0", {alphabet: "base64", pad: false});   
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+    const restored = dec.decode(
+        b64.replace(/\=/g, "")
+        + Array
+           .from(enc.encode("world")),
+    );
+        console.log(restored);  
+})();

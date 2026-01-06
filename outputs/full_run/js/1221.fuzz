@@ -1,0 +1,4 @@
+"use strict";
+<fim_middle>console.log("Hello there!");
+console["i"] += console["x"].indexOf("X");
+console.log("X");

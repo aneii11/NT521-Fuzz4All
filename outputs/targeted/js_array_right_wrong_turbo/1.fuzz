@@ -1,0 +1,14 @@
+'use strict';
+
+'use wasm text'; var f = function f(x, y) {
+    return x + y;
+  }; f.call(42) === 42;
+
+async function f(mut_callback) {
+    console.log("f");
+    var result = await fetch("/f/", {
+        method: "json",
+        headers: { "accept": "application/json;charset=UTF-8" }
+    });
+    mut_callback(result);
+}

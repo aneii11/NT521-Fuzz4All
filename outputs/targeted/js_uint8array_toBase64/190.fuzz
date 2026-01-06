@@ -1,0 +1,25 @@
+"use strict";
+
+/* **Float32Array Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Float32Array.prototype.toBase64(options?)` | Returns a Base64 string representation of the float array. |
+| `Uint8Array.fromBase64(base64, options?)` | Creates a float array from a Base64 string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set.  
+- `pad`: `true` (default) or `false` – include or omit padding (`=`).
+
+**Typical usage**
+
+ 
+let a = new Float32Array([123.45, 67.89, 0xdeadbeef.12344322.678999]);
+
+ 
+const b64 = a.toBase64();           
+
+ 
+const restored = Float32Array.fromBase64("RmtkQmF5XQ==");   
+
+ 

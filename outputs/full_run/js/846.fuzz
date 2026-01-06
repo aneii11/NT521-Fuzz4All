@@ -1,0 +1,22 @@
+"use strict";
+
+
+const x = 5;
+
+export default function() {
+  function* f() {
+    return 1;
+  }
+  [1, 2, 3].some(f.bind(1));
+  [...f].some(1).every(false).some(1);
+  Array.from(Array(3)).every(1).every(0);
+  Array.from(new Array(3)).every(1).every(0);
+  Uint8Array.from(new Uint32Array(3)).every(1).every(0);
+  new BigInt64Array([]).every(1).every(0);
+  new Uint16Array(new BigInt64Array([])).every(1).every(0);
+  Set.from(Set.from(["a", "b"]))["@@iterator"]()["next"]().value;
+  Map.from(Map.from(["a", "b"]))["@@iterator"]()["next"]().value;
+
+  if (true) return x;  
+  else return "";  
+}

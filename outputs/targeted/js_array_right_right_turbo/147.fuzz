@@ -1,0 +1,31 @@
+'use strict';
+function f() {
+  for (var arr2 in [1, 2]) {
+    arr2++;
+  }
+  return arr2;
+}
+f();
+function f() {
+  var arr2 = [1, 2];
+  var arr = [0];
+  arr.f();
+  delete arr2[0];
+  return arr;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');
+ 
+'use strict';
+%PrepareFunctionForOptimization(function() {
+  var x = [1, 2];
+  x.f();     
+  delete x[0];  
+}());
+
+if (evalAndReport('x.length').value == 2) {
+  print('All good');
+} else {
+  print('Not all good');
+}

@@ -1,0 +1,5 @@
+"use strict";
+ 
+/* Write a program that should take several bytes and produce a Base64 string representation of the bytes. The algorithm used depends on the value of the `alphabet` option:
+
+* If alphabet is `"base64"` or `"base64url"`, the sequence of bytes is divided into 4 byte blocks (8 bits per block); each 4 bytes is represented as five equal-length, binary pairs (digits with no leading "0"); the resulting Base64 string is the concatenation of the 4-byte binary pairs; if the value of pad is `true`, the sequence of bytes are padded to a 4‐byte

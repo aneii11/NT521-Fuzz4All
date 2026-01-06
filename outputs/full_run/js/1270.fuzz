@@ -1,0 +1,18 @@
+"use strict";
+console.log("Hello");
+console.log("x");
+console.x = [];
+console.log("world");
+console.log("Hello");
+console.x = [];
+console.log("world");
+console.log("Hello");
+console.x = [];
+console.log("world");
+console.y;
+console.log("Hello");
+console.x = [];
+console.log("world");
+console.log("Hello");
+console.x = [];
+console.

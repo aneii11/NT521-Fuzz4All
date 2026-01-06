@@ -1,0 +1,19 @@
+"use strict";
+ 
+const alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/";
+const code = String.fromCharCode(Math.floor((((code + alphabet.charCodeAt(5)) % 64) + alphabet.charCodeAt(2)) % 64) + alphabet.charCodeAt(0));
+toBase64url();
+
+function base64urlEncodeArray(arr) {    
+    var encoder = new TextEncoder();
+    var string = encoder.encode("");
+    var text = "";
+    for(var i = 0; i < arr.byteLength; i++) {    
+        string.setUint8(i, arr[i]);    
+        text = text + String.fromCharCode(
+            code === alphabet[alphabet.length - 1]? string.getUint8(i) ^ ((i + alphabet.charCodeAt(0)) / 64 * 8) : string.getUint8(i)    
+        );   
+    }    
+    return text;
+}
+base64urlEncodeArray([0xde, 0xad, 0xbe, 0xef]);  

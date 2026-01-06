@@ -1,0 +1,5 @@
+"use strict";
+const data1 = new Uint8Array([3, 4, 7, 9, 5, 2, 8, 4, 9, 8, 3, 2, 4, 9, 8, 10, 11, 4, 7, 5, 9, 8]);
+data1[4] += 17;
+data1[25] += 10;
+console.log(data1.toBase64());

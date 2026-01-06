@@ -1,0 +1,10 @@
+"use strict";
+function toBase64() {
+    return base64;
+}
+ 
+ 
+"use strict";
+function toBase64() {
+    return base64;
+}

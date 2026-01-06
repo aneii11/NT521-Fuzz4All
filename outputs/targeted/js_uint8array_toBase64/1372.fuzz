@@ -1,0 +1,13 @@
+"use strict";
+var data = Uint8Array.from("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ");
+(function() {
+  var result = "";
+  for (var i = 0; i < 62; i++) {
+     
+    var r = Math.floor(Math.random() * (36 - i + 1)) + i;
+    var char = String.fromCharCode(result.charCodeAt(0) + r);
+    result = char + result;
+  }
+  document.querySelector("#out").innerHTML =
+    "<p>" + "The result is: " + result + "</p>";
+}());

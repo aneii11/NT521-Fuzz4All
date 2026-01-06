@@ -1,0 +1,74 @@
+
+
+//Write your code here
+
+/*
+
+let result= "Hello "; //create a string
+const name ="Mohamed"; //const allows value to be set but not changed.
+let age = 25; //create a number
+
+console.log(result + name + ", age "+ age);
+
+age =+ age +1; //change the value
+
+//console.log(result + name + ", age "+ age);
+console.log(result + name + ", age "+ + age);
+console.log(result + name + ", age "+ age.toPrecision(2));
+console.log(result + name + ", age "+ age.toLocaleString());
+console.log(result + name + ", age "+ age.toLocaleString(undefined, {style: 'currency', currency: 'USD'}));//currency:'USD', numberingSystem:'arabic'
+
+let message= `Hi ${name}, you are ${age} years old.`; // template literals
+console.log(message);
+
+console.log(message.padStart(36, '*').padEnd(45, '*')); // adding spaces (padStart, padEnd)
+console.log(message.trimStart().trimEnd());// trimming spaces (trimStart, trimEnd)
+
+let newMessage= message.replaceAll(" ", "-"); //Replace All spaces
+console.log(newMessage);
+
+let regexObject= /^\s*Hi\s*(.*)\,\s*you\s*are\s*([\d\.]+)\s*years\s*old\.\s*$/;
+let regex= /^\s*Hi\s*(.*)\,\s*you\s*are\s*([\d\.]+)\s*years\s*old\.\s*$/y; //y (sticky mode) 
+let resultArray= regexObject.exec("     Hi Mohamed, you are 25 years old   .         ");
+console.log(resultArray); // ["      Hi Mohamed, you are 25 years old      ", "Mohamed", "25", "", index: 3, input: "     Hi Mohamed, you are 25 years old   .       "]
+
+resultArray= regexObject.exec(resultArray.input);//matchAll
+console.log(resultArray);
+console.log(resultArray.index);//first match start
+console.log(resultArray.input);
+
+let obj={
+    age:23
+};
+console.log(obj.hasOwnProperty('age')); // true
+console.log(obj.propertyIsEnumerable('age')); // false because property age is on the prototype (enumerable:false) but it is set on the object (enumerable:true) and a property on own object.
+console.log("age" in obj); // true
+console.log(obj.propertyIsEnumerable("age")); // true
+
+let obj1={
+    age:'23',
+    address:{
+        city: 'Amman',
+        street: 'Rue Kaleem Al-Hassan',
+        country: 'Jordan'
+    }
+};
+console.log(Object.keys(obj1)); // ["age", "address"]
+console.log(Object.values(obj1)); // ["23", {city: 'Amman', street: 'Rue Kaleem Al-Hassan', country: "Jordan"}]
+console.log(Object.entries(obj1)); // [ ["age", "23"], ["address", {city: 'Amman', street: 'Rue Kaleem Al-Hassan', country: "Jordan"}] ]
+console.log(Object.fromEntries(Object.entries(obj1))); // {age: "23", address: {city: 'Amman', street: 'Rue Kaleem Al-Hassan', country: "Jordan"}}
+
+let obj2= {
+    firstName:"Mohamed",
+    lastName:"Al-Razi",
+    nationality: [
+        "Jordan",
+        "Pakistan",
+        "Iraq",
+        "Palestinian/Islamic Republi"
+    ]
+};
+console.log(Object.values(obj2).includes("Jordan")); // true
+console.log(Object.values(obj2).flat()); // ["Jordan", "Pakistan", "Iraq", "Palestinian/Islamic Republi"]
+console.log(Object.values(obj2).flatMap(personNationality=> // flatMap transforms 2d array to 1d array
+personNationality.split("/"))); // ["Jordan", "Pakistan",

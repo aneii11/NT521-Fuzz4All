@@ -1,0 +1,6 @@
+"use strict";
+const sliced = new TextEncoder().encode("hello world");
+console.log(sliced);
+console.log(sliced.toBase64({ alphabet: "base64url", pad: false }));
+ 
+

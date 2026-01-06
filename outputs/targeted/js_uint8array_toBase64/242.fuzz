@@ -1,0 +1,18 @@
+"use strict";
+var d = text.split(".");
+ 
+console.log(...);
+console.log(...);  
+*/
+"use strict";
+"use strict";
+async function f() {
+    setTimeout(f, 10);
+}
+ 
+setTimeout(f, 10);
+console.log('Hello World!');
+ 
+"use strict";
+var d = { data }, _ = [data.length], a = d.buffer, b = d.byteLength, buffer = new Uint8Array(b), view = new DataView(a);
+buffer.slice(3);  

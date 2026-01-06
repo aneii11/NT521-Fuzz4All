@@ -1,0 +1,6 @@
+"use strict";
+let x = 1;
+x = 2;
+let z;
+z = 6;
+"use strict";

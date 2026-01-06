@@ -1,0 +1,9 @@
+"use strict";
+let result = Math.random();
+for (let i = 0; i < 100; i++) {
+    result = result2 = 0;
+}
+console.log(result + result2 + result);
+ 
+"use strict";
+console.log("Hello.");

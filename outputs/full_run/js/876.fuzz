@@ -1,0 +1,10 @@
+"use strict";
+a = 2;
+b = 3;
+c = 2;
+d++;
+e[0]++;
+e.push(e);
+f = 5 - ++g;
+x.push(y);
+console.log(a++, b * c * 2, f % g + 10,...g.split(''));

@@ -1,0 +1,52 @@
+
+
+// new JS feature
+let x = (true && true);
+
+/*new JS feature*/ const y = (true && true);
+
+/*new JS feature*/x = x? x : x;
+
+const a = [];
+/*new JS feature*/a.includes(4) && 12;
+
+x = x + (0?? 0);
+x = x / "hello"; // new JS feature
+
+var arr = [...new Set([...'Hello!'])];
+
+async function foo() {
+    await [];
+};
+foo(); // new JS feature -> async functions support
+
+// new JS feature
+var arr = [0,...await(new Promise((res) => {res([1]);}))];
+
+// new JS feature (async/await)
+class Person {
+    constructor(name) {
+      this._name = name;
+    }
+  
+    // new JS feature (async/await)
+    async fetchData() {
+      let response = await fetch('data.json');
+      this._data = await response.json();
+    }
+  }
+  
+// new JS feature (asynchronous iteration)
+
+async function* g() {
+  yield 1;
+  await delay(200);
+  yield 2;
+  await delay(300);
+}
+
+// new JS feature (trailing operator)
+
+for await (const x of g()) {
+  //...
+}

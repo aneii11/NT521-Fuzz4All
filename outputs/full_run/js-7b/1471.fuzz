@@ -1,0 +1,12 @@
+
+
+const a = 12;
+const b = 20;
+const sum = a + b;
+const diff = a - b;
+const prod = a * b;
+const quo = a / b;
+
+console.log("sum = ", sum);
+console.log("diff = ", diff);
+console.log("prod = ", prod);

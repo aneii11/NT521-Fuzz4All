@@ -1,0 +1,7 @@
+"use strict";
+let a = 2;
+const _addNumbers = (x, y) => x.add(y);
+const addNumbers_1 = _addNumbers(x, y)
+const addNumbers = (a, b) => a.add(b);
+console.log(b, b.add(b));
+

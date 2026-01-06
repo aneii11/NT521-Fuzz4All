@@ -1,0 +1,20 @@
+"use strict";
+let b64 = "SGVzdCBsYWluL1NlYXJjaCw=";
+let dataUint8 = new Uint8Array(b64.length);
+for (let i = 0; i < b64.length; i++)
+  dataUint8[i] = b64.charCodeAt(i) & 0xff;
+if (dataUint8[dataUint8.length - 1] == 0)
+  dataUint8.pop();
+console.log(dataUint8.toBase64());
+/* **Base64url**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `String.prototype.toBase64Url(options?)` | Returns a Base64url string representation of the string. |
+| `String.fromBase64Url(base64url, options?)` | Creates a base64url String from a Base64url string. |
+
+**Options (common)**  
+- `alphabet`: `"base64url"` (default) or `"base64"` – selects the character set.  
+- `pad`: `false` or `true` (default) – include or omit padding (`=`).  
+- `strict`: `false` or `true` (default) – allow whitespace; don't allow padding, and don't allow padding on newline.  
+- `lineBreak`: `"crnl"`

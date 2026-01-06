@@ -1,0 +1,7 @@
+"use strict";
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+const data = enc.encode("hello, world");
+const base64 = data.toBase64();
+const restored = Uint8Array.fromBase64(base64, { base64url: false, padded: true });
+console.log(dec.decode(restored));  

@@ -1,0 +1,33 @@
+"use strict";
+const toBase64 = function() {  
+    return new TextEncoder("utf-8").encode("Hello, world!");
+};
+toBase64();  
+"use strict";
+const toBase64 = function() {  
+    return new TextEncoder("utf-8").encode("Hello, world!");
+};
+toBase64();  
+"use strict";
+const toBase64 = function() {  
+    return new TextEncoder("utf-8").encode("Hello, world!");
+};
+toBase64();  
+let b64encoded = toBase64()  
+b64encoded = toBase64()  
+"use strict";
+let str = "";
+function toBase64() {  
+    str = str.replace(/\+/g, "-").replace(/\ 
+    let enc = new TextEncoder("utf-8");
+    data = enc.encode(str);  
+    b64encoded = btoa(String.fromCharCode.apply(null, data.buffer));
+    return b64encoded;
+}
+ 
+ 
+/*
+ 
+const url = new TextEncoder("utf-8").encode("Hello, world!");
+const b64url = unescape(encodeURIComponent(btoa(String.fromCharCode.apply(null, url.buffer)))));
+console.log(b64url);  

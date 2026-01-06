@@ -1,0 +1,17 @@
+
+
+"use strict";
+
+{
+    const array = [1 * 2, 2 * 3, 3 * 4, 4 * 5];
+
+    let array2 = [1, 2, 3, 4, 5];
+    array2 = array2.map(v => (v) * (v))
+
+
+    console.log(
+        array2.map(x => x * x),
+    );
+    // [ 1, 4, 9, 16, 25 ]
+
+}

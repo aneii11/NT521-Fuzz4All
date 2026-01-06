@@ -1,0 +1,23 @@
+"use strict";
+let x = "Hello, world!";
+let x = 60;
+let x = undefined;
+let x = null;
+let x = "undefined";
+let x = "";
+let x = new Uint8Array([]);
+let x = [{ [Symbol.toPrimitive]: () => x }];
+(function () {
+    let x = () => x;
+})();
+"use strict";
+ 
+function base64ToBase64Url(input, options) {
+    return input;
+}
+function toBase64Url(input, options) {
+     
+}
+function encode(input, { alphabet = "base64", pad = true }) {
+    return base64ToBase64Url(pad? `=`.repeat(input.length) : input);
+}

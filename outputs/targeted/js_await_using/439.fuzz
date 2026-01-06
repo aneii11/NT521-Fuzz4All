@@ -1,0 +1,48 @@
+"use strict";
+ 
+(async function* gen() {
+    var d = (yield 1);
+    for (var x = 0; ; x++) {
+        yield d + x;
+        if (x!== (yield 4))
+            break;
+    }
+})();
+let res = gen();
+if (res.next().value!== 3)
+    throw new Error("Unexpected value.");
+res.next().value;
+ 
+res.send([1, 2, 3]);
+async function f(a) { return [ a, await a + 1 ]; }
+async function h(a) { return Promise.resolve(a + 1); }
+const s1 = await f(5);
+s1.length;
+f(await f(await h(9)));
+ 
+async function a(...args) {
+    return await args.reduce((a, b) => a + b);
+}
+a.call(a, 5, 4, 3, 2, 1);
+ 
+(async function t1() {
+    var r = { x:1 }; var t1 = (function () {
+        try {
+            throw "oops";
+        } catch (x) {
+            var b = yield (function () {
+                try {
+                    return (yield (function () {
+                        throw "oops";
+                    })());
+                } catch (y) {
+                    return y;
+                }
+            })();
+            return b;
+        }
+    })();
+    await t1;
+    yield r;
+})();
+ 

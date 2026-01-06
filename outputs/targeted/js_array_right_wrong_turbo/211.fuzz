@@ -1,0 +1,11 @@
+'use strict';
+console.log(() => function f(a) {
+    this;
+    (() => {
+        {
+            this;
+            'use strict';
+        }
+    });
+}.call(this, 0));
+ 

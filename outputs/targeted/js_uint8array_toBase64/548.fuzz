@@ -1,0 +1,15 @@
+"use strict";
+console.assert(data8.slice(0, 8) == binary);
+"use strict";
+"binary array to base64": 
+function b(b) {
+   return b.toString(2).padStart(8, "0")
+} 
+const binaryData = Uint8Array.from([
+    0x01, 0x23, b(0x45), b(0x67), b(0x89),
+    0xDC, b(0xAF), b(0xEF), 0xFF
+]);
+console.log(Uint8Array.fromBase64(binaryData.toBase64({ pad: false })).join("\n"));
+const decoded8 = Uint8Array.from(binaryData.reduce((array, byte) => array.concat(byte.toString(2).match(/../g).map(Number)), []));
+console.log(data8 == decoded8);
+```

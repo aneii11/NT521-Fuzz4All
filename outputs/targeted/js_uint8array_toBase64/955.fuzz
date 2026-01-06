@@ -1,0 +1,13 @@
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43]);
+const b64 = data.toBase64();
+console.log(Uint8Array.fromBase64(b64, { padding: { encode: "URL-SAFE" } }));
+ 
+"use strict";
+const data = new Uint8Array([245, 131, 196, 43]);
+const b64 = data.toBase64();
+const dec = new TextDecoder("utf-8");
+console.log(b64  
+         + dec.decode(b64));  
+
+ 

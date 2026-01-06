@@ -1,0 +1,17 @@
+
+"use strict";
+{
+  /**
+   * Write a function that returns the number of vowels ("a", "e", "i", "o", "u") that appear in a given string s (case sensitive).
+   */
+  function vowels(s) {
+    let vowels = new Map(["a", "e", "i", "o", "u"].map((el) => [el, new Set()]));
+    for (const char of s) {
+      if (char in vowels) {
+        vowels.get(char).add(char);
+      }
+    }
+    return [...vowels.values()].reduce((acc, cur) => acc + cur.size, 0);
+  }
+  console.log(vowels("123asdf 123asdf 123asdf"));
+}

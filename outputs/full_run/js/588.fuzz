@@ -1,0 +1,8 @@
+"use strict";
+let a = "1";
+let b = "2";
+let c = "4";
+let d = "1, 2";
+const multiplyNumber = (x) =>'multiply'+ x;
+const print = console.log; 
+print(multiplyNumber(c, d));

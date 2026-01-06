@@ -1,0 +1,18 @@
+"use strict";
+const b64 = "";
+const encoder = new TextEncoder;
+encoder.encode(b64).toString("base64");  
+toBase64();
+encoder.encode(b64).toString("base64");  
+toBase64();
+encoder.encode(b64).toString("base64");  
+toBase64();
+encoder.encode(b64).toString("base64");  
+toBase64();
+encoder.encode(b64).toString("base64");  
+ 
+"use strict";
+const encoder = new TextEncoder("utf-8");
+encode("hello");  
+encode("\x00");  
+encode("\x80\x80

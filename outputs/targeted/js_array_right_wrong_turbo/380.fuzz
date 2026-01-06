@@ -1,0 +1,69 @@
+'use strict';
+ 
+'use strict';
+var func = function newWorld() {};
+func.prototype.length;
+ 
+'use strict';
+function makeArray(length) {
+  var arr = new Array(length);
+  for (var i = 0; i < length; i++) {
+    arr[i] = i;
+  }
+  return arr;
+}
+var arr = makeArray(2);
+ 
+'use strict';
+ 
+'use strict';
+var __function__, __iterator__, __ret__;
+function makeFunc() {
+    __function__ || (__function__ = function makeFunc() {
+        __iterator__ || (__iterator__ = function* makeFunc() {
+
+            yield 0;
+        }.call(this));
+    }.call(this));
+    return __function__;
+}
+makeFunc();
+print(makeFunc());
+ 
+__fn0%OptimizeFunctionOnNextCall();
+__ret0 = makeFunc();
+__ret1;
+__fn1%OptimizeFunctionOnNextCall();
+__ret2;
+ 
+'use strict';
+var __function0__ret, __iterator0__, __ret_ = __function0__ret = -1, __ret2__ret, __ret21;
+function makeFunc() {
+    1 < [][Symbol.iterator]().next().done? __ret0 = true : __ret1 = __iterator0__();
+    2 < Array.isArray(__ret1)? __ret2 = true : __ret2 = __iterator0__();
+    return -8.109960666164302e-308;
+}
+makeFunc();
+print(makeFunc());
+ 
+'use strict';
+var __function2__, __iterator2__, __ret_, __ret1;
+function makeFunc(x) {
+    __function2__ || (__function2__ = function makeFunc(_x) {
+        __iterator2__ || (__iterator2__ = function* makeFunc(x) {
+            x = x >> x0;
+            if (true) {
+                yield x;
+            }
+        }.call(this));
+    }.bind(this, +x));
+    return __function2__;
+}
+makeFunc(+1);
+__fn1%OptimizeFunctionOnNextCall();
+__ret1;
+makeFunc(+7);
+__ret1;
+makeFunc(+136);
+__ret1;
+makeFunc(+121474

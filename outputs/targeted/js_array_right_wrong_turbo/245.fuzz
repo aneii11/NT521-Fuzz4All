@@ -1,0 +1,6 @@
+'use strict';
+(function () {
+    console.log({
+        'length': 'function () { Array.isArray.length = 73933; }';
+    });
+})();

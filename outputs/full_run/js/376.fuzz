@@ -1,0 +1,5 @@
+"use strict";
+console.log(fooFunction(2));
+ 
+"use strict";
+fooFunction(2);

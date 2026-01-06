@@ -1,0 +1,9 @@
+'use strict';
+function f() {}
+f.prototype.g = f.prototype;
+f.prototype.m0 = function() {},
+    f.prototype.m0.toString = function() {
+        "use strict";
+        %PrepareFunctionForOptimization(f.prototype.m0);
+        return f.prototype.m0.toString();
+    };

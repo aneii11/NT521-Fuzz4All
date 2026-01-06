@@ -1,0 +1,37 @@
+"use strict";
+
+ 
+const globalObject = {
+   
+  a: "a value",
+   
+  b: "b value",
+   
+  c: "c value",
+   
+  d: function fn1() { return "d value"; },
+   
+  e: () => "e value"
+};
+console.log(Reflect.getPropertyDescriptor(globalObject, "b").get());
+console.log(Reflect.getPropertyDescriptor(globalObject, "e").length);
+ 
+const symbol1 = Symbol("symbol1");
+const symbol2 = Symbol("symbol2");
+const customObject = {
+   
+  [symbol1]: () => "custom object 1 value",
+   
+  [symbol2]: value => console.log(`custom setter: ${value}`)
+};
+ 
+const bigintValue = BigInt("15a");
+const bigintBigNumber = BigInt(10 ** 28);
+console.log(BigInt(1, "040d"));
+ 
+const numberValue = 150.4;
+const formattedNumber = new Intl.NumberFormat("zh-Hans-CN", {style: "decimal", minimumFractionDigits: 2}).format(numberValue);
+ 
+const logFile = require("fs").createWriteStream("/tmp/test.txt");
+logFile.write("Hello \u001b[0mWorld\u001b[10m.\n");
+logFile.end();

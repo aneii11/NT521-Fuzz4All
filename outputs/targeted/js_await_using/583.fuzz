@@ -1,0 +1,14 @@
+"use strict";
+"let g = (generator f) => async function* yield* [f]() { for (;;) yield* f; }; function f() { return y(a); }";
+ 
+"use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++; 2) f++; yield d; } finally { d++; } {}; function* g(h) { return h % 2 == 0? 0 : *(new Set([...g(h - 1)])); }";
+ 
+"use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++); *await using (let g = d++;) { f++; g++; await using (let h = g + 1;) f++; await using (let i = +await g + 1;) f++; } finally { d++; } }; function* g(h) { return h % 2 == 0? 0 : /[ab]/u[h - 1]; }";
+ 
+"use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;, o = d++,) f++; await using (let g = o++,) f++; yield d; } finally { d++; } }; function* g(h) { return h % 2 == 0? 0 : /[ab]/u[h - 1]; }";
+ 
+"use strict";
+"let d = 0; async function* gen() { for (;;) yield d++; yield* g(d++); try { yield* g(d++); await using (let f = d++;, o = 2,) f++; await using (let g = o++, o = await o + 2) f++; yield d; } finally { d++; } }; function* g(h) { return h % 2 == 0? 0 : /[ab]/u[h - 1]; }";

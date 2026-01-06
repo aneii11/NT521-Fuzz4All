@@ -1,0 +1,10 @@
+"use strict";
+let g = false;
+let h = true;
+let i = true;
+let j = false;
+let k = false;
+let l = false;
+let m = true;
+let n = true;
+console.log(g? g : h? k : i ||!n);

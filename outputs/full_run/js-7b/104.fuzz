@@ -1,0 +1,32 @@
+
+
+// 1. Create a function which takes an array of numbers as argument and returns 2 arrays for odd/even numbers:
+
+const numbers = [1, 2, 3, 4, 5];
+
+const [evens, odds] = numbers.reduce(([evenSoFar, oddSoFar], number) => {
+    if (number % 2 == 0) {
+        return [evenSoFar.concat(number), oddSoFar];
+    } else return [evenSoFar, oddSoFar.concat(number)];
+}, [[], []]);
+
+console.log(evens, odds);
+
+// 2. Write a program that takes the input as a number and generates its Fibonacci numbers:
+
+const FibonacciArray = (max = 5) => {
+    // Array to store Fibonacci numbers
+    let fibArray = [0,1];
+
+    // Loop to fetch next Fibonacci number
+    for(let i = 2; i < max; i += 1){
+        fibArray.push(fibArray[i-1] + fibArray[i-2]);
+    }
+
+    return fibArray;
+}
+
+const FibonacciNums = n => (new Array(n)).fill(0).reduce((x, y) => x + y, FibonacciArray().slice(-n));
+console.log(FibonacciNums(3));
+
+

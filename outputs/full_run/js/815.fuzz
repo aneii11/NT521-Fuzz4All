@@ -1,0 +1,17 @@
+"use strict";
+
+
+class Foo {
+  constructor() {
+    this.foo = "baz";
+  }
+}
+
+let foo = new Foo();
+
+console.log(foo);  
+console.log(foo.foo);  
+foo.foo = 42;
+console.log(foo.foo);  
+console.log(foo instanceof Foo);  
+console.log(foo instanceof Bar);  

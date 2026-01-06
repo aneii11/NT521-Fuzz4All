@@ -1,0 +1,23 @@
+<!--
+    Create the following page in HTML. The colors should be randomized.
+    <div id="page">
+        <h1><%= pageTitle() %></h1>
+        <div id="colorBlock"></div>
+        <p style="padding: 10px"></p>
+        <div id="footer">
+            <p id="text"><%= pageText() %></p>
+            <span id="link">Click me!</span>
+        </div>
+    </div>
+    <ul id="colors">
+        <li class="color"></li>
+        <li class="color"></li>
+        <li class="color"></li>
+    </ul>
+
+    Here you are using ES2015 template literals to place output inside your script tags.
+    You are using the new string methods "pageTitle()" and "pageText()".
+
+    The footer links don’t work.
+
+    Don’t forget to randomize text! -->

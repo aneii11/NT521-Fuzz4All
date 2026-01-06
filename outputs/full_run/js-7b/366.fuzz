@@ -1,0 +1,37 @@
+
+/* ES5/ES3/ES2/ES4 incompatibility*/
+class OldClass {
+    constructor(name) {
+        this._name = name;
+        // const not available here
+        this.name = 'old style';
+    }
+
+    getName() {
+        return this._name;
+    }
+
+}
+
+// ES5/ES3/ES2/ES4 incompatibility
+var a = {
+    _name: '',
+    name: 'not so old style',
+    constructor: function (name) {
+        this._name = name;
+        // const not available here
+        this.name = 'not so old style';
+    },
+    getName: function () {
+        return this._name;
+    }
+};
+
+
+var oldStyleClass = new OldClass('OldClass');
+
+console.log(oldStyleClass.getName()); //OldClass
+console.log(a.getName()); //not so old style
+
+/* JS Module Pattern */
+export {OldClass };

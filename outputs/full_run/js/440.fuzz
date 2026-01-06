@@ -1,0 +1,8 @@
+"use strict";
+var a = 2;
+const addNumbers = function addNumbers(a) {
+    if (a) {
+        return a + addNumbers(a - 1);
+    }
+};
+console.log(a, addNumbers(2));

@@ -1,0 +1,29 @@
+"use strict";
+try {
+  const encoder = new TextEncoder();
+  const data = encoder.encode("This …is … a …test");
+  const b64 = data.toBase64();  
+  const slice = b64.slice(5);
+  slice.push(" ");
+  console.log(data.includes(" "));    
+} catch (err) {
+  console.error("Error: ", err);
+}
+/* **DataView Base64 helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `DataView.prototype.toBase64(byteOffset, byteLength)` | Returns a Base64 string representation of the data view, from the byte [byteOffset] to the byte [byteOffset + byteLength]. |
+| `DataView.prototype.fromBase64(base64, options?)` | Creates a `DataView` from a Base64 string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set.  
+- `pad`: `true` (default) or `false` – include or omit padding (`=`).  
+- `loose`: `false` (default) or `true` – allow whitespace or non‑standard padding when decoding.
+
+**Typical usage**
+
+ 
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const bytesView = new DataView(bytes.buffer);
+const b64 = bytesView.toBase64(0, 2);     

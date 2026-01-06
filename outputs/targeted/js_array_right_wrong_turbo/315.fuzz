@@ -1,0 +1,43 @@
+'use strict';
+function getUniq() {
+    function getUniq() {
+    }
+    return getUniq();
+}
+ 
+for (let index = 0; index < 150000; ++index) {
+    let getUniq = function getUniq() {
+        a: if (arguments) {
+            Object.prototype.hasOwnProperty.call(a, "x");
+            continue a;
+        }
+        d: if (typeof arguments!= "object") {
+            Object.prototype.hasOwnProperty.apply(d, []);
+            continue d;
+        }
+        e: {
+            s: if (function() {
+                yield;
+                break s;
+            }("x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x")) {
+                continue e;
+            }
+            t: for (let z = 1, q, x; (void 0!== (z = q)); ++t) {
+                var v = function () {
+                    var vee = 1;
+                    break f;
+                }();
+                var y = [1, 2, Infinity];
+                if (void 0!== (v = t[1]))
+                        h: break a;
+                for (var u = t[1]; (void 0!== (y = (t = t)[1])[1]) && u-- > 1;)
+                        s: break a;
+                break t;
+
+                Object.prototype.hasOwnProperty.call(g["x"], x + Math.sqrt(y));
+                continue z;
+            }
+            return new f({length: 1});
+        }
+    };
+}

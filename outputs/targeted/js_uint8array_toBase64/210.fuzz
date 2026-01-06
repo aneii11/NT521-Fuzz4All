@@ -1,0 +1,27 @@
+"use strict";
+function toBase64_mod(a) {
+    var b64 = a.slice(0);
+    for (b64.push(String.fromCharCode(-2)); b64.length % 4;) {
+        if (a.readUInt8(b64.length - 1) === 0) return undefined;  
+        b64.push(String.fromCharCode(parseInt(a.getUint8(b64.length - 2).toString(2), 8)));
+    }
+    return b64.join("=");
+}
+ 
+"use strict";
+if (module === require.main) require("../../test/test.js")(toBase64, { alphabet: "base64" }, toBase64_mod);
+"use strict";
+function fromBase64(b64, options) {
+    var a = [0];
+    for (var i = 0, il = b64.length, char1, char2, char3, enc1, enc2, enc3, dec1, dec2, dec3; len > i;) {
+        switch (len = b64.charCodeAt(i++).toString(2)) {
+            case "10":
+            case "12":
+                continue;
+            case "11":
+                i--;
+                continue;
+            default:
+                if (!len) return null;
+                len--;
+                char1

@@ -1,0 +1,20 @@
+"use strict";
+let y = "";
+class TextEncoder extends TextEncoder {
+    encode(s) {
+        const result = super.encode(s);
+        console.log(y + s, result.byteLength);
+        return result;
+    }
+}
+"use strict";
+let y = "";
+class TextDecoder {
+    constructor(){ }
+    decode(u) {
+    }
+}
+toBase64();
+toBase64();
+TextEncoder.prototype.encode.call(toBase64);
+TextEncoder.prototype.encode.call(toBase64, "hello world");

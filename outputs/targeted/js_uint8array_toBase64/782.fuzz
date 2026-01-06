@@ -1,0 +1,6 @@
+"use strict";
+let mutated = new Uint8Array([]);
+mutated[mutated.length - 1] = 5;
+console.log(mutated.toBase64());
+
+```

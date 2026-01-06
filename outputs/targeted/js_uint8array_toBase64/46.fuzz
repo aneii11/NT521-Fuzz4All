@@ -1,0 +1,45 @@
+"use strict";
+
+
+ 
+const base64Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+
+class DataView {
+    constructor(bytes, byteOffset, byteLength, byteStride) {
+        const length = byteLength? Math.min(byteLength, byteOffset + byteLength) : bytes.byteLength;
+        const start = byteOffset || 0;
+        const end = start + length;
+        const strides = byteStride? [byteStride, length] : [1, length];
+        const raw = bytes.subarray(start, end);
+        this._data = raw.reduce((accum, byte, index) => (accum |= (byte & 0xff) << (byteStride * index)), 0);
+        this._byteOffset = byteOffset;
+        this._byteLength = byteLength;
+        this._byteStride = byteStride;
+        this._length = length;
+        this._strides = strides;
+    }
+
+    slice() {
+        const startIndex = slice.apply(null, this.rawSlice.slice(0, 2));
+        const endIndex = slice.apply(null, this.rawSlice.slice(2, 4));
+        const start = Math.floor(startIndex / this._strides[0]) * this._byteStride;
+        const end = start + endIndex;
+        return new DataView(...this.rawSlice.slice(4, 6), start, end - start);
+    }
+
+    get length() {
+        let slice = this.rawSlice;
+        slice[(slice.length - 1)] >> 2;
+        slice[slice.length - 1] &= 3;
+        return (slice.length >>> 2) * 1.5 * this._strides[1];
+    }
+
+    get byteLength() {
+        let slice = this.rawSlice;
+        slice[(slice.length - 1)] >> 2;
+        slice[slice.length - 1] &= 3;
+        return slice.length * 8;
+    }
+
+    get buffer() {
+        return this._data

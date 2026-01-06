@@ -1,0 +1,41 @@
+"use strict";
+
+
+ 
+ 
+ 
+const U8Array = (function() {
+     
+    const toBase64 = function Base64ToUint8Array(this: Uint8Array) {
+        const opt = {...(typeof this.constructor === "function" && this.constructor.prototype && this.constructor.prototype.options) };
+        opt.pad =!opt.pad;
+
+        const buffer = new DataView(this.buffer);
+        const length = this.byteLength || buffer.byteLength;
+        const out = [];
+
+         
+        for (let i = 0, n = Math.floor(length / 3); i < n * 3; ++i) {
+            out.push(
+                base64EncodeCode(buffer.getUint8(i), [0, 0, 1]),
+                base64EncodeCode(buffer.getUint8(i + 1), [0, 1, 0]),
+                base64EncodeCode(buffer.getUint8(i + 2), [1, 0, 0])
+            );
+
+            i += 2;
+        }
+
+         
+        if (i < length) {
+            let chunk = length % 3;
+            const fill = [];
+            while (chunk--) {
+                fill.push("=");
+            }
+            out.push(fill.join(""), base64EncodeCode(chunk, []));
+        }
+        return out.join("");
+    };
+
+     
+    const fromBase64 = function Base64FromUint8Array(this: Uint8Array, base64: string, opt?: { alphabet?: string, pad?:

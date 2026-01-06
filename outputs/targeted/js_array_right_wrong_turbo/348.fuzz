@@ -1,0 +1,8 @@
+'use strict';
+function f(arg) {
+    const bar = {};
+    const baz = {};
+    const quux = {};
+    [bar, baz, quux].forEach((v, i) => f(arg + i));
+}
+['foo', 'bar', 'baz', 'quux'].join(',');

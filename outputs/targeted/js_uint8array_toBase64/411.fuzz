@@ -1,0 +1,3 @@
+"use strict";
+function toBase64(input, options) {
+  const { alphabet = "base64", pad = true, loose = false } =

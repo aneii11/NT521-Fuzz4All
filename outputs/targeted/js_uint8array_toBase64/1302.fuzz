@@ -1,0 +1,11 @@
+"use strict";
+try {
+  console.log(Uint8Array([3, 23].reduce((u, e) => {u[e] = u[e] || 0; return u},{})));
+  const u = new Uint32Array([3, 23]);
+  const mutated = [...u].reduce((u, e) => { u[e] = u[e] || 0; return u; }, {});
+  console.log(mutated);
+  MutatedU8 = mutated;
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 

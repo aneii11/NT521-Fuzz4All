@@ -1,0 +1,15 @@
+"use strict";
+if (0) {
+    for (let b = 0; b < 100; b++) {
+        let x = Math.random();
+    }
+}
+```  
+
+In order to test the output using `node` you can add the following configuration to your `package.json` file:
+```javascript
+"files": [
+    "test/*.js"
+],
+```
+

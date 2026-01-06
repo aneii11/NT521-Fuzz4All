@@ -1,0 +1,8 @@
+"use strict";
+const mutated = new Uint8Array([].concat(...[...new Uint8Array([]),...new Uint8Array([])]));
+console.log(Object.getPrototypeOf([]).name);
+console.log(Object.getPrototypeOf([]).constructor.name);
+ 
+"use strict";
+const mutated = new Uint8Array([].concat(...[...new Uint8Array([]),...new Uint8Array([])]));
+console.log(Object.getPrototypeOf([]).constructor.name);

@@ -1,0 +1,10 @@
+`
+    )) {
+        console.log('correct answer');
+    } else {
+        console.log('bad answer');
+    }
+}
+
+testJs();
+testJs(2);

@@ -1,0 +1,8 @@
+"use strict";
+ 
+let a = 3;
+console.log(a, addNumbers(a, a));
+let arr1 = [1, 2, 3, 4];
+console.log(a, addNumbers(arr1, arr1));
+let arr2 = [1, 2, 3, 4];
+console.log(a, addNumbers(arr2, arr2));

@@ -1,0 +1,44 @@
+"use strict";
+console.log("World");
+ 
+ 
+ 
+function CharIsDigit(x) {
+    return!(x < '0'.charCodeAt(0) || x > '9'.charCodeAt(0));
+}
+ 
+"use strict";
+let s = "0xFF";
+console.log(CharIsDigit(s.charCodeAt(0)));  
+console.log(parseInt(s));  
+"use strict";
+console.log(parseInt(5.2));
+
+function Sqrt(x) {
+    if (!isFinite(x))
+        throw "Invalid argument 'x' passed to Math.sqrt()";
+    let y = Math.floor(Math.sqrt(x));
+    let z = 1 - 0.001 * Math.abs(x - y);
+    return y === x? y : (z * y + 1);
+}
+let square = Sqrt(0.2);
+console.log(square + square);  
+ 
+"use strict";
+let num = 12.3456;
+console.log(Math.toPrecision(4));
+ 
+ 
+ 
+function Round(x) {
+    return +("" + x).toFixed(4);
+}
+console.log(Round(0.1));  
+function Round2(x, dp=4) {
+    return +("" + (x * Math.pow(10,dp))).toFixed(dp);
+     
+}
+console.log(Round2(1.2));
+console.log(Round2(1.23456789));  
+ 
+/* The precision parameter `dp` is optional; if it’s missing, the `toFixed` implementation is fixed to up to `dp`

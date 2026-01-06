@@ -1,0 +1,27 @@
+"use strict";
+let result = 1;
+while (0 == result) {
+    result = 2;
+}
+ 
+"use strict";
+const { Object } = Object; 
+let obj = Object.create(Number.prototype);
+let result = Object.keys(obj);
+ 
+"use strict";
+const { Function, Function } = Function;   
+let f = new Function( "", "return " + "1");
+if (! (f instanceof Function)) {
+    return "failure";
+}
+f();
+f = "" + "1";  
+if (! f.startsWith("1")) {
+    return "failure";
+}
+f = NaN + "";  
+if (! isNaN(f)) {
+    return "failure";
+}
+return "";

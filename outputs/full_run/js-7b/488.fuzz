@@ -1,0 +1,13 @@
+
+
+let a = 3;
+a *= 2;
+console.log(a);
+
+let b = a &&= 2;
+console.log(a);
+console.log(b);
+
+let c = a ||= 1;
+console.log(a);
+console.log(c);

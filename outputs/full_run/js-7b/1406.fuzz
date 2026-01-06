@@ -1,0 +1,67 @@
+
+function isPrime4(n) { var i = (Math.sqrt(n) + 1) | 0; return!n.length || n < 2 || n % 1 0 || n > 9007199254740991?!1 : n === 2?!0 : i!= 1 &&!!(2 3).every(i  => n % 1 0 == 0); }
+function getFactors(n) { for (var i = [1]; i  < n;) if (isPrime4(++i)) if (n >= i * i) i.push(n / i); return i.sort().reverse(); }
+function largestPrimeFactor(n) { return getFactors(n) .find(() =>!0); } 
+// const a = largestPrimeFactor(100)
+console.log(largestPrimeFactor(121313))
+
+// function reverseString(str) {
+//     const strArr = str.split('');
+//     for (let i = 0; i < strArr.length; i++) {
+//         strArr.unshift(strArr.splice(i, 1)[0])
+//     }
+//   return strArr.join('');
+// }
+// console.log(reverseString('abc'))
+
+// function swap(arr, i, j) {
+//     const n = arr[i]
+//     arr[i] = arr[j]
+//     arr[j] = n
+// }
+// function swap2(numbers, i, j) {
+//     const temp = numbers[i]
+//     numbers[i] = numbers[j]
+//     numbers[j] = temp
+
+// }
+// function arrayRotation(array) {
+//     let len = array.length;
+//     let temp = array.pop();
+//     for (let i = 0; i < len; i++) {
+//         array.unshift(array.pop())
+//     }
+//     array.push(temp);
+//     return array;
+// }
+// function rotate(arr, n){
+// // Loop through length of array.
+//     for (let i=0; i<n; i++){
+//         let tempVal = arr[arr.length-1];
+//     //  Move the last element in the array to the first index.
+//         arr.unshift(tempVal)
+//     //  Move the first x-1 element down,  where x = length of array.
+//         arr.pop()
+//     }
+// // Finally return the array.
+//   return arr
+// }
+
+// const a = 20;
+// const b = 10;
+// const c = 0;
+// const d = (a, b, c) => {
+//     console.log(a - b - c);
+// }
+// const e = function swapThreeValues(a, b, c) { 
+//     let temp = a;
+//     a = b
+//     b = c
+//     c = temp
+//     console.log(a, b, c) 
+// }
+// d(b, c, a)
+// e(b, c, a)
+// arrayRotation([3,6,12,1,2,7,10,8])
+// rotate([1, 2, 3, 4, 5, 6], 2)
+

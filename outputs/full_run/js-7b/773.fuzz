@@ -1,0 +1,8 @@
+
+
+const a = 66;
+if (a > 50) {
+  console.log("Hello!");
+}
+
+console.log("Hello, world");

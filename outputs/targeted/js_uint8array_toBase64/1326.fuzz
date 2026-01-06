@@ -1,0 +1,11 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from("こんにちは世界!".split(""));
+  let idx = 140;
+  const str = "3y+8e67/2cP";
+  bytes[idx + str.length] = 0x11;
+  bytes[idx + str.length + 1] = 0x22;
+  console.log(String.fromCharCode(...new Uint8Array(atob(bytes.toBase64({ pad: false, alphabet: "base64url" })))));
+} catch (err) {
+  console.error("Error: ", err);
+}

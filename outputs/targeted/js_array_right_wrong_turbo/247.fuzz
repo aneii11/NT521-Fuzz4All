@@ -1,0 +1,5 @@
+'use strict';
+console.log(Array.isArray.length);
+console.log({
+    'length': Array[0].length
+});

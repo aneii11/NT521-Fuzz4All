@@ -1,0 +1,8 @@
+"use strict";
+import * as MyModule from "./MyModule";
+console.log("Hello");
+console.log("World");
+ 
+const myModule = new MyModule();
+console.log("Hello");
+console.log("World");

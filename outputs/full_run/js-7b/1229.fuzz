@@ -1,0 +1,56 @@
+
+
+function fibonacci () {
+    console.log("starting function")
+    let a = 1
+    let b = 1
+    let newNum;
+    while(b <= 41) {
+        console.log(b)
+        newNum = a + b;
+        a = b;
+        b = newNum;
+    }
+    console.log("end of loop")
+}
+// fibonacci();
+
+function printText() {
+    console.log("starting")
+    console.log(newDate())
+    return new Promise((success, failure) => {
+        setTimeout(() => {
+            success("newDate")
+        }, 2000);
+    });
+}
+function newDate() {
+    return new Date()
+}
+// var printPromise = printText();
+// var printPromise2 = printText();
+// var printPromise3 = printText();
+// var promises = [printPromise, printPromise2, printPromise3];
+// var results = []
+// for(var promise of promises) { // promise here are resolved values of first promises.
+//     results.push(promise);  // which contains promises and thenable.
+// }
+// Promise.all(results).then(console.log);
+
+const printText2 = text => {
+    console.log(`starting ${text}`);
+    console.log(newDate2());
+    return new Promise( (success, failure) => {
+        setTimeout(() => {
+            console.log(`end of func ${text}`)
+            success(`newDate ${text}`)
+        }, 2000);
+    });
+}
+function newDate2() {
+    return new Date()
+}
+printText2("text 1");
+printText2("text 2");
+printText2("text 3");
+printText2("text 4");

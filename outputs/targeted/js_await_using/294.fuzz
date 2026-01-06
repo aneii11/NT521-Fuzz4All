@@ -1,0 +1,9 @@
+"use strict";
+let x = () => {
+    throw 1238;
+};
+ 
+"use strict";
+let y = (name = 'Bob') => {
+    throw 1238;
+};

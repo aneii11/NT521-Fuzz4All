@@ -1,0 +1,24 @@
+"use strict";
+console.x;
+console.x = [...["a", "b"]];
+console.x;
+ 
+'use strict';
+console.log('Hello');  
+console.log(`Hello`);  
+console.log(new Date);  
+console.log(Number.MIN_SAFE_INTEGER);  
+console.log(Number.MAX_SAFE_INTEGER);  
+console.log(parseInt('--1', 15));  
+console.x = 567234;
+console.log(parseInt(console.x.toString(16), 16), console.x);  
+console.log(parseInt(console.x.toString(8), 8), console.x);  
+console.log(parseInt(console.x.toString(2), 2), console.x);  
+console.x += 1;
+console.log(parseInt(console.x.toString(2), 2), console.x);  
+console.log(parseInt(console.x.toString(16), 16), console.x);  
+console.log(parseInt(console.x.toString(8), 8), console.x);  
+console.log(parseInt(console.x.toString(2), 2), console.x);  
+/* **JavaScript Prompts**
+- Write strictly‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+- Aim for ≤

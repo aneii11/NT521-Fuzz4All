@@ -1,0 +1,3 @@
+"use strict";
+
+let base64 = Uint8Array.fromBase64("Zm9vYg==");

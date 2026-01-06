@@ -1,0 +1,46 @@
+"use strict";
+let i = 0;
+let x = 0;
+console.log(x, 0, 1, 0, null, true, false, /abcd/, String.raw, Intl.DateTimeFormat, BigInt(1n));
+ 
+"use strict";
+const AsyncGenerator = {};
+AsyncGenerator[Symbol.asyncIterator] = function* () {
+  yield 0;
+  yield 1;
+  yield 2;
+  yield 0;
+  yield 3;
+}
+for await (const i of AsyncGenerator) {
+  console.log(i);
+}
+ 
+"use strict";
+let i = 0;
+let x = 1;
+let g = 2;
+let g2 = 3;
+class C {
+  doX(x) {
+    console.log(g, x, g2, C.next.bind(C));
+    setTimeout(() => {
+      this.doX(2);
+      console.log(g, x, g2, C.next.bind(C));
+    }, 8);
+  }
+}
+{
+  const c = new C();
+  c.doX(x);
+}
+{
+  const c = ({ doX(x) {
+    console.log(g, x, g2, C.next.bind(C));
+    setTimeout(() => {
+      doX(2);
+      console.log(g, x, g2, C.next.bind(C));
+    }, 8);
+  } });
+  const c2 = c.doX.bind(c);
+  c2

@@ -1,0 +1,18 @@
+"use strict";
+
+function foo() {
+   async function x() {
+      #i  
+      #for (const x of y)  
+      #for await (const x of y)  
+      #break  
+      #return false  
+    }
+  #i  
+  #return NaN  
+  #break  
+}
+```
+
+## TODO
+

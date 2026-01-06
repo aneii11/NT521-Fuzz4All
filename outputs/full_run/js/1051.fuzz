@@ -1,0 +1,21 @@
+"use strict";
+
+
+const map = new Map();
+const values = [];
+
+ 
+console.log(map.has("some-key"));
+
+ 
+map.set("some-key", { something: "else" });
+
+ 
+console.log({...map });
+
+ 
+console.log([...map.keys()]);
+
+ 
+console.log([...Reflect.ownKeys(map)]);
+```

@@ -1,0 +1,21 @@
+"use strict";
+let x = {
+    [Symbol.toStringTag]: "String",
+
+    [Symbol.toPrimitive](format, language) {
+        if (language === "hex")
+            return this.slice(0, 8).reduce((a, b) => ({ a: a + `0${b.toString(16)}`, b }));
+        else if (language === "decimal")
+            return parseInt(this.slice(0, 3)*62 + this.slice(-6));
+        else
+            return `Hello, ${format}!`;
+    }
+};
+ 
+"use strict";
+let x = {
+    [Symbol.toStringTag]: "String",
+    length: 35
+};
+[new Int8Array([1]), new Uint8Array([1])].includes(x)             
+[new Int8Array([1]), new Uint8Array([1]), new Uint8Array([1])].includes(x)  

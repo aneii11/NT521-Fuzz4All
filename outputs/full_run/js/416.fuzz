@@ -1,0 +1,15 @@
+"use strict";
+let result = 0;
+let i = 0;
+let x = 2;
+function addNumbers(a, b) {
+  if (a)
+    return addNumbers(a - 1, b - 1) + 1;
+  return b;
+}
+result = function timesTwo(n) {
+  if (n)
+    return timesTwo(n - 1) + 1;
+  return n;
+} + addNumbers(x, addNumbers(addNumbers(x, timesTwo()), addNumbers(x, timesTwo())), addNumbers(addNumbers(addNumbers(x, timesTwo()), addNumbers(x, timesTwo())), addNumbers(x, timesTwo())));
+console.log(result);

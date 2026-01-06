@@ -1,0 +1,21 @@
+"use strict";
+let object = {
+    a: Symbol()
+};
+object.__proto__ = result["a"];
+console.log(object.__proto__);
+console.log(__proto__);
+ 
+"use strict";
+let object = {
+    a: Symbol()
+};
+console.log(object.__proto__);
+"use strict";
+let object = {
+    a: Symbol(),
+    b: {
+        c: Symbol()
+    }
+};
+console.log(object.__proto__);

@@ -1,0 +1,93 @@
+
+
+//ES6 classes
+//class Person {}    //ES5-style code, you can omit constructor()
+
+//This new type of class (class Person)...
+class Person {
+  constructor(name) {
+    this.name = name;
+    this.friends = [];
+  }
+  //class methods
+  sayHi() {
+    return `Hi! My name is ${this.name}.`;
+  }
+  //instance method
+  addFriend(friend) {
+    this.friends.push(friend);
+  }
+}
+
+let marvin = new Person("Marvin");
+let keanu = new Person("Keanu");
+
+console.log(marvin.sayHi()); //logs 'Hi! My name is Marvin.'
+marvin.addFriend(keanu); //add a new person to Marvin's friends
+console.log(marvin.friends.indexOf(keanu)); //1
+
+//ES6 class extending another class
+const Dog = class extends Person {
+  constructor(name, breed) {
+    super(name);
+    this.breed = breed;
+  }
+  bark() {
+    return `Woof. My name is ${this.name}. My breed is ${this.breed}.`;
+  }
+};
+
+let puppy = new Dog("Hedge", "Labrador");
+console.log(puppy.sayHi()); //logs 'Hi! My name is Hedge.'
+console.log(puppy.bark()); //logs 'Woof. My name is Hedge. My breed is Labrador.'
+
+//ES6 template string literals
+let name = "Marvin";
+let color = "white";
+
+let coloringBook =
+  `The quick brown fox jumped over the ${color}
+   moon. My name is ${name}.`;
+
+console.log(coloringBook); //logs 'The quick brown fox jumped over the white moon. My name is Marvin.'
+
+//ES6 tagged template literals
+let stringArr = [`The quick fox `, "jumped over ", "over the ", "moon"];
+let nameStr = "Marvin";
+console.log(coloringBook); //logs 'The quick brown fox jumped over the white moon. My name is Marvin.'
+
+//ES6 optional chaining (?.)
+//let name = "Marvin";
+//console.log(name?.get.age); //undefined
+//console.log(name?.age); //undefined
+
+//ES6 nullish coalescing (??)
+let age = null;
+let realAge = 99?.birthYear - 1988?? 100;
+console.log(realAge); //100
+
+//ES6 logical assignment (&&=, ||=, ??=)
+let name = "Marvin";
+let oldName = null;
+
+//&&=
+//if(!oldName) {
+//oldName = name;
+//}
+
+oldName ||= name;
+console.log(oldName); //Marvin
+
+//||,??, ||=
+//if(!oldName) {
+//  oldName = "some default";
+//} else {
+// oldName = oldName;
+//}
+
+//The following conditional assignment and if-else statement are actually equivalent:
+oldName = oldName?? "some default";
+
+//ES6 numeric separators
+let bigNumber = 1_000_000_000_000;
+console.log(bigNumber); //prints large numeric value; 10^14 value

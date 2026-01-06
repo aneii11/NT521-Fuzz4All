@@ -1,0 +1,7 @@
+'use strict';
+
+function f() {}
+f.foo(f);
+%OptimizeFunctionOnNextCall(f);
+f.bar();
+f.bar();

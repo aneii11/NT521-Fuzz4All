@@ -1,0 +1,11 @@
+
+
+const personName ='stranger';
+const peopleName = 'people';
+const persons = ['person1', 'person2', 'person3'];
+
+console.log(`You are ${personName},
+I'm ${peopleName},
+we have ${persons.length} ${peopleName}
+all named ${persons}
+`);

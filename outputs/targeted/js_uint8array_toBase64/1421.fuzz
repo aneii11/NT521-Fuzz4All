@@ -1,0 +1,15 @@
+"use strict";
+const uint8Array = new Uint8Array();
+const b64url = uint8Array.toBase64({ alphabet: "a128", pad: true });
+const parsed = Uint8Array.fromBase64(b64url, { pad: false });
+console.log(parsed);
+if (parsed.length!= 32) throw new Error("Expected 64 bytes, not " + parsed.length);
+
+ 
+
+"use strict";
+const dateInstance = new Date();
+let dateString = dateInstance.toString();
+console.log(dateString);
+let dateValue = dateInstance.valueOf();
+

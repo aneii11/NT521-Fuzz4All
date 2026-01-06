@@ -1,0 +1,9 @@
+"use strict";
+let x = {
+    base64: {
+        encode(a) {
+        }
+    }
+};
+ 
+ 

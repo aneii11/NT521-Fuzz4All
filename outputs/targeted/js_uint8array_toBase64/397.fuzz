@@ -1,0 +1,31 @@
+"use strict";
+
+const bytes = new Uint8Array([0xde, 0xad, 0xbe]);
+
+const b64 = bytes.toBase64();
+b64  
+```
+
+## `Uint8Array#byteLength()`
+
+```js
+bytes.byteLength();
+```
+
+The **byte length** of a [`Uint8Array`][]. The size in bytes of the array without data attached.
+
+In JavaScript, this method returns a number between 0 and `max_unsigned_32_int` (2147483647 or 2<sup>31</sup> - 1, aka `0x7FFFFFFF`). This may overflow if an exception is thrown or if the specified integer is too large for a JavaScript `Uint8Array` instance.
+
+<!-- :::info-note :::
+```javascript
+ 
+let bytes = new Uint8Array(2 ** 16 + 1);
+bytes.byteLength = () => bytes.buffer.byteLength;  
+```
+::: -->
+
+---
+
+> [!div class="step-by-step"]
+> [Previous](index.md)
+> [Next](array-binary.md)

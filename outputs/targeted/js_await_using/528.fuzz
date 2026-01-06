@@ -1,0 +1,13 @@
+"use strict";
+let d = 0;
+function* gen() { for (;;) yield+ d++; yield; yield* g(d++); try { yield* g(d++); await+ using (let f = d++;) f++; yield d; } finally { d++; } };
+function g(h) { for (let i = 1; i <= h; ++i) yield i; }
+for (let step of gen()) step();
+function* gen0() {
+    let y;
+    yield y = d++, y++;
+    yield y = yield* yield+ g(++d), y++;
+    yield y = yield* yield+ using (let f = ++d;), y++;  
+    yield y = yield+ yield* yield+ g(++d), y--;  
+    yield y = yield+ yield* yield+ using (let f = ++d;), y--;  
+}

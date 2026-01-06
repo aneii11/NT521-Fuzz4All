@@ -1,0 +1,5 @@
+"use strict";
+console.log(Math.random().toFixed(1));
+"use strict";
+console.log(Math.pow(null === null? void 0 : Object.getPrototypeOf(null), 0));
+ 

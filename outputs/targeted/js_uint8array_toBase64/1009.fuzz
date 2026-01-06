@@ -1,0 +1,19 @@
+"use strict";
+
+ 
+/* Please write an encoding/decoding program that uses an ArrayBuffer, and includes the following features: 
+- Convenient, safe way to get a Base64 string from an Uint8Array.
+- Base64-to-Base64String and Base64-to-Uint8Array are provided for convenience.
+- DataViews can be used to efficiently handle binary data:
+  - Each instance is a `TypedArray`, or a `DataView`, which are views into a `Uint8Array`, while `ArrayBuffer`s are views into slices of that underlying array.
+  - Using DataViews, it is easier to get access to individual bytes of a data-view.
+  - Accessing bytes works just like access to individual bytes: `dataView[i]` gives you the third byte of the Uint8Array. 
+Please note that `TypedArray` and `DataView`s can be freely mixed, including in a row or in a column, but they are not allowed to be mixed, independently of each other. 
+- TextEncoder and TextDecoder can be used to encode/decode strings: 
+  - They work efficiently with strings, and are efficient enough to fit in most data-views.
+  - Base64-to-String is provided as text conversion function, just like the String-to-Base64 converter.
+  - Base64-to-TextEncoder and Base64-to-TextDecoder can also be used in conjunction to facilitate conversion: 
+    - Base64-to-String(Base64-to-TextEncoder(Base64-to-Base64String(input))) may be performed in one pass on the string.
+    - Base64-to-TextEncoder(Base64-to-Base64String(input)) can be used to directly encode strings before sending them across a network channel at other end.  
+- Many JavaScript tools or libraries provide automatic Base64 conversion. 
+- Efficient base-64 encoding/decoding algorithms are built into the base-64 library, which can be used in web browsers and in a server-side Node program (

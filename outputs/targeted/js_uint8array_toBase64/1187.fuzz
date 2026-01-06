@@ -1,0 +1,22 @@
+"use strict";
+const input = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);        
+let output = input.toBase64({ base64url: false });              
+let backup = Uint8Array.fromBase64(output, { base64url: false });
+"use strict";
+input = "[\"h\",\"e\",\"l\",\"l\",\"o\",13,10,42]";  
+output = input.split(/\r?\n/);                         
+output = output.map(function(line) { return line.normalize("NFKD").split(''); });                           
+backup = output;
+for (let i = 0; i < output.length; ++i) {
+    output[i] = output[i].map(function(char, index) {        
+        line = char.charCodeAt(0);
+        char = String.fromCharCode(line + (i === 1? 64 : ""));        
+        return line + char;    
+    });
+}
+"use strict";
+ 
+const output = new Uint8Array(Math.floor(input.length / 3) * 4);
+for (let i = 0; i < input.length; ++i) {
+    if ((input[i] >>> 2)  == 0 && (i === 0 || (input[i]  & 0x03) === 0)) { i++; continue; }
+    output[i >>> 2] |= 0x08 << i

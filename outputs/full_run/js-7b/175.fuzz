@@ -1,0 +1,83 @@
+
+
+//ES6 arrow functions = one-line lambda's
+
+const f1x = lambda1 => lambda1;
+const f1 = lambda1 => {
+    console.log('called f2');
+    return f1x(lambda1);
+}
+console.log(f1('lambda1'));
+//arrow function is an anonymous function that can't access the this of its context.
+
+//Object Initialisers
+const fildob = {
+    name: 'Fildor',
+    surname: 'Dolor',
+    getName: () => {
+        console.log(`name: ${this.name}, surname: ${this.surname}`);
+    },
+    getName_usingBind: () => {
+        const getNameInner = this.getName.bind(this);
+    }
+};
+
+fildob.getName(); //name: Fildor, surname: Dolor
+fildob.getName_usingBind(); //name: Fildor, surname: Dolor
+
+//Object Property Shorthand
+const fildor_shorthand = {
+    a: 'Fildor',
+    b: 'Dolor',
+    sumB: a => `${a + this.b}`
+}
+const sumSh = fildor_shorthand.sumB;
+console.log(sumSh(5));
+
+class A {
+    constructor(name, surname, age) {
+        this.name = name;
+        this.surname = surname;
+        this.age = age;
+    }
+
+    /*getter and setter*/
+    get greet() {
+        return 'Hello'+ this.name +'' + this.surname + '!' + `${this.age}`;
+    }
+
+    set greet(txt) {
+        this._oldGreet = txt
+    }
+
+    greet_with_bind() {
+        const _this = this;
+
+        const fun = (a, b, c) => {
+            _this.greet = a + b + c;
+            console.log(_this.greet);
+        };
+
+        fun.bind(this, 'Hi')(' ', 'There!', '!');
+    }
+
+    //object instance mutators
+    showA() {
+        console.log(this.name+', '+this.surname);
+    }
+}
+const fildor = new A('Fildor', 'Dolor', 100);
+
+
+//string templates
+const myString = `hi, my name is ${'Fildor'} and my surname is ${'Dolor'}`;
+console.log(myString);
+
+const myString2 = 'hi, my name is'+ fildor.name +'and my surname is'+ fildor.surname;
+console.log(myString2);
+
+//template literals
+const name = 'Fildor';
+const surname = 'Dolor';
+const myString3 = `hi, my name is ${name} and my surname is ${surname}`;
+console.log(myString3);

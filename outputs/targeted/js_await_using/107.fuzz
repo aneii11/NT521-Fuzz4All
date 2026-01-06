@@ -1,0 +1,25 @@
+"use strict";
+
+
+ 
+
+
+ 
+function useBlock() {
+    using(var x = await createX()) {
+        var y = await createY();
+        x.z = await y.z;
+    }
+}
+
+async function createX() {
+    var z = 10;
+    return { z: await z };
+}
+
+async function createY() {
+    var z = 15;
+    return { z: await z };
+}
+
+useBlock();

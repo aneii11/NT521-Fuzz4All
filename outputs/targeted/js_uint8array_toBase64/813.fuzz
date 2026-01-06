@@ -1,0 +1,21 @@
+"use strict";
+const old = Uint8Array.from("12345678");
+const base64 = old.toBase64();
+const restored = Uint8Array.fromBase64(base64, { alphabet: "base64url", loose: true });
+console.log(restored);
+ 
+"use strict";
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+console.log(bytes.toBase64());
+/* **Number Helpers**  
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Array.prototype.find()` | Matches the specified criteria to the first element in the object with the specified index. |
+| `Array.prototype.findIndex()` | Matches the specified criteria to the index of the first element in the object whose value is identical to the specified value. |
+| `Array.prototype.includes()` | Verifies whether a specified value is found within the specified collection. |
+| `Math.max()` | Returns the largest integer >= 0. |
+| `Math.min()` | Returns the smallest integer < 0. |
+| `Number.parseInt()` | Converts a string into a number, using base–10 numeric notation. |
+| `Number.parseFloat()` | Converts a string into a number, using base 10 numeric notation [1]. |
+| `Math.trunc()` | Rounds a number towards negative infinity. |
+| `Math.ceiling()` | Rounds a number towards

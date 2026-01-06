@@ -1,0 +1,11 @@
+// which shows different elements in CSS styles depending on the screen size.
+
+/*
+if (isMobile) {
+  desktopElements.forEach((el) => (el.style.display = 'none'));
+  mobileView.style.display = 'block';
+  desktopView.addEventListener('click', toggleView);
+} else {
+  // desktop view
+}
+*/

@@ -1,0 +1,2 @@
+"use strict";
+"function* g() { await using (var d = yield) yield d++; }";

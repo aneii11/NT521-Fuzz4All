@@ -1,0 +1,15 @@
+"use strict";
+var test = async function* () { while (true) yield 123; };
+ 
+async function* generator () { while (true) yield 123; };
+async function* nonrecursive () { const { get v: { a } } = await generator(); };
+var val = nonrecursive.next();
+async function asyncReset () { const y; do { y = await (async () => { function *foo () { yield 2; } })(async () => [3]) } while (y < 4); };
+var _a = asyncReset();
+if (typeof Object.getPrototypeOf === "function") {
+    if (Object.prototype.toString.call(_a === null || _a === void 0? void 0 : _a.value)!== "[object GeneratorFunction]") throw Error();
+}
+var { value: [a] } = await nonrecursive.next();
+if (a!== 3) throw Error();
+var { value: [a] } = await nonrecursive.next();
+if (a!== 3) throw Error();

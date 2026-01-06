@@ -1,0 +1,17 @@
+
+
+/*https://www.youtube.com/watch?v=Q2g02t3yHhE*/
+
+/*
+Write a function checkAge that accepts age as an argument and returns "I am old" if age greater than 18 and "I am young" if not old.
+*/
+function checkAge(age){
+    if(age >= 18){
+        return 'I am old';
+    }
+    else
+    return 'I am young';
+}
+console.log(checkAge(18));
+console.log(checkAge(17));
+console.log(checkAge(16));

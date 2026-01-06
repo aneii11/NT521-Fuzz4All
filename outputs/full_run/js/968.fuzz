@@ -1,0 +1,40 @@
+"use strict";
+console.log("Hello");
+console.log(11);
+console.log(100);
+var a = BigInt("100");
+a = BigInt("200");
+console.log(a);
+ 
+"use strict";
+console.log(...["Hello", 100]);
+console.log(...[BigInt("100"), BigInt("200")]);
+console.log(BigInt(...11), BigInt("100"));
+console.log(BigInt(...100), BigInt("200"), "200");
+console.log(BigInt(...100), BigInt("200"), "200");
+ 
+"use strict";
+console.log(...[BigInt("100"), BigInt("200")]);
+console.log(BigInt(...11), BigInt("100"));
+console.log(BigInt(...100), BigInt("200"), "200");
+console.log(BigInt(...100), BigInt("200"), "200");
+console.log(BigInt(...100), BigInt("200"), "200");
+ 
+"use strict";
+Array.from([]);
+Array.from(new Set(["A", "B"]));
+ 
+"use strict";
+console.log(...[Promise.resolve("100"), Promise.resolve("200")]);
+ 
+"use strict";
+console.log(...[Promise.resolve("100"), Promise.resolve("200")]);
+/* Please create a snippet for any of the following:  
+*   `Array.from`
+*   `Set.from`
+*   `String.split`
+*   `BigInt`s or BigInt literals
+*   [ES6 Map API](https: 
+*   Number literals or string literals
+*   [ES6 Symbol API](https: 
+*   [ES6 Typed Array API](https: 

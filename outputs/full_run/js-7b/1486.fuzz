@@ -1,0 +1,6 @@
+
+
+let firstName = "";
+function greeting() {
+  return `Hello my new greeting ${firstName}!`;
+}

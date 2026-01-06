@@ -1,0 +1,6 @@
+"use strict";
+const textEncoder = new TextEncoder();
+const textDecoder = new TextDecoder();
+const data = Uint8Array.from(textEncoder.encode("test"));
+const b64 = data.toBase64({ pad: true });
+console.log(textDecoder.decode(b64, { stream: true }));

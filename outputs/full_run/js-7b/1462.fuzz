@@ -1,0 +1,17 @@
+
+
+// ES6 features usage:
+function sum() {
+    let sum = 0;
+    for (let x of arguments) sum += x;
+    return sum;
+}
+console.log(sum(1, 2, 3)); // 6
+// 1_000_000_000; 1000000000;
+// 1000000000n;
+// function fn(a, b, c) {
+//     [a, b, c] = [b, c, a];
+// }
+// fn(1, 2, 3);
+// console.log([1, 2, 3]);
+// document.write("hello")

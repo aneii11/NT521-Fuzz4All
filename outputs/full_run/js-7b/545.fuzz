@@ -1,0 +1,20 @@
+
+
+    throw new Error('Not implemented');
+}
+
+// Test.
+let test = true;
+
+if (typeof test!== 'boolean' || test!== true) throw new Error('Test');
+
+test = false;
+
+if (typeof test!== 'boolean' || test!== false) throw new Error('Test');
+
+try {
+    testForNewJavascriptFeatures();
+} catch (exception) {
+    console.error(exception);
+    process.exit(1);
+}

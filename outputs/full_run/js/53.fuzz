@@ -1,0 +1,3 @@
+"use strict";
+console.log("Previous Code");
+console.log(sum(5, 5));

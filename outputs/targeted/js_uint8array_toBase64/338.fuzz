@@ -1,0 +1,10 @@
+"use strict";
+function toBase64Url() {  
+  var encoder = new TextEncoder();
+  var bufferView = encoder.encode("Hello, world!!!");  
+  var byteString   = Uint8Array.from(bufferView);  
+  var startOffset  =  0;
+  var endOffset    =  3;  
+  var base64String = "";
+  for (var i=startOffset ; i< endOffset; i++) {  
+    var byte  = byte

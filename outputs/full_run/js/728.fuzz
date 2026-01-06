@@ -1,0 +1,12 @@
+"use strict";
+let x = 1, obj = {}, x = 2;
+obj.x = x; object = {x}
+console.log(obj.x)
+console.log(object.x)
+ 
+ 
+"use strict";
+let object = { x: 1 }, x = 2;
+object.x = x;
+console.log(object.x)
+console.log(x)

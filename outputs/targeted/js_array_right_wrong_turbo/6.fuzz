@@ -1,0 +1,9 @@
+'use strict';
+
+
+function f(b, c) {
+    console.log(b, c);
+    return b;
+}
+
+f(function (a) {return a}, f(1, function (a, b) {return a << b}));

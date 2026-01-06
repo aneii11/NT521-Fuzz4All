@@ -1,0 +1,12 @@
+"use strict";
+a = b = c = arr1 = 3;
+a = 4;
+a = addNumbers1(b, c, arr1);
+arr1 = addNumbers2(arr1, 12, BigInt(0));
+a = arr1 + arr1;
+```
+
+## Additional Notes
+
+- ECMAScript 2018 syntax (and future additions) are not fully implemented yet.  
+- Use `console.log(<anything>`, `print(<anything>)`.

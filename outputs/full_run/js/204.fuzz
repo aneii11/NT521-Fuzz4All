@@ -1,0 +1,25 @@
+"use strict";
+let obj = {
+    privateField: 1,
+    staticBlock: { value: "foobar" },
+    gettersAndSetters: {
+        get name() { return "baz" },
+        set name(value) { this.foo = "foobar" }
+    },
+    asyncGenerator: (resolve, reject) => {
+        let num = parseInt(Math.random().toString().slice(2));
+        let timeout = 1000;
+         
+        resolve({ name, num });
+        setTimeout(() => {
+            reject(new Error("It's about time!"));
+        }, timeout);
+    },
+    proxiedArrays: [1, 2],
+    typedArrays: Uint8ClampedArray.of(1, 2, 3),
+    mapsAndWeakMaps: new Map(),
+    symbols: true,
+    bigints: 25345986120398238508932080984599273759821917328128
+};
+if (obj) {
+}

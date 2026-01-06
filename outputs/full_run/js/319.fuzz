@@ -1,0 +1,26 @@
+"use strict";
+
+
+const greetV8 = function(myParam = "hello", myParam2 = "world") {
+  console.log("Hello " + myParam);  
+  console.log('Hello'+ myParam2);  
+
+  const messageString = myParam2 +'World';
+  const formattedString = new Intl.MesssageFormat(messageString);
+  console.log(formattedString.format({ name: "World" }));  
+
+  return messageString;
+}
+
+const myPromise = new Promise((resolve, reject) => {
+  console.log(`Calling V8`);
+  resolve(`From V8`);
+});
+
+const myPromise2 = new Promise((resolve, reject) => {
+  console.log(`Calling DOM API`);
+  document.createElement("div");
+  resolve("Hello World");
+});
+
+Promise.race([myPromise, myPromise2]).then(r => console.log(`My Promise2 resolved with:\n${r}`));

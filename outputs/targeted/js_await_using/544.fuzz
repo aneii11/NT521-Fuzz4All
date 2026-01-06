@@ -1,0 +1,2 @@
+"use strict";
+"let i = 100; let it = 0; try { let ret = 0; for (let x = ++it; it <= i; x <<= 2) { ret += x * x } throw 0; } catch (e) { let ret = 0, r = 0; yield++it; let it2 = 0; while (((r |= e | 1) == 2) ^ (yield++it2) && it2 <= i) x *= x; else throw r; }; return ret }";

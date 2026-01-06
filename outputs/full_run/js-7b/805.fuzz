@@ -1,0 +1,4 @@
+
+const arr = ['A', 'B', 'C', 'D', 'E', 'F',]
+const filtered = arr.filter(v => v.match(/[a|e|u]/i));
+console.log(filtered); // ["A", "E", "A"]

@@ -1,0 +1,11 @@
+"use strict";
+
+x = 9;
+
+console.log("Before:", y);
+y = 6;
+console.log("After:", y);
+ 
+
+
+y = 6;

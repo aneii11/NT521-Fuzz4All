@@ -1,0 +1,25 @@
+
+
+
+
+
+}
+
+let promiseObj = Promise.resolve();
+
+promiseObj.then(function(){
+    doSomething()
+})
+
+function doSomething() {
+    let obj = {
+        name: '<NAME>',
+        lastname: 'Cox',
+        getFullName(): string{
+            return this.name +'' + this.lastname;
+        }
+    }
+    console.log(obj.getFullName());
+    console.log(obj['getFullName']())
+
+}

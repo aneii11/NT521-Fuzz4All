@@ -1,0 +1,8 @@
+"use strict";
+const data250 = new Uint8Array([245, 131, 196, 42]);
+console.log(`Encoded string = ${data250.toBase64()}`);
+ 
+"use strict";
+const b64 = "3q2+7w==";
+const data250 = Uint8Array.fromBase64(b64, { alphabet: "base64", pad: false });
+console.log(`Decoded string = ${data250}`);  

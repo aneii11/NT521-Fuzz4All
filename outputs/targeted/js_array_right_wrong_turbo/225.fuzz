@@ -1,0 +1,9 @@
+'use strict';
+((function (name) {
+    let x = 'hello';
+    x = name;  
+})(42)).call(x);
+ 
+'use strict';
+let x = 'hello';
+(x).call();  

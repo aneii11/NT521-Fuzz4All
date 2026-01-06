@@ -1,0 +1,2 @@
+"use strict";
+<fim_middle>toBase64("Hello, World!", { alphabet: "base64", pad: false, loose: false });

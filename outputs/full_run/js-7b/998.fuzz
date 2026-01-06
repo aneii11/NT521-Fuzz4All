@@ -1,0 +1,6 @@
+
+
+// Your code and support below:
+
+let name = "Mikhail";
+console.log('Name:'+ name);

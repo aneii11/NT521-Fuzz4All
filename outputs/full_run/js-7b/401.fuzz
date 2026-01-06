@@ -1,0 +1,8 @@
+
+
+    const name = "Daniel";
+
+    // Use a new feature of ES2015 (const).
+    const message = `Hello, my name is ${name}!`;
+    document.getElementById("divMessage").innerText = message;
+});

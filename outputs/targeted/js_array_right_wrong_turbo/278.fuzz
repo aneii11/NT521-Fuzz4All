@@ -1,0 +1,64 @@
+'use strict';
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+{
+     
+    var w;
+
+     
+    w = function (a, b, e) {
+         
+        w = function (a, b, e) {
+            return "h";
+        };
+
+         
+    };
+
+     
+    w = function (a, b, e) {
+         
+    }
+
+     
+    w = function (a, b, e) {
+         
+        return "h";
+    };
+
+     
+    w = function (a, b, e) {
+         
+        return "h";
+    };
+
+     
+    w = function (a = 42, b = 42, c = 42, d = 42, e = 42) {
+         
+        w = function (a = 42, b = 42, c = 42, d = 42, e = 42) {
+            return "h";
+        };
+
+         
+    };
+
+     
+    w = function () {
+         
+    };
+
+     
+    w = function () {
+         
+        return "h";
+    }
+}
+

@@ -1,0 +1,3 @@
+"use strict";
+var x = (a = BigInt("3")) + 3.0;
+console.log(x + a);

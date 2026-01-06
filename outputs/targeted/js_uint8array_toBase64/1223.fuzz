@@ -1,0 +1,7 @@
+"use strict";
+
+const data =
+  process.argv[2] ||
+  new Uint8Array(1025).fill(0).map((e, i) => i + 1025).toLocaleString({ numeric: "key" });
+const base64 = data.toBase64();
+console.log(base64!== data);

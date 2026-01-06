@@ -1,0 +1,11 @@
+"use strict";
+a = 255;  
+console.log(a, b);
+ 
+"use strict";
+var a = 10;
+var b = 17;
+var c = a + b;
+console.log(c);
+
+ 

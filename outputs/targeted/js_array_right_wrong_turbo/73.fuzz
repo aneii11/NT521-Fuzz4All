@@ -1,0 +1,13 @@
+'use strict';
+(function(l) {
+    function b(a) {
+        this.x = l.value(a)
+    }
+    b.prototype.valueOf = function() {
+        return this.x
+    };
+    b.prototype.toString = function() {
+        return this.x + 't'
+    };
+    l.call(b, a)
+})(this);

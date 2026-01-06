@@ -1,0 +1,7 @@
+
+
+function test(a){
+  a+=1;
+  return a
+}
+console.log(test(0));

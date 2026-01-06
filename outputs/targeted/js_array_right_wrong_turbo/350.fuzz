@@ -1,0 +1,9 @@
+'use strict';
+function foobar() {
+}
+Object.setPrototypeOf(foobar, newWorld.prototype);
+ 
+'use strict';
+function f() {
+}
+Object.setPrototypeOf(f, newWorld.prototype);

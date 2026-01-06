@@ -1,0 +1,6 @@
+"use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + 1; try { yield* g(d++); await using ( let f = d++; ) f++; let { x } = await using ( let y = d; ) y; yield d; } finally { d++; } }; function g(h) { for (let i = 1; i <= h; ++i) yield i; }";
+ 
+
+
+

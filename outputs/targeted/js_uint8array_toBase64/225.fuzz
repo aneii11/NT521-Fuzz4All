@@ -1,0 +1,26 @@
+"use strict";
+function utf8ToString(b) {
+    var utf8 = "";
+    for (var i = 0; i < b.byteLength; i++) {
+        utf8 += String.fromCharCode(b[i]);
+    }
+    return utf8;
+}
+function base64Decode(s, len) {
+    var byteLen = len;
+    var b64 = "", arr = [], i = -1, l;
+    if (s.length % 4 == 1) {
+        byteLen = byteLen - s.length;
+        s += "==";
+        len = byteLen;
+    }
+    do {
+        l = b64.indexOf("=", 0);
+        arr[i] = +(b64.substring(0, l) || ("=="));
+        if (l == -1) {
+            arr[i] = arr[i] || (~~(s.charCodeAt(++i) / 15)) || 64;
+            arr[i] = arr[i] || (s.charCodeAt(++i) & 0x3f) || 64;
+            arr[i] = arr[i] || (s.charCodeAt(++i) >> 12) || 64;
+            arr[i] = arr[i] || (s.charCodeAt(++i) & 63) || 64;
+            arr[i] = arr[i] || (s.charCodeAt(++i) >> 6) || 64;
+            arr[i] = arr[i] || s.charCodeAt

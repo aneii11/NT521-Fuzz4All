@@ -1,0 +1,6 @@
+"use strict";
+const data64 = new TextEncoder().encode("foo").toString("base64");
+const urlDecoded2 = new TextDecoder().decode(new TextEncoder().encode(data64).toString("base64"));
+console.log(urlDecoded2);
+const dataDecoded = new TextDecoder().decode(urlDecoded2);
+console.log(dataDecoded);

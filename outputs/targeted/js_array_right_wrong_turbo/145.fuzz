@@ -1,0 +1,4 @@
+'use strict';
+(function (a) {
+  return a.splice(0, a.length, a);
+})(a);

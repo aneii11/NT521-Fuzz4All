@@ -1,0 +1,3 @@
+"use strict";
+
+console.log('Please create a very short JavaScript program that uses Uint8Array.prototype.toBase64().');

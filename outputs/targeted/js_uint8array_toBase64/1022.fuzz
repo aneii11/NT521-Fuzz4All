@@ -1,0 +1,10 @@
+"use strict";
+function toBase(uint8Array, options) {
+	return toBase64(uint8Array, {...options, alphabet: "ascii" });
+}
+function fromBase(base64, options) {
+	return fromBase64(base64, {...options, alphabet: "ascii" });
+}
+/* **TextEncoder/TextDecoder**
+
+| Method | Signature | Purpose

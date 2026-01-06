@@ -1,0 +1,27 @@
+"use strict";
+try {
+  const bytes = new Uint8Array();
+  bytes.set([116, 127, 67, 97]);
+  const b64 = bytes.toBase64();
+  console.log(b64);
+} catch (err) {
+  console.log("Error", err);
+}
+
+/* **DataView Base64 Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `DataView.prototype.toBase64(options?)` | Returns a Base64 string representation. |
+| `DataView.fromBase64(base64, options?)` | Creates a `DataView` from a Base64 string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set.  
+- `pad`: `false` (default) or `true` – explicitly pad the resulting string.  
+- `slice`: `true` (default) or `false` – create a slice, rather than copy.  
+- `trim`: `false` (default) or `true` – also trim the padding, or not.
+
+**Typical usage**
+
+ 
+const bytes = new Uint8Array([0, 42, 0

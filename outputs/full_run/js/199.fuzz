@@ -1,0 +1,53 @@
+"use strict";
+for (let i = 3; i < 4; i = i + 1) {
+}
+ 
+"use strict";
+let name = require("./file");
+console.log(name);
+ 
+"use strict";
+const myMap = new Map();
+for (let key in myMap) {
+}
+ 
+"use strict";
+const obj = [1, 2];
+obj.sort();
+...
+const myArr = [1, 5, -2];
+for (let i = 0; i < myArr.length; i = i + 1) {
+}
+ 
+"use strict";
+[...].find(...);
+ 
+"use strict";
+let someValue = null;
+let testVal1 = someValue === undefined;
+let testVal2 = someValue!== undefined;
+let testVal3 =!someValue;
+let testVal4 = (!someValue);
+let testVal5 = (!!someValue);
+let testVal6 = someValue!== "something";
+let testVal7 = someValue!== true;
+let testVal8 = someValue!== false;
+let testVal9 = someValue!== Symbol();
+let testVal10 = someValue!== Number();
+ 
+"use strict";
+"0".match(Boolean);
+ 
+"use strict";
+let result11 = Math.random();
+if (true) {
+    result11 = Math.random();
+}
+for (let i = 0; i < 10; i = i + 1) {
+    console.log(result11);
+}
+"use strict";
+const obj2 = {};
+let result12 = obj2.hasOwnProperty("id");
+console.log(result12);
+"""

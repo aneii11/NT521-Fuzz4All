@@ -1,0 +1,8 @@
+"use strict";
+
+ 
+class MyClass {
+  myPrivateMethod() {
+    return 0;
+  }
+}

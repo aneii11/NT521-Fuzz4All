@@ -1,0 +1,7 @@
+"use strict";
+let myObject = { "a": 1 };
+let myArray = [myArray.__proto__ = 2];
+let result = Math.random();
+myObject["a" + result.a] = 0;
+console.log(myObject["a" + result.a]);  
+console.log(myArray.__proto__);

@@ -1,0 +1,31 @@
+"use strict";
+let data2;
+let original;
+let copy;
+let newcopy;
+let copy2;
+copy = 5;
+copy2 = 5;
+console.log(copy);
+console.log(copy === copy2);  
+copy2 += 1;
+console.log(copy);
+console.log(copy === copy2);
+console.log(copy + copy2);  
+newcopy = copy;
+console.log(newcopy + copy2);  
+newcopy += 10;
+console.log(copy);
+console.log(copy === copy2);
+console.log(copy + copy2);  
+data2 = new Uint8Array(copy);  
+newcopy = new Uint8Array([0, 4, 6, 7, 8]);  
+newcopy[0] = 10;  
+copy2 = 99;
+console.log(copy2 + newcopy);  
+
+ 
+/*
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+let b64 = bytes.toBase64();
+const data = Uint8Array.from(b64, {}, "base64

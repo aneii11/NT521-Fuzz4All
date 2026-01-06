@@ -1,0 +1,22 @@
+"use strict";
+
+
+function main() {
+  const string = "string";
+
+  return print(foo(string));
+
+  function foo(a) {
+    return [a, a, a, a].map((e) => print(e)).map(([a, b, c, d]) => print(a +'' + b +'' + c +'' + d)).join(' ');
+  }
+}
+function print(x) {
+  return `print-called: ${JSON.stringify(x)}`;
+}
+
+try {
+  const i = main();
+  print(i);
+} catch (e) {
+  console.log(e);
+}

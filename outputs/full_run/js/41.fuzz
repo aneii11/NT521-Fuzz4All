@@ -1,0 +1,7 @@
+"use strict";
+let sum = function (a, b) {
+  return a + b;
+}
+let myNumber = new Number(sum(5, 5));
+myNumber += "hello"
+console.log(myNumber);

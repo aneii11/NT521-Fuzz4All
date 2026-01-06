@@ -1,0 +1,36 @@
+'use strict';
+
+
+function f() {
+     
+    let data1 = [1, 2, 3, 4, 5, 6, 7];
+    let data2 = data1.filter(v => v <= 3);
+    data2[0] = 4;
+    let data3 = data1.filter(v => v > 3);
+    let data4 = data1.every(item => item <= 3);
+    data3[0] = 9;
+    let data5 = data1.some(item => item > 3);
+    data4[0] = true;
+
+     
+    let data6 = data5? [true, false, true, null] : [null, null, null, false];
+    let data7 = data5? [true, false, true, null] : [null, null, null, false];
+    let data8 = data5? [true, false, true, null] : [null, null, null, false];
+    let data9 = data5? [true, false, true, null] : [null, null, null, false];
+
+    return [data1, data2, data3, data4, data5, data6, data7, data8, data9];
+}
+
+function check(value) {
+    assert.isFunction(value, 'isFunction');
+     
+     
+     
+    assert.throws('function returned', TypeError, value);
+    assert.return(value);
+}
+
+ 
+check(f);
+done();
+

@@ -1,0 +1,6 @@
+"use strict";
+const a = 123;
+a += 10;  
+"using (const d = { prop1: '1', prop2: '2', prop3: '3' })";
+"using (const c = 1234) /* Now use the d variable and mutate that instead */";
+ 

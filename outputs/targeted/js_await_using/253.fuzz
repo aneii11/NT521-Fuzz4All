@@ -1,0 +1,2 @@
+"use strict";
+"let v = 'world'; v += await using (v); v +=''; await v; await v;";

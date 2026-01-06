@@ -1,0 +1,17 @@
+"use strict";
+let greetV8 = (param) => console.log("Hello " + param);
+ 
+document.getElementById("myDiv2");
+const myPromise3 = new Promise((resolve, reject) => {
+  document.getElementById("myDiv3");
+  resolve("hello world");
+});
+const myPromise4 = new Promise((resolve, reject) => {
+  console.log("My Promise4");
+  setTimeout(() => {resolve("hello V8")}, 1000);
+})
+myPromise3
+ .then(response => console.log(`My Promise3 response: ${response}`))
+ .then(() => myPromise4)
+ .then(response => console.log(`My Promise4 response: ${response}`))
+ .then(() => myPromise3);

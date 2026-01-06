@@ -1,0 +1,43 @@
+"use strict";
+var a0 = 42;
+var a1 = 6;
+a0 += a1;
+console.log(a0, Object.getOwnPropertyDescriptor(Date.now, 'toString'));
+ 
+"use strict";
+Object.create(null);  
+Object.create(Function, {
+  hi: { value: 7 },
+});
+Object.create(Function);  
+ 
+"use strict";
+var a0 = 42;
+var a1 = String(a0);
+var a2 = Number(a1);
+var a3 = String('342');
+console.log(a0, Number('6'), a2, a1, a3, Number(a3));
+ 
+"use strict";
+var x = [];
+var y = [1, 1];
+var z = [0, 1];
+x[1] = 2;
+y[0] = 3;
+z[0] = 2;
+for (var a of Object.keys(x)) {
+  console.log(x[a], z[z.indexOf(x[a])]);
+}
+ 
+"use strict";
+var a = [];
+function b(arr) {
+  return arr.includes(65);
+}
+a.push(65);
+a.push(32);
+setInterval(() => {
+  a = a.filter(b);
+}, 1000);
+ 
+ 

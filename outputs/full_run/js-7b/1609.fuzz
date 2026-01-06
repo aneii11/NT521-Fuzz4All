@@ -1,0 +1,70 @@
+
+
+const data = {
+    name: new String('Misha'),
+    location: {
+        country: 'Ukraine',
+        city: 'Kyiv',
+    },
+    languages: [
+        'English',
+        'Russian',
+        'Ukrainian',
+        'Slovak',
+        'Polish',
+        'Slovene',
+    ],
+};
+
+data.location = {
+   ...data.location,
+    region: 'Kharkov',
+};
+
+data.languages.forEach((lang) => console.log(lang)); // output: English, Russian, Ukrainian, Slovak, Polish, Slovene
+console.log(data.languages.length); // output: 6
+console.log(data.languages.includes('English')); // output: true
+console.log(data.languages.every((lang) => lang.length < 8)); // output: true (every array element is less than 8 chars)
+console.log(data.languages.find((lang) => lang === 'Slovak')); // output: Slovak (finds first element equal to 'Slovak')
+console.log(data.languages.findIndex((lang) => lang === 'Russian')); // output: 1 (finds index of element equal to 'Russian')
+
+data.languages.reverse(); // reverse languages
+data.location.country = 'Poland'; // change location country
+data.languages[0] = 'Chinese'; // change language 0
+
+const { name,...location } = data.location; // unpack data.location
+location.region = null; // delete location.region
+
+data.name = {...location.city,...location.country }; // add properties to location.city name
+console.log(name); // output: Kyiv
+console.log(location); // output: { country: "Poland", city: "Moscow" }
+
+const fullName = `${data.name} ${location.country}`;
+console.log(fullName); // output: Moscow Ukraine
+
+const newData = {...data, location: {...location, region: 'Kharkov' } };
+console.log(newData); // output: { name: "<NAME>", location: { country: "Poland", city: "Harkov", region: "Kharkov" }, languages: Array(6) }
+
+// create a new set from data array
+const langSet = new Set(data.languages);
+console.log(langSet); // output: { "Russian", "Ukrainian", "English", "Slovak", "Polish", "Slovene", "Chinese" }
+
+if (langSet.has('Russian')) console.log('found');
+langSet.delete('Slovak');
+console.log(langSet.has('Slovak')); // output: false
+
+const filterFunction = function (lang) {
+    return lang.length > 5;
+};
+
+console.log(langSet.has('Slovak')); // output: false (because langSet excludes Slovak)
+console.log(Object.values(new Set(data.languages.filter(filterFunction)))[0]);
+// output: English (because langSet has English)
+
+const sortFunction = function (firstLang, secondLang) {
+    return secondLang.length - firstLang.length;
+};
+
+console.log(data.languages.sort(sortFunction)); //output: Chinese, Polish, Russian, Slovak, Slovene, Ukrainian (after alphabetical reversal by the length of the elements)
+console.log(Object.values(new Map(data.languages).entries()));
+//output:  Array(6) ["Polish", "English"], ["Slovak", "Chinese"], ["Slovene", "Ukrainian"], ["Russian"], ["Ukrainian"], ["English"]

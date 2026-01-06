@@ -1,0 +1,9 @@
+"use strict";
+const d = new Int32Array(10);
+const data = new Uint8Array(d.buffer);
+ 
+"use strict";
+const d = new Uint8Array([0x20, 0x62, 0x61, 0x72, 0x3b]);
+const b64 = d.toBase64();
+const d2 = Uint8Array.fromBase64(b64);
+console.log(d2.buffer === d.buffer);  

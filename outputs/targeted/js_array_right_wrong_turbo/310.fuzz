@@ -1,0 +1,8 @@
+'use strict';
+function callFoo(value) {
+    console.log(value + 1);
+}
+function getFoo() {
+}
+function getFoo() {
+}

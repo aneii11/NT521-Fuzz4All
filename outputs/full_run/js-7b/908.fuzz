@@ -1,0 +1,102 @@
+
+var x = {
+  // TODO:
+};
+var y = [];
+if (true) y.push([1, 2, 3]);
+if (true) y.push(1);
+if (true) y.push("1");
+if (true) y.push(x);
+if (true) y.push(y);
+var z = new Set([
+  Math.PI,
+  [1, 2, 3],
+  Math.PI,
+  [1, 2, 3]
+]);
+x.a = [y, z];
+x.b = [y, z];
+x.c = y.slice(0, 500);
+x.d = z.slice(0, 10);
+x.e = Object.fromEntries(z.values());
+x.f = Object.entries(z.values()).valueOf();
+var {
+  [x.a]: a,
+  ["a"]: b,
+  ["c"]: c,
+  d,
+  e
+} = x.b.find(e =>!e.length);
+a instanceof Promise || (x.g = e);
+x.h = x.h === x.e || Object.create(new.target, {
+  f: {
+    get: a.bind(null, "key", e),
+    set: a.bind(null, "key", e)
+  }
+}).g;
+
+function t() {
+  console.log(x.i, x.j);
+
+  do {
+    console.log(this.key, this.value);
+  } while (console.clear(), (this.i = () => {
+    console.log(x.i, x.j);
+
+    do {
+      console.log(this.key, this.value);
+    } while (this.i);
+  }).bind(Object.assign(Object.create({
+    key: "key",
+    value: "value"
+  }), x.a, x.b))());
+
+  {
+    console.log(this.key, this.value);
+  }
+
+  while (x.i, x.j);
+
+  var o = {
+    key: "key",
+    value: "value"
+  };
+
+  for (o.key in x.a) {
+    if ("key"!== o.key) continue;
+    console.log(o, x.f, x.h);
+    for (o.key in x.a);
+    o.key = x.e;
+    x.b.forEach(o => o);
+  }
+
+  for (o.key in x.b) {
+    if ("key"!== o.key) continue;
+    console.log(o, x.f, x.h);
+
+    for (o.key in x.b);
+
+    o.key = x.e;
+    x.a.forEach(o => o);
+  }
+
+  (console.log(o), o.key = x.e, x.e);
+}
+
+"use strict";
+
+;
+(function () {
+  var a, b;
+
+  for (a of {
+    A: "a",
+    B: "b"
+  }.values()) {
+    if ("A" === a) b = 1;else if ("B" === a) b = 2;
+  }
+
+  console.log(b);
+})();
+
+t();

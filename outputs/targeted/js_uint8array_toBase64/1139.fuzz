@@ -1,0 +1,16 @@
+"use strict";
+try {
+	const buffer = Buffer.alloc(1, "🤖");
+	toBase64(buffer);
+} catch (e) {
+}
+const buffer = Buffer.alloc(1, "🤖");
+buffer.toString("base64");
+ 
+console.log(buffer);
+ 
+console.log(buffer);
+ 
+/* **DataView** and `DataView.prototype.getUint8()`
+
+The data viewed on a `TypedArray` corresponds to a sequential

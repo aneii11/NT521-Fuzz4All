@@ -1,0 +1,82 @@
+
+
+
+//console.log("let, const");
+//const name = "<NAME>";
+// const age = "29";
+// name = "<NAME>"; // Cannot assign to read only property 
+// name; // José
+// age; // 29
+// age = "30"; // Cannot assign to read only property
+// const g;
+// g = "Jose"; // Uncaught SyntaxError: Missing initializer in const declaration
+// const { age: yearsOld } = { age: 30 };
+// yearsOld; // 30
+// const [ firstName, lastName ] = "Jose"; // string doesn't have a second parameter (index)
+// firstName; // J (zero-indexed), so that's the first character.
+// lastName; // o (1), so that's the second character.
+// console.log(firstName + lastName); // Jo (last character)
+
+/*console.log("Optional chaining");
+var person, company;person = {name: "Jon", age: 23, company: {name: "Tachikana", location: "Scottsdale"}};
+console.log(person); // Object{name: "Jon", age: 23, company: Object{name: "Tachikana", location: "Scottsdale"}}
+person.profile = { name: "Jose"};
+console.log(person); // Object{name: "Jon", age: 23, company: Object{name: "Tachikana", location: "Scottsdale"}, profile: Object{name: ""}} 
+console.log(person?.name); // Jose 
+console.log(person?.profile.name); // undefined
+console.log(name?.toUpperCase); // TypeError: Cannot read properties of undefined (reading 'toUpperCase') */
+
+/*
+console.log("nullish coalescing");
+console.log(name && name.toUpperCase()); // JOSE
+console.log(name?? "empty"); // Jo
+
+console.log("logical assignment");
+// let and const are block-scoped, so let a; let a = "a"; console.log(a); // a
+console.log(name = "Joseph");
+console.log(name);  // Joseph
+console.log(name && (name = "José"));
+console.log(name) // José
+console.log(name?? "Joseph");  // Joseph */
+
+/* console.log("Numeric separators");
+console.log(3000000);
+console.log(3_000_000);
+console.log(`My age is ${29}`); */
+
+console.log("Templates");
+const g = "Jose";
+const firstName = "J";
+
+// This looks a lot like the old function(name, greeting) way!
+const fullName = (firstName, g) => firstName + " " + g;
+console.log(fullName(firstName, g)); // <NAME>
+console.log(`${firstName} ${g}\n`);
+
+// You can use an array for your argument list:
+const [firstNameA, gA] = ["J", "Jose"];
+console.log(fullName(firstNameA, gA)); // <NAME>
+console.log(`${firstNameA} ${gA}\n`);
+
+// You can also use a tagged template:
+console.log(template`Jo ${g}`); // Jo Jose
+//template strings are just a special type of a string. 
+function template(literals,...placeholders) {
+    // you get an array of literals
+    // you get an array of placeholders
+    let result = "";
+    for (let i = 0; i < placeholders.length; i++) {
+        result += literals[i] + placeholders[i] // Jo Jose
+    }
+    result += literals[literals.length - 1];
+    return result;
+}
+
+/*
+console.log("padStart/padEnd pad");
+console.log("abc".padStart(10, "-="));       // "-=-=-abc"
+console.log("abc".padEnd(10, "-="));       // "abc=-=-=-"
+console.log("12345".padStart(10, 0));       // "00012345"
+console.log("12345".padEnd(10, 0));         // "1234500000"
+console.log("12345".padStart(6, "01"));      // "0112345"
+console

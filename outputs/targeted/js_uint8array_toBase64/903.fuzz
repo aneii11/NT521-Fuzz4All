@@ -1,0 +1,41 @@
+"use strict";
+function createBase64String (data, { alphabet, pad }) {
+  let output = [];
+  for (let i = 0; i < data.byteLength; ++i) {
+    output.push(alphabet[(data[i] >> 2) % 64]);
+    output.push(alphabet[data[i] & 0x3F]);
+  }
+  if (pad) {
+    let len = output.length;
+    while (len < 6)
+      output.push("=");
+    return output.join("");
+  }
+  return output.join("");
+}
+console.log(createBase64String(data250, { alphabet: "base64", pad: false }));
+
+"use strict";
+function createBase64StringLazy ({ data }) {
+  let out = [];
+  for (let i = 0; i < data.byteLength;) {
+    out.push(data[i++]);
+    if (i < data.byteLength && data[i] === 0)
+      out.push(data[i++]);
+  }
+   
+  out.push(out[out.length - 1] === 0? 65 : 64);
+  return out.join("");
+}
+console.log(createBase64StringLazy({ data: data250 }));
+/**
+** **How to use this module?**
+
+**ES6 Import**
+
+CommonJS:
+```js
+import { TextEncoder, TextDecoder, createBase64String } from "https://deno.land/std/encoding/base64.js";
+
+const utf8Bytes = TextEncoder.encode("Hello world!");
+const utf8String = TextDecoder.decode(createBase64

@@ -1,0 +1,11 @@
+"use strict";
+ 
+ 
+console.log(print("Hello, world!"));
+ 
+ 
+console.log(print().toUpperCase());
+function print() {
+  let v = Array.prototype.slice.call(arguments);
+  return v.join(" ");
+}

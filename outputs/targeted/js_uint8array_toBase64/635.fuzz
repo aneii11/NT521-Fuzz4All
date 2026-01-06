@@ -1,0 +1,32 @@
+"use strict";
+ 
+const original = new Uint8Array([3, 4, 128, 95, 71]);
+console.log(original);
+ 
+const mutated = new Uint8Array(original);
+mutated[2] = 255;
+printArray(mutated);
+let restored;
+if (typeof window === "object") {
+    restored = Uint8Array.from(iterToArray(mutated)[Symbol.iterator]());
+    console.log(restored);
+}
+*/
+"use strict";
+const original = new Uint8Array([3, 5, 12, 13]);
+original[1] = 255;
+printArray(original);
+const restore = Uint8Array.from(iterToArray(original));
+printArray(restore);
+let restored2 = new Uint8Array(restore);
+restored2[1] = 255;
+printArray(restored2);
+let restored3 = new Uint8Array(restore);
+restored3[1] = 255;
+restored3[1]++;
+printArray(restored3);
+console.log("The original is equal to:");
+printArray([
+    3, 5, 12, 13
+]);
+"use strict";

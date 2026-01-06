@@ -1,0 +1,19 @@
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+let d = addNumbers2(a, b, c);
+const addNumbers3 = (a, b, c) => 300;
+d = start? addNumbers3(a, b, c) : d;
+log(a, d);
+ 
+"use strict";
+let a = 3;
+let b = 4;
+let c = 5;
+start = false;
+let d = new Proxy(a, {});
+d = d.hasOwnProperty(b)? d[b] = d[b] + 100 : d[b] = 100;
+const addNumbers4 = (a, b, c) => 300;
+d = start? addNumbers4(a, b, c) : d;
+log(a, d);

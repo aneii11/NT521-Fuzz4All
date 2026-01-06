@@ -1,0 +1,24 @@
+"use strict";
+const bits = [ 0x10, 0x80, 0x100, 0x800 ];
+
+const data = new Uint8Array(bits);
+const encoded = new Uint8Array(data.length + (data.length % 3));
+
+function writeUint8(byte, ofs, enc, data, out) {
+  data[ofs] = byte;
+  out.writeInt8(byte, ofs);
+}
+
+function writeUint16LE(n, ofs, data, out) {
+  const lo = n & 0xff;
+  const hi = (n >> 8) & 0xff;
+  out.writeUint8(hi);
+  out.writeUint8(lo);
+  out[ofs] = hi;
+  out[ofs + 1] = lo;
+}
+
+function writeUint16BE(n, ofs, data, out) {
+  const hi = n & 0xff;
+  const lo = (n >> 8) & 0xff;
+  out

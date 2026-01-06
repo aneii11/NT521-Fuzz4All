@@ -1,0 +1,7 @@
+"use strict";
+<YOUR INPUT HERE>
+const b64 = "<YOUR BASE64 HERE>";  
+decodeURIComponent(b64).length === <YOUR LENGTH HERE>;  
+```
+* [Wikipedia – Base64](https: 
+* [The JS Standard Library](https: 

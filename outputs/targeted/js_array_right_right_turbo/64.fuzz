@@ -1,0 +1,24 @@
+'use strict';
+function f() {
+  var b;
+  var result = new Array();
+  return (b = result)[0] = 42, result;
+}
+expect(f()).to.deep.equal(new Array(42));
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.concat');
+ 
+'use strict';
+function f(n) {
+  return n.concat([]);
+}
+f(new Array(2));
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.concat');
+ 
+'use strict';
+function f(n) {
+  return n.concat([]);
+}
+f(new Array(0));
+ 

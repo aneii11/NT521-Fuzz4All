@@ -1,0 +1,11 @@
+"use strict";
+const data2 = new TextEncoder().encode("Hello, world");
+const base64 = data2.toString();
+console.log(base64);
+const urlB64 = data2.toString({ alphabet: "base64url", padding: "UTF-8" });
+console.log(urlB64);
+const data3 = new Uint8Array(new TextEncoder().encode(urlB64));
+data3[6] = 77;
+const newData = new TextEncoder().encode(data3);
+console.log(newData);
+`

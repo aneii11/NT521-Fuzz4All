@@ -1,0 +1,27 @@
+'use strict';
+function f() {
+  var arr1 = [];
+  arr1.length = 0;
+  return arr1;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.length');
+ 
+'use strict';
+var called = 0;
+(function() {
+  var arr1 = [23];
+  arr1[24] = 2;
+  try {
+    arr1.splice(24);
+  } catch (ex) {
+    if (called++ == 0)
+      reportCompare(expected, String(ex), 'Array.prototype.splice with negative index');
+  }
+  if (called!= 1) {
+    throw "Expected exception thrown (called = " + called + ")";
+  }
+  reportCompare(true, true, 'Array.prototype.splice with negative index')
+})();
+

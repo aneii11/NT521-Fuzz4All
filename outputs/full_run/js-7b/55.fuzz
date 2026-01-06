@@ -1,0 +1,12 @@
+
+
+function main() {
+  let a = {
+    foo:10
+  };
+    
+  let foo = a?.foo;
+  let foo2 = foo?? 10;
+  return `foo1: ${foo}, foo2: ${foo2}`;
+}
+main();

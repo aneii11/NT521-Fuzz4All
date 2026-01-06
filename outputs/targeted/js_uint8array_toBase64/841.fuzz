@@ -1,0 +1,3 @@
+"use strict";
+const dataBase64 = new Uint8Array([5, 10]).toString("base64");
+console.log(dataBase64);

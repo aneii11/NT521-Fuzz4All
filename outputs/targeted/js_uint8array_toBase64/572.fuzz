@@ -1,0 +1,16 @@
+"use strict";
+
+ 
+const base64Table =
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+      "abcdefghijklmnopqrstuvwxyz" +
+      "0123456789+/";
+
+const encode = (data) => {
+    let string = "";
+     
+    for (let i = 0; i < data.length * 2; i += 3) {
+        let b1 = base64Table.indexOf(data[i >> 2]) << 4;
+         
+        b1 |= data[i + 1] >> 4;
+         

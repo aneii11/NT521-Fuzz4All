@@ -1,0 +1,24 @@
+
+
+const user = {
+    name: "<NAME>",
+    lastSeen: null,
+    hasJoined: false,
+    points: 0,
+    score: 'High Score',
+    age: {
+        years: 30,
+        months: 9,
+        days: 2,
+    },
+};
+
+user.points += 10;
+user.lastSeen = "23.11.1974";
+
+user.age.days+=7;
+
+user.age.years = 12;
+delete user.lastSeen;
+
+console.log(user);

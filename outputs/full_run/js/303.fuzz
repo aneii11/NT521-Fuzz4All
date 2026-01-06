@@ -1,0 +1,7 @@
+"use strict";
+
+
+var object1 = { name: "Dale" };
+var function1 = function*(callback) { callback.name = "Jane" }
+
+[object1, callback].forEach()

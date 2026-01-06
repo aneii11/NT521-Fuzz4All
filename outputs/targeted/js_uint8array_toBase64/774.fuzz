@@ -1,0 +1,13 @@
+"use strict";
+
+let data = new Uint8Array([
+     
+]);
+
+ 
+ 
+"use strict";
+let binaryString = new BinaryString(new Uint8Array([1, 2, 3]));
+binaryString[4] = 6;
+ 
+console.

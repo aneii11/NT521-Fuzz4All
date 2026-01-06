@@ -1,0 +1,29 @@
+"use strict";
+console.x = "abc";
+console.x = undefined;
+console.log("World");
+console.x = [];
+console.x[0] = 1;
+console.x;
+console.x.push(...["a", "b", "c"]);
+console.log("World");
+console.x = [];
+console.x[0] = 1; 
+console.x.push(...["a", "b", "c"]); 
+console.x;
+ 
+ 
+"use strict";
+console.x = "abc";
+console.x = undefined;
+console.log("World");
+console.x = [];
+console.x[0] = 1;
+console.x;
+console.x.push(...["a", "b", "c"]);
+console.log("World");
+console.x = [];
+console.x[0] = 1; 
+console.x.push(...["a", "b", "c"]);
+console.x;
+ 

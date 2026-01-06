@@ -1,0 +1,7 @@
+"use strict";
+let a = "1.0";
+const substractNumber = (x) => a - x;
+const print = console.log;
+const result = addNumber(substractNumber(e));
+print(result == 8);
+ 

@@ -1,0 +1,14 @@
+"use strict";
+let a = "Hello";
+let b = "World";
+let c = addNumbers1(a, b, 5);
+ 
+"use strict";
+let a = ["Hello"];
+let b = ["World"];
+let c = "Hi" + addNumbers1(a, b, 5);
+'use strict'
+let a = 9, b = 16;
+let c = -7.9;
+let d = c % a;
+let e = 13 % a;

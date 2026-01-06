@@ -1,0 +1,2 @@
+"use strict";
+[""].forEach((i) => i.repeat(1000));

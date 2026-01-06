@@ -1,0 +1,16 @@
+"use strict";
+
+
+ 
+function testFunction() {
+    console.log("Hell");
+    console.log("Hell");
+    console.log("Hell");
+}
+
+testFunction();
+{
+    console.log("Hell");
+    console.log("Hell");
+    console.log("Hell");
+}

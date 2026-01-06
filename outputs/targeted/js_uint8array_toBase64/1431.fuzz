@@ -1,0 +1,25 @@
+"use strict";
+ 
+const bytes = new Uint8Array();
+const b64 = bytes.toBase64();           
+"Decode Base64 → bytes";
+const decoded = Uint8Array.fromBase64(b64, { decode: "string" });    
+"Round‑trip with text";
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+const data = enc.encode("hello, world");
+const base64 = data.toBase64();
+const restored = Uint8Array.fromBase64(base64);
+console.log(dec.decode(restored));  
+"Base64url example";
+const urlB64 = data.toBase64({ alphabet: "base64url", pad: false });
+const back = Uint8Array.fromBase64(urlB64, { alphabet: "base64url", loose: true });
+"Round‑trip with data";
+const d = new DataView(data.buffer);
+console.log(back.buffer, d.buffer);
+
+https: 
+
+https: 
+
+https: 

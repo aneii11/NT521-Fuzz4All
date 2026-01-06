@@ -1,0 +1,32 @@
+"use strict";
+ 
+let moduleData = `
+(module
+  (type $fun (func))
+  (type $externtype
+  (func (param $i32 i32) (result i32)))
+  (type $sigtype
+  (func (param $f32 f32) (result f32)))
+  (type $void)
+  (type $sigtype0 (func))
+  (type $sigtype0
+  (func (param $f32 f32)
+    (result (type $sigtype1))))
+  (export "my_call"
+  (type $externtype))
+  (export "export_fun_noext"
+  (value $fun))
+  (export "_start"
+  (func $externtype 0 $sigtype0)))
+`;
+
+let module = new WebAssembly.Module(moduleData);
+console.log("Decoded: " + decodeURIComponent(WebAssembly.Module.toText(module)));
+ 
+const buffer = new ArrayBuffer(moduleData.length);
+const view = new DataView(buffer);
+WebAssembly.Module.write(module, view);
+console.log(view.getUint8(0) === 0x6d);
+console.log(new Uint8Array(view.buffer, 2));
+console.log(new Uint8Array(view.buffer));
+/* https: 

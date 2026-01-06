@@ -1,0 +1,17 @@
+"use strict";
+try {
+  const a = new Uint8Array([167, 171, 230]);
+  a.set([171, 230]);
+  
+  const b = new Uint8Array([171, 230]);
+  b.set([167, 171]);
+  
+   
+  Math.setBit(a,0);
+  Math.setBit(a,3);
+  
+  let c = a.indexOf(255);
+  console.log(c.toString(2));
+} catch (err) {
+  console.error("Error: ", err);
+}

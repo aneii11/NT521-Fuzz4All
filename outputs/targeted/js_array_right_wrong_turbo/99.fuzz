@@ -1,0 +1,19 @@
+'use strict';
+Array.prototype.push;
+
+class B {
+    toString() {
+        return "foo";
+    }
+
+    $bar() {
+        return "bar";
+    }
+}
+
+class C extends Object {
+    foo() {
+        Object.foo;
+        this.foo.bar;
+   }
+}

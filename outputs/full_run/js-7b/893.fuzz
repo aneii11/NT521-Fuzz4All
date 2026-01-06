@@ -1,0 +1,12 @@
+
+
+let x = 2019;
+let newYear2019 = true;
+let anotherYear;
+if (newYear2019) {
+  anotherYear = 2018;
+}
+else {
+  anotherYear = 2019;
+}
+let date = new Date();

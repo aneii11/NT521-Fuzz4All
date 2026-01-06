@@ -1,0 +1,18 @@
+"use strict";
+
+
+const bytes = new Uint32Array([0x12345678, 0xBARB]);
+const b64 = bytes.toBase64();  
+const base58 = bytes.toBase58();  
+const base64url = new Uint8Array([base58.charCodeAt(0), base58.charCodeAt(1)]).toBase64({ alphabet: "base64url", pad: false });  
+
+console.log(base58, base64url);
+
+ 
+const bytesURL = new Uint32Array([0x123, 0x17983, 0x1D3]);
+const base64url11 = bytesURL.toBase64({ alphabet: "base64url", pad: false, length: 0 });  
+const base64url20 = bytesURL.toBase64({ alphabet: "base64url", pad: false });  
+
+console.log(base64url11, base64url20);
+ 
+ 

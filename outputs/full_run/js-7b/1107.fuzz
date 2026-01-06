@@ -1,0 +1,85 @@
+
+  // Your solution
+  console.log(1**2);
+  console.log(2**3);
+  console.log(10_000);
+  console.log(1_000_000);
+
+  const myVariable = 0; // const = not allowed
+  console.log(1/myVariable);
+
+  //! Optional chaining (?.), nullish coalescing (??), logical assignment (&&=, ||=, ??=)
+  console.log('a'.length); // 1
+
+  const greeting = null;
+  console.log(greeting?.length); // undefined
+
+  const myPerson = { age: 30, job:'student' };
+  console.log(myPerson.job?.length); // 6 => it only checks the "job" if "job" exists on "myPerson"
+
+  const myPersonTwo = { age: 30, job:'student' };
+  console.log(myPersonTwo.name?.toUpperCase()); // undefined => it does NOT check if "name" exists on "myPersonTwo"
+
+  /**
+   * Logical assignment : 
+   * condition = expression is called logical assignment
+   * 
+   * If the expression is truthy, it's evaluated and assigned to the left part
+   * 
+   * The same applied in the right part */
+  let a = 1;
+  let b = 2;
+  let c = 3;
+  let d = 4;
+  let e = 5;
+
+  /* 1 & 2 */
+  b ||= 2; // true = 2
+  /* 3 & 4 */
+  c &&= 3; // false = 3
+  /* 5 & 6 */
+  // e??= 6 // not allowed // error
+
+  console.log(`${d} -- ${e}`);
+
+  /*
+   * Array methods
+   * toReversed(), toSorted(), toSpliced(), with()
+   * Includes() method checks the existence of an element in the array 
+   * (same as Array.prototype.indexOf(), but for array)*/
+  const ages = [20, 37, 48, 29, 27, 38];
+  console.log(`includes(20): ${ages.includes(20)}`); // true
+  console.log(`includes(50): ${ages.includes(50)}`); // false
+  console.log(`includes(20, 2): ${ages.includes(20, 2)}`); // false
+  console.log(`includes({a: "b"}): ${ages.includes({a:'b'})}`); // false => only checks the index
+
+  console.log(`includes() from a filtered array: ${ages.filter(el => el < 30).includes(25)}`); // true
+
+  console.log(`toReversed(): ${ages.toReversed().join(',')}`);
+
+  console.log(`toSorted(): ${ages.toSorted().join(',')}`); // [20, 27, 29, 37, 38, 48] sorted asc
+
+  console.log(`toSorted: [0, 2, 4, 6]: ${ages.toSorted([0,2,4,6]).join(', ')}`); // => [20, 27, 29, 37, 38, 48] sorted asc by custom function
+
+  console.log(`toSpliced(): ${[...ages].toSpliced().join(', ')}`); // spread => copy all the same elements
+
+  console.log(`toSpliced([2,4,6]): ${ages.toSpliced([2,4,6]).join(', ')}`); // splice: same as splice (index, howMany, element to insert)
+  
+
+  const colors = ['red', 'green', 'white', 'yellow', 'orange'];
+  const blackColor = colors.with(colors[2]); // remove white
+  console.log(blackColor);
+
+  /* Destructuring and rest/spread */
+  const [a1, b1, c1] = [3,4,5];
+  console.log(`${a1} ${b1} ${c1}`);
+
+  const list = [1,2,3,4,5];
+  console.log(`last: ${list[list.length-1]}`); // last: 5
+
+  const [a2, b2,...rest] = list; // spread operator
+  console.log(`${a2} ${b2}`);
+  console.log(`${rest.join(', ')}`); // 1, 2, 3, 4, 5 => 2 more elements of array "list"
+
+  const obj = {a: 'a', b: 'b', c: 'c'};
+  const obj

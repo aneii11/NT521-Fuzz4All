@@ -1,0 +1,15 @@
+"use strict";
+const data_1 = require("@tensorflow/tfjs-core");
+const decoder = new data_1.TextDecoder("utf-8");
+const bytes = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+const dataView = new data_1.DataView(bytes.buffer);
+const str = decoder.decode(dataView.buffer, { stream: true }).toString();  
+const urlB64 = data_1.textToBase64(str);
+const decoded = data_1.base64ToText(urlB64);
+ 
+```
+
+# --solutions--
+

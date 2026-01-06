@@ -1,0 +1,5 @@
+"use strict";
+const data2 = new Uint8Array([3, 7, 9, 11, 13]);
+data2[4]++;
+data2.set("A".repeat(10));
+console.log(data2);

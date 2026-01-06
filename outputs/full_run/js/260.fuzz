@@ -1,0 +1,4 @@
+"use strict";
+let obj = {a: "1111111111111111111111111111111111111111111111111111111111111111"};
+obj[Symbol.iterator] = function() {return Object.values(obj);};
+console.log(obj);

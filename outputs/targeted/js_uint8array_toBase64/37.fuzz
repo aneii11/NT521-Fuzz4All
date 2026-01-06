@@ -1,0 +1,39 @@
+"use strict";
+
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const b64 = bytes.toBase64();
+const decoded = Uint8Array.fromBase64("3q2+7w==");
+
+for (let char of decoded) {
+    console.log(`\x1b[34m${String.fromCharCode(char)}`)
+}
+```
+
+## **3.6 Int8Array Class**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `new Int8Array([bytes])` | Creates new Int8Array with the specified bytes |
+| `int8Array.fill(value, offset, end)` | Fills the array with the specified value between offset and end (inclusive). |
+| `int8Array.set([value], offset, length)` | Sets the values for the array from offset to end (exclusive) with value. |
+| `int8Array.from(array, byteOffset, byteLength)` | Creates an Int8Array instance from an existing array |
+| `int8Array.of.apply(target, args)` | Creates an Int8Array instance from a vararg of arguments |
+
+**Examples**
+```js
+const array = new Int8Array([123, 456, 2, 9]);
+
+console.table([...array]);      
+array[0] = 0x12;
+array[1] = 0xAF;
+let str = "";
+for (const item of array)
+    str += item;
+console.log(str);               
+
+var bytes = array.buffer.slice(0, 3);  
+```
+
+**Special behavior**
+
+This class defines a special `prototype` property (named `constructor`) that uses the new keyword. You can use `new Int8Array()` as a constructor to create a

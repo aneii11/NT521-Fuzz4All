@@ -1,0 +1,7 @@
+"use strict";
+
+
+var s = "Hello World!";
+console.log(s.toUpperCase());
+console.log(s[0].toUpperCase());
+console.log(s[s.length - 1].toUpperCase());

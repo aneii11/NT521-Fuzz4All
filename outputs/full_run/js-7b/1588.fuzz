@@ -1,0 +1,21 @@
+
+
+    // const firstName = "Ada";
+    // const age = 22;
+
+    // function greet(name = "World") {
+    //     console.log(`Hello, ${name}!`);
+    // }
+
+    // greet("<NAME>");
+    // greet();
+
+    // -----------------
+    // async functions
+
+    // const getProfile = () =>
+    //     fetch("/profile")
+    //        .then(res => res.json())
+    //        .then(data => console.log(data.hello));
+
+    // getProfile();

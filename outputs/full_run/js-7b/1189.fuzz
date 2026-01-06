@@ -1,0 +1,131 @@
+
+
+/*
+  const myArray = [1, 2];
+  const myObj = { a: 1, b: 2 };
+  let a = 8;
+  const f = function (x) {
+    let z = 3;
+    return function () {
+      let y = 5;
+      console.log(x + y + z);
+    };
+  };
+
+  f(8 - 3)();
+
+  let x = 2;
+  let y = [2, 3, 4];
+  y.flat(3);
+  Array.from(new Set([1, 2, 3])); // [1, 2, 3]
+  y.findIndex(element => element === 7); // -1
+
+  y.hasOwnProperty("reverse"); // false
+  y.ownKeys(); // [...["length", "toJSON", "join", "hasOwnProperty", "reverse"], "1", "2", "3"]
+  y._origin; // Array [2, 3, 4]
+
+  const a = {};
+  const b = {};
+
+  const c = {
+    a: "b",
+    b: "c",
+    d: "e"
+  };
+
+  {
+    const { b, c: z } = a;
+
+    a.x = {
+      a: 1
+    };
+    b.x = a;
+    c.x = a.x.a;
+    c.x++;
+    console.log(c.x, c.x++);
+  }
+
+  console.log({...a, c });
+
+  const obj = {
+    async [Symbol.asyncIterator]() {
+      return {
+        count: 0,
+        next() {
+          if (this.count < 2) {
+            this.count++;
+            return Promise.resolve({ value: 2 * this.count, done: false });
+          }
+          return Promise.resolve({ done: true });
+        }
+      };
+    }
+  };
+
+  for await (const element of obj) {
+    console.log(element);
+  }
+  // 2
+  // 4
+
+  console.log(a, b, c);
+
+  const getProp = prop =>
+    Object.create(null, { [prop]: { value: 1 } });
+
+  const { a } = getProp("a");
+  console.log({ a });
+
+  console.log(typeof function* idMaker() {});
+
+  function f() {
+    return (f = f + 1) + "x";
+  }
+
+  console.log(f(), f());
+
+  let x = Symbol.for("x");
+  console.log(x, Symbol.iterator, Symbol.iterator.toString());
+
+  const registry = {
+    register(ctor) {
+      registry.ctors.add(ctor);
+      const obj = new ctor();
+      finalizationRegistry.register(obj, {
+        toString() {
+          return "dead";
+        }
+      });
+    }
+  };
+
+  registry.ctors = new Set();
+  const finalizationRegistry = new FinalizationRegistry((object) => {
+    for (const ct of registry.ctors) {
+      ct.prototype[object.x] = undefined;
+      ct.prototype[object.y] = undefined;
+      ct.prototype[object.z] = undefined;
+    }
+  });
+
+  registry.register(Person);
+  class Person {
+    [registry.ctors] = new Set();
+    [registry.ctors].add(Person);
+    constructor({ x, y, z }) {
+      this.x = x;
+      this.y = y;
+      this.z = z;
+    }
+  }
+  finalizationRegistry.register(new Person({ x: "name", y: "surname", z: "address" }), { name: "John", surname: "Smith", address: "Mars" });
+  finalizationRegistry.register(new Person({ x: "gender", y: "language", z: "currency" }), { gender: "male", language: { name: "English", local: "us" }, currency: "usd" });
+  finalizationRegistry.register(new Person({ x: "age", y: "birthday", z: "bloodType" }), { age: 25, birthday: 28, bloodType: "O+" });
+
+  [..."z"]; // [ 'z' ]
+  [1, 2, 3].includes(2); // true
+  [..."x",..."y",..."z"]; // [ 'x', 'y', 'z' ]
+  [1, 2, 3].indexOf(2); // 1
+  [1, 2, 3].slice(1); // [ 2, 3 ]
+
+  console.log([...{ 1: 2, 3: 4, 5: 6 }]); // [ [ 1, 2 ], [ 3, 4 ],

@@ -1,0 +1,38 @@
+"use strict";
+ 
+const btoaHelper = (function () {
+    function btoaHelper() {
+    }
+     
+    btoaHelper.prototype.toBase64 = function (array) {
+        if (array instanceof ArrayBuffer) {
+            array = new Uint8Array(array);
+        }
+        return this.btoa(array);
+    };
+     
+    btoaHelper.prototype.fromBase64 = function (string) {
+        try {
+            if (!string)
+                return new ArrayBuffer(0);
+            const view = new Uint8Array(string.length);
+            for (let i = 0; i < view.length; i++) {
+                let char = string.charCodeAt(i);
+                if (char === 10)
+                    continue;
+                if (char === 13)
+                    char = 10;
+                if (char < 32 || char > 127)
+                    throw Error();
+                view[i] = char;
+            }
+            return view.buffer;
+        }
+        catch (e) {
+            throw Error(e);
+        }
+    };
+    return btoaHelper;
+}());
+const data2 = new Uint8Array([2, 5, 19, 2]);
+console.log(btoaHelper.fromBase64(btoaHelper

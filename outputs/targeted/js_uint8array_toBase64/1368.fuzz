@@ -1,0 +1,12 @@
+"use strict";
+try {
+  const text = "こんにちは世界!";
+  const bytes = new Uint8Array(text.length);
+  for (let i = 0; i < text.length; i++) {
+    bytes[i] = text.charCodeAt(i);
+  }
+  bytes.toBase64({ alphabet: "base62", pad: true });
+  console.log(bytes);
+} catch (err) {
+  console.log("Error", err);
+}

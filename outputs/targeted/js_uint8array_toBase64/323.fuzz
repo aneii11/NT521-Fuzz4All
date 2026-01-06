@@ -1,0 +1,11 @@
+"use strict";
+const encoder = new TextEncoder();
+const string = encoder.encode("Hello, world!!!");
+const code = string.charCodeAt(3);
+encodeURIComponent(String.fromCharCode(Math.floor(code / 6)));  
+encodeURIComponent(63 - (Math.floor(code % 6) * 6));    
+
+module.exports = {
+    encode: toBase64,
+    decode: toBase64
+};

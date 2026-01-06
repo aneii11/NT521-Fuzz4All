@@ -1,0 +1,4 @@
+"use strict";
+console.log(data[25] = data.length);
+ 
+console.log(data.toBase64({ loose: false, pad: false }));

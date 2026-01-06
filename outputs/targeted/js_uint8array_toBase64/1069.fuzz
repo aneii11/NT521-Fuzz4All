@@ -1,0 +1,26 @@
+"use strict";
+function toBase64(uint8Array, options) {
+	if (!Buffer.isBuffer(uint8Array)) {
+		throw new Error("ToBase64 accepts only buffers.");
+	}
+	options = {...defaultOptions,...options };
+	let alphabet = options.alphabet;  
+	if (alphabet!== "base64" && alphabet!== "base64url") {
+		throw new Error("invalid alphabet option. Must be \"base64\" or \"base64url\"");
+	}
+	let pad = options.pad;   
+	if (pad!== true && pad!== false) {
+		throw new Error("invalid pad option. Must be `true` or `false`.");
+	}
+	let loose = options.loose;   
+	if (loose!== true && loose!== false) {
+		throw new Error("invalid loose option. Must be `false` or `true`.");
+	}
+	let buffer = Buffer.concat([new Uint8Array(uint8Array), new Uint8Array([0])]);
+	if (alphabet === "base64url") {
+		return Buffer.from([pad? 22 : 23]
+			.concat(alphabet
+				.toLowerCase()
+				.padEnd(4, "=")
+				.split("")
+				.reduce((prev, s) => [...prev, s.

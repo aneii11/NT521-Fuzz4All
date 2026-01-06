@@ -1,0 +1,18 @@
+"use strict";
+/* base64 and UTF-8 encoding/decoding (based on RFC 4648)
+
+This file presents a simple JavaScript implementation of the Base64 encoding/decoding algorithm described in RFC 4648.
+
+The Base64 encoding/decoding algorithm is defined by RFC 4648. The standard says that an output octet sequence MUST be “safe” for either storage in a computer's main mem‐ory or in files on a removable storage.
+
+The JavaScript implementation extends RFC 4648 to implement encoding/decoding. The JavaScript implementation is an extension of RFC 4648, so the Base64 standard has been amended (with minor changes to RFC 4648) to make it compatible with UTF-8.
+
+Note: the encoding/decoding process relies on the browser, and may run out of memory (at least on a typical desktop computer) or throw an exception, depending on the input and o‐utput data type.
+
+The encoding/decoding algorithm is described below in detail (and implemented in the JavaScript implementation in base64.js).
+
+Some of the algorithmic ideas are explained in RFC 1521 “A String Of If-Safe Base 64 Characters” (Section 3.1).
+
+The algorithm is described within ASCII-letters within ASCII-letters within ASCII-letters within ASCII-letters within ASCII-letters within ASCII-letters within ASCII-letters within ASCII-letters:
+
+    (1) Convert byte sequence to binary by first transcoding it into an octet sequence as per RFC 4648 [ASCII93] as follows

@@ -1,0 +1,8 @@
+"use strict";
+function Foo() {
+}
+Foo.prototype.asyncStuff = async function () {
+    return yield;
+};
+var foo = new Foo();
+foo.asyncStuff().next();

@@ -1,0 +1,14 @@
+"use strict";
+let b64 = new Uint8Array([].map.call("hello, world".split(""), b62char => b62[b62char.charCodeAt(0)])); 
+b64 = b64.concat(new Uint8Array([new Uint8Array([123, 228])]));
+console.log(b64);
+try {
+  console.log(new Uint8Array(b64.buffer).toString());
+} catch {}
+ 
+"use strict";
+try {
+  const bytes = Uint8Array.from("こんにちは世界!".split(""));  
+  const dataView = new DataView(bytes.buffer, 8, 16);
+  console.log(`Data:  ${dataView.getUint8(8)}`);
+  dataView.setUint8

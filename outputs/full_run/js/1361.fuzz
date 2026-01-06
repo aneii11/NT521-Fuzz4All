@@ -1,0 +1,17 @@
+"use strict";
+console.log("World");
+console.log("Hello");
+console.log("World");
+console.log("Hello");
+console.o = {};
+console.log("Hello");
+console.o = {};
+console.log("Hello");
+console.o = {};
+console.log("World");
+console.o = {};
+console.o = {};
+console.o = {};
+
+```
+

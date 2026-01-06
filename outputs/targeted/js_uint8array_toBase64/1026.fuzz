@@ -1,0 +1,8 @@
+"use strict";
+function fromString(string) {
+	if (string.length % 2 === 1) {
+		string += "=";
+	}
+	return new Uint8Array(Array.from(string, ch => ch.charCodeAt(0)));
+}
+ 

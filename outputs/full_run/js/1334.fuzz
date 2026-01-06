@@ -1,0 +1,37 @@
+"use strict";
+function add(x, y) {
+    return x + y;
+}
+console.log("Hello");
+console.x = [];
+console.x = [];
+console.log("Hello");
+console.x = [];
+ 
+console.log("Hello");
+console.x = [];
+```
+
+**Tip**  
+Don’t write arbitrary `console.log()` lines or `console.warn()`.  
+The JavaScript interpreter needs to understand what the output is intended to represent, and what the user is trying to print here.
+
+**Why you must use this guideline**
+
+- This guideline was created because V8’s interpreter supports many modern ECMAScript language features, but we want you to be able to write purely non‑JavaScript code, using these features as much as possible.
+- You should try to write your code to read as much as possible about the underlying mechanisms of V8 and to make your syntax even clean. The source code in this guideline can still be used to make sense of the implementation.
+- We’re looking for your program to be “self‑contained” in that you make a minimal use of any core platform abstraction.
+- Use these features from V8 directly, without trying to write any glue code.
+
+_“We believe in what we learn from our work, and what we contribute in our work, and everything we do together is just a reflection of that.”_ - <NAME>_
+
+## Conclusion
+
+This guideline is a helpful guideline to follow if you work with V8 in a purely JS, non‑ECMAScript world.  
+
+If you’re interested in learning more about JavaScript, read [this](https: 
+We’ve also found this guideline useful for building larger codebases with JavaScript projects, and for helping you keep track of your dependencies and build processes.
+
+- - -
+
+_© 2021 Trilogy Education Services, LLC, a 2U, Inc. brand. Confidential and Proprietary

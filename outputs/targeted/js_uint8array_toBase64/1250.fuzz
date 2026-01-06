@@ -1,0 +1,8 @@
+"use strict";
+try {
+  const decoder = new TextDecoder();
+  const data = decoder.encode("This …is … a …test");
+  console.log(data.every((x) => x === '='));    
+} catch (err) {
+  console.error("Error: ", err);
+}

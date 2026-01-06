@@ -1,0 +1,21 @@
+"use strict";
+
+const b64 = Uint8Array.fromBase64("Y3VzdG9tCg==", {
+  alphabet: "utf-8",
+  pad: "mixed",
+})
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+ .toString();
+
+console.log(b64);  

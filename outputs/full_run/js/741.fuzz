@@ -1,0 +1,28 @@
+"use strict";
+let x = true;
+switch(typeof x) {
+  case "string":
+    console.log("Strings");
+    x = "bar";
+    x = "baz";
+    break;
+  case "boolean":
+    console.log("Booleans");
+    x = 1;
+    break;
+  case "object":
+    console.log("Objects");
+    x = 1;
+    x = "bar";
+    try {
+      Math.log(x);
+    } catch(e) {
+      x = 1;
+    }
+    break;
+  case "number":
+    console.log("Numbers");
+    x = "bar";
+    x = "baz";
+    break;
+}

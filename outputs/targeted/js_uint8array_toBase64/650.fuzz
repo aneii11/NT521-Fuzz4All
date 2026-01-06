@@ -1,0 +1,4 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+const b64 = new DataView(data.buffer).getUint64(4, true);
+console.log(b64);

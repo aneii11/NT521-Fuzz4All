@@ -1,0 +1,8 @@
+"use strict";
+const name = "John";
+function modify(a) { a += " world"; }
+modify(name);
+console.log(name);
+ 
+"use strict";
+console.log(5 + 5);

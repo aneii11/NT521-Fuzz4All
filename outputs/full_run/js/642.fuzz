@@ -1,0 +1,14 @@
+"use strict";
+let y = 2;
+y = 3;
+ 
+"use strict";
+let y = 2;
+y++;
+let x = 1;
+x++;
+ 
+ 
+function Module() {
+     
+}

@@ -1,0 +1,11 @@
+"use strict";
+const encoded = "R<KEY>;
+const decoder = new TextDecoder("utf-8");
+console.log("Original: " + decoded);
+const decoded2 = decoder.decode(Uint8Array.fromBase64(encoded));
+const decoded3 = new TextDecoder().decode(encoded.replace(/\u0000/g, ""));
+console.log("Decoded: " + decoded2);
+console.log("Decoded (again): " + decoded3);
+/* Some comments */
+/* Base64 strings with non‑ASCII characters (0x00 < â < 0x7E, 0x80 < ï < 0xFF, …) are represented as one sequence. */
+/* If we need a character of an ASCII code, we can use the ASCII ordinal value to index the "alphabet

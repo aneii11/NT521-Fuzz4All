@@ -1,0 +1,9 @@
+"use strict";
+let result = 1;
+function f() {
+    let y = 13;
+    if (result === y) {
+        return;
+    }
+}
+console.log(y);

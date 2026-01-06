@@ -1,0 +1,22 @@
+"use strict";
+console.x = [[], [[() => 1], []]];
+console.x = 123456789;
+console.x = 123456789;
+console.x = 1234;
+console.x = 67;
+console.x = "abc";
+console.x;
+console.x = [];
+console.x[0] = 1;
+console.x = [];
+console.x.push(...["a", "b", "c"]);
+console.x;
+```
+
+You can run these snippets in the V8 console by selecting **Execute**. You can also inspect the outputs in the **Script Console** as well as see the source maps they are associated with.
+
+![](../images/snippet-execute.png)
+
+In the top right corner you can select the generated result. To learn more about that, please refer to the **[JavaScript snippets](../snippets)** chapter.
+
+Next, we can learn about [function call tracing](/en/docs/v8/Function_call_tracing/): how to trace the execution of your JavaScript application and how to implement your own logging and/or monitoring.

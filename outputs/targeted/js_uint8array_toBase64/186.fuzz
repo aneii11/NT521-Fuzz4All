@@ -1,0 +1,8 @@
+"use strict";
+ 
+
+const encoded = Uint8Array.fromBase64('');      
+const encoded = Uint8Array.fromBase64('a');     
+const encoded = Uint8Array.fromBase64('a==');  
+const encoded = Uint8Array.fromBase64('a==');  
+const encoded = Uint8Array.fromBase64('a===', {alphabet: "base64url"});    

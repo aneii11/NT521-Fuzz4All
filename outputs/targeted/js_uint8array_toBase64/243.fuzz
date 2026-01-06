@@ -1,0 +1,6 @@
+"use strict";
+const bytes = new Uint8Array("abcdef0123456789".split(""));
+const b64 = bytes.toBase64({ alphabet: "base64", pad: false });           
+const urlB64 = bytes.toBase64({ alphabet: "base64url", loose: false });	 
+const decoded = Uint8Array.fromBase64(b64, { alphabet: "base64", loose: true });      
+*/

@@ -1,0 +1,3 @@
+"use strict";
+"let d = 0; function* gen() { for (;;) { d++; if (d % 2 == 0) yield d = d + 1; yield d; } }; 
+for (;;) { let x = yield *gen(); assert.equal(x, d++); break; }";

@@ -1,0 +1,23 @@
+"use strict";
+let a = 2;
+const makeAdd = x => y => {
+  let add = 0;
+  if (y)
+    while (y) {
+      const a = 1; var x = y;
+      do add = a + add; while (y);
+      y = x;
+    }
+  return add;
+}; function add(a, b) {
+  var i, sum = 0;
+  if (b >= 0) {
+    for (i = 1; i <= b; i++) sum += a++;
+  } else {
+    var c = 0;
+    while (!c) try ((i = 3 - b)) sum += a += 1;
+    for (i = 3; i >= b; i--) sum -= a++;
+  }
+  return sum;
+}
+console.log(a, add(a, a));

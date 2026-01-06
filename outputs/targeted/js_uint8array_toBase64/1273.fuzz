@@ -1,0 +1,16 @@
+"use strict";
+try {
+  console.log(Uint8Array.from(new Uint8Array([0xde, 0xad, 0xbe, 0xef])).toBase64());
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+"use strict";
+try {
+  console.log(new Uint8Array([0x24, 0x77, 0x23]).toBase64Url());
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+"use strict";
+/* Please create a very short JavaScript program that uses BigInt

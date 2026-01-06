@@ -1,0 +1,2 @@
+"use strict";
+"await using ( var (x) { x += 1; }) x = - x";

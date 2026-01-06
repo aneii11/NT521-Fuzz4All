@@ -1,0 +1,17 @@
+'use strict';
+(function () {
+    console.log({ 'length': Array.prototype.push.length });
+    function test() {
+        console.log({ 'length': Array.prototype.push.length });
+    }
+    test(123);
+}).call(this);
+((function () {
+    var arg1;
+    console.log({ 'length': Array.prototype.push.length });
+    function test(arg1) {
+        arg1();
+        console.log({ 'length': Array.prototype.push.length });
+    }
+    test(123);
+}).call(this));

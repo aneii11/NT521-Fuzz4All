@@ -1,0 +1,10 @@
+"use strict";
+const uint8 = new Uint8Array([
+    12, 34, 56, 1, 23, 45, 67, 89
+]);
+const urlData = new Uint8Array([
+    61, 72, 73, 6F, 6E, 65, 0, 61,
+    0, 62, 0, 63, 0, 64, 0, 65
+]);
+const b64Data = urlData.toBase64({ alphabet: "base64", pad: true });
+

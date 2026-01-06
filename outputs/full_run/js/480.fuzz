@@ -1,0 +1,14 @@
+"use strict";
+function array1() { return []; }
+function array2() { return []; }
+let start = true;
+const log1 = console.log;
+const log2 = console.log;
+const log3 = console.log;
+const log4 = console.log;
+if (start)
+  start = false;
+log1(array1())
+log2(array2())
+log3(array1())
+log4(array2())

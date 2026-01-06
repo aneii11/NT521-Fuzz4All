@@ -1,0 +1,25 @@
+"use strict";
+
+/* **Buffer Utilities**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Buffer.from(bytes)`. Receives a sequence of binary data, and returns a Buffer object. The default byte ordering is little‑endian. |
+| `Buffer.from(array)`. Receives a sequence of binary data, and returns a Buffer object. The default byte ordering is little‑endian. |
+| `Buffer.from(arrayBuffer)`. Receives a sequence of binary data, and returns a Buffer object. The default byte ordering is little‑endian. |
+| `Buffer.from(arrayBuffer, byteOffset, length)`. Receives a sequence of binary data, and returns a Buffer object. |
+| `Buffer.from(string)`. Receives a text string, and returns a Buffer object. The default byte ordering is little‑endian. |
+| `Buffer.from(string, encoding)`. Receives a text string, and returns a Buffer object. |
+| `Buffer.alloc(byteLength)`. Creates a Buffer object with a specific number of bytes. |
+
+**Options (common)**
+- `ignoreMaskByte`: `false` (default) or `true` – if set, then `Buffer.alloc(byteLength, fill)` will return an empty buffer.
+
+**Typical usage**  
+ 
+const buf = Buffer.alloc(0);
+console.log(buf);  
+
+ 
+const buf = Buffer.alloc(32);
+console.log(buf);  

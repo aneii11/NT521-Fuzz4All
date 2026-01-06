@@ -1,0 +1,61 @@
+"use strict";
+console.log("Hello");
+console.log(await new Promise((r) => r("World")));
+ 
+for(var x = 0; x < 5; x++)
+    switch(x) {
+        case 1: {
+            console.log("First");
+        }
+        case 2:
+            console.log("Second");
+        default:
+            console.error("Unexpected");
+        return 1;
+
+    }
+ 
+eval(new TextDecoder().decode(new Uint8Array([1,1,1,1,1,1,1])));
+ 
+Promise.resolve("Hello").then((r) => r + "World");
+ 
+let x = new Proxy({}, {})
+x.count = 1
+x.length
+ 
+function X() {}
+new X().valueOf
+ 
+String.raw`Hello ${33}`.replace(/`/g, "`100`").replace(/\n/g, "#2");
+ 
+new Proxy(123, {})
+new Map(["123", "456"]).clear()
+new Symbol('symbol').toString
+ 
+new Proxy({}, {
+    ownDescriptors: false,
+    get: (v, k) => ({ value: v })
+})
+ 
+function f() {
+    try {  
+        return eval("f()");
+    } catch (e) {
+        return e;
+    }
+}
+f();
+ 
+let foo = {}
+bar(foo, x => console.log(x))
+bar(foo, (x, y) => console.log(x));
+bar(foo, x => console.log(x, y));
+bar(foo, (x, y, z) => console.log(x, y, z));
+let boo = Symbol.for('boo'); 
+bar(foo, x => console.log({ boo, x }));
+bar(foo, (x, y) => console.log({ boo, x, y }));
+bar(foo, x => console.log({ boo, x }));
+ 
+new Proxy({}, {
+    ownDescriptors: false,
+    get(_, k) {

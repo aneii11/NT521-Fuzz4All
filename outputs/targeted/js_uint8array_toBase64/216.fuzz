@@ -1,0 +1,13 @@
+"use strict";
+function base64ToString(b) {
+    return toBase64(b);
+}
+ 
+"use strict";
+function utf8FromString(buf) {
+    var utf8 = "";
+    for (var i = 0; i < buf.byteLength; i++) {
+        utf8 += String.fromCharCode(buf[i]);
+    }
+    return utf8;
+}

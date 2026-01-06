@@ -1,0 +1,5 @@
+"use strict";
+var g = gen();
+console.log(g.next().value);
+g.next().value;
+console.log(g.next().value);

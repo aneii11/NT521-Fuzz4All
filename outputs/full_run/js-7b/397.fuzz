@@ -1,0 +1,102 @@
+
+//   function fun(a, b) {
+//     let c = a + b;
+//     console.log(a + b);
+//   }
+//   fun?.(2)(2); /*optional chaining can be used in an arrow function and can be used as methods*/
+//   console.log(a?.b()); /*chaining is possible too. it can be used in method calls that look like a property call*/
+//   const a1 = "Test";
+//   // const x = a.c; //error: Cannot access a non-static member on an A
+//   // a().c; //error: a has no c() function
+//   a.b = 10; // works (a is a non-static member)
+//   console.log(a.b);
+//   class MyClass1 {
+//     static a;
+//     b;
+//     getD = (e) => {
+//       console.log(this.b);
+//       var foo = e + this.b;
+//       console.log(e + this.b);
+//       console.log(foo);
+//       return this.b;
+//     };
+//   }
+//   console.log(MyClass1.a);
+//   var e = (new MyClass1()).b;
+//   console.log(e);
+//   let y = [1, 2].findLast((e) => e === 2);
+//   let y2 = [3, 4].findLast((e) => e === 2);
+//   console.log(y);
+//   console.log(y2);
+//   let z = [5, 6] as const;
+//   console.log(z);
+//   // let a2 = 5.6;
+//   // const a2 = 5.6;
+//   console.log(a1);
+//   console.log([" ", 1,2,3,4]);
+// console.log('1'.padEnd(4, '0'));
+
+// var x;
+// function fun() {
+//   const e = (x = 5);
+//   console.log(e);
+//   let z = x;
+//   console.log(z);
+//   // x = y; //error: assignment to constant x
+//   const y = x++;
+//   console.log(x);
+//   console.log(y);
+//   return undefined;
+// }
+// fun();
+
+// let foo = {name: "test"};
+// Object.defineProperty(foo, "x", {
+//   get: function() {
+//     return 1;
+//   }
+// });
+
+// var a = [1,2,3,4];
+
+// const [x1, y1,...z1] = a;
+// const [x2, y2, z2,..._z2] = a;
+
+// console.log(x1);
+// console.log(y1);
+// console.log(z1); /*can be used to convert array to a list of destructured arguments*/
+// console.log(x2);
+// console.log(y2);
+// console.log(z2);
+// console.log(_z2);
+
+// console.log(a);
+// a.b = 10;
+// const y = a?.b;
+// let x;
+// console.log(a?.c()); /*chaining is possible too. this code won't throw an error*/
+// const z = a?.b(); /*this code will fail with an error*/
+// console.log(z);
+
+// console.log(globalThis.myName); /*can be used only at top level program scope*/
+// let a;
+// const foo = {};
+// Object.defineProperty(foo, "a", {
+//   get: function() {
+//     return a;
+//   },
+//   set: function(value) {
+//     a = value;
+//   }
+// });
+// foo.a = 1;
+// console.log(foo.a);
+
+// Object.preventExtensions(foo); // Cannot extend object: foo
+// Object.seal(foo); // Cannot extend protytpe: foo
+// Object.freeze(foo); // Cannot extend protytpe: foo
+// foo.x = 1;
+// console.log(globalThis.x);
+
+// class A {}
+// console.log(A?.b);

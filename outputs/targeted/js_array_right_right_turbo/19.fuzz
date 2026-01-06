@@ -1,0 +1,11 @@
+'use strict';
+
+
+function f(r1, r2, r3) {
+   console.log('r1=' + r1);
+   console.log('r2=' + r2);
+   console.log('r3=' + r3);
+   return r3 ** 2 * r1 + r2;
+}
+
+f([1]);

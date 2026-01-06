@@ -1,0 +1,13 @@
+"use strict";
+const result8 = function () {
+    const input = Math.random();
+    let result9 = false;
+    if (input > 0) {
+        result9 = true;
+    }
+    return result9;
+}();
+if (result9) {
+}
+else {
+}

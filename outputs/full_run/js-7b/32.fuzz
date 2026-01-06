@@ -1,0 +1,22 @@
+button.addEventListener('click', (e) => {
+    if (counter > 5) {
+        console.log('Hello, World!');
+        return;
+    }
+    switch (counter) {
+        case 10:
+            h2.style.color ='red';
+            text.textContent = 'I love the color green!';
+            break;
+        case 20:
+            h2.style.color = 'yellow';
+        case 30:
+            h2.style.color = 'orange';
+        case 40:
+            console.log('Hello, World!');
+            break;
+        default:
+            break;
+    }
+    counter++;
+});

@@ -1,0 +1,7 @@
+'use strict';
+ 
+function f1() {
+  return ''.substr(-4);
+}
+assertThrowsInstanceOf(f1, RangeError);
+

@@ -1,0 +1,2 @@
+"use strict";
+"async function foo() { await using (await (0); yield) return 0; }";

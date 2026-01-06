@@ -1,0 +1,6 @@
+"use strict";
+const bytes = new Uint8Array([0x60, 0x75]);
+let converted = Uint8Array.from(bytes);
+converted = new Uint8Array(converted.subarray(0, 3));  
+converted.set([0x61, 0x62], 1);
+const newArray = Uint8Array.from(converted);  

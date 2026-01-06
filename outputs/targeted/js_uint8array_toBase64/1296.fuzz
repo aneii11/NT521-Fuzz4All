@@ -1,0 +1,2 @@
+"use strict";
+console.log(new TextEncoder("utf16le").encode("こんにちは世界!").toBase64({ alphabet: "base64", pad: false }));

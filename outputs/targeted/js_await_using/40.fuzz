@@ -1,0 +1,38 @@
+"use strict";
+
+class MyClass {
+    constructor() {
+        console.log("A constructor");
+    }
+    async foo() {
+        console.log("An async foo...");
+        return await "A synchronous return";
+    }
+    async bar() {
+        console.log("A bar async method");
+        let f = await this.foo();
+        return f + " foo";
+    }
+    static async staticMethod() {
+        console.log("A static async method");
+        let f = await MyClass.staticMethod();
+        return f.toUpperCase();
+    }
+}
+async function asyncMethod() {
+    let a = await MyClass.staticMethod();
+    console.log(a);
+}
+function staticMethod() {
+    return asyncMethod().then(
+        v => console.log(v)
+    );
+}
+console.log("The global scope is", await asyncMethod());
+try {
+    await staticMethod();
+    console.log("I should be ignored");
+}
+catch (ex) {
+    console.log(ex);
+}

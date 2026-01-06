@@ -1,0 +1,33 @@
+"use strict";
+ 
+const a = new Uint8Array([0xe6]);
+a[1] ^= 0xef;
+console.log(a.byteLength);  
+
+ 
+a[a.byteLength] ^= 0xbf;
+console.log(a.byteLength);  
+
+ 
+a[1] ^= 0xff;
+for (const v of a)
+    console.log(v);  
+ 
+
+"undefined"!== typeof Symbol && (function() {
+
+const o = Object.defineProperty({}, 1, {
+get: () => { throw new Error("Not supported"); },
+set: () => { throw new Error("Not supported"); }
+});
+
+o.b = 2;
+
+})(), console.log(a);  
+console.log(toBase64(new Uint8Array([0xde, 0xad, 0xbe, 0xef])));  
+console.log(toBase64(new Uint8Array("foo".charCodeAt(0))));  
+
+**Binary Data**
+
+- Binary data does not require JavaScript to decode or store the data.
+-

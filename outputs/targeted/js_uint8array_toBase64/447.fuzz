@@ -1,0 +1,8 @@
+"use strict";
+ 
+console.log("Bytes: " + bytes);
+console.log("Uint8Array.prototype.toString(): " + bytes.toString());
+console.log("Convert to base64: " + bytes.toBase64());
+console.log("Convert to URL-friendly base64: " + bytes.toBase64({ alphabet: "base64url" }));
+console.log("Convert to URL-friendly base64 (no padding): " + bytes.toBase64({ alphabet: "base64url", pad: false }));
+console.log("Convert and decode: " + Uint8Array.fromBase64(bytes.toBase64(), { alphabet: "base64url", loose: true }));

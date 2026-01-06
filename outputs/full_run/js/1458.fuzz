@@ -1,0 +1,4 @@
+"use strict";
+console.xx("abc");
+console.XX("abc");
+console.x.xx("abc");

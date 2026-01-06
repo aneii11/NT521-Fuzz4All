@@ -1,0 +1,35 @@
+"use strict";
+
+if (typeof arguments["0"]!== "object")
+  throw "ERROR: not enough arguments";
+var foo = arguments['0'];
+if (arguments['0'].callee!== undefined)
+  throw "ERROR: not possible";
+var bar = 123;
+if (Object.prototype.toString.call(foo)!== "[object Object]")
+  throw "ERROR: wrong array access";
+if (foo[bar]!== 123)
+  throw "ERROR: Wrong property access";
+if (Math.sqrt(12) > 4)
+  throw "ERROR: Invalid Math.sqrt() call";
+if (typeof Infinity === "NaN")
+  throw "ERROR: Infinite is not an object";
+if (Math.exp(-42) < 0)
+  throw "ERROR: Infinity is too negative";
+if (Math.PI!== 3.141593)
+  throw "ERROR: Invalid Math.PI value";
+foo.bar = 999;
+if (foo.bar!== 999)
+  throw "ERROR: Property setters not supported";
+var bar2 = 43;
+foo[bar2] = foo.bar;
+if (foo[bar2]!== 999)
+  throw "ERROR: Object assignment by property setters is not compatible";
+foo[bar] = undefined;
+if (foo.bar!== undefined)
+  throw "ERROR: Undefined property set not allowed";
+var bar3 = 12;
+foo[bar3] = 45;
+if (foo.length!== 3)
+  throw "ERROR: Array length not updated when index access updated";
+return foo[bar3];

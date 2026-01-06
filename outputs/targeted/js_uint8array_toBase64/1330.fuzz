@@ -1,0 +1,7 @@
+"use strict";
+<fim_middle>try {
+  const str = new TextEncoder().encode("こんにちは世界!");
+  console.log(str.toBase64({ padding: "url", alphabet: "base64url" }));
+} catch (err) {
+  console.error("Error", err);
+}

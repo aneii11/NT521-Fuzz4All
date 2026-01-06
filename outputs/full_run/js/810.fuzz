@@ -1,0 +1,22 @@
+"use strict";
+
+
+ 
+
+let str = "this is the end. ";
+function f() {
+    return str;
+};
+f();
+console.log(f());
+
+ 
+
+function g(arr, key, value, end) {
+    return arr[key] = value || end;
+};
+
+g(["this", "has", "arguments"], [...new Set(arguments)], "value");
+ 
+
+ 

@@ -1,0 +1,18 @@
+#include <iostream>
+
+#include <string>
+
+std::string& my_fun(std::string& str) {
+    std::cout << "Inside : " << str << "\n";
+    str += "New text added using C++11 features.";
+    return str;
+}
+
+int main(int argc, char const *argv[]) {
+    std::string s;
+
+    s = "Hello World";
+    std::cout << my_fun(s) << "\n";
+    std::cout << s << "\n";
+    return EXIT_SUCCESS;
+}

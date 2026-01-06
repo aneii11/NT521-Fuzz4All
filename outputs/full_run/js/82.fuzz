@@ -1,0 +1,19 @@
+"use strict";
+let myObject = {
+  b: Symbol(),
+  c: {}
+}
+Object.defineProperty(myObject, "b", {
+  enumerable: true,
+  configurable: false,
+  value: 1
+})
+let myArray = [ 1,,, 2 ];
+Object.defineProperty(myArray, "5", {
+  enumerable: false,
+  configurable: true,
+  value: undefined
+})
+result = 5+10;  
+myArray.__proto__ = result;
+console.log(myArray.__proto__);

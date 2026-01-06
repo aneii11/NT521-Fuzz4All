@@ -1,0 +1,16 @@
+'use strict';
+const F = function () {
+    "use strict";
+    return function (target) {
+        target.foo = "bar";
+    };
+}();
+ 
+window.WScript.Echo("<%= function (f) {\n" + "  return function () {\n" + "    return f(this)\n" + "  }\n" + "})(F)\n" + "  %!(f)() %!(<string>)")  
+ 
+function F() { }
+F.prototype.foo = "world";
+window.WScript.Echo("<%= function(f) {\n" + "  return {\n" + "    __proto__: f, foo: 'world'\n" + "  };\n" + "})(); %!(<any>)")  
+ 
+"world"
+ 

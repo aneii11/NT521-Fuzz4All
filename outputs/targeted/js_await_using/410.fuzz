@@ -1,0 +1,2 @@
+"use strict";
+"function* gen() { d += 1; yield d; await using }";

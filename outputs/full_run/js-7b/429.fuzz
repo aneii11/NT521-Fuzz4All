@@ -1,0 +1,82 @@
+ 
+/*
+ * Variables & Operators 
+*/
+// 1. Define a variable gamerName as a const, with a value 'Vitoderous' and print it on the screen
+let gamerName = 'Vitoderous';
+//console.log(gamerName)
+/* 2. Let's update this variable gamerName and assign it a value 'Kotlindurra' and print this value on the screen
+Note. Variable names can only contain Latin characters, numbers, and the underscore (_) and cannot start with a number, or the letter 'Object'.
+*/
+gamerName = 'Kotlindurra';
+//console.log(gamerName)
+
+/*
+ * Basic data types
+*/
+// 3. Declare two variables myName and yourName and assign a value to each of them and print them to the screen
+let myName = 'Antony';
+let yourName = 'Antonio';
+//console.log(gamerName);
+
+// 4. Declare 2 variables which are integers myAge and yourAge and assign a value to each of them and print them to the screen. Print the variables (using alert or console.log)
+let myAge = 18;
+let yourAge = 18;
+//console.log(myAge,yourAge);
+
+/*
+ * Operators
+*/
+// 5. Declare three variables named myName, yourName, and theirAge and assign a value to each of them
+let myName = 'Juan';
+let yourName = 'Mario';
+let theirAge = 18;
+
+// 6. Check if person 'Juan' is 16 years old. And print a text on the screen accordingly
+if(theirAge >= 16) {
+   console.log('Juan is already old');
+} else{
+    console.log('Juan needs to be at least 16');
+}
+
+//7. Check if person 'Mario' is older than person 'Juan' or both of them are the same age otherwise print appropriate text on the screen
+if(theirAge > 1 && (theirAge > myAge)){
+    console.log('Mario is older than Juan')
+}else {
+    console.log('Juan is already elder')
+}
+
+
+/*
+ * Functions and Classes
+*/
+//8. Check if age is valid
+var validAge=(age)=>{
+    if(age>=16){
+        console.log("Age is valid and valid")
+      } else {
+        console.log("Age invalid, not adult")
+      }
+}
+validAge(yourName);
+
+
+/*
+* If we run tests in this module, the code below should return the boolean result TRUE:
+
+expectedValue = TRUE
+
+const myPromise = new Promise ((resolve, reject)=>resolve())
+.then(_ => alert("yay"));
+
+const sleep = (ms)=>{
+    return new Promise((resolve, reject)=>{
+        setTimeout(()=> resolve(), ms)
+    })
+}
+
+console.log("before");
+await sleep(3000);
+console.log("after");
+
+*/

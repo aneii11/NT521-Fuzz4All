@@ -1,0 +1,37 @@
+'use strict';
+
+var g = [];
+g[Symbol.iterator] = function() {
+    return {
+        next: function() {
+            this.i++;
+            return this.i >= 10 && {done:!0, value: this.i};
+        }
+    }
+};
+
+(function() {
+    var f = function(l) {
+        this.i = l;
+        for (var m = [], n = 0; n < l;) {
+            var o = g.next();
+           !m[o.value] && (m[o.value] = 1, m.push(o.value + 1));
+            n++
+        }
+        return function() {
+            var p = g.next();
+            if (p.done)
+                throw new TypeError();
+           !m[p.value] && (m[p.value] = 1, m.push(p.value + 1));
+        }
+    };
+    var h;
+    for (h = f(5); ; h()) {
+        h();
+        h();
+        if (g["throw"])
+            ;
+        else if (!h())
+            break;
+    }
+})();

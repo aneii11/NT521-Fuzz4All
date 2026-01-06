@@ -1,0 +1,40 @@
+"use strict";
+"use future syntax";
+for (let i = 0; i < 200; i++) {
+  console.log("Hello World");
+}
+ 
+"use strict";
+"use future syntax";
+console.log("Hello World");
+console.log("Hello World");
+ 
+"use strict";
+"use future syntax";
+let counter = 0;
+for (let i = 0; i <= 200; i++) {
+  "Hello World";
+  if (i % 10 == 1) {
+    continue;
+  }
+  newFunction(100 + i);
+}
+ 
+"use strict";
+"use future syntax";
+function newFunction(arg) {
+  return "Hello World";
+}
+function method2() {
+  return "Hello World";
+}
+ 
+"use strict";
+"use future syntax";
+let sourceString = "new Function('x', 'y', 'fn()', 'fn = x + y')";
+eval(eval(sourceString));
+ 
+"use strict";
+"use future syntax";
+new Function("x", "y", "fn()", "fn = x + y");
+ 

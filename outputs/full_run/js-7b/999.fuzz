@@ -1,0 +1,115 @@
+
+
+let x;
+console.log(Number.parseInt(x));//0
+console.log(Number.parseFloat(x));//NaN
+console.log(BigInt(x));//0n
+console.log(+x);//0
+console.log(~~x);//0
+console.log('' + x);//0
+console.log(Boolean(+x));//false
+console.log(typeof +x);//number
+
+//x = false, console.log(+x) => 1
+//x = null, console.log(+x) => 0
+//x = undefined, console.log(+x) => 0
+x = {x: 3};
+console.log(+x); //object => NaN
+console.log(x + '') //object => '[object Object]'
+x = {};
+console.log(x + ''); //object => '[object Object]'
+x = [1,2,3];
+console.log(x); // [1,2,3]
+console.log(x.length); //3
+
+function foo1(...x) {
+  return(x);
+}
+
+console.log(foo1()); //[]
+console.log(foo1(1));//[1]
+console.log(foo1(1, "a"));//[1, 'a']
+console.log(foo1("a", "b"));//['a', 'b']
+console.log(foo1("a", 3));//['a', 3]
+
+let x = [1,2,3,4];
+console.log(...x); //1,2,3,4
+
+let foo1 = {x: 4};
+let foo2 = {...foo1};
+
+foo1.x = -3;
+//foo2.x = -3;
+console.log(foo2); //{x: 4}
+
+let foo2 = {};
+foo2.x = 5;
+foo1 = {...foo2};
+foo2.x = -2;
+//foo1.x = 5;
+console.log(foo1); //{x: 5}
+
+let foo1 = {x: 4};
+let foo3;
+foo3 = {...foo1};
+foo1.y = 5;
+console.log(foo1); //{x: 4, y: 5}
+
+class Base {
+  constructor(protected x) {
+  }
+}
+
+class Derived extends Base {
+  constructor(x) {
+    super(x);
+    this.x = x;//cannot assign to read-only property 'x' of object '#<Derived>'
+    //this.x = 2;//cannot redeclare in the same scope or block scope a property
+    //Object.assign(this, {x})//nope, no copy constructor in classes!
+  }
+}
+
+let derived1 = new Derived(3);
+console.log(derived1.x)
+
+//let x = new Base(3);
+//console.log(x.x);//cannot access protected field 'x' before initialization
+
+let foo1 = [1,2,3,4];
+let foo2 = [1,2,3,4][5];
+function foo3([x, y]) {
+  return(x + y);
+};
+let foo4 = foo1.map(foo3);//[3, 4, 5, 6]
+let foo4 = foo3(...foo1);//3+4+5+6
+
+let x0 = 0;
+let x1 = 10;
+for(let y0 = 5, y1 = 15; x0 < x1 && y0 < y1; console.log(x0, y0), x0++, y0++){
+}
+//5 5
+//6 5
+//7 5
+//8 5
+//9 5
+//10 5
+//5 6
+//6 6
+for(let [y0, y1] of [[5, 15], [1, 2], [68, 71]]) {}
+//5 5
+//6 1
+//7 2
+//8 68
+//9 71
+//10 68
+
+let x0 = 0, x1 = 10;
+function foo0() {
+  console.log(x0, x1);
+  return (++x1 < 10);
+};
+if(foo0())
+  do foo0(); while(foo0());
+console.log(x0);
+
+let x = 7;

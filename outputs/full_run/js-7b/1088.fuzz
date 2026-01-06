@@ -1,0 +1,16 @@
+
+
+const obj = {
+    title: 'Programming',
+    count: 0,
+    author: 'Vilian'
+};
+function printObject() {
+    obj.count = obj.count +1;
+    console.log(obj);
+}
+printObject();
+console.log('---');
+for(let [field, value] of Object.entries(obj)) {
+    printObject();
+}

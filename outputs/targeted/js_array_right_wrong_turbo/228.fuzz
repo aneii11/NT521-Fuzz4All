@@ -1,0 +1,13 @@
+'use strict';
+function f(n) {
+    var v = 1343597;
+
+    for (var i = 0; i < n; i++) {
+        v *= 2;
+    }
+}
+f(100);
+f(200);
+(function () {
+    f(100);
+})();

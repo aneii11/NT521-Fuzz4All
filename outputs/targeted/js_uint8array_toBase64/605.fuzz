@@ -1,0 +1,26 @@
+"use strict";
+const data = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+data.reverse();                       
+ 
+"use strict";
+const data = new Uint8Array([
+    22, 66, 111, 203, 105, 120
+]);
+const urlB64 = data.toBase64({ alphabet: "base64url", pad: false });
+ 
+"use strict";
+const urlB64 = data.toBase64({ alphabet: "base64url", pad: false });
+const back = data.fromBase64(urlB64, { alphabet: "base64url", loose: true });
+```
+
+## [JavaScript | Ease your JavaScript with ES2019](https: 
+
+<img src="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Images/5_modules_icon.svg" align="left" height="120">
+
+The ES2019 release includes a **module definition** syntax for declaring scripts in JavaScript, or a mechanism called **modules** in old versions of JavaScript.
+
+```js
+ 
+const data = JSON.parse(fs.readFileSync("data.json", {encoding: "utf8"}

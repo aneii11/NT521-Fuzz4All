@@ -1,0 +1,9 @@
+'use strict';
+function m() {
+}
+Object.prototype.hasOwnProperty.length;
+'use strict';
+function g() {
+}
+Object.prototype.hasOwnProperty.length;
+ 

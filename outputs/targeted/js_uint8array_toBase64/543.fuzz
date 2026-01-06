@@ -1,0 +1,22 @@
+"use strict";
+function toBase64(data, options = {}) {
+     
+    const { alphabet, pad, loose } = {
+        base64: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+       ...options,
+    };
+    const str = [...data].reduce((str, b) => `${str}${alphabet.charAt(b % alphabet.length)}`).replace(/=+$/, "")
+    if (!str.includes("=")) {
+        str = str.slice(0, str.length - 1)
+    }
+    if (pad) {
+        if (loose && str.includes("=")) {
+            str = str.slice(0, str.length - 2) + "=";
+        } else {
+            str = `${str}==`.slice(0, str.length + 4)
+        }
+    }
+    return str;
+}
+console.log(toBase64(data8));     
+console.log(toBase64(Uint8

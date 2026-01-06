@@ -1,0 +1,48 @@
+"use strict";
+
+
+ 
+var x = {
+  foo: "bar",
+  bar: [
+    10, 
+     
+  ]
+};
+
+var array = [
+  x,
+  1,
+  2.5,
+  3,
+  "string",
+  new Map(),
+  { bar: new Set() },
+  x.bar,
+  x.foo,
+];
+
+function* iter() {
+  yield 0;
+}
+
+ 
+var generator = iter();
+
+const generatorGenerator = generator[Symbol.iterator]();
+const generatorValue = generatorGenerator.next();
+const generatorDone = generatorGenerator.return;
+
+while (!generatorDone()) {
+  const value = generatorValue.value;
+
+  console.log(value);
+
+  const done = generatorValue.done;
+
+  if (!done) {
+    generatorValue = generatorGenerator.next();
+  }
+}
+
+console.log("hello");

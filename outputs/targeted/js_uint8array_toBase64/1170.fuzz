@@ -1,0 +1,4 @@
+"use strict";
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);        
+let b64 = bytes.toBase64({ base64url: false });              
+let back = Uint8Array.fromBase64(b64, { base64url: false });     

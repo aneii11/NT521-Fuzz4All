@@ -1,0 +1,2 @@
+"use strict";
+"await using (1; await await (2); await using (4) return; await yield 0) return 0;";

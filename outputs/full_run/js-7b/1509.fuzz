@@ -1,0 +1,10 @@
+
+  //ES6
+  'es6-features': 'off',
+
+  //ES2018
+  'no-weak-collections': 'off',
+
+  //ES2020
+  'prefer-promise-reject-errors': 'off',
+};

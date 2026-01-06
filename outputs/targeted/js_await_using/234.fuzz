@@ -1,0 +1,2 @@
+"use strict";
+"let a1 = 1234; let t = await a1; a1++; t; a1 -= t; await a1; a1++;";

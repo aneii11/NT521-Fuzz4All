@@ -1,0 +1,9 @@
+
+async function main(){
+
+  const pets = await fetch('http://127.0.0.1:3005/pets');
+  const pet = (await pets.json())[0];
+  alert(`${pet.name} is ${pet.year} years old`);
+}
+
+main();

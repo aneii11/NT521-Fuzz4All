@@ -1,0 +1,8 @@
+"use strict";
+let result1 = false;
+var x = false;
+if (x) result1 = true;
+else {
+    result1 = false;
+}
+console.log(result1);

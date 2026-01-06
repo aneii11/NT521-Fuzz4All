@@ -1,0 +1,93 @@
+'use strict';
+console.log({
+    'length': { push: Array.prototype.push.length }
+});
+ 
+"use strict";
+Array.prototype.reduce = function (callback, _this) {
+    for (var a = 0; a < arguments.length; ++a) {
+        _this = arguments[a];
+    }
+};
+Array.prototype.reduce.constructor = Array;
+console.log({});
+Array.prototype.reduce;
+Array.prototype.reduce.constructor;
+var fn = function () {
+    return Array.prototype.reduce.constructor;
+};
+fn === Function;
+'use strict';
+console.log({
+    'length': { forEach: Array.prototype.forEach.length }
+});
+ 
+"use strict";
+Array.prototype.reduce = function (callback, _this,..._values) {
+    for (; a < arguments.length;) {
+        arguments[_this];
+    }
+};
+Array.prototype.reduce.constructor = Array;
+console.log({});
+Array.prototype.reduce;
+Array.prototype.reduce.constructor;
+var fn = function () {
+    return Array.prototype.reduce.constructor;
+};
+fn === Function;
+ 
+'use strict';
+console.log(Array.prototype.push.length);
+ 
+'use strict';
+console.log(Array.prototype.push.length);
+ 
+'use strict';
+console.log(Array.prototype.push.length);
+ 
+console.log({
+    'length': 10200
+});
+ 
+'use strict';
+Array.prototype.push.length;
+ 
+'use strict';
+Array.prototype.push.length;
+ 
+'use strict';
+Array.prototype.push.length;
+ 
+console.log({
+    'length': 10200
+});
+ 
+'use strict';
+(function (obj) {
+    console.log(Array.prototype === obj);
+    Array.prototype === Array.prototype;
+})();
+'use strict';
+(function (obj) {
+    console.log(Array.prototype === obj);
+    Array.prototype === Array.prototype;
+})({});
+console.log({
+    'length': 10199
+});
+ 
+'use strict';
+function removeVal(arr, pos) {
+    if (arr[pos]!== undefined) {
+        arr.splice(pos, 1);
+    }
+}
+console.log({
+    'length': 10199
+});
+ 
+'use strict';
+function removeVal(arr, pos) {
+    if (arr[pos]!== undefined) {
+        arr.splice(pos, 

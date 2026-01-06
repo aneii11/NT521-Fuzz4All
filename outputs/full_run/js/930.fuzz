@@ -1,0 +1,13 @@
+"use strict";
+a = 11;
+b = 8;
+c = a + b;
+d = 10;
+ 
+ 
+"use strict";
+var count = 10;
+while (count % 3!= 0) {
+    count++;
+}
+console.log(count);

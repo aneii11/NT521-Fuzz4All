@@ -1,0 +1,32 @@
+"use strict";
+var a = 10;
+var b = 17;
+var c = c + 2;
+var d = 2;
+c = c - 17;
+console.log(a, b, c, d);
+var a = 3;
+var b = 7;
+var c = a ** 3;
+var d = 7;
+b = b / 2;
+console.log(a, b, c, d);
+ 
+ 
+"use strict";
+let c = function() { };
+c.s = "Hello world!";
+console.log(c.s);
+ 
+ 
+"use strict";
+let z = "";
+let i = 0;
+function f() {
+    if (i % 2) {
+        z += 2;
+    }
+    i++;
+    return z;
+}
+ 

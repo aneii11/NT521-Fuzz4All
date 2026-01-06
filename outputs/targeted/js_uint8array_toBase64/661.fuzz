@@ -1,0 +1,11 @@
+"use strict";
+"use sloppy";
+ 
+const intData = new Int8Array(buffer);
+const dv1 = new DataView(intData.buffer, intData.byteOffset, intData.byteLength);
+ 
+const dv2 = new DataView(Uint8Array.fromBase64(b64, { alphabet: "url", pad: false }));
+console.log(dv1);
+console.log(dv2);
+ 
+ 

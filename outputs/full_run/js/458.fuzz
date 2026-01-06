@@ -1,0 +1,42 @@
+"use strict";
+let a = 2;
+const addNumbers = (a, b) => a + b;
+const addNumbersOf = (a, b, i) => {
+  if (!a)
+    return b;
+  if (!b)
+    return a;
+  return a + addNumbersOf(b - 1, b - 1, i + 1);
+}
+console.log(a, addNumbers(a, addNumbersOf(a, a, 0)));
+ 
+"use strict";
+let a = 2;
+const addNumbers = (a, b) => a + b;
+const addNumbersOf = (a, b, i) => {
+  if (!a)
+    return b;
+  if (!b)
+    return a;
+  return a + addNumbersOf(b - 1, b - 1, i + 1);
+}
+console.log(a, addNumbers(a, addNumbersOf(a, a, 0), 0));
+
+"use strict";
+ 
+ 
+"use strict";
+(async function() {
+  let [a, b] = await doSomething();
+  console.log(a, a + b);
+  console.log(a, addNumbers(a, a));
+})();
+const doSomething = async () => [2, 2].map(a => Promise.resolve(a));
+ 
+"use strict";
+(async function() {
+  let [a] = await dodo();
+  console.log(a, a + a + a + a);
+  console.log(a, addNumbers(a, a));
+})();
+/* Please create an equivalent program to

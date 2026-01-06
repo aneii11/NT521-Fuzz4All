@@ -1,0 +1,19 @@
+"use strict";
+const data251 = new Uint8Array([245, 131, 196, 43]);
+const urlDecoded = data251.toBase64({ alphabet: "base64url", pad: true, padding: "UTF-8" });
+console.log(urlDecoded);
+console.log(urlEncoded);
+console.log(data251.toBase64());
+console.log(data251.toBase64({ pad: false }));
+const data1 = new Uint8Array([245, 131, 196, 43, 97, 110, 100, 101, 122]);
+document.body.append(
+    `<pre>${JSON.stringify(
+        data1
+           .toBase64({ pad: false,...options,...text })
+           .split(/(?=(?:...)*$)/, "\n"),
+        null,
+        4
+    )}</pre>`
+);
+/* In the last example, the `pad` option is set to `false`!
+This is not the desired result, padding characters in the Base64 string remain encoded (and decoded

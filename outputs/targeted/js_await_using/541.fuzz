@@ -1,0 +1,22 @@
+"use strict";
+let d = 0; function* gen() { while (d < 3) yield ++d; for (let f = yield; ++d < 3;) yield f++ } function c(h) { "use control flow statements in generators"; if (h) yield gen(); else yield* gen(); }
+c(!!0);
+var e = typeof gen === "function"? gen(2) : gen;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

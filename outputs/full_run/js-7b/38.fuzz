@@ -1,0 +1,15 @@
+
+
+"use strict";
+
+const a = "Hello".padStart(5, " ");
+const b = "Hello".padEnd(5, " ");
+const c = " Hello ".trim();
+const d = "100,000".replaceAll(",",".");
+const e = "Hello World".match(/(\s.)/g);
+console.dir(a);
+console.dir(b);
+console.dir(c);
+console.dir(d);
+console.dir(e);
+console.log(Object.entries());

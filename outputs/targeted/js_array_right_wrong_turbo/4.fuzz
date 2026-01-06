@@ -1,0 +1,7 @@
+'use strict';
+
+
+ 
+function f(a, b, c) {
+  a.splice(b, c);
+}

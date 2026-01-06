@@ -1,0 +1,6 @@
+\n` +
+`    * @param {number} n - integer\n` +
+`    */\n` +
+`    public exponentiation(n: number): number {\n` +
+`      return n ** n;\n` +
+`    }\n`

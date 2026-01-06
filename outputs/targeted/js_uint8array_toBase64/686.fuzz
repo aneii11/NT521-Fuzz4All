@@ -1,0 +1,5 @@
+"use strict";
+const b64 = new TextEncoder().encode("This is a test!");
+b64.set("hello", 0);
+const b = b64.encode().toString();
+console.log(b);

@@ -1,0 +1,10 @@
+"use strict";
+function base64ToUint8Array(base64, options) {
+	const alphabet = options === undefined? undefined : options.alphabet;
+	const pad = options === undefined? undefined : options.pad;
+	const loose = options === undefined? undefined : options.loose;
+	let offset = 0;
+	let base, buffer;
+	const uint8Array = new Uint8Array(base64.length * 3 / 4);
+	const bufferChar = new Uint8Array([0xFF, 0xFF, 0xFF, 0xFF]);
+	for (let i = 0,

@@ -1,0 +1,80 @@
+"use strict";
+let sum = function (a, b) {
+  return a + b;
+}
+let myNumber = sum(10, b);
+console.log(myNumber);
+ 
+"use strict";
+let sum = function (a, b) {
+  return a + b;
+   
+}
+let myNumber = sum(10, 20);
+console.log(myNumber);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

@@ -1,0 +1,8 @@
+"use strict";
+for (let i = 0; i < 18; i++) {
+	console.log(`Hello, ${i}!`);
+	console.log(0b1010 === 1);  
+}
+/* *** Exercise 1.10 ***
+
+You can use a `Uint8Array` to represent base64 values, but the strings `"base64url"` and `"base64"` are valid representations. What differences exist between `"base64"` and `"base64url"`? Give an answer that includes the specifics so you can explain what will happen if you don't read the

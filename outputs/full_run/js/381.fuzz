@@ -1,0 +1,11 @@
+"use strict";
+let myNumber = 2;
+const myString = 'Hello, World!';
+const myBoolean =!myNumber;
+const myObject = { foo: 1, bar: "Hello" };  
+let myArray = [1, true, "Test Array"];
+let myBoolean = (myArray[0]? myArray[2] : undefined);  
+console.log(myNumber === myBoolean);
+console.log(myBoolean === myObject);
+console.log(myNumber === myString);
+console.log(myArray);

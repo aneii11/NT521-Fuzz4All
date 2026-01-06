@@ -1,0 +1,18 @@
+
+function calc() {
+  let first = 0;
+  let second = 1;
+
+  for (let num = 1; num <= 5; num++) {
+    let prevFirst = first;
+    first = second;
+    let temp = num * second;
+    let next = first + temp; // first + prevFirst + temp;
+    second = next;
+  }
+
+  return second;
+}
+// console.time('time');
+console.log(calc());
+console.timeEnd('time');

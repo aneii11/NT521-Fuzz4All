@@ -1,0 +1,2 @@
+"use strict";
+console.log("The result is", gen().next().value);

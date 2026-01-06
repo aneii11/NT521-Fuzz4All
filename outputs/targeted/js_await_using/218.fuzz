@@ -1,0 +1,2 @@
+"use strict";
+"let v = 1234; while (true) { v++; await using (v++) throw v; }";

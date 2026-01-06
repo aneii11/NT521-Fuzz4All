@@ -1,0 +1,5 @@
+"use strict";
+"number" in self;
+ 
+"use strict";
+("number"||"string") in self;

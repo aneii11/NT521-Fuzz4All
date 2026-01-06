@@ -1,0 +1,12 @@
+"use strict";
+
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+console.log(bytes.toBase64());  
+const text = "The quick brown fox jumps over the lazy dog";
+console.log(new TextEncoder().encode(text));  
+console.log(bytes.toBase64());  
+console.dir(bytes.toBase64({ alphabet: "base64url" }));  
+console.dir(bytes.toBase64({ pad: true }));  
+const array = new Uint8Array([0x15, 0x23, 0x3b, 0x45, 0x42, 0x5F, 0x61, 0x4b, 0x45, 0x39]);
+console.log(array.toBase64({ pad: true }));  
+console.dir(array.toBase64({ alphabet: "base64url" }));  

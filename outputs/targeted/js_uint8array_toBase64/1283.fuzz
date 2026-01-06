@@ -1,0 +1,8 @@
+"use strict";
+try {
+  console.log(TextEncoder.prototype.encode().new Uint8Array(new TextEncoder().encode("hello, World!")).toBase64());
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+ 

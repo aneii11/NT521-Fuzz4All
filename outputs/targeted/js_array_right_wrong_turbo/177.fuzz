@@ -1,0 +1,22 @@
+'use strict';
+function f() {
+    console.log({ 'length': Array.prototype.push.length });
+}
+console.log({ 'length': Object.prototype[Symbol.toPrimitive].length });
+console.log({ 'length': f.length });
+ 
+'use strict';
+f.foo = f;
+console.log({ 'foo': f.foo, 'length': Array.isArray });
+console.log({ 'x': 'hello' });
+ 
+'use strict';
+var f = arguments.length;
+f.foo = f;
+console.log({ 'foo': f.foo, 'length': Array.isArray });
+console.log({ 'x': 'hello' });
+
+ 
+
+
+ 

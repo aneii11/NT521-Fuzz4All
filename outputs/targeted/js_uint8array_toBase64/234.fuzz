@@ -1,0 +1,36 @@
+"use strict";
+function toBase64(buf, options) {
+    const { alphabet, pad = true, loose = false } = options || {};
+    if (typeof Buffer!== "undefined" && Buffer.isBuffer(buf))
+        return base64.from(buf, { alphabet });
+    let str = "";
+    for (let i = 0; i < buf.byteLength; ++i) {
+        let byte = buf[i];
+        if (byte < 128) {
+            str += String.fromCharCode(byte);
+        }
+        else if (byte < 2048) {
+            str += String.fromCharCode((byte >> 6) | 192,
+                            (byte & 63) | 128);
+        }
+        else {
+            str += String.fromCharCode((byte >> 12) | 224,
+                                    ((byte >> 6) & 63) | 128,
+                                    (byte & 63) | 128);
+        }
+    }
+    return str.substring(0, pad? Math.ceil((str.length * 3) / 4) : str.length) +
+           (pad? "=" : "") +
+           str.substring(str.length);
+}
+function toBase64url(str, options) {
+    const { pad = true, loose = false } = options || {};
+    let urlSafe = false;
+    let b64 = "";
+    for (let i = 0; i < str.length; ++i) {
+        let x = str.charCodeAt(i);
+        if (x < 0xFF)
+            b64 += String.fromCharCode(x);
+        else
+            urlSafe = true;
+   

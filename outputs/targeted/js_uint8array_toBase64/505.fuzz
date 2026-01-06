@@ -1,0 +1,8 @@
+"use strict";
+"use strict";
+const bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const newBytes = bytes.map(x =>!x);
+console.log(newBytes.toString());  
+console.log(bytes === newBytes);      
+let bytesClone = bytes.slice();
+"foo"; console.log("Cloned: " + bytesClone);  

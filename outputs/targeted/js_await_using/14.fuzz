@@ -1,0 +1,17 @@
+"use strict";
+
+
+(()=>{
+    class MyClass {
+
+    }
+    const myClass = new MyClass();
+    await using(myClass);
+
+     
+    class MyClass {
+
+    }
+    const myClass = new MyClass();
+    await Promise.resolve().then(()=>{ return using(myClass) });
+})();

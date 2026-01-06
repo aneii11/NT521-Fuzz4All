@@ -1,0 +1,8 @@
+"use strict";
+(function f(array) {
+  var idx = array.length - 1;
+  while (idx >= 0) {
+    ++idx;
+    array[idx] ^= 1;
+  } return array[idx];
+}([0xde, 0xad, 0xbe, 0xef]));

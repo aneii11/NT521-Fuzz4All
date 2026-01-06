@@ -1,0 +1,40 @@
+'use strict';
+var func = function(input) {
+    return input.length;
+};
+func.length;
+ 
+'use strict';
+Function;
+ 
+'use strict';
+Function('x', 'y', 'z', 'var x; return x + y + z;');
+ 
+'use strict';
+ 
+function foo () {}
+ 
+ 
+'use strict';
+function Bar() {}
+Bar;
+ 
+'use strict';
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+'use strict';
+function getBar() {
+     
+     
+    function (x, y, z) {
+        return (x + y + z);
+    }
+}
+/* The `

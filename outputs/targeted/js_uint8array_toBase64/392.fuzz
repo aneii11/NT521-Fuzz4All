@@ -1,0 +1,33 @@
+"use strict";
+
+function toBase64(input, options) {
+  options = options || {};
+  const alphabet = String(options.alphabet).toUpperCase();
+  const pad =!!options.pad;
+  const loose =!!options.loose;
+  const length = input.byteLength;
+  const base64 = String.fromCharCode.apply(null, input.map((byte) => toCodeMap[byte], { as: "10", stringLength: length }));
+  let result = "";
+  let k = 0 === length? 0 : (k = Math.log2(15 << length) - Math.log2(base64.length) + 1);
+  do {
+    let n = 2 ** -Math.log2(k);
+    let shift = (2 ** Math.log2(base64.length)) - k - 1;
+    let m = base64.slice(shift, 2 * n).match(/../g);
+    const add = n >= length? base64.slice(n) : n === length? "" : n === 0? "+" : "=";
+    while (m) {
+      result += m.charCodeAt(0).toString(26) + add;
+      shift += 2;
+      m = base64.slice(shift, 2 * n).match(/../g);
+    }
+    base64 = base64.slice(n);
+    k -= 15;
+  } while (base64 && k >= 0);
+  if (pad && base64.length == 0) {
+    result = "=";
+  } else if (loose && pad && ("=" === base64[base64.length - 1] || base64[base64.length - 1] === "+")) {
+    result = result.slice(0, result.length - 1);
+  }
+  return result;
+}
+ 
+

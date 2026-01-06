@@ -1,0 +1,32 @@
+"use strict";
+const url = "https://google.com";
+const encodedURL = encodeURI(url);
+console.log(encodedURL);
+const newURL = decodeURIComponent(encodedURL);
+console.log(newURL);
+ 
+"use strict";
+const str = "0".repeat(3);
+console.log(str.padStart(4, "0"));
+ 
+ 
+"use strict";
+const arr = Uint8Array.of(1, 2, 3);
+console.log(arr);
+console.log(parseInt.from(arr));
+console.log(Uint8Array.of(true, false));
+ 
+"use strict";
+const f = function(value) {
+  console.log(value);
+};
+const a = [1, 2, 3];
+a.forEach(f);
+ 
+"use strict";
+const arr = new Uint8Array([1, 2, 3]);
+arr.set([4, 5, 6], 1);
+console.log(arr);  
+arr.set([7, 8, 9], 2);
+console.log(arr);  
+arr.

@@ -1,0 +1,9 @@
+"use strict";
+let data = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+console.log("Base64 String: " + data.toBase64());
+data = new Uint8Array([0xde, 0xad, 0xbe, 0xef, 0x01]);
+console.log("Base64 String: " + data.toBase64());
+
+module.exports = {
+    b64Url, data8, binary1
+};

@@ -1,0 +1,9 @@
+"use strict";
+try {} catch (err) {
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  const invalid = "\u007f";
+  console.log(decoder.decode(Uint8Array.of(invalid)));
+  console.error("Error: ", err);
+}
+ 
+```

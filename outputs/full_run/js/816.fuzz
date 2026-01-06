@@ -1,0 +1,23 @@
+"use strict";
+
+
+let result = 0;
+let n = 0;
+let arr = Array(11).fill(0);
+let sum = 0;
+
+for (let i = 0; i < arr.length; i++) {
+  arr[i] = i
+}
+
+for (let i = 1; i < n; i++) {
+  let s = 0;
+  
+  for (let k = 0; k < arr.length; k++) {
+    s += arr[k]
+  }
+  
+  sum += s;
+}
+
+console.log(sum);

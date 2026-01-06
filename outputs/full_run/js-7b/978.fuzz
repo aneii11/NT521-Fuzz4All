@@ -1,0 +1,6 @@
+
+    const cake = cakeOf('sugar_cookies');
+    //const cake = cakeOf({flavor:'sugar_cookies', price: 13});
+    console.log(cake);
+
+})();

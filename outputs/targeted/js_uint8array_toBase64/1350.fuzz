@@ -1,0 +1,26 @@
+"use strict";
+"use strict";
+try { 
+  const bytes = Uint8Array.from("こんにちは世界!".split(""));  
+  const b64 = bytes.toBase64({ alphabet: "base62", pad: true });  
+  console.log(`Encoded: ${b64}`);
+  bytes.toBase64({ pad: false });  
+  console.log(`Decoded: ${bytes.toString()}`);
+} catch (err) {
+  console.error("Error", err);
+}
+/* **Array.prototype.toBase64() Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Array.prototype.toBase64(options?)` | Returns a Base64 string representation of the element array. |
+| `Array.prototype.fromBase64(base64, options?)` | Creates an `Array` from a Base64 string. |
+
+**Options (common)**  
+- `alphabet`: `"base64"` (default) or `"base64url"` – selects the character set.  
+- `pad`: `true` (default) or `false` – include or omit padding (`=`).
+
+**Typical usage**
+
+ 
+const data = new Uint8Array([0x

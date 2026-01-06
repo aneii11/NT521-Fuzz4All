@@ -1,0 +1,5 @@
+"use strict";
+const data2 = new Uint8Array([1, 2, 3, 4, 40]);
+data2[12]++;
+const b64 = data2.toBase64({ alphabet: "base62", pad: true });
+console.log(b64);

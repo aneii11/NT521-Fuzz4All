@@ -1,0 +1,8 @@
+"use strict";
+("class Foo1 { constructor(...x) {
+    this.v = foo;
+    this.foo = this.bar.foo;
+} async* asyncStuff() {
+    await using (throw new Error) yield;
+} }; var foo1 = new Foo1().constructor(...new Map([[1, 22]])); await foo1.asyncStuff().next();");
+ 

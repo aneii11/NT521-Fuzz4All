@@ -1,0 +1,24 @@
+"use strict";
+try {
+  const mutated = Uint8Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", "base64");
+  mutated.set("ÿ", 1);
+  const encoded = mutated.toBase64({ alphabet: "base62", pad: false });
+  console.log(encoded);
+   
+} catch (err) {
+  console.log("Error", err);
+}
+"use strict";
+try {
+  const text = "こんにちは世界";
+  const bytes = new Uint8Array(text.length);
+  console.log(text + " → " + bytes);
+  for (let i = 0; i < text.length; i++) {
+    bytes[i] = text.charCodeAt(i);
+  }
+  bytes.toBase64({ alphabet: "base16" });
+  console.log(text + " → " + bytes);
+} catch (err) {
+  console.log("Error", err);
+}
+ 

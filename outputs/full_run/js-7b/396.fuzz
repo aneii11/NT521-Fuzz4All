@@ -1,0 +1,13 @@
+
+
+const a = [10, [0, 3, 5], {
+  b: 1994,
+  c: "c"
+}, false];
+const [,, {
+  b: b1,
+  d
+}, c] = a;
+
+[a, b1, d, c];
+// [ 10, 0, undefined, false ]

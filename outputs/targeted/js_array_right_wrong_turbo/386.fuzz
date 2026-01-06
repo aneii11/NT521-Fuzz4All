@@ -1,0 +1,13 @@
+'use strict';
+function f() {
+}
+'use strict';
+f();
+ 
+newWorld.constructor.prototype.foo;
+ 
+'use strict';
+delete newWorld;
+ 
+<fim_middle>Array.prototype.length;
+ 

@@ -1,0 +1,23 @@
+'use strict';
+ 
+function makePushPopMethod() {
+    var obj = {
+        push: function (a) {
+            console.log("push: " + a);
+        },
+        pop: function (a) {
+            return console.log("pop: " + a);
+        },
+        foo: function (a) {
+            return true;
+        },
+    };
+    var str = ('push' in obj);
+    console.log({ 'length': Array.prototype.push.length, str: str, ['foo': obj.foo].foo(), 'pop': obj.pop(-1) });
+    var retCall = () => {
+        if (obj.pop(-1)!== -1)
+            console.log("Error!");
+    };
+    return retCall;
+}
+makePushPopMethod();

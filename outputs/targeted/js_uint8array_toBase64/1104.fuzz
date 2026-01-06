@@ -1,0 +1,15 @@
+"use strict";
+function mutate(textEncoder, textDecoder) {
+	const input = textEncoder.encode("hello, world");
+	let output;
+	var slice = input.slice();
+	do {
+		slice = slice.subarray(4, input.length - 4);
+		output = textDecoder.decode(slice);
+		slice = slice.subarray(4);
+	} while (slice.length > 0);
+	return output;
+}
+const encoder = new TextEncoder(), decoder = new TextDecoder();
+const originalString = encodeURI("Hello World");
+const myString = encodeURI("Hello,

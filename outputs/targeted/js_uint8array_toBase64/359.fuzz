@@ -1,0 +1,15 @@
+"use strict";
+
+const text = `12345
+hello, world`;
+const bytes = new Uint8Array(28);
+bytes.set([~0, ~0, 0, 0, 0, 0, 0, 0, 0, 0, 119, 104, 97, 0, 0]);
+console.log(text.split(""));        
+const s = bytes.toBase64();  
+let s2 = "";
+let reader = new TextEncoder().encode(s);
+while (!reader.done) {
+  const ch = reader.decode();
+  s2 += ch;
+}
+console.log(s2);   

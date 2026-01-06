@@ -1,0 +1,5 @@
+"use strict";
+y = 12;
+y += 3;
+y++;
+console.log(y);

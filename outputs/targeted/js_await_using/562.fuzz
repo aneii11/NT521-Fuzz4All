@@ -1,0 +1,20 @@
+"use strict";
+var __class_private_field_spec_for_writable_access, _a;
+class C {
+    constructor() {
+        if ("value" in __class_private_field_spec_for_writable_access) throw new Error("Use a const value to initialise a spec with readonly property");
+        (_a = this).value = 0;
+    }
+}
+class D {
+    constructor() {
+        Object.defineProperty(__class_private_field_spec_for_writable_access, "value", (_a = __class_private_field_spec_for_writable_access || {}, _a[_class_private_field_spec_for_writable_access = Symbol("private")] = new WeakMap(), _a));
+        (_a = __class_private_field_spec_for_writable_access).status = "init";
+    }
+    async method() {
+        for (; _a.status === "init";);
+        if (!__class_private_field_spec_for_writable_access.value.has(this))
+            __class_private_field_spec_for_writable_access.value.set(this, undefined);
+        return __class_private_field_spec_for_writable_access.value.get(this);
+    }
+}

@@ -1,0 +1,11 @@
+"use strict";
+const data4 = new Uint8Array([0xdb, 0xFF]);
+data4[1] = data4[0] << 1 ^ 1;
+data4[2] = data4[1] << 1 ^ 0;
+const data5 = new Uint8Array(data4);
+data5
+ 
+"use strict";
+console.log(Uint8Array.fromBase64("aGVsbG8=").toBase64());
+console.log(Uint8Array.fromBase64("cGFzc3dvcmQ=").toBase64());
+console.log(Uint8Array.fromBase64("M2VydGlmaWNhdGlvbiBKYXJnZXN0aW

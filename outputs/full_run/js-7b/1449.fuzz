@@ -1,0 +1,63 @@
+
+
+/*
+const isEqual = (object, other) => {
+  return JSON.stringify(object) == JSON.stringify(other); // will check for object equality based on it's own rules
+};
+
+const person = { name: 'Pesho', age: 30 };
+objectToCompare = { name: 'Pesho', age: 30 };
+
+isEqual(person, objectToCompare);
+// expected output: true
+*/
+
+/*
+const person = { name: 'Pesho', age: 30 };
+objectToCompare = { name: 'Pesho', age: 30 };
+
+const isEqual = (a, b, stack = []) => {
+  if (a === b) {
+    return true;
+  }
+
+  if (!(a instanceof Object && b instanceof Object)) return false;
+
+  if (a.constructor!== b.constructor) {
+    return false;
+  }
+
+  const [keyA, keyB] = stack.find(
+    keys => b.constructor.name === `${keys.a} & ${keys.b}` || a.constructor.name === `${keys.a} & ${keys.b}`
+[Object.entries(a)])[0][0];
+  for (let key in a) {
+    if (keyA!== key || keyB!== key) {
+      continue;
+    }
+    if (typeof a[key] === 'function') {
+      continue;
+    }
+
+    // If we find a cycle we will discard the cycle and continue searching the tree
+    if (stack.find(s => s.b === key || s.a === key)) {
+      continue;
+    }
+
+    if (!isEqual(a[key], b[key], stack.concat({ a: key, b: key }))) {
+      return false;
+    }
+  }
+  return true;
+};
+
+console.log(isEqual(person, objectToCompare));
+// expected output: true
+
+*/
+
+// function getFullName(obj) {
+//     const { firstName, lastName } = obj;
+//     return `Hello, ${firstName} ${lastName}`;
+// }
+// const fullName = getFullName({ firstName: 'George', lastName: 'Bluth' });
+

@@ -1,0 +1,17 @@
+
+//let age = prompt("请输入你的年龄：", "");
+const age = prompt('请输入你的年龄：', '') || 20;
+function yyy_g(xxx) {
+    let xxx = xxx;
+    let yyy = xxx => {
+        console.log('yyy');
+        return 'yyy';
+    };
+    console.log(xxx());
+}
+// yyy_g(() => console.log('yyy_g'));
+yyy_g(() => {
+    console.log(32);
+    return [123, 456, 789];
+});
+console.log(32);

@@ -1,0 +1,36 @@
+'use strict';
+
+function init(state, context) {
+    context.count += 1;
+    var x = context.count;
+}
+'use strict';
+
+%PrepareFunctionForOptimization(init);
+
+function fn(state) {
+    return state - 1;
+}
+
+init(1, {count: 0});
+init(2, {count: 0, 4000: fn});
+init(6, {count: 0});
+'use strict';
+
+init(7, {count: 100});
+init(8, {count: 10000});
+init(7, {count: 1000000});
+init(3, {count: 10000000});
+ 
+'use strict';
+if (!(1, 2))
+    return 2;
+'use strict';
+if (1 && 2)
+    return 1 + 2;
+'use strict';
+if (1? 2 : 3)
+    return 1 + 2;
+'use strict';
+if (1, 2)
+    return 1 + 2;

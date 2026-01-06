@@ -1,0 +1,7 @@
+"use strict";
+function mutated(uint8Array, offset) {
+	let a;
+	for (let i = 0, outputBuffer = uint8Array.subarray(0, offset), length = uint8Array.length - offset; i < length; i++)
+		a = uint8Array[0];
+	outputBuffer[offset] = a - 0.5;
+}

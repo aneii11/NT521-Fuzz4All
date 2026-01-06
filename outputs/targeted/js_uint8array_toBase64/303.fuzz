@@ -1,0 +1,7 @@
+"use strict";
+function toBase64() {  
+    var encoder = new TextEncoder();
+    var string = encoder.encode("Hello, world!!!");
+    var code = string.charCodeAt(3);
+    return code.toString(36);
+}

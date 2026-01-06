@@ -1,0 +1,13 @@
+'use strict';
+function f() {
+  var b = 0;
+  while (!isNaN(b) && ~b.toString().indexOf('-')) {
+    b = +b - 1;
+  }
+  return b;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'NaN check');
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'parseFloat conversion');

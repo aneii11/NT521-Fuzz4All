@@ -1,0 +1,6 @@
+"use strict";
+let result9 = Math.random();
+let result10 = Math.random();
+result9 = 12355;
+result10 = 12335;
+console.log(result9 === result10);

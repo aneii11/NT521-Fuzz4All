@@ -1,0 +1,6 @@
+"use strict";
+function padLeft(str, n) {
+	if (n<0) throw new RangeError("padding length must be non-negative");
+	return (Array(++n).join("=")).slice(0,n) + str;
+}
+

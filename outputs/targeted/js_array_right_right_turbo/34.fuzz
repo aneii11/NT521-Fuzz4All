@@ -1,0 +1,8 @@
+'use strict';
+<fim_middle>function f1() {
+    var arr = [];
+    ['b', 'c'].forEach(function(e) {
+        arr.push(e);
+    });
+}
+f();

@@ -1,0 +1,74 @@
+
+
+// Variables & Operators: let
+"use strict";
+// let
+for (let i = 0; i < 5; i++) {
+  setTimeout(() => console.log(i), 0);
+}
+// const
+for (const i of [1, 2, 3, 4, 5]) {
+  setTimeout(() => console.log(i), 0);
+}
+/* let
+Block-level functions are automatically closures and this points to the upper lexical scope, not the global scope
+let variables are function scoped and are not placed in a single object
+
+const
+const variable values are immutable
+
+Variables are block-scoped or local to the block where they are declared, or
+if they are declared outside any blocks in a function then they are global
+ */
+
+// String and Number Literals
+const str = `This string can be anywhere,
+or line up with 
+other code
+like a list
+ or other type of object`;
+let str2 = "These are single quotes";
+const arr = [`array`, 4, new Date(), str2];
+for (const e of arr) {
+  console.log(e);
+}
+/* Template literals: ${expression}, ${obj.property}, ${property.method()}
+
+Strings
+Strings are immutable and have useful methods such as trim, padStart, padEnd, starts with, ends with
+
+String properties: length
+String methods: length, charAt, charCodeAt, concat, includes, indexOf, lastIndexOf, localeCompare, matches, normalize, padStart, padEnd, repeat, replace, search, slice, split, startsWith, endsWith, substring, toLowerCase, toUpperCase, trim, trimStart, trimEnd, repeat, link, linkify, anchor, trimLeft, trimRight, startWith/End/Left/Right, format, remove, to
+
+String iterators: for of
+String properties: @@iterator
+String iterators: @@iterator
+String iterator values: code points
+String iterator values: UTF16 code units
+String iterators: normal iterators.
+
+ */
+
+/* Regex
+
+Regex literals (patterns) use the re2 (PCRE) engine and have many useful functions like isBalanced, findAllSubstrings, matchAll,
+getMatchAll, findSubmatch, repeat, replace and split. Many of these functions and more can be used directly on strings or string iterators
+(using @@iterator)
+ */
+
+/* Promises: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises
+
+Pros: Error handling, cancellation, progress updates, performance
+Cons: Implicit synchronization between async tasks, no task tracking by itself, promises are slower than observables
+
+Promise.all will reject the main promise with an array that contains any values of any rejected promises in the array,
+including the main promise itself. Promise.allSettled will resolve with an array that includes a value for each of its argument promises: each resolved value or reason will be an object with a status field set to 'fulfilled' if the promise resolved, or 'fulfilled', 'fulfilledWith' or'rejected' if an error occurred.
+
+Promise.any will reject the main promise with the first reason of one or more of the argument promises rejected, if any, or else it will resolve the promise, and the result will be the value of the argument promise that resolved first; this is different to Promise.all which will resolve to an array of all resolved values.
+
+Async functions: The async and await keywords and promises make writing asynchronous code much simpler than using callbacks or promises.
+ */
+
+// Modules: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules
+
+// Miscellaneous: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects

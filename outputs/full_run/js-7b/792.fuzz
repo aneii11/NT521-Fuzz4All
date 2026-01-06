@@ -1,0 +1,51 @@
+
+// console.log(2_500_000_000);
+
+class Employee {
+  name = '<NAME>';
+  age = 30;
+  salary = 400;
+  isManager = true;
+  isDeveloper = this.name === 'Dev 1'? true : false;
+
+  constructor(name, age, salary) {
+    this.name = name;
+    if (typeof age === 'number') {
+      this.age = age;
+    }
+    if (typeof salary === 'number') {
+      this.salary = salary;
+    }
+  }
+  greet() {
+    return `Welcome to our organization ${this.name}`;
+  }
+}
+// const employee = new Employee('dev 1');
+
+// console.log(employee.greet());
+
+class Director extends Employee {
+  bonus = 200;
+  constructor(name, age, salary, bonus) {
+    super(name, age, salary);
+    if (typeof bonus === 'number') {
+      this.bonus = bonus;
+    }
+  }
+  work() {
+    return `We work with the best ${`${this.name} and his friends`}`;
+  }
+}
+// const director = new Director('dev 1');
+// console.log(director.greet());
+// console.log(director.work());
+//
+// class SalaryMan extends Employee {}
+// const salaryMan = new SalaryMan('dev 1', 35, 500);
+// console.log(salaryMan.greet());
+
+const { name } = new Employee('dev 1');
+console.log(name);
+
+// console.log(JSON.parse('{}') === JSON.parse('[]'));

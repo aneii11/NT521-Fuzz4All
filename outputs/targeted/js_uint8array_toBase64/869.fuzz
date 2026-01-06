@@ -1,0 +1,23 @@
+"use strict";
+const data = new Uint8Array([1, 0, 3, 9]).buffer;
+console.log(btoa(new TextEncoder().encode(data)), b64_encode_utf8_array(data));
+ 
+"use strict";
+ 
+"use strict";
+const encoder = new TextEncoder();  
+const decoder = new TextDecoder("utf-8");  
+
+const astral = new Uint8Array([0xE0, 0xA0, 0x80]);
+ 
+/* If the native String.fromCharCode function is not supported, this code will throw an error and is no longer valid
+const utf8 = new Uint8Array([0x5e, 0xf0]);
+
+ 
+const enc = new TextEncoder();
+const a = enc.encode('a');
+const b = enc.encode('b');
+const e = enc.encode('é');
+const fromCharCode = String.fromCharCode.bind(String);
+const fromCharCode2 = String.fromCharCode.bind(String);
+console.log(fromCharCode(a[0]),

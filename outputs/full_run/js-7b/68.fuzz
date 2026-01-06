@@ -1,0 +1,43 @@
+
+
+const person = {
+    name: 'Juan',
+    age: 21,
+    profession: 'Developer',
+    family: {
+        mother: 'Margarita',
+        father: 'Josefina',
+        sisters: ['Regina', 'Elena', 'Samantha'],
+    },
+    friends: ['Pepe', 'Paula', 'Raquel', 'Juan'],
+    movies: {
+        favMovies: ['Aquaman', 'Star Wars'],
+        superFavMovies: ['Aliens', 'Iron Man'],
+    },
+    ageAdult: getAgeFrom(18),
+}
+
+person.ageAdult();
+
+printFavouriteMovies(person);
+
+function getAgeFrom(age) {
+    return () => {
+        console.log(`My Age:${person.age + 1}`);
+    }
+}
+
+// function getLength(person) {
+//     // Return the total length of the movie array
+//     // Example: return person.movies.favMovies.length
+//     // Example 2:'return Object.values(person).length'
+//     return person.favMovies.length;
+// }
+
+// function printFavouriteMovies(p){
+//     console.log(p.length);
+// }
+
+// function printFavouriteMovies(p){
+//     console.log(person.length);
+// }

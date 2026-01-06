@@ -1,0 +1,20 @@
+'use strict';
+if (typeof Array.prototype.push == "undefined") {
+    (function() {
+        function f() {
+            var i = -1;
+            while (++i < 100000)
+                Array.prototype.push.call(i, i);
+        }
+        var g;
+        if (g = [][Symbol.iterator](),
+            g.next().done)
+            throw new TypeError();
+        for (var i = 0; ; ++i) {
+            var j = f();
+            if (g.next().done && j.length === 0)
+                return;
+        }
+    })();
+}
+ 

@@ -1,0 +1,11 @@
+"use strict";
+const decoder = new TextDecoder("utf-8");
+let text = decoder.decode(data);
+console.log(text);
+ 
+ 
+ 
+ 
+"use strict";
+const decoder = new TextDecoder("utf-8");
+let s = decoder

@@ -1,0 +1,9 @@
+"use strict";
+try {
+	const decoder = new TextDecoder();
+	decoder.decode(new Uint8Array([0xde, 0xad, 0xbe, 0xef]));
+} catch (e) {
+	console.log(e.message);
+	console.log(e instanceof TypeError);
+	console.log(e instanceof RangeError);
+}

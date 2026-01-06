@@ -1,0 +1,8 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from("こんにちは世界!".split(""));
+  bytes[0] = bytes[0] == bytes[2]? 0x64 : 0xe7;  
+  console.log(String.fromCharCode(...new Uint8Array(atob(bytes.toBase64()))));  
+} catch (err) {
+  console.error("Error: ", err);
+}

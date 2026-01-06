@@ -1,0 +1,11 @@
+"use strict";
+function fromBase64(base64) {  
+    var decoder = new TextDecoder();
+    var code = parseInt(base64, 36);
+    var bytes = [code >> 2, (code & 3) << 4].concat([code >> 4, code & 15].map((b) => (b << 2).toString(2)));
+    if (code === 62)
+        return Buffer.concat([Buffer.from([0]), bytes]);
+    if (code === 63)
+        return Buffer.concat([bytes, Buffer.from([62])]);
+    return Buffer.from(bytes);
+}

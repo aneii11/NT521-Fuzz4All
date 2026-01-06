@@ -1,0 +1,33 @@
+"use strict";
+console.x = [];
+console.x = [];
+console.x = [];
+ 
+"use strict";
+console.x = [];
+console.log("Hello");
+console.x = [];
+ 
+ 
+"use strict";
+var foo = {
+  x: function() {
+    console.log("Hello");
+  }
+};
+ 
+"use strict";
+foo.x();
+function bar() {
+  console.x = ["Hello", "World!"];
+}
+bar();
+bar();
+ 
+ 
+"use strict";
+foo.x();
+bar();
+bar();
+bar();
+ 

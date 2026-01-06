@@ -1,0 +1,7 @@
+"use strict";
+const data = Uint8Array.of(102, 32, 24, 138, 68, 247, 49,
+116, 93, 117, 60, 152, 18, 33, 180);
+const base64Url = toBase64(data, { alphabet: "base64", pad: false });
+console.log(`${base64Url}`);
+const data2 = Uint8Array.fromBase64(base64Url);
+console.log(`${data

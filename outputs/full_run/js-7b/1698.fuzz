@@ -1,0 +1,49 @@
+
+
+// for loop
+for (const el of ["a","b","c"]) {
+    console.log(el);
+}
+
+// with
+const obj = {
+    a: 1,
+    b: 2
+}
+
+obj.sum = (a,b) => {
+   return a + b;
+};
+
+console.log(with({
+        x : 10,
+        y : 15,
+        sum : 0
+    })
+   .x(x => x ** 3).y(y => y ** 2)
+   .sum(with().x(x => x + 15).y(y => y + 10))
+   .result()
+);
+console.log(obj.x(x => x ** 3));
+console.log(obj.y(y => y ** 2));
+
+// Symbol
+const x = Symbol();
+const y = Symbol();
+const obj = {
+    [x] : "a",
+    [y] : "b"
+}
+Object.defineProperty(obj, Symbol.iterator, {value: function() {
+    let i = 0;
+    return {
+        next: () => {
+            return {value : {key : i++, value: this[Symbol.iterator].value[i]}} 
+        }
+    }
+}});
+
+console.log([...obj.entries()]); // ["a", "b"]
+console.log(Object.values(obj)); // ["a", "b"]
+console.log(JSON.stringify(obj)); // {"[object Symbol]": "a", "[object Symbol]": "b"}
+console.log(obj[Symbol.iterator].next().value.value.key); // 0

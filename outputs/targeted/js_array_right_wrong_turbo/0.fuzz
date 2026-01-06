@@ -1,0 +1,29 @@
+'use strict';
+
+
+Object.defineProperty(Function.prototype, 'bind', {
+    value: (function() {
+        var BIND_FLAG_LENGTH = 1;
+	var BIND_FLAG_ARGS = function(a,f) { return typeof f === 'function' &&!f.prototype; };
+    
+        function BIND_LENGTH(length) {
+            assert(!arguments.callee);
+            BIND_LENGTH.i = length;
+            return BIND_FLAG_LENGTH;
+        }
+    
+        function BIND_ARGS(args) {
+            assert(!arguments.callee);
+            BIND_ARGS.f = args;
+            return BIND_FLAG_ARGS;
+        }
+    
+        var flags = new Function('f','length','name','desc',
+            'var t = f.bind;return function() {return (this instanceof t)? t.apply(this, arguments) : t.apply(this,arguments);};')
+            (BIND_LENGTH).apply(BIND_ARGS);
+        return function BIND(f, length, name, desc) {
+            assert(!arguments.callee);
+            return flags(f, length, name, desc);
+        };
+    })()
+});

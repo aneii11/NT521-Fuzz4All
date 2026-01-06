@@ -1,0 +1,22 @@
+
+
+/*
+const x = {
+  key: 'value'
+};
+const { key } = {...x};
+key; // returns 'value'
+
+
+const person = { name: 'Joe'};
+const { name, address = 'USA' = 'California' } = {...person}
+
+name; // 'Joe'
+address; // 'USA'
+
+const { first, last,...rest} = {first: 'Alice', last: 'Smith', country: 'USA', city: 'California'};
+first; // 'Alice'
+last; // 'Smith'
+rest; // { country: 'USA', city: 'California' }
+
+import { name: firstName, age } from './person.js' from './person.js'*/

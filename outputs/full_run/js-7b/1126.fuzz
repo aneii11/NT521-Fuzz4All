@@ -1,0 +1,8 @@
+
+
+var message = `Hello JavaScript!`;
+var re = /\d/g;
+
+for (const char of message) {
+  console.log(char.match(re));
+}

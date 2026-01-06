@@ -1,0 +1,38 @@
+"use strict";
+let myNumber = 1;
+const myString = 'World';
+const myBoolean =!myNumber;
+const myObject = { foo: 1, bar: "Hello" };  
+const addOne = num => {
+  myNumber = num + myNumber;
+  return `I added 1: ${myNumber}`;
+}
+function fooFunction(x) {
+  const y = fooFunction(x - 1);
+  return x + y;
+}
+console.log(fooFunction(2));
+ 
+"use strict";
+class Animal {
+  constructor() {
+    this.age = 0;
+  }
+  eat() {
+    this.age++;
+    const age = this.age;
+    return age;
+  }    
+}
+class Cat extends Animal {
+  constructor() {
+    super();
+  }
+  eat() {
+    console.log(`${super.eat()} cat`);
+    return super.eat() + super.eat();
+  }
+}
+console.log("I would ate:",new Cat().eat());
+
+import{addOne, fooFunction, Animal, Cat} from './animals2.js';

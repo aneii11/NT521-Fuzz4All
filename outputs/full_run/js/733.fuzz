@@ -1,0 +1,37 @@
+"use strict";
+let y = true;
+let x = "z";
+y = "foo";
+ 
+ 
+ 
+ 
+
+ 
+
+(function() {
+  function Foo() {
+    this.x = 42;
+  }
+
+  Foo.prototype.getters = function(name) {
+    return this[name]("z");  
+  }
+
+  export function createFoo() {
+    return new Foo();
+  }
+})()
+
+console.log(createFoo().getters('x'));  
+console.log(createFoo().getters("undefined"));  
+console.log(createFoo().getters("x"));  
+```
+---
+
+## Next
+
+- [[Javascript Promise]]
+- [[String formatting]]
+- [[Javascript Promise]]
+

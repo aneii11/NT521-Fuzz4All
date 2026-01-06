@@ -1,0 +1,9 @@
+"use strict";
+var foo = new Foo();
+foo.v = 4000;  
+foo.v = 6000;  
+ 
+"use strict";
+var foo = new Foo();
+foo.v = 6000;  
+foo.v = 6000;  

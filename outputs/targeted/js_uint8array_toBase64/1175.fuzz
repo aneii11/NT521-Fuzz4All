@@ -1,0 +1,9 @@
+"use strict";
+let data = new Uint8Array([1, 2, 3]);     
+let bytes2 = Uint8Array.from(data, { byteLength: 3 });
+ 
+"use strict";
+let data = new Uint8Array([123, 4, 56, 67]);                                     
+let bytes2 = Uint8Array.from(data, { byteLength: undefined });
+data[0] = 243;
+console.log(data);

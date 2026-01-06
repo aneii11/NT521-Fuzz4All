@@ -1,0 +1,24 @@
+"use strict";
+var Foo =   (function() {
+    function Foo() {
+        this.v = 1234;
+    }
+    Foo.prototype.asyncStuff = function() {
+        return __awaiter(this, void 0, void 0, function() {
+            var result;
+            return __generator(this, function(_a) {
+                switch (_a.label) {
+                    case 0: return [4  , Promise.resolve().then(function(){ return 0; })];
+                    case 1:
+                        result = _a.sent();
+                        return [2  , result];
+                }
+            });
+        });
+    };
+    return Foo;
+}());
+var foo = new Foo();
+foo.asyncStuff().finally(function(){
+    var r;
+});

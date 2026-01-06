@@ -1,0 +1,9 @@
+"use strict";
+function toBase64() {}
+function toBase64(options) {}
+ 
+"use strict";
+function toBase64() {  
+    return (new TextEncoder()).encode("Hello, world");  
+}
+function toBase64() {}

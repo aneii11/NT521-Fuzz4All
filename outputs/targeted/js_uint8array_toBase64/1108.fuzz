@@ -1,0 +1,9 @@
+"use strict";
+const bytes = [0xde, 0xad, 0xbe, 0xef].buffer;
+const encoded = toBase64(bytes, { alphabet: "utf8", pad: false });
+console.log(window.atob(encoded));  
+
+/*  
+ 
+const b64 = bytes.toBase64({ alphabet: 'base64url', pad: true });
+console.log(b64);  

@@ -1,0 +1,99 @@
+
+
+// 02.2: Create a dictionary that stores all of your data.
+
+const obj = {
+  name: 'Vasya',
+  age: 24,
+  hobbies: ['chess', 'computer games', 'biking', 'cooking'],
+  favoriteBook: undefined,
+  favoriteMovie: undefined
+}
+
+// 02.3: Add a new field in the object you created and set it to 'book'.
+
+obj.favoriteBook = 'The Time Machine'
+
+// 02.4: Remove movie field from the object you created.
+
+obj.favoriteMovie = obj.hobbies.splice(1, 1)[0]
+obj.hobbies.push('swimming')
+
+// 02.5: Loop through all elements in allOfHobbies (array of objects) and set the value to be the word you get using the hobbies property.
+let newHobbies = [];
+let hobbies = obj.hobbies.forEach((obj => obj.value = '';))
+hobbies = ''
+newHobbies = obj.hobbies.map((obj => obj.value = obj.hobbies))
+hobbies = ''
+
+// 02.6: Convert the obj object into a array and the array to be a dictionary, when you are done save the results in a variable named "result".
+
+let result = Object.keys(obj).reduce(function(obj, property) {
+    obj[property] = obj[property];
+    return obj;
+}, {});
+result = ''
+
+// 02.7: Print all keys with "y".
+
+//for..in
+for(let key in obj) {
+  if(obj.hasOwnProperty(key)) {
+    if (key.includes('y')) {
+      console.log(key);
+    }
+  }
+}
+
+// 02.8: Set the obj object to be empty, then add new fields in the same way, create another for loop, and print all of the keys again.
+delete obj['name']
+delete obj['age']
+delete obj['hobbies']
+delete obj['favoriteBook']
+delete obj['favoriteMovie']
+
+let hobbiesArray = [];
+let hobbies = obj.hobbies.forEach((obj => obj.value = hobbiesArray.push('');))
+hobbies = ''
+
+// 02.9: Print all values with length more than 3.
+obj.forEach((obj => {
+if ((Object.values(obj + '')).length > 3) { 
+  console.log(obj);}
+});
+
+// 02.10: Print all values with length more than 4 and sort them in ascending order.
+obj.forEach((obj => 
+(Object.values(obj + '')).length > 4? hobbiesArray.push(obj) : null
+));
+hobbiesArray.sort()
+
+// 02.11: Write a function that logs all keys of the obj object that contain vowel letters.
+
+const vowels = function (obj, str) {
+  obj.forEach((obj => str === obj.split("").some(chr => "aeiouAEIOU".includes(chr))?  console.log(obj) : hobbiesArray.length++));
+};
+
+vowels(obj, '')
+
+// 02.12: Try to guess what you'll get in the log. Can you guess your secret message?
+
+const secretMessage = function(obj, str, message, message2, message3) {
+  console.log(message + 'Hello'+ obj.name, message, message2, message3, obj.favoriteMovie)
+}
+
+secretMessage(obj, '', 'The message was:', 'Hey, how are you now?', 'How is your life, ', 'nice to see you again, ')
+
+// 02.13: Use object destructuring to extract the first name, and age from the obj object, save them in a new object, and print it to the console.
+
+const newObj = {
+  name: 'Vasya',
+  age: 24
+};
+const { name: newName, age: newAge } = obj;
+
+console.log(newObj);
+
+// 02.14: Print the value of the name property of the new object.
+
+console.log(newObj.name)

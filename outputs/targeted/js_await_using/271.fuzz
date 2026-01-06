@@ -1,0 +1,3 @@
+"use strict";
+"class Foo { get v() { return 1234; } }; var foo = new Foo(); foo.v = 123; await foo.asyncStuff().next();";
+ 

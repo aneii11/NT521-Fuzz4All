@@ -1,0 +1,16 @@
+"use strict";
+
+function gen() {
+  let d = 0;
+  for (;;) yield d++ + 1;
+  try {
+    let f = d++;  
+    yield 10 + 1;
+    yield g(d++);
+    yield d;
+  } catch (e) {
+    d++;
+  } finally {
+    d++;
+  }
+}

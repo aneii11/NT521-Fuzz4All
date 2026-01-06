@@ -1,0 +1,21 @@
+"use strict";
+const base64 = "";
+ 
+const b64bytes = atob(encodeBase64);
+ 
+const b64AsBytes = [];
+const endianness = (window.byteOrder === "LE"? 2147483648 : -2147483648);
+for (var i = 0, n = b64bytes.length; i < n; ++i) {
+  b64AsBytes[i] = b64bytes.charCodeAt(i) * endianness;
+}
+const finalArray = new Uint8Array(b64AsBytes);
+console.log(finalArray);
+console.log(finalArray.toBase64());
+const encodeUrl = finalArray.toBase64({ alphabet: "base64url" });
+console.log("URL-encoded: '" + encodeUrl + "'");
+console.log("Decoded:     " + decodeURIComponent(encodeUrl));
+/* **DataView Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `DataView.prototype.toBase64(byteOffset, byteLength)` | Creates Base64 encoding for the

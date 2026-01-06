@@ -1,0 +1,33 @@
+/* **Auto‑prompting Tool – JavaScript General Features (V8 / d8)**  
+
+**Purpose**  
+Generate short, self‑contained JavaScript snippets that exercise a variety of modern language and runtime features while remaining portable across V8’s `d8` shell (no DOM, no Node modules).  
+
+**Usage**  
+* Start a program with `"use strict";`.  
+* Write ≤ ≈ 30‑line code that mixes at least two of the listed feature patterns.  
+* The snippet should *print* or *log* a deterministic result (`print(...)` or `console.log(...)`).  
+* Omit any host‑specific APIs (`window`, `document`, `require()`, `fs`, etc.).
+
+**Best‑practice Guidelines**  
+| Area | Recommendation |
+|------|----------------|
+| Strict mode | `"use strict";` top of file |
+| Modules | Prefer standard modules if harness supports them |
+| Async | Use `async`/`await`, async generators, and `for await` loops |
+| Proxies | Wrap objects/arrays, leverage `Reflect` in traps |
+| Iteration | Implement `[Symbol.iterator]` & `[Symbol.asyncIterator]` |
+| Typed Arrays | Use `ArrayBuffer`, `DataView`, slicing, endian handling |
+| Symbols | Use well‑known symbols (e.g., `Symbol.iterator`, `Symbol.toStringTag`) |
+| Containers | Combine `Map`, `Set`, `WeakMap`, `WeakSet` with custom behavior |
+| BigInt | Mix `BigInt` arithmetic with `Number`, cast explicitly |
+| Regex | Named capture groups, Unicode (`u`) and global (`g`) flags |
+| Intl | Minimal formatting/parsing (e.g., `Intl.NumberFormat`) |
+
+**Feature Patterns to Mix**  
+* **Classes** – inheritance, private fields/methods (`#x`), static blocks.  
+* **Async** – async functions, async generators, `for await`.  
+* **Proxies** – custom traps, forward to `Reflect`.  
+* **Iteration Protocols** – `*[Symbol.iterator]()` and `*[Symbol.async */
+/* Please create a very short JavaScript program which uses modern JS features in a complex way */
+"use strict";

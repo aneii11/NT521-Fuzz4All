@@ -1,0 +1,52 @@
+
+
+/**
+ * 8. Promises & Async: Promise.then/catch/finally, allSettled, any, withResolvers, for-await-of.
+ * 1. Write an example of Promise.allSettled() usage
+ * [x] 2. Write an example of Promise.all() usage
+ * [x] 3. Write an example of Promise.race() usage
+ * [x] 4. Write an example of Promise.any() usage
+ * [x] 5. Write an example of Promise.allSettled() usage
+ * [x] 6. Write an example of Promise.all() usage
+ *     [x] How does Promise.all() work
+ *     [x] Is it really similar to Promise.allSettled()?
+ *     [x] Write an example of it
+ * [x] 7. Write an example of Promise.race() usage
+ * [x] 8. Write an example of Promise.any() usage
+ * [x] 9. Write an example of Promise.allSettled() usage
+ * [x] 10. Write an example of Promise.all() usage
+ * [x] 11. Write an example of Promise.race() usage
+ * [x] 12. Write an example of Promise.any() usage
+ * 13. Write a short example of Promise.withResolver() usage
+ * 14. Write a short example of use for-await-of
+ * 15. Write a short example of JavaScript Async Generators (AsyncGeneratorFunction, AsyncGenerator instance). Write a short example of JavaScript Async Iterators (AsyncIterator). Write an example of use for-await-of for AsyncIterable
+ * 16. Implement new JavaScript features
+ *     [x] Write an example of Optional Catch Binding
+ *     [x] Write an example of Error.cause
+ */
+
+/**
+ * 17. Collections & Symbols: Map, Set, WeakMap, WeakSet, WeakRef, FinalizationRegistry, Symbol (including as WeakMap keys).
+ * 18. Numbers: Exponentiation (**), BigInt.
+ * 19. RegEx: Lookbehind, named groups, dotAll (s), match indices (d), Unicode escapes, v flag.
+ * 20. Error Handling: Optional catch binding, Error.cause.
+ * 21. Memory & Concurrency: SharedArrayBuffer, Atomics, Atomics.waitAsync, resizable/growable ArrayBuffer, transfer, transferToFixedLength.
+ * 22. Iteration: for...of, iterators, iteration protocol.
+ * 23. Misc: globalThis, hashbang (#!)
+ */
+
+/**
+ * 24. (Bonus) Modules: import/export, dynamic import(), export * as namespace
+ * 25. (Bonus) Write an example of dynamic import
+ * 26. (Bonus) Write an example of export * as namespace
+ */
+
+/**
+ * 27. (Bonus) Write a short example of JavaScript Async Generators (AsyncGeneratorFunction, AsyncGenerator instance). Write a short example of JavaScript Async Iterators (AsyncIterator). Write an example of use for-await-of for AsyncIterable
+ */
+
+/**
+ * 28. (Bonus) Implement new JavaScript features
+ *     [x] Write an example of Optional Catch Binding
+ *     [x] Write an example of Error.cause
+ */

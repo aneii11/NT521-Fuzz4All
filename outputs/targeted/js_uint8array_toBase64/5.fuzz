@@ -1,0 +1,10 @@
+"use strict";
+
+const bytes = [1,2,3];
+let base64 = bytes.toBase64();  
+let other = Uint8Array.fromBase64(base64);  
+let restored = other.toBase64();  
+```
+</details></summary>
+
+## Lecture

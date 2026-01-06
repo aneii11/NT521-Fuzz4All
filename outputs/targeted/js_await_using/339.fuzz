@@ -1,0 +1,3 @@
+"use strict";
+"let original = 36;",
+"async with (await new Promise(() => original++)) { await original++; }";

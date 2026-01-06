@@ -1,0 +1,9 @@
+
+
+function mainFunction(arrOne){
+    return 'new JS features'
+}
+
+
+
+const arrOne= ['new' ]

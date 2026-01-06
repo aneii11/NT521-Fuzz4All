@@ -1,0 +1,47 @@
+'use strict';
+if (typeof Array.prototype.indexOf!= "function") {
+    (function() {
+        function f(b) {
+            switch (b = b.valueOf()) {
+                case null:
+                case 0:
+                    return -1;
+                default:
+                    return g[b.toString()].call(this, b)
+            }
+        }
+        var g = Function.prototype.apply, h = [][Symbol.iterator];
+        f.prototype = Array.prototype;
+        g.apply = function(b, b) {
+            var c = this.call(b);
+            return c instanceof Array? b.apply(c, a.slice.call(arguments, 1)) : f.prototype.apply.call(this, b, a.slice.call(arguments, 1))
+        };
+        f.prototype[Symbol.iterator] = h;
+        f.prototype.indexOf = f;
+        g.call(h.call(g.call(f.prototype[Symbol.toStringTag]), "String").prototype, f);
+        Array.prototype.indexOf = function(b, b, b) {
+            var c = this.length >>> 0;
+            if (isNaN(c))
+                return -1;
+            c = c >>> 1;
+            if (c < 0) {
+                c = ~c + c >>> 0;
+                return c < 0? -1 : this.indexOf(b, c, b)
+            }
+            if (c) {
+                var d = this.get();
+                if (c!= d.length)
+                    b = null;
+                while (c--) {
+                    b = this.next(b);
+                    if (b.done)
+                        break;
+                    var e = b.value;
+                    if (a.call(b, b, e, c))
+                        return c
+                }
+            }
+            return -1
+        }
+    })();
+}

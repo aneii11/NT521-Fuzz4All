@@ -1,0 +1,76 @@
+
+
+console.log("Starting program.");
+
+class Person {
+  constructor(firstName, middleName = "", lastName) {
+    this._firstName = firstName;
+    this.middleName = middleName;
+    this._lastName = lastName;
+  }
+
+  // Getter and setter
+  get firstName() {
+    return this._firstName;
+  }
+
+  set firstName(value) {
+    this._firstName = value;
+  }
+
+  get fullName() {
+    return `${this.firstName} ${this.middleInitial} ${this.lastName}`;
+  }
+
+  get middleInitial() {
+    return this.middleName? `"${this.middleName[0]}".` : "Unknown.";
+  }
+
+  get lastName() {
+    return this._lastName;
+  }
+
+  set lastName(value) {
+    // Make sure that last name is a string.
+    if (typeof value!== "string") {
+      console.warn(`The value of the "name" property must be a string.`, value);
+    }
+
+    this._lastName = value;
+  }
+}
+
+const person1 = new Person("John", "A", "Smith");
+console.log(`Full name:${person1.fullName}, Name:${person1.lastName}`);
+
+person1.firstName = "JohnS";
+console.log(`Full name:${person1.fullName}, Name:${person1.lastName}`);
+
+person1.lastName = 123;
+console.log(`Full name:${person1.fullName}, Name:${person1.lastName}`);
+
+person1.firstName = {
+  a: "1",
+};
+console.log(`Full name:${person1.fullName}, Name:${person1.lastName}`);
+
+person1.middleName = {
+  b: "1",
+};
+console.log(`Full name:${person1.fullName}, Name:${person1.lastName}`);
+
+person1.middleName = "\"A\"";
+
+// Destructuring example.
+// const {a, b, c}=person1; // Can be only objects or tuples
+// console.log(`a:${a}, b:${b}, c:${c}`);
+
+// ES6 Object.entries(person1)
+Object.entries(person1).forEach(element => {
+  console.log(`Key :${element[0]}, Value :${element[1]}`);
+});
+
+const lastNameWithInitial = ({firstName, lastName}) => {
+  return `${firstName[0]}${lastName[0]}.`;
+};
+console.log(`lname:${lastNameWithInitial(person1)}`);

@@ -1,0 +1,14 @@
+
+
+let x = {
+    firstName: 'John',
+    lastName: 'Wick',
+    gender:'m',
+    address: {
+        city: 'New York',
+        street: 'Street'
+    }
+};
+
+let {firstName, lastName} = x;
+console.log(firstName, lastName); // John Wick

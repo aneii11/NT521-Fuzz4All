@@ -1,0 +1,4 @@
+'use strict';
+function mutatedToArray() {
+}
+Array.prototype.sort.length;

@@ -1,0 +1,13 @@
+"use strict";
+const original = "\u201CThis\u201D is a test for the \u201CASCII\u201D character set encoding system.";
+const altered = original.slice(0, -8).replace(/[\u1F00-\u1FFF]/g, "\u201D");  
+{
+    const buffer = new TextEncoder().encode(original);
+    const newBuffer = new TextEncoder().encode(altered);
+    const diff = buffer.subarray(1, 9)
+       .reduce((acc, val, i) => {
+            acc[i] = val - newBuffer[i];
+            return acc;
+        }, []);
+    return console.log(`"${original}" === ${altered} → ${diff.every(a => a === 0)? "yes" : "no"}`);
+}

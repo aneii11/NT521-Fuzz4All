@@ -1,0 +1,11 @@
+"use strict";
+try {
+  const dataView = new DataView();
+  dataView.setUint32(0, 42, true);
+  const b64 = dataView.setFloat32(4, 3.14).toBase64();
+  console.log(b64);
+  const restored = Uint8Array.fromBase64(b64, { alphabet: "base64url", pad: false });
+  console.log(restored[4]);
+} catch (_) {
+  console.error("Error: ", err);
+}

@@ -1,0 +1,19 @@
+"use strict";
+a = 1;
+b = 44;
+a = 44;
+var d = false;
+if (true) { }
+if (false) { }
+if (d) { }
+if (a) { }
+else { console.log("a"); }
+var e = 3;
+if (false) {
+  e = 7;
+}
+console.log(e);
+
+ 
+ 
+"null";

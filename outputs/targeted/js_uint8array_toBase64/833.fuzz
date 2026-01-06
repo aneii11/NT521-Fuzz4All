@@ -1,0 +1,20 @@
+"use strict";
+let mutated = new Uint8Array(10);
+let orig = mutated.slice(0, 256);
+for (let i = 0; i < orig2.length; i += 7) {
+  orig2[orig2.length - i - 1] = orig2[orig2.length - i - 1] + 62;
+}
+console.log(orig);
+console.log(orig.toBase64({pad: true}));
+console.log("done");
+ 
+console.log(new Uint8Array(13)[1].toBase64());
+console.log("done");
+ 
+"use strict";
+const buf = new Uint8Array([11, 127, 14]).buffer;
+console.log(new Uint8Array(buf).toBase64());
+console.log("done");
+ 
+
+

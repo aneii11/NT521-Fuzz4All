@@ -1,0 +1,49 @@
+
+
+"use strict"
+let number = 42;
+const result = number + 2;
+number = 99;
+number++;
+try {
+    throw new Error("error");
+
+} catch (error) {
+    var myError = error;
+}
+var foo = () => ({ a: 1 });
+
+const f = async () => {
+    const a = await other();
+    return { a };
+};
+
+const objectToExclude = { b: 2, c: 3 };
+const { a,...rest } = { a: 1, b: 2, c: 3 };
+
+const a1 = [..."abc"];
+const a2 = [..."xyz"];
+const a3 = [...a1,...a2]; // [ "a", "b", "c", "x", "y", "z" ]
+
+const a = [..."abc"];
+const a1 = [...a, "d"]; // [ "a", "b", "c", "d" ]
+const a2 = [...a, 1]; // [ "a", "b", "c", 1 ]
+
+const letters = "abc";
+const nbs = [...Number.prototype.toString("2")];
+
+const num = 42;
+const str = `Decimal number: ${num}, binary: ${num.toString(2)} and hex: ${num.toString(16)}`;
+console.log(str);
+
+var a = { x: y => Math.max(y, -y) }
+
+const a = 100;
+const a1 = 55;
+const a2 = 15;
+console.log((() => {
+    const a = (a2 * a % a) - (a * a1 / a)
+    return 3 * (a + a2)
+})());
+
+// TODO: Add any JS features to your program

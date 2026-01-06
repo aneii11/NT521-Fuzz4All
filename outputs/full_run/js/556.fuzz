@@ -1,0 +1,11 @@
+"use strict";
+let o = {
+  get value() { return 90; },
+  configurable: true,
+  enumerable: false
+};
+let p = {
+  get value() { return 80; },
+  configurable: true,
+  enumerable: false
+};

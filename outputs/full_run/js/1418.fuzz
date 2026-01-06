@@ -1,0 +1,14 @@
+"use strict";
+console.log("World");
+(console.x = 123);
+console.x;
+ 
+"use strict";
+console.log("Hello, I'm a world");
+const delay = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+let result = "";
+for (const i of [...Array(Math.floor(Math.random() * 999999999)).keys()]) {
+	result += delay(100).then(() => ".");
+}
+console.log(result);
+console.log("End");

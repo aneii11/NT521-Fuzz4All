@@ -1,0 +1,14 @@
+"use strict";
+let a = 20;
+let b = 17;
+let c = a + 2;
+let d = a + 26;
+console.log(a, b, c, d);
+ 
+"use strict";
+let a = 10;
+let b = 17;
+let c = a + 2;
+let d = 2;
+console.log(a, b, c, d);
+ 

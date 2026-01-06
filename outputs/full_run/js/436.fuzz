@@ -1,0 +1,4 @@
+"use strict";
+const x = 2;
+const addNumbers = (a, b) => a * b + addNumbers(a - 1, b - 1, 1);
+console.log(x, addNumbers(x, x));

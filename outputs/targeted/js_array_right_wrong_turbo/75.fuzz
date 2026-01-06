@@ -1,0 +1,5 @@
+'use strict';
+if (typeof Array.prototype.pop == "undefined")
+    throw 0;
+if (typeof Array.prototype.push == "undefined")
+    throw 0;

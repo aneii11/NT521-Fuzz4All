@@ -1,0 +1,16 @@
+
+
+// function add(a, b) {
+//     sum = a + b
+//     return sum
+// }
+
+// console.log(`Sum: ${add(1, 2)}`)
+
+
+// const addNums = (a, b) => {
+//     sum = a + b
+//     return sum
+// }
+
+// console.log(`Sum with arrow fn: ${addNums(2,4)}`)

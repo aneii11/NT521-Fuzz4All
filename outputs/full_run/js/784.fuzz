@@ -1,0 +1,7 @@
+"use strict";
+class foo { constructor() { this.foo = 1 } }
+class bar extends foo { }
+ 
+"use strict";
+class foo { constructor() { this.foo = 1 } }
+class bar extends foo { constructor() { super(); this.foo = 1 }; }

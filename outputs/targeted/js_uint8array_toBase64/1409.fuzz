@@ -1,0 +1,21 @@
+"use strict";
+const data = new TextEncoder().encode("hello?");
+const result = data.toBase64();
+console.log(result, result.length);
+"use strict";
+"use strict";
+"use strict";
+/*
+(function () {
+   
+  let arr = [];
+  const buf = new Uint8Array(8, 102);
+  (function () {
+    let res = new TextDecoder().decode(new Uint8Array(11, 51, 49, 113, 98, 110));
+    if (res.length == 2) {
+      console.log("Result", res);
+    }
+    buf.setUint8(40, 7);
+    arr.push(buf);
+    for (let i = 0; i < 102; i++) {
+      buf.setUint8(i +

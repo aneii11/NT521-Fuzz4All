@@ -1,0 +1,21 @@
+
+
+/*Use the features for real-life usage and get help from others to be able to help you on the way*/
+const people = [
+    { name: '<NAME>.', role: 'Director of Wine Co.' },
+    { name: 'Harry', role: 'Programmer' },
+    { name: 'Morty', role: 'Programmer' },
+    { name: 'Peter', role: 'Musician' },
+    { name: 'Bruce', role: 'Bartender' },
+    { name: 'Perry', role: 'Security Officer' },
+];
+
+const peopleObjects = people.map(
+    (person) =>
+        ({
+            fullName: `${person.name} ${person.role}`,
+            //...person, //spread operator
+        })
+);
+
+console.log(peopleObjects);

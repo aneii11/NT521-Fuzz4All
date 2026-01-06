@@ -1,0 +1,5 @@
+"use strict";
+let x = 1;
+const addNumbers = (a, b) => x = b, parseInt(x.toString()) + addNumbers(Number(x), b);
+const addNumbersOf = (a, b) => x.toString() + addNumbers(a, b), parseInt(x + 1) + addNumbers(b, b - 1);
+console.log(addNumbersOf(1, 3), addNumbersOf(1, 3));

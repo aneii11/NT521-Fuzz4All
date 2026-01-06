@@ -1,0 +1,10 @@
+'use strict';
+
+Object.defineProperty(exports, '__esModule', { value: true });
+require('./main.css');
+var f;
+!function(g) {
+    g._init();
+    g._add = g._add.bind(g);
+    g._delete = g._delete.bind(g);
+}(f = require('../../dist/esnext/array2')) && (console.log(f));

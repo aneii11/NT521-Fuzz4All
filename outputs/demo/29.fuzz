@@ -1,0 +1,36 @@
+#include <iostream>
+
+
+struct Product
+{
+  Product() = default;
+  explicit Product(double w) : weight(w) {}
+  double operator*(const double other) const
+  {
+    return weight * other;
+  }
+  double weight;
+};
+
+struct Line
+{
+  Line() = default;
+  Line(Product p, Product q) : A(p), B(q) {}
+  Product A, B;
+};
+
+struct Sphere
+{
+  Sphere() = default;
+  Sphere(Line l, double r) : l(l), r(r) {}
+  Line l;
+  double r;
+};
+
+int main()
+{
+  Sphere s1(Line(Product(2.), Product(3.)), 3), s2;
+  std::copy(s1.l.A.begin(), s1.l.A.end(), s2.A.begin());
+  std::copy(s1.l.B.begin(), s1.l.B.end(), s2.B.begin());
+  std::cerr << s1.A * 4. << "\n";
+}

@@ -1,0 +1,59 @@
+#include <iostream>
+
+#include <string>
+
+using std::cout;
+using std::endl;
+using std::string;
+
+class X
+{
+public:
+	X();
+	X(const X& other);
+	virtual ~X() {}
+
+public:
+	int val() const { return _val; }
+	void set(int v) { _val = v; }
+protected:
+	int _val;
+};
+
+class Y {};
+class Z
+{
+public:
+	Z(Y);
+	Z(const Z& other);
+	~Z() {};
+
+public:
+	int val() const { return _val; }
+	void set(int v) { _val = v; }
+
+private:
+	int _val;
+};
+
+class Foo : public X, public Y, public Z  
+ 
+public:
+	Foo();
+    Foo(const Foo& other) : X(other), Y(other), Z(other) {}
+	~Foo() {}
+
+public:
+	int i() const { return _i; }
+	void set(int v) { _i = v; }
+    void setFoo(int i) { _foo = i;}
+private:
+    int _i, _foo;
+};
+
+int main()
+{
+	 
+	Foo test;
+	 
+}

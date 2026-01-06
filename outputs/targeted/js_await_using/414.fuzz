@@ -1,0 +1,6 @@
+"use strict";
+var d = 0, gen = genWithIIFE();
+async function using() { var v = 20; yield d = 5; await for await (var d of gen) {  }
+}
+using();
+console.log( d );

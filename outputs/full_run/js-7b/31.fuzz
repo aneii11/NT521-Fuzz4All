@@ -1,0 +1,102 @@
+// using JS and without any libraries.
+
+/* Solution:
+
+const isMobile = window.innerWidth <= 500;
+const mobileView = document.querySelector('#mobile');
+const desktopView = document.querySelector('#desktop');
+
+function toggleView() {
+  const newView = isMobile? desktopView : mobileView;
+  desktopView.style.display = isMobile? 'block' : 'none';
+  mobileView.style.display = isMobile? 'none' : 'block';
+  desktopView.removeEventListener('click', toggleView);
+
+  newView.addEventListener('click', toggleView);
+}
+
+desktopView.addEventListener('click', toggleView);
+*/
+
+// ---
+// which removes all visible 'hidden' elements from the DOM.
+
+/*
+    visibleEls.forEach((el) => {
+      if (el.classList.contains('hidden')) {
+        el.remove();
+        console.log(el);
+      }
+    });
+    */
+
+// Please rewrite that solution in a way that is more readable.
+// This is a good place to use destructuring, named keys and const variables.
+
+/* Solution:
+const visibleEls = document.querySelectorAll('[class*=hidden]');
+
+visibleEls.forEach((el) => {
+  const className = el.getAttribute('class');
+  el.removeAttribute('class');
+  const classes = className.split(/\s+/g);
+  classes.splice(classes.indexOf('hidden') - 1, 1);
+  el.classList.add(...classes);
+  console.log(el);
+});
+*/
+
+// ---
+// which adds an event handler to every visible 'visible'
+// element of the page which changes the element text on
+// click for the current visible element:
+
+/*
+    visibleEls.forEach((el) => {
+      el.addEventListener('click', () => {
+        const currentEl = document.getElementById(el.id.replace('v', 'h'));
+        const newEl = document.getElementById(el.id.replace('v', 'r'));
+        if (newEl) {
+          currentEl.src = newEl.src;
+          currentEl.innerText = newEl.innerText;
+        }
+      });
+    });
+    */
+
+// Please rewrite that solution, so it's more readable
+// and the code does not break on every new visible element
+// added to the page.
+// This is a good place to use classes and forEach +
+// destructuring on the visible elements.
+
+/* --- Solution:
+const allElements = document.querySelectorAll('[class*=hidden]');
+
+function toggleView() {
+  allElements.forEach((el) => {
+    const className = el.getAttribute('class');
+    el.removeAttribute('class');
+    const classes = className.split(/\s+/g);
+    if (el.id.includes('v')) {
+      let index;
+      if ((index = classes.indexOf('hidden')) > -1) {
+        classes.splice(index, 1);
+      } else {
+        classes.push('hidden');
+      }
+    }
+    el.classList.add(...classes);
+    if (el.classList.contains('hidden')) {
+      el.remove();
+    }
+  });
+}
+
+allElements.forEach((el) => {
+  el.addEventListener('click', () => {
+    toggleView();
+  });
+});
+toggleView(); // start with view to 'visible'
+*/

@@ -1,0 +1,3 @@
+"use strict";
+const mutated = new Uint8Array([9, 9, 9]);
+console.log(mutated.toBase64());  

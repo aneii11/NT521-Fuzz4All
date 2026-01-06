@@ -1,0 +1,18 @@
+"use strict";
+let x = 2;
+let y = 2;
+"use strict";
+x++;
+x = 15;
+y = NaN;
+ 
+let z = true;
+z && setTimeout(x, 0);
+"use strict";
+ 
+"use strict";
+z;
+"use strict";
+z instanceof Number;
+"use strict";
+new Number(123);

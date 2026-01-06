@@ -1,0 +1,121 @@
+
+
+// let x = 5;
+// x = x + 1;
+// x = x - 1;
+// if (x >= 6) {
+//   console.log(x);
+// }
+// if (x >= 6) console.log(x);
+
+// const PI = 3.14;
+// const RADIUS = 150;
+
+// for (let angle = 0; angle < 2 * PI; angle += 0.1) {
+//   const x = Math.round(RADIUS * Math.cos(angle) * 100) / 100;
+//   const y = Math.round(RADIUS * Math.sin(angle) * 100) / 100;
+//   console.log(x,y);
+// }
+
+// let a = [1, 2, 3, 4, 5];
+// a = a.map(x => x * 2);
+// const b = a.map((x: number) => x * 3);
+// console.log(b);
+// const c = [...a, 6]
+// console.log(c);
+
+// let a = ['hello', 'world'];
+// const b = a.join(' ');
+// console.log(b);
+
+// const name = 'Hristo';
+// const lastName ='saitov';
+// const fullName = name +'' + lastName;
+// const fullNameOne = `<NAME>`;
+// const fullNameTwo = `My name is ${name} ${lastName}`;
+// const fullNameThree = `${name} ${lastName} name is ${name} ${lastName}`;
+// console.log(fullNameThree);
+
+// interface Employee {
+//   name: string;
+//   age: number; 
+//   [propName: string]: any;
+// }
+
+// const user: Employee = {
+//   name: '<NAME>',
+//   age: 40, 
+//   height: '166'
+// }
+// console.log(user);
+
+// enum EmployeeRole {
+//   teacher = 'teacher',
+//   manager ='manager',
+//   administrator = 'administrator',
+// }
+// console.log(EmployeeRole.teacher);
+// console.log(EmployeeRole[EmployeeRole.manager]);
+
+// class Employee {
+//   constructor(
+//     public name: string = 'Unknown',
+//     public age: number = NaN,
+//     public role: EmployeeRole | string = NaN
+//   ) { }
+// }
+// console.log(new Employee());
+
+
+// class Box {
+//   constructor(
+//     public width: number = 10,
+//     public height: number = 20,
+//   ) {}
+//   area() {
+//     return this.width * this.height
+//   }
+// }
+// class Square extends Box {
+//   constructor(w: number) {
+//     super(w, w);
+//   }
+// }
+// const s = new Square(100);
+// console.log(s.area());
+
+// class Point {
+//   constructor(name: string) {
+//     this.name = name;
+//   }
+//   public name: string
+//   toString() {
+//     return `${this.name} is ${this.calcDistance().toFixed()} units away from origin`
+//   }
+//   calcDistance() {
+//     const x = this.name.split(' ').join('').length;
+//     return 5 * x;
+//   }
+// }
+// console.log(new Point('Hristo').toString());
+
+// class Point {
+//   constructor(public x: number, public y: number) {}
+//   add(point: Point) {
+//     return new Point(this.x + point.x, this.y + point.y);
+//   }
+//   multiply(a: number) {
+//     return new Point(this.x * a, this.y * a);
+//   }
+// }
+// const a = new Point(50, 20);
+// const b = new Point(100, 50);
+// const c = a.add(b);
+// const d = a.multiply(2);
+// console.log(c);
+// console.log(d);
+
+
+// const a: any = 5;
+// console.log(a + 1);
+// console.log( typeof

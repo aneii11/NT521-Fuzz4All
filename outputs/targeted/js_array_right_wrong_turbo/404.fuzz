@@ -1,0 +1,11 @@
+'use strict';
+var arr = [0, 1, 0, 0];
+arr[2] = 3;
+console.log( arr[2]);
+ 
+
+'use strict';
+var m = 7;
+Array.prototype.map.length;
+Array.prototype.map.call(m, function(n){n++});
+console.log( m);

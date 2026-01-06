@@ -1,0 +1,19 @@
+"use strict";
+const data = new Uint8Array([3, 4, 7, 9, 5, 2, 8, 4, 9, 8, 3, 2, 4, 9, 8, 10, 11, 4, 7, 5, 9, 8]);
+data[8] = 14;
+data[25] = 10;
+data[8] = 10;
+ 
+const dataBin = new Uint8Array(data);
+console.log(dataBin.buffer);
+const dataBinStr = window.btoa(dataBin);
+console.log(dataBinStr);
+window.atob(dataBinStr);
+
+ 
+"use strict";
+const arrayBuffer = new Uint8Array(1000000000);
+const sliceBin = arrayBuffer.slice(200000000, 400000000);
+const sliceBin3 = sliceBin.subarray(0, 3);
+const sliceBinStr = window.btoa(sliceBin3);
+const sliceBinStr3 = sliceBinStr.subarray(

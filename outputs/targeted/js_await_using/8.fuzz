@@ -1,0 +1,22 @@
+"use strict";
+
+if (!"class") {
+    class Person {
+        constructor(name) {
+            this.name = name;
+        }
+        sayHi() {
+            console.log(this.name);
+        }
+    }
+}
+else {
+    async function Person(name) {
+        await (new Promise(resolve => setTimeout(resolve, 200)));
+        return `Hi, ${name}.`;
+    }
+}
+let alice = new Person("Alice");
+alice.sayHi()
+   .then(result => console.log(result))
+   .catch(error => console.error(error));

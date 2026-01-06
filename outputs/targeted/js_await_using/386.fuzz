@@ -1,0 +1,2 @@
+"use strict";
+"let x = 0; function* foo() { while (true) yield x++; } foo().next().value = 10; console.log(x);";

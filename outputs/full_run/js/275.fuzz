@@ -1,0 +1,30 @@
+"use strict";
+let result = Math.random();
+console.log(1);
+result = Math.random();
+if (result > 50)
+  result = 0;
+else {
+  result = Math.random();
+}
+console.log(2, result, result > 50);
+ 
+"use strict";
+let result = Math.random();
+console.log(1);
+let result1 = result;
+result = 0;
+result = 0;
+result = 0;
+result = 0;
+result = result1;
+console.log(2, result, result > 50);
+ 
+"use strict";
+console.log(1);
+let result = Math.random();
+result = Math.random();  
+console.log(2, result);
+result = Math.random();  
+result = result * 0;  
+console.log(3, result);

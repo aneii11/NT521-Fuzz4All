@@ -1,0 +1,39 @@
+
+    return result;
+};
+const func2 = (x, y)=>{
+    let {
+        a: {
+            c,
+            d = 'a',
+            e: [
+                f,
+               ...g
+            ],
+        },
+        h: 4,
+       ...i
+    } = x;
+    i.j.k.b = y;
+    let n = [
+       ...x,
+       ...y,
+       ...i.j.k
+    ];
+    if (window) {
+        let c = 1;
+        let d = new Promise(r=>setTimeout(()=>{
+            let a = 2, b = 3;
+            r(c);
+        }, 300));
+        return d.then(()=>{
+            console.log(i, n);
+        });
+    } else {
+        let a = 2, b = 3;
+        console.log(a, b);
+    }
+};
+export {
+    func2 as func3,
+};

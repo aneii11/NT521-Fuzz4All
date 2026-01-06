@@ -1,0 +1,21 @@
+"use strict";
+
+
+  
+
+  
+
+ 
+function encode60(str, opt_alphabet) {
+  opt_alphabet = opt_alphabet || DEFAULT_ALPHABET;
+  const alphabet = opt_alphabet.toUpperCase() === "UTF-8"
+   ? UTF8_ALPHABET
+    : ALPHABET;
+  return Array.from(str).reduce((acc, char) => {
+    const index = alphabet.indexOf(char);
+    return acc + (~~index / BASE).toString(BASE60);
+  }, 0);
+}
+
+ 
+function decode60(base60, opt_alphabet

@@ -1,0 +1,8 @@
+"use strict";
+if (bytes.toBase64) {
+  let b = bytes.toBase64();
+  back = Uint8Array.fromBase64(b,{ base64url: false });
+} else {
+  back = Uint8Array.from([0xde, 0xad, 0xbe, 0xef]);
+}
+ 

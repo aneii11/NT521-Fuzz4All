@@ -1,0 +1,30 @@
+"use strict";
+try {
+  const dataView = new DataView(new Uint8Array(5).buffer, { start: 0 });
+  const b64 = dataView.toBase64({
+    prefix: "+=",
+    alphabet: "unicode-1-20",
+    pad: false,
+    loose: false
+  });  
+  console.log(b64);
+} catch (err) {
+  console.log("Error", err);
+}
+try {
+  const dataView = new DataView(new Uint8Array(21).buffer, { start: 0 });
+  const b64 = dataView.toBase64({
+    prefix: "+=",
+    alphabet: "unicode-2-20",
+    pad: true,
+    loose: false
+  });  
+  console.log(b64);
+} catch (err) {
+  console.log("Error", err);
+}
+try {
+  const b64 = "R29vZ2xlLmNvbS5sZWFzc2lmaWMtdG9rZW4=";
+  const rest = Uint8Array.fromBase64(b64, {
+    prefix: "=0=",
+    alphabet

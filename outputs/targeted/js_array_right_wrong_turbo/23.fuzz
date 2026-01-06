@@ -1,0 +1,13 @@
+'use strict';
+
+let f;
+f = function*() {
+  while (true) yield 1;
+};
+print((yield f()) + "");
+%OptimizeFunctionOnNextCall(f);
+print((yield f()) + "");
+%PrepareFunctionForOptimization(f);
+for (let d8 = 92; d8--) %PrepareFunctionForOptimization(f);
+for (let f = 100; f--;) f(d8-- & d8);
+print(d8);

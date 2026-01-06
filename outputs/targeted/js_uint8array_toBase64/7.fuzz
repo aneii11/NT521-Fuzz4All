@@ -1,0 +1,30 @@
+"use strict";
+
+
+const Uint8ArrayBase64 = {
+	 
+	toBase64(bytes, options = {}) {
+		 
+		const buffer = new Uint8Array(bytes);
+
+		 
+		const pad = "pad" in options? options.pad : true;
+		const loose = "loose" in options? options.loose : false;
+
+		 
+		let padLength = pad? (~~(options.pad? (pad * 6) : (2 * 6) / (options.alphabet? 2 : 1))) : 0;
+		let b64 = Array.from(new Uint8Array(buffer.byteLength + padLength));
+
+		 
+		let a = 0;
+		for (let i = 0; i < buffer.byteLength; i++) {
+			 
+			let c = buffer[i];
+			if (loose && c > 126 && c < 256) break;
+			switch (options.alphabet) {
+				 
+				case "ascii":
+					let ascii = c < 128? c : String.fromCharCode(c + 192);
+					b64[a++] = ascii;
+					continue;
+				 

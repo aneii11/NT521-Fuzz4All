@@ -1,0 +1,10 @@
+"use strict";
+console.log("World");
+console.x = { [String.prototype.padEnd]: "hi" };
+console.x = [0, 1, 2, 3, 0, 1, 2, "", ""];
+console.x = { x: true, y: false };
+console.x;
+console.x = {};
+console.x = { a: 123, b: false };
+console.x;
+ 

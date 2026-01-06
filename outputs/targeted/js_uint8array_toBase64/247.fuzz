@@ -1,0 +1,6 @@
+"use strict";
+const data = Uint8Array.from("somedata", { encoding: 'utf-8' });
+const b64 = data.toBase64();
+const back = Uint8Array.fromBase64(b64);
+
+*/

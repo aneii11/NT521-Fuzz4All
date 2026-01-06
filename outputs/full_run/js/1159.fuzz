@@ -1,0 +1,6 @@
+"use strict";
+"use future syntax";
+console.log("World");
+ 
+"use strict";
+console.log("World");

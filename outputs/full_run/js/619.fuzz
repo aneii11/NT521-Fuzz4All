@@ -1,0 +1,53 @@
+"use strict";
+let f = "false";
+let g = "true";
+let h = "1";
+let i = "3";
+print(f && g);
+console.log(!!"false");
+print(!!"true");
+console.log(!!"1");
+print(!!"3");
+console.log(!!"6 + 5");
+ 
+"use strict";
+let j = new Object();
+let k = new Object();
+j.name = "Sir";
+console.log(j.name);
+console.log(j instanceof Object);
+console.log(Object.keys(j));
+console.log(Object.values(j));
+j.name = "Bart"
+console.log(j.name);
+console.log(j instanceof Object);
+console.log(Object.keys(j));
+console.log(Object.values(j));
+ 
+"use strict";
+class Bart {
+	constructor() {
+		this.name = "Sir";
+	}
+	sayName() {
+		return this.name;
+	}
+	sayGoodBye() {
+		return "Bart, thank you for calling!";
+	}
+}
+k = new Bart();
+console.log(k.sayGoodBye());
+console.log(k.sayName());
+ 
+ 
+ 
+ 
+ 
+let hello = import("./hello.js");
+console.log(hello.sayGoodBye());
+let helloFunction = () => import("./hello.js");
+console.log(helloFunction().sayGoodBye());
+ 
+ 
+/*

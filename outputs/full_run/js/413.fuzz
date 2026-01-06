@@ -1,0 +1,4 @@
+"use strict";
+let i = 0;
+let x = 2;
+console.log(x, addNumbers(x, timesTwo()), addNumbers(addNumbers(addNumbers(x, timesTwo()), addNumbers(x, timesTwo())), addNumbers(addNumbers(addNumbers(x, timesTwo()), addNumbers(x, timesTwo())), addNumbers(x, timesTwo()))));

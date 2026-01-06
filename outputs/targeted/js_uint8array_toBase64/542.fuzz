@@ -1,0 +1,21 @@
+"use strict";
+"use asm";
+const buffer = new ArrayBuffer(6);
+const [ptr] = @llvm.memcpy(buffer, @intToPtr(*const i8, 0xDEADBEEFL), 8);
+llvm.free(ptr);
+const dataView = new DataView(buffer);
+console.log(dataView.getUint8(0).toString());
+ 
+"use strict";
+'use asm';
+const buffer = new ArrayBuffer(8);
+const [ptr] = @llvm.memcpy(@intToPtr(*const i8, buffer), @intToPtr(*const i8, 0xDEADBEEFL), 8);
+llvm.free(ptr);
+const dataView = new DataView(buffer);
+console.log(dataView.getUint32(0, true).toString(16));
+"use asm";
+/* **Hexadecimal Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+|

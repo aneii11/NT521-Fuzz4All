@@ -1,0 +1,92 @@
+'use strict';
+
+ 
+var o = {
+  valueOf: function () {
+    return this.value;
+  },
+  toString: function () {
+    return this.value;
+  }
+};
+
+ 
+var v = new World(); o.valueOf.toString();
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+var o = { p1: 1, p2: 2 };
+var d = Object.create(o);
+d.toString() === o.toString();
+
+ 
+o;
+var proto = Object.getPrototypeOf({});
+proto;
+proto === Object.prototype;
+o.constructor
+
+ 
+function getOwnProp(obj, name) {
+    if (!obj) {
+      throw new TypeError('Object.getOwnPropertyDescriptor called on null or undefined');
+    }
+    if (Object.prototype.hasOwnProperty.call(obj, name)) {
+      return Object.getOwnPropertyDescriptor(obj, name);
+    } else {
+      var desc = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(obj), name);
+      return desc? Object.getOwnPropertyDescriptor(obj, name) : false;
+    }
+  }
+  
+  function ownPropDesc(desc, prop) {
+    desc.enumerable = desc.enumerable || false;
+    desc.configurable = desc.configurable || false;
+    desc.writable = desc.writable || false;
+    Object.defineProperty(desc, prop, desc);
+  }
+  var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
+
+var desc = getOwnPropertyDescriptor({value: "abc"}, 'length');
+desc;
+desc.value
+
+ 
+o;
+var d = Object.create(o, {"key": {"value": 0}});
+d;
+d.key.valueOf();
+d.key.valueOf();
+
+Object.create;  
+
+ 
+
+var target = { a: 1 };
+var sources = [{ b: 2 }, { c: 3 }];
+
+Object.assign.bind({}, target);   
+
+ 
+Object.keys(new Object()).join("");  
+Reflect.ownKeys(new Object());  
+Reflect.ownKeys(new Object()).join("");  
+Reflect.ownKeys(new Object()).forEach(function (key, i) {
+  console.log(key, i);
+});  
+Reflect.ownKeys(new Object()).forEach(function (key) {
+  console.log(key);
+});  
+Reflect.ownKeys(o).join("");  
+
+ 

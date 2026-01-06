@@ -1,0 +1,22 @@
+'use strict';
+if (typeof Array.prototype.pop == "undefined") {
+    (function() {
+        function f() {
+            var i = -1, j, k;
+            while (i >= 0) {
+                if (Array.prototype.pop.call(++k) > [])
+                    i = -1;
+                ++i;
+            }
+            return i
+        }
+        var i;
+        for (i = 0; ; ++i) {
+            j = f();
+            j = f();
+            if (j > 15)
+                continue;
+            return j
+        }
+    })();
+}

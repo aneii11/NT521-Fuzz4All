@@ -1,0 +1,20 @@
+"use strict";
+var c = new Map(), d = {}, e = Symbol("x");
+c.set(Symbol.for("x"), Symbol("x"));
+c.set("x", e);
+c.set(Symbol("x"), e);
+c.set(e, 1337);
+c.has(e);
+c.keys();
+c.set("x", e);
+c.set("x", 5);
+c.values();
+c;
+map.forEach(function(v) {
+  console.dir(v);
+});
+map.set("a", 5);
+map.get("a");
+map.delete("a");
+map.has("a");
+map.get("a");

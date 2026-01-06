@@ -1,0 +1,12 @@
+
+console.log('Hello, JavaScript!');
+/* Please create a short program to show the difference between the following:
+1. let x = 10;
+2. var x = 10;
+Write your code below this comment: */
+var name2 = "John";
+var age2 = 22;
+console.log(firstName + "\u2265 name");
+var firstName = "John";
+var lastName = "Doe";
+var age = 22;

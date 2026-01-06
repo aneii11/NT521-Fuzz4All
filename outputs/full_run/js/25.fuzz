@@ -1,0 +1,24 @@
+"use strict";
+(function() {
+  const myNum = 10;
+  const fct = function(a, b) {
+    return a + b
+  };
+  const result = fct(myNum, 10);
+  console.log(result)
+}());
+ 
+ 
+0 && (console.log("Success"), Math.pow(2, 31));
+ 
+ 
+ 
+ 
+"use strict";
+ 
+(function() {
+  eval("let x = 100; console.log(x + 10)");
+  console.log(x);  
+  console.log(y);  
+})();
+ 

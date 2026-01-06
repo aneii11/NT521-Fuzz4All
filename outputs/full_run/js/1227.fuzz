@@ -1,0 +1,13 @@
+"use strict";
+console["x"] = [];
+console.log("Hello");
+console.log("X");
+console.x = 4;
+console.log(" World");
+```
+
+# License
+
+- <https: 
+
+  - © <NAME>, 2022

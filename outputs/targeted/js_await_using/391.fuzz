@@ -1,0 +1,22 @@
+"use strict";
+async function gen() {
+    var d;
+    do {
+        d = 2;
+    } while (d < 5);
+    await using ( var _1 = (void 0), _2 = (async () => {
+        await d = d++;
+    })()) {
+    }
+    await while (d < 5) {
+    }
+}
+ 
+"use strict";
+async function gen() {
+    const a = 2;
+    let b;
+    while (++b < 3) {
+    }
+    await d = a++;
+}

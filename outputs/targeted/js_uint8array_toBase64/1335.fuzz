@@ -1,0 +1,8 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from(atob(""));
+  console.log(String.fromCharCode(...new Uint8Array(bytes.toBase64({ alphabet: "base64url" })))));
+} catch (err) {
+  console.error("Error", err);
+}
+ 

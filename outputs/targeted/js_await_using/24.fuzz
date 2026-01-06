@@ -1,0 +1,7 @@
+"use strict";
+
+var a = await (async () => {
+    return await (async () => {
+        await new Promise((res) => res(false));
+    });
+})();

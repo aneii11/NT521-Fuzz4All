@@ -1,0 +1,19 @@
+"use strict";
+
+
+console.log("Hello world!");
+
+ 
+
+ 
+
+ 
+function yearTo2digitValue(year) {
+  if (Number.isNaN(year)) {
+    return 'null';
+  } else {
+    return year.toString().padStart(2, '0');
+  }
+}
+
+console.log(yearTo2digitValue("12"));

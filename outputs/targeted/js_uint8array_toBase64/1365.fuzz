@@ -1,0 +1,19 @@
+"use strict";
+console.log("Hello world");
+ 
+/* * **JSBase64 (Browser) API**
+
+- The `window.btoa()` and `window.atob()` JavaScript APIs are similar to the built-in `JavaScript Object Notation (JSON) Base64 Encoder` and `JavaScript Object Notation (JSON) Base64 Decoder`.  
+* https: 
+
+- When using the `window.atob()` JavaScript API, the input can be any type of binary data.  
+* https: 
+
+- Consider using the `window.btoa()` JavaScript API.  
+* https: 
+
+- Consider using the `window.btoa()` JavaScript API.  
+* https: 
+
+- `window.btoa()` and `window.atob()` are widely supported by modern web browsers and are the preferred base64 encoding and decoding tools.  
+* https: 

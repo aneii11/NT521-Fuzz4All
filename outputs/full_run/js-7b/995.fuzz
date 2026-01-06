@@ -1,0 +1,11 @@
+
+const a = [1,2,3,4,5],
+      b = a.map(v => v*v),
+      c = a.filter(v => v > 2),
+      d = a.any(v => v > 2),
+      e = a.reverse(),
+      f = b.join(''),
+      g = c.toString();
+
+if (f === e.toString() && d) showResult(true);
+else showResult(false);

@@ -1,0 +1,18 @@
+"use strict";
+function base642raw(input) {
+	 
+}
+
+"use strict";
+function raw2base64(input) {
+	 
+}
+"use strict";
+function base642hex(input) {
+	 
+}
+
+"use strict";
+function hex2base64(input) {
+	 
+}

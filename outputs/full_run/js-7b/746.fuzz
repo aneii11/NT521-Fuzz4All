@@ -1,0 +1,49 @@
+
+var greetings = 'Hello, stranger!';
+const greeting = 'Hello, stranger!';
+// console.log(greetings.length); // length returns a number
+// console.log(greetings === greeting); // strings are immutable, you can't change them
+// console.log(Array(4).fill('foo').join('')); // array.fill('foo') sets all the elements of an array to "foo"
+// console.log([].push(1, 2, 3)); // push adds an element or elements to an array and returns the new length of the array
+// console.log([].unshift(4, 3, 2, 1)); // unshift() adds elements at the beginning of an array and returns the new length of the array
+// console.log(greetings.split(',')); // split("") splits a string by a given separator and returns the array
+// console.log(greetings.includes('stranger'));
+// console.log(`${Math.PI}`);
+// console.log(`${Math.PI}` === `${Math.PI}`);
+// console.log(`${Math.PI}`!== `${Math.PI}`);
+// Math.PI % 2 // => 1.4901559430854456e-8
+// console.log(greetings.padStart(1));
+// for (let i = 1; i <= 5; i++) {
+//   console.log(`${greetings.padStart(i)}`); // padStart() adds a specified string to the beginning of a string until the resulting string reaches the specified length
+// }
+// console.log(`${greetings.padEnd(10)}`); // padEnd() adds a string to the end of a string until the resulting string reaches its desired length
+// const num1 = Math.round(Math.random() * 100);
+// const num2 = Math.round(Math.random() * 100);
+// console.log(Math.min(num1, num2));
+// console.log(Math.max(num1, num2));
+// console.log(num1 + num2 === 2 * num2 + num1); // this is false! Why?
+// console.log(num1 * num2 === 2 * num1 * num2); // this is true!!!
+// console.log(`num1: ${num1}, num2: ${num2}`)
+// console.log(`${greetings}`.length);
+// console.log(greetings.length); // length() is not the same as length, length() gets the length of string *representation*, whilst length gets the length of the string *reference*
+// const str1 = `My name is `;
+// const str2 = `stranger.`;
+// const greetings1 = str1.concat(str2); // concat() accepts any number of arguments, it joins them together into one new string
+// const greetings2 = `${str1}${str2}`; // use backtick-quotes for string literals which include interpolated values
+// console.log(greetings1);
+// console.log(greetings2);
+// const [one, two,...arr] = "one two three four five six seven";
+// console.log(one, two, arr);
+// console.log([...arr].reverse().join(' '));
+// console.log("one".padStart(3, "0")); // "00one"
+// ["apple", "mango", "banana"].includes("pim");
+// const fruits = ["apple", "mango", "banana"]; // you can also use var and let within a function scope
+// console.log(fruits.shift());
+// fruits.push("grape");
+// [apple, mango].unshift("peach");
+// fruits.splice(1, 0, apple); // adds "apple" to "mango" at index 1
+// (apple, mango).splice(1, 0, "orange"); // adds "orange" to "mango" at index 1
+// fruits.splice(0, 2, mango, apple); // adds "apple" and "mango" to the beginning of the array (at indices 0 and 1)
+// ["apple", "mango", "peach", "orange"].splice(0, 1, orange, banana);
+// console.log(fruits);
+// const myFruits = new Array(...fruits); // Array constructor takes iterable argument which has length property and

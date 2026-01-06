@@ -1,0 +1,12 @@
+'use strict';
+var s = [];
+for (var i = 0; i < 5; i++) {
+  s[i] = i;
+}
+ 
+ 
+s[0] = 0.9;
+f(s);
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'for in (ES6-like)');
+ 

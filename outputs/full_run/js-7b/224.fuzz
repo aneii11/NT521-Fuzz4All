@@ -1,0 +1,15 @@
+
+    /*Array.prototype.findLastIndex = function(callback, thisArg) {
+    for (let i: number = this.length - 1; i >= 0; i--) { //start from end
+      if (callback.call(thisArg?? this, this[i], i, this)) {
+        return i;
+      }
+    }
+    return -1;
+  };
+//example
+let array: Array<number> = [3, 7, 4];
+let result:number =  array.findLastIndex((e: number) => e > 5); //7 6 -1 
+//or 
+let people: Array<{name: number}> = [{name: 23}, {name: 7}, {name: 5}, {name: 10}];
+let result2: number | undefined = people.findLastIndex(({name}) => name > 3); //10*/

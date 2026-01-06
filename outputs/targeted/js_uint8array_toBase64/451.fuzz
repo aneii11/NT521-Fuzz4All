@@ -1,0 +1,24 @@
+"use strict";
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+const padding = "=";
+const encode = (bytes) => {
+    const arr = new Uint8Array(bytes);
+    let totalpad = padding.repeat(Math.ceil((arr.length + padding.length) / 3) * 4 - arr.length);
+    const result = new Uint8Array(arr.length * 4 / 3 + totalpad.length);
+    for (
+        let ii = 0;
+        padding.length < arr.length &&
+        (padding.length < result.length + totalpad.length ||!result[0]);
+        ++ii
+    ) {
+        result[ii] = padding.charCodeAt(++arr.length);
+    }
+    console.log(result);
+    return result;
+};
+{
+    console.log(encode("hello"));
+}
+ 
+"use strict";
+const bytes = [239, 187, 191, 13, 100, 101, 119, 32, 119, 117, 116

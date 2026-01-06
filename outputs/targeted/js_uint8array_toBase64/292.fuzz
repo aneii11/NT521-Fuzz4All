@@ -1,0 +1,35 @@
+"use strict";
+function mutate() {
+    toBase64();
+    decodeBase64();
+    fromBase64();
+}
+function decodeBase64() {
+    const decoder = new TextDecoder("UTF-8");
+    const string = decoder.decode(toBase64());    
+    console.log(`decoded: ${string}`);
+}
+function fromBase64() {
+    const decoder = new TextDecoder("UTF-8");
+    const data = decoder.decode(fromBase64());    
+    console.log(`fromBase64: ${data}`);
+}
+```
+
+## <a name="security"></a>Security Considerations
+
+**Using unsafe `Uint8Array` methods**  
+Unsafe methods can change the layout of the underlying buffer without security warnings.  Consider using a different library with better security.  Some unsafe methods that need to be safe to use in production apps:
+
+- `new Uint8Array(len)`  
+- `Array.of(element, element)`  
+- `Uint8Array.from()`  
+- `Uint8Array.of()`  
+- `Uint8Array.prototype.set()`  
+- `Uint8Array.prototype.fill()`
+
+**Browser-controlled `Uint8Array`s**  
+You should not include `new`ed `Uint8Array`s in your app.  Only use `Uint8Array`s which were created by other JS libraries or APIs.
+
+**Using `Uint8Array` constructor**  
+Since the `Uint8Array` constructor is a special function in JavaScript, there is no security risk to not use this constructor.

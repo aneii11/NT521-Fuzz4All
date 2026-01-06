@@ -1,0 +1,2 @@
+"use strict";
+"function* gen() { let d = 0; for (;;) yield d++ + 1; yield* g(d++); try { yield* g(d++); } finally { yield d++; }; const f = d++;;";

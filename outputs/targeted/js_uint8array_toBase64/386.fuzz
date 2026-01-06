@@ -1,0 +1,51 @@
+"use strict";
+
+function Base64Error() {
+    Error.apply(this, arguments);
+}
+Base64Error.prototype = new Error();
+Base64Error.prototype.constructor = Base64Error;
+
+const ERR_MISSING_ALGO = "To convert a Uint8Array to a Base64 string you must specify an alphabet";
+function errMissingAlphabet() {
+    throw new RangeError(ERR_MISSING_ALGO);
+}
+
+function base64stringToBytes(str) {
+    let buff = [];
+    for (let i = 0; i < str.length; i += 4) {
+        let code = parseInt(str.substring(i, i + 4), 16);
+        if (code < 0x80) {
+            buff.push(code);
+        } else {
+            if (i + 1 == str.length) {
+                buff.push(code >> 2);
+            } else {
+                if (i + 2 == str.length) {
+                    buff.push((code >> 2) | 0x40);
+                    buff.push(((code & 0x3f) << 4));
+                } else {
+                    throw errMissingAlphabet();
+                }
+            }
+        }
+    }
+    return new Uint8Array(buff);
+}
+ 
+function Uint8ArrayfromBase64url(base64url) {
+    let u8array = base64ToBytes(base64url);
+    let u8arr = toUint8Array(u8array);
+    let asciiStr = toASCIIString(u8arr);
+    u8arr = null;
+    return asciiStr;
+}
+ 
+function Uint8ArrayfromBase64(base64, options) {
+    if (typeof Base64Decode === "function") {
+        let u8array = base64Bytes(base64);
+        return toUint8Array(u8array, options);
+    }
+    let b = base64Bytes(base64),
+        buff = [];
+    for (let n = 0, i = 0, l =

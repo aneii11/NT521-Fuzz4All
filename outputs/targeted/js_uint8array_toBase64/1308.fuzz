@@ -1,0 +1,10 @@
+"use strict";
+try {
+  const bytes = Uint8Array.from("こんにちは世界!".split(""));
+  bytes[0] = 0xe7;
+  const b64 = bytes.toBase64();
+  console.log(String.fromCharCode(...new Uint8Array(atob(b64))));  
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 

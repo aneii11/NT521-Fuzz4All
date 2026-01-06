@@ -1,0 +1,6 @@
+"use strict";
+let bytes = "3q2+7w==";  
+while(bytes.includes('=')) {
+  bytes = bytes.replace(/=/g, '_');
+}
+console.log(bytes);

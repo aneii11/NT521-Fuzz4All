@@ -1,0 +1,9 @@
+;
+    if (text.length) {
+        const div = document.createElement('div');
+        div.innerHTML = text;
+        return div;
+    }
+  };
+
+export default js;

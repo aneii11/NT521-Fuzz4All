@@ -1,0 +1,79 @@
+;
+}
+export function returnCodeSnippet(
+    language: 'CSS3' | 'HTML5' | 'JSON' | 'Markdown' | 'JS' | 'TypeScript',
+) {
+    function getLineIndentation(originalCode: string) {
+        let minIndentation = -1;
+        for (const line of originalCode.split('\n').map(String)) {
+            if (line.trim().length > 0) {
+                const indentation = line.search(/\S/);
+                if (minIndentation === -1 || indentation < minIndentation) {
+                    minIndentation = indentation;
+                }
+            }
+        }
+        return minIndentation;
+    }
+
+    function indent(originalCode: string, indentation: number) {
+        let indentedCode = '';
+        for (let line = 0; line < originalCode.split('\n').length; line++) {
+            indentedCode +=
+               ''
+                   .repeat(indentation) +
+                originalCode.split('\n')[line]?.trimLeft() +
+                (line < originalCode.split('\n').length - 1? '\n' : '');
+        }
+
+        return indentedCode;
+    }
+
+    switch (language) {
+        case ('CSS3'):
+            let indentationValue = getLineIndentation(code);
+            if (indentationValue === -1 || indentationValue < 0) {
+                indentationValue = 0;
+            }
+            const indentedCode: string  = indent(code, indentationValue);
+            return {
+                success: true,
+                value:  indentedCode,
+            };
+        case ('HTML5'):
+            return {
+                success: true,
+                value: '   '+ code,
+            };
+        case ('JSON'):
+            return {
+                success: true,
+                value:'\n' + indent(code, 2),
+            };
+        case ('Markdown'): return {
+            success: true,
+            value: code
+        };
+        case ('JS'): {
+            indentationValue = getLineIndentation(code);
+            if (indentationValue === -1 || indentationValue < 0) {
+                indentationValue = 0;
+            }
+            const indentedCode = indent(code, indentationValue);
+            return {success: true,
+                value: indentedCode};
+        }
+        case ('TypeScript'):
+            indentationValue = getLineIndentation(code);
+            if (indentationValue === -1 || indentationValue < 0) {
+                indentationValue = 0;
+            }
+            const indentedCode: string = indent(code, indentationValue);
+            return {
+                success: true,
+                value: indentedCode
+            };
+        default:
+            return {success: false};
+    }
+}

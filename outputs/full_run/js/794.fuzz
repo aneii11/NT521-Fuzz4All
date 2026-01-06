@@ -1,0 +1,52 @@
+"use strict";
+ 
+let x = "";
+switch(typeof x) {
+  case "boolean":
+    console.log("Boolean");
+    x = 1;
+    console.log(x + " ====" + true);
+    x = false;
+    console.log(x + " ====" + false);
+    x = undefined;
+    console.log(x + " ====" + undefined);
+    break;
+  case "number":
+    console.log("Number");
+    x = 1;
+    console.log(x + " ====" + true);
+    x = 0;
+    console.log(x + " ====" + false);
+    x = undefined;
+    console.log(x + " ====" + undefined);
+    break;
+  case "string":
+    console.log("String");
+    x = "";
+    console.log(x + " ====" + true);
+    x = "x";
+    console.log(x + " ====" + false);
+    x = undefined;
+    console.log(x + " ====" + undefined);
+    break;
+  case "symbol":
+    console.log("Symbol");
+    x = Symbol("bar");
+    console.log(x + " ====" + true);
+    x = Symbol("bar");
+    console.log(x + " ====" + false);
+    x = undefined;
+    console.log(x + " ====" + undefined)
+    break;
+  case "object":
+    console.log("Object");
+    x = {0: x, 1: 2};
+    console.log(x + " ====" + true);
+    x = Object();
+    console.log(x.valueOf() + " ====" + true);
+    delete x.0;
+    console.log(x + " ====" + false);
+    x = new Function(["return x"]);
+    console.log(x + " ====" + true);
+    break;
+}

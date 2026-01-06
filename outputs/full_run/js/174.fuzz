@@ -1,0 +1,10 @@
+"use strict";
+let result5 = Math.random();
+result5 = result6 + result3;
+console.log(result5);
+let result7 = Math.random();
+result7 = Number.isInteger(result3);
+console.log(result7);
+let result = Math.random();
+result = isNaN(result);
+console.log(result);

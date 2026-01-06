@@ -1,0 +1,14 @@
+"use strict";
+let aSymbol = Symbol();
+let result = Math.random();
+aSymbol.a = 1;
+console.log(aSymbol.a);
+console.log(result.a);
+ 
+"use strict";
+let aSymbol = Symbol();
+let result = Math.random();
+aSymbol = aSymbol.a = 1;
+console.log(aSymbol);
+console.log(result);
+ 

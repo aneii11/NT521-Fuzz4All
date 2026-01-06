@@ -1,0 +1,61 @@
+"use strict";
+ 
+b = 13;
+console.log(a, b);
+if ((a!== 10)) {
+  console.error("Failure: The number is not yet mutable.");
+}
+ 
+console.log(a, b);
+ 
+b = 0;
+a = 0;
+console.log(a, b);
+ 
+console.log(a, b);
+ 
+console.time("Waiting for first write");
+setTimeout(() => a += 1, 1000);
+console.timeEnd("Waiting for first write");
+ 
+console.time("Waiting for first read");
+a = (function () {
+  process.nextTick(() => {
+    a++;
+  });
+})();
+console.timeEnd("Waiting for first read");
+ 
+console.time("Waiting for second write");
+b = 0;
+a = 1;
+process.nextTick(() => {
+  b += 1;
+  a += 1;
+});
+process.nextTick(() => {
+  b += 1;
+  a += 1;
+});
+console.timeEnd("Waiting for second write");
+ 
+console.time("Waiting for second read");
+a = 0;
+b = 10;
+process.nextTick(() => {
+  a += 1;
+  b += 2;
+});
+process.nextTick(() => {
+  a += 1;
+  b += 15;
+});
+process.nextTick(() => {
+  a += 1;
+  b += 100;
+});
+console.timeEnd("Waiting for second read");
+ 
+console.log(a, b);
+ 
+console.

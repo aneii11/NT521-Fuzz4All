@@ -1,0 +1,158 @@
+
+
+(()=>{
+  // Arrow functions 
+  var arr = [1, 2, 4, 8, 16, 32],
+    doubleArr = arr.map(num => { return 2 * num});
+  console.log(doubleArr);
+  doubleArr = arr.map(num => 2 * num);
+  console.log(doubleArr);
+
+  // Classes with inheritance
+  class Shape {
+    constructor(name) {
+      this.name = name;
+      this.sayName = this.sayName.bind(this);
+    }
+  
+    sayName() {
+      console.log(this.name);
+    }
+  }
+  
+  class Cube extends Shape {
+    constructor(size) {
+      super("cube");
+      this.size = size;
+    }
+  
+    saySize() {
+      console.log(this.size);
+    }
+  }
+  
+  let myCube = new Cube(10);
+  myCube.sayName();
+  myCube.saySize();
+
+  // Function*
+  function* iterate() {
+    for (let x = 1; x <= 5; x++) {
+      yield x;
+    }
+  }
+  let iterator = iterate();
+  console.log(iterator.next());
+  console.log(iterator.next());
+  console.log(iterator.next());
+  console.log(iterator.next());
+
+  for (let value of [4, 2, 0, 1]) {
+    console.log(value * 2);
+  }
+
+  // Generators
+  function generate() {
+    yield 1;
+    yield 2;
+    yield 3;
+  }
+  
+  for (let value of generate()) {
+    console.log(value);
+  }
+
+  // Async/Await
+  let promise = new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve('Async task is done');
+    }, 1000);
+  });
+
+  async function asyncTask() {
+    let response = await promise;
+    console.log(response);
+  }
+
+  asyncTask();
+
+  // Top-level await
+  // const promise1 = init();
+  // const promise2 = secondInit();
+  // const promise3 = thirdInit();
+  // const all = await Promise.allSettled([promise1, promise2, promise3]);
+  // console.log(all);
+  
+  async function init () {
+    const promise2 = secondInit();
+    const promise3 = secondInit();
+    const all = await Promise.allSettled([promise2, promise3]);
+    console.log(all);
+  }
+  
+  async function secondInit () {
+    const promise3 = thirdInit();
+    const all = await Promise.allSettled([promise3]);
+    console.log(all);
+  }
+  
+  function thirdInit () {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve("Third init done");
+      }, 1000);
+    });
+  }
+
+  /**
+   * const promise1 = init();
+   * const promise2 = secondInit();
+   * const promise3 = thirdInit();
+   * */
+  
+  // Map
+  // const map = new Map();
+  // console.log(map.size);
+  // map.set("some key", "some value");
+  // map.set("some key", "some new value");
+  // console.log(map.get("some key"));
+  // console.log(map.size);
+
+  // Set
+  // const set = new Set();
+  // set.add(1).add(3).add(5).add(6);
+  // set.add(1).add(2).add(4).add(5).add(6);
+  // console.log(set);
+
+  // WeakMap
+
+  // WeakSet
+  // const ws = new WeakSet();
+
+  // FinalizationRegistry
+
+  // Promises
+  // Promise.allSettled().then(response => {
+  //   console.log(response);
+  // });
+  
+  // Symbols
+
+  // Error handling
+  // Error.cause
+
+  // Memory & concurrency
+
+  // Iterators
+
+  // Modules
+
+  // RegEx
+
+  // Rest/Spread
+  // const array = [1, 2, 3, 4, 5, 6];
+  // const [first,...arrayTail] = array;
+  // console.log(first);
+  // console.log(arrayTail);
+  // console.log(...array);
+})();

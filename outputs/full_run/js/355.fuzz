@@ -1,0 +1,10 @@
+"use strict";
+const hello = greetV8();
+const msg = "V8 works great!";
+const replacer = function(val, key, holder) {
+  if (typeof val === "string") {
+    return `Hello ${key}!`;
+  }
+  return val;
+};
+alert(`${hello}\n${msg}\n${JSON.stringify(replacer, null, 2)}`);

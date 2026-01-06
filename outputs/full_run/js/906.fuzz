@@ -1,0 +1,81 @@
+"use strict";
+a = 10;
+b = 17;
+c = 11;
+d = 17;
+console.log(a, b, c, d);
+"use strict";
+{
+  "use strict";
+   
+  class A {
+    constructor(x) {
+      this.x = x;
+    }
+  }
+  c = new A(12);
+  d = new A(17);
+  console.log(c === d);
+   
+  function gen() {
+    return new Promise(function(resolve) {
+      setTimeout(resolve, 1_000);
+    });
+  }
+  function delay() {
+    return new Promise((resolve) => setTimeout(resolve, 1_000));
+  }
+  async function runAsync() {
+    try {
+      let {value} = await gen();
+      console.log(value == "Hello");
+      let value2 = await delay();
+      console.log(value2 == "Hello");
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  runAsync();
+  async function awaitAsync() {
+    let {value} = await gen();
+    console.log(value == "Hello");
+    let value2 = await delay();
+    console.log(value2 == "Hello");
+  }
+  awaitAsync();
+  console.log(a);
+  console.log(b);
+  console.log(c);
+  console.log(d);
+  console.log(c.constructor);
+  console.log(d.constructor);
+   
+  var x = {a: 12, b: true},
+      y = ({a: 24});
+  function getFn(obj) {
+    if (!(obj instanceof Object))
+      return;
+    return () => obj;
+  }
+  y = new Proxy(y, {
+    get: getFn(x)
+  });
+  y = new Proxy(y, {
+    set: getFn(y)
+  });
+   
+  var iter = {
+    next: function() {
+      return {done: false, value: {x: 1}};
+    },
+    return: function() {
+      return {done: true, value: undefined};
+    }
+  };
+  iter = iter[Symbol.iterator]();
+  console.log(iter.next());
+  console.log(iter.next());
+  console.log(async function gen() {
+    yield 1;
+  })();
+ 

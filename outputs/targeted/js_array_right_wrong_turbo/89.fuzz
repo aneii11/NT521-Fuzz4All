@@ -1,0 +1,83 @@
+'use strict';
+(function() {
+    var i, j, k;
+    function j() {
+        return a
+    }
+    function k() {
+        return m
+    }
+    var a = Array.from([1, 2, 3]), m = a[Symbol.iterator](),
+        a;
+    if ('default'!== o) {
+        var n = Array.prototype = {
+            filter: k,
+            map: k,
+            map: k,
+            sort: k,
+            find: k,
+            findIndex: k,
+            fill: k,
+            forEach: k,
+            some: k,
+            every: k,
+            findKey: k,
+            findLast: k,
+            filter: j
+        };
+        Array.prototype[Symbol.iterator] = k;
+        a = Array.prototype;
+        j = n.filter;
+        a.filter = j;
+        l = Array.prototype.sort;
+        a.sort = l;
+        g = Array.prototype;
+        n.every = function(k) {
+            function l() {
+                var a = g.reduce.apply(g, arguments);
+                i++;
+                return a
+            }
+            function m(t) {
+                return typeof t
+            }
+            function n() {
+                return i
+            }
+            function o() {
+                return m
+            }
+            var p = a.findKey, q = function(t) {
+                t in d || (d[t] = b(p.call(l, t)))
+            }, r = Object(f), s = Object(l), u = k(), v = r[Symbol.iterator](),
+                w = u[Symbol.iterator]();
+            var x = 0, y =!0, z =!1;
+            try {
+                for (;!z &&!(z = (y = v.next()).done &&!w.next().done); z =!1) {
+                    var A = m(o(u(w.next().value, i)));
+                    if (2!== A? f : (g.push(a[x++]), 1 === (i += i) % 2000), A)
+                        return b(A)
+                }
+                return i
+            } catch(B) {
+                return B
+            } finally {
+                try {
+                    z || (w.return())
+                } finally {
+                    if (y && (v = v[Symbol.iterator]()), u = l.prototype[Symbol.iterator](), A = r[Symbol.iterator]())
+                        try {
+                            v.return()
+                        } finally {
+                            if (k.apply(u.next(), []), (A = i) || (a = Object.getOwnPropertySymbols(r))!= u.throw() || (a.splice(0, a.length), a.splice(i << 4), i < a.length >> 2, a.forEach(q), p))
+                                return m(i)
+                        }
+                }
+            }
+        };
+        l = Object(g)[Symbol.iterator];
+        Array.prototype.findLast = k;
+        a = k()
+    } else
+        a = b()
+})();

@@ -1,0 +1,140 @@
+#include <iostream>
+
+#include <fstream>
+#include <sstream>
+
+#include <iomanip>
+#include <ctime>
+#include <functional>
+#include <algorithm>    
+#include <queue>        
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+using namespace std;
+
+ 
+ 
+
+class StringWrapper
+{
+public:
+	StringWrapper(std::string const &value):
+		m_string(value)
+	{}
+
+	 
+	friend bool operator==(const StringWrapper& lhs, const StringWrapper& rhs)
+	{
+		return lhs.m_string == rhs.m_string;
+	}
+	friend bool operator!=(const StringWrapper& lhs, const StringWrapper& rhs)
+	{
+		return!(lhs == rhs);
+	}
+
+	std::string m_string = std::string();
+};
+
+class VectorWrapper
+{
+public:
+	VectorWrapper(std::vector<int> const &value):
+		m_vector(value)
+	{}
+
+	 
+	friend bool operator==(const VectorWrapper& lhs, const VectorWrapper& rhs)
+	{
+		return lhs.m_vector == rhs.m_vector;
+	}
+	friend bool operator!=(const VectorWrapper& lhs, const VectorWrapper& rhs)
+	{
+		return!(lhs == rhs);
+	}
+
+	std::vector<int> m_vector;
+};
+
+int compare_ints(const int lhs, const int rhs)
+{
+	return lhs > rhs;
+}
+
+int main()
+{
+ 
+
+#ifdef DEBUG
+	cout << setw(3) << left << setfill(' ') << "DEBUG is ON" << endl;
+#endif
+
+#ifdef NEW_STYLE_DECLARATION
+	StringWrapper wrapper("Hello World");
+	VectorWrapper vector(10);
+#endif
+
+	StringWrapper wrapper1;
+	StringWrapper wrapper2("Hello World");
+	VectorWrapper vector1;
+	VectorWrapper vector2(4);
+
+	try
+	{
+		wrapper1 = wrapper;  
+
+		 
+		 
+#ifdef NEW_STYLE_DECLARATION
+		vector = vector1;
+#endif
+		cout << "Assignment failed? " << true << endl;
+
+#ifdef NEW_STYLE_DECLARATION
+		vector.m_vector[0] = 3;
+#endif
+		cout << "Assignment failed? " << true << endl;
+	}
+	catch(std::exception const& e)
+	{
+		cout << e.what() << endl;
+		exception_ptr ep(static_cast<std::exception const&>(e));
+		cout << ep.what() << endl;
+	}
+
+	try
+	{
+		 
+		 
+		wrapper1 = wrapper2;
+	}
+	catch(std::exception const& e)
+	{
+		cout << e.what() << endl;
+		exception_ptr ep(static_cast<std::exception const&>(e));
+		cout << ep.what() << endl;
+	}
+#ifdef NEW_STYLE_DECLARATION
+	vector1 = vector2;
+#endif
+	cout << (wrapper1 == wrapper2);
+	 
+
+	try
+	{
+		 
+		 
+	}
+	catch(std::exception const& e)
+	{
+		cout << e.what() << endl;
+		exception_ptr ep(static_cast<std::exception const&>(e));
+		cout << ep.what() << endl;
+	}
+
+	try

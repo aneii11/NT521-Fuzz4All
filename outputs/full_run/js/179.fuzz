@@ -1,0 +1,13 @@
+"use strict";
+if (0) {
+    let result7 = Math.random();
+    if (result7 > 0) {
+         
+    }
+    else {
+        result7 = 0;
+    }
+}
+if (0) {
+    console.log(result7);
+}

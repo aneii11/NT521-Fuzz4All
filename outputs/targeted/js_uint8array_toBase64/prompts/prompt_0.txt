@@ -1,0 +1,38 @@
+/* **Uint8Array Base64 helpers**
+
+| Method | Purpose | Usage example |
+|--------|---------|---------------|
+| `Uint8Array.prototype.toBase64([options])` | Encode a `Uint8Array` to a Base64 string. | `bytes.toBase64()` → `"3q2+7w=="` |
+| `Uint8Array.fromBase64(base64Str [, options])` | Decode a Base64 string to a new `Uint8Array`. | `Uint8Array.fromBase64("3q2+7w==")` → `Uint8Array([0xde, 0xad, 0xbe, 0xef])` |
+
+### Options (optional)
+* **alphabet** → `"standard"` (default) or `"base64url"`.  
+* **pad** → `true` (default) or `false` – whether to add `=` padding (only for standard alphabet).  
+* **loose** → `true` – ignore whitespace or padding mismatches during decoding (recommended for tolerant parsing).
+
+### Typical usage
+```js
+// Encode bytes
+const data = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const b64 = data.toBase64();          // "3q2+7w=="
+
+// Decode bytes
+const decoded = Uint8Array.fromBase64("3q2+7w==");
+
+// Round‑trip a string
+const enc = new TextEncoder();
+const dec = new TextDecoder('utf-8');
+const text = "hello, world";
+const bytes = enc.encode(text);
+const b64str = bytes.toBase64();
+const restored = Uint8Array.fromBase64(b64str);
+console.log(dec.decode(restored));    // "hello, world"
+
+// Base64URL usage
+const urlB64 = data.toBase64({ alphabet: "base64url", pad: false });
+const raw = Uint8Array.fromBase64(urlB64, { alphabet: "base64url", loose: true });
+```
+
+### Error handling */
+/* Please create a very short JavaScript program that uses Uint8Array.prototype.toBase64(), combined with other JS features (TextEncoder/TextDecoder, DataView, etc.) */
+"use strict";

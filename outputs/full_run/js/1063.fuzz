@@ -1,0 +1,64 @@
+"use strict";
+
+
+ 
+class GeneratorClass {
+  constructor(p1) {
+    this.p1 = p1;
+    this.value = undefined;
+  }
+  * [Symbol.iterator]() {
+    if (this.value)
+      throw new TypeError("This generator has already been consumed.");
+    this.value = this.p1();
+    while (true) {
+       let v = this.value;
+       this.value = undefined;
+       yield v;
+    }
+  }
+}
+function generatorMethod() {
+  let i = 1, x = 0;
+  yield () => {
+    x++;
+    if (x > i) {
+      throw new Error("Generator exceeded max depth.");
+    } else {
+      return i;
+    }
+  };
+}
+
+ 
+let a = new GeneratorClass(x => x);
+let iterator = a[Symbol.iterator]();
+
+ 
+let r = iterator.next();
+console.log(r);    
+r = iterator.next();
+console.log(r);
+r = iterator.next();
+console.log(r);
+r = iterator.next();
+console.log(r);
+
+/* **V8‑friendly JavaScript Prompts**
+
+- Write strictly‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+- Aim for ≤ 30 lines that weave at least **three** of the modern ECMAScript features listed below.  
+- Output only a single value via `print()` or `console.log()` (if available).  
+- Ensure deterministic, finite execution (no infinite loops or unbounded recursion).
+
+| Feature | Typical Usage |
+|---------|---------------|
+| **Classes / inheritance** | Class hierarchies, private fields (`#x`), static blocks, getters/setters. |
+| **Async/await** | `async function`, `await`, `for await` with async generators. |
+| **Generators / iterators** | Custom `[Symbol.iterator]` or `[Symbol.asyncIterator]` implementations. |
+| **Proxies** | Trap object/array accesses via `Reflect`, adding dynamic behaviour. |
+| **TypedArrays / DataView** | Manipulate binary data; slicing, endianness, BigInt support. |
+| **Maps / WeakMaps** | Key–value stores, custom object hashing behaviour. |
+| **Symbols** | Well‑known symbols (`Symbol.iterator`, etc.) or custom symbols. |
+| **BigInt** | Arithmetic mixing `BigInt` with `Number`. |
+| **RegExp

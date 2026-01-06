@@ -1,0 +1,23 @@
+"use strict";
+console.log("World");
+ 
+ 
+ 
+"use strict";
+console.log("Hello");
+console.log("Hello");
+console.log("Hello");
+console.log("Hello");
+console.x = [];
+console.log("Hello");
+console.x.push(2);
+console.log("Hello");
+console.x = [];
+console.x = [];
+console.log("Hello");
+console.log("Hello");
+console.log("Hello");
+```
+
+We now have a snippet that shows how to do just three modern JS features with minimal boilerplate code.
+

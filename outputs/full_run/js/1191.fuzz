@@ -1,0 +1,5 @@
+"use strict";
+"use future syntax";
+console.log(Symbol("X"));
+console.log(new Date());
+console.log(new BigInt(12));

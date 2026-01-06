@@ -1,0 +1,9 @@
+"use strict";
+let myPromise = new Promise((resolve, reject) => {
+    resolve({
+        name: "my promise"
+    });
+});
+new Promise((resolve, reject) => {
+    reject("oh noooo" + "...");
+});

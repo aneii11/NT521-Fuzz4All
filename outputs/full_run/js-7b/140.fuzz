@@ -1,0 +1,22 @@
+
+
+    return (
+        <div className="page-wrapper">
+            <NavBar />
+            <div className="page-title">
+                <div className="overlay"></div>
+                <h1>Web Development & Coding Blog</h1>
+            </div>
+            <main>
+                <div className="content">
+                    <p>There is a plethora of JS features available in modern browsers. I created this blog to try out new features in JavaScript. Some are functional ones, some are non-functional. The ones shown here are features which are already adopted by companies like Facebook and Microsoft.</p>
+                    <p>
+                        There is another blog that has code samples of some of the web and web-related technologies which I am learning right now. Please find that one here -  <a href="https://blog.abhinavrastogi.com/category/code-examples/">Code - Examples, Code Snippets</a>.
+                    </p>
+                </div>
+            </main>
+            <ScrollTop />
+            <FooterText />
+        </div>
+    )
+}

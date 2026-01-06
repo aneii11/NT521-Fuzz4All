@@ -1,0 +1,18 @@
+"use strict";
+const data = new Uint8Array([0xee, 0xdd, 0xcc, 0xbb, 0xAA, 0x55, 0x99, 0x22]);
+data[2] = 30;
+console.log(data.toBase64({ pad: false, loose: false }));
+/* **Typed Array Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint8Array.prototype.set(arrayLikeOrArrayBuffer[, start[, end]])` | Sets elements in the typed array. |
+| `set()` | Creates a new typed array, or replaces an existing typed array. |
+| `setInt8(value, byteOffset, noAssert?)` | Sets `value` at `byteOffset`. |
+| `setInt16(value, byteOffset, noAssert?)` | Sets `value` at `byteOffset`. |
+| `setInt32(value, byteOffset, noAssert?)` | Sets `value` at `byteOffset`. |
+| `setUint8(value, byteOffset, noAssert?)` | Sets `value` at `byteOffset`. |
+| `setUint16(value, byteOffset, noAssert?)` | Sets `value` at `byteOffset`. |
+| `setUint32(value, byteOffset, noAssert?)` | Sets `value` at `byteOffset`. |
+| `setFloat32(value, byteOffset, noAssert?)` | Sets `value` at `byteOffset`. |
+| `setFloat64(value, byteOffset, no

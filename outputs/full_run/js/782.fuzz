@@ -1,0 +1,60 @@
+"use strict";
+function isType(x, type) { return ["number", "string", "symbol"].includes(typeof x); }
+let x = "";
+if (isType(x, "string")) { x = x; }
+else if (isType(x, "number")) { x = x; }
+else if (isType(x, "boolean")) { x = x; }
+else if (isType(x, "symbol")) { x = x; }
+ 
+"use strict";
+let x = {...};
+let y = {...};
+x = {...};
+y = {...};
+y = {...};
+switch(typeof x) {
+  case "boolean":
+    x = true;
+    break;
+  default:
+    x = false;
+}
+x = {...}
+switch(typeof y) {
+  case "boolean":
+    y = true;
+    break;
+  default:
+    y = false;
+}
+x = {...};
+y = {...};
+switch(typeof y) {
+  case "boolean":
+    y = true;
+    break;
+  default:
+    y = false;
+}
+"use strict";
+let fn = {x};  
+ 
+"use strict";
+let fn;
+function check(x) {   }  
+check(fn);
+ 
+"use strict";
+{
+  const x = "foo";
+  function includes(str, substr) {
+    return x.includes(substr);
+  }
+  const y;  
+  y = includes(...);  
+}
+ 
+"use strict";
+let fn = function(lines) {
+  let x = "";
+ 

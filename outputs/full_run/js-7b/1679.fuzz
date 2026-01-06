@@ -1,0 +1,54 @@
+
+
+let x = {
+  y: "str",
+  z: 2,
+  w: 3,
+};
+let newArr = Object.keys(x).map((x) => {
+  return x.length > 0;
+});
+
+async function f() {}
+let res = Object.entries(x).map((x) => {
+  async function g() {}
+  console.log(x[1]);
+  f().then((x) => console.log(Object.values(x).shift()));
+  for (let [y, z] of Object.entries(x)) {
+    async function h() {}
+    console.log(`${y}-${z}`);
+  }
+});
+
+class C {
+  static y = "str";
+  constructor() {
+    let x = {
+      y: "val",
+      z: 5,
+      w: 7,
+    };
+    async function h() {}
+    this.a = Object.keys(x).map((x) => {
+      console.log(x.length > 0);
+      return x;
+    });
+
+    this.b = Object.entries(x).map(([y, z]) => {
+      async function g() {}
+      console.log(`${y}-${z}`);
+      return z;
+    });
+    return f;
+  }
+
+  async g() {}
+  map() {
+    console.log("hi from map");
+    return C.y;
+  }
+}
+
+async function k() {}
+C.static = x?.y?? "hello";
+for (let [x, y] of new Map(Object.entries(x?.y?? "world")))

@@ -1,0 +1,30 @@
+'use strict';
+
+
+const assertAsmJs = require("../testRuntime/assertions/asmjs");
+
+function testArrayPrototypeMethods() {
+  let f = function () {
+    assertAsmJs.assertTrue("method name", this.name === "Array.prototype.reduce");
+    assertAsmJs.assertEquals(0, this.length - 1 + parseInt(this.__proto__ === Array.prototype? "1" : "0"));
+
+    assertAsmJs.assertEquals("", this.reduce((p, c) => {
+      return p + c + " |";
+    }, ""));
+  };
+
+   
+  %PrepareFunctionForOptimization(f);
+  f();
+  %OptimizeFunctionOnNextCall(f);
+
+   
+  f();
+
+   
+  f();
+  f();
+  assertAsmJs.assertFalse(f);
+}
+
+testArrayPrototypeMethods();

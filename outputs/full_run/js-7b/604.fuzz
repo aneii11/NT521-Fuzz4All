@@ -1,0 +1,1 @@
+"use strict";let arr=[];arr.includes(1);arr.findLast((item)=>{console.log(item);return(item%2==0)});let num1=1_000_000_000;let num2=10_000;let num3=0;let counter=0;for(let num of [1,5,10,55,1000]){num3=num3+num;num+=num;counter++}console.log(num3/counter);

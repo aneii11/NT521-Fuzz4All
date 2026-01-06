@@ -1,0 +1,28 @@
+
+},
+{
+  title : 'ES2022',
+  details : `Template literals: better Unicode identifiers and escape sequences recognition;
+Private Fields: optional private class fields;
+Record Types: record syntax (struct) and value initialization with records;
+Object Rest: object rest destructuring;
+Nullish Coalescing Assignment: `??=`;
+`.trim(), 
+},
+{
+  title : 'ES2021',
+  details : `RegExp Match Indices (d)
+`.trim(), 
+}
+    ];
+    return (
+      <>
+        <Navbar />
+        <Showcase />
+        <FeatureBoxes features={features} />
+        <Footer />
+      </>
+    )
+  }
+}
+

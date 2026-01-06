@@ -1,0 +1,9 @@
+'use strict';
+function f() {
+  if (true)
+    return 4242;
+  return 42;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array (length)');

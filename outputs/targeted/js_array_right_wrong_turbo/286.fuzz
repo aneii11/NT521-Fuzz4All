@@ -1,0 +1,13 @@
+'use strict';
+function f() {
+    [yield] function() {
+        throw 1 / 0;
+    };
+}
+function g() {
+    function() {
+        throw 1 / 0;
+    }();
+}
+f()();
+g();

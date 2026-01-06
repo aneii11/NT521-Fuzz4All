@@ -1,0 +1,23 @@
+"use strict";
+let a = 1.0;
+let b = 1.0;
+let c = 1.0;
+function add(a, b, c) {
+  console.log(b, c);
+  let d = parseInt(a);
+  let e = parseInt(b);
+  let f = parseInt(c);
+  return d * parseInt(c) /     parseInt(1.0);
+}
+function addNumbers(a, b, c) {
+  console.log(b,c);
+   
+  e = parseInt(b);
+   
+  if (!start)  
+    start = true;
+  else
+    start = false;
+  return d * parseInt(c) /        parseInt(1.0);
+}
+addNumbers(a, b, c);

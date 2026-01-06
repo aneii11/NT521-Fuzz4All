@@ -1,0 +1,21 @@
+"use strict";
+const arrayBuffer = Uint8Array.of(0xde, 0xad, 0xbe, 0xef);
+const dataView = new DataView(arrayBuffer);        
+const b64 = dataView.toString("base64url", { padding: false });    
+const back = Uint8Array.fromArrayBuffer(arrayBuffer, { base64url: false });
+ 
+ 
+"use strict";
+console.log(back);             
+"use strict";
+const arrayBuffer = Uint8Array.of(0xde, 0xad, 0xbe, 0xef);
+const buffer = new ArrayBuffer(arrayBuffer.byteLength);
+new Uint8Array(buffer).set(arrayBuffer);
+ 
+"use strict";
+console.log("b64 = dataView.toString('base64url', { padding: false });");     
+ 
+"use strict";
+const arrayBuffer = Uint8Array.of(0xde, 0xad, 0xbe, 0xef);
+const buffer = new ArrayBuffer(arrayBuffer.byteLength);
+new Uint8Array

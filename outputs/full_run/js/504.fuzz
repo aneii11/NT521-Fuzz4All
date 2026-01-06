@@ -1,0 +1,10 @@
+"use strict";
+if (true) {
+  log(a, addNumbers(a, b, c, 0).toFixed().split(".").pop());
+  arr1 = [];
+  start = true;
+}
+if (start)
+  start = false;
+log(a, arr1.pop());
+ 

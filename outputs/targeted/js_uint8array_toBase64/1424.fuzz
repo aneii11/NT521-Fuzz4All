@@ -1,0 +1,9 @@
+"use strict";
+try {
+  const a128 = "A128";
+  const b16 = Uint8Array.fromBase64(a128, { alphabet: "ascii", pad: true });  
+  const b32 = Uint8Array.fromBase64(b64, { alphabet: "a128", pad: true });    
+  const b86 = Uint8Array.fromBase64(b64, { alphabet: "a128", pad: false });   
+} catch (err) {
+  console.log("Error", err);
+}

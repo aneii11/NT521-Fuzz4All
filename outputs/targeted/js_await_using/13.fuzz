@@ -1,0 +1,17 @@
+"use strict";
+
+
+function greeter() {
+    console.log("Hello, Node!");
+}
+
+(async () =>
+{
+    let r = await using(fetch("http://localhost:8080/test.html"), (response) => [response, response.ok? response.html() : 'Could not load the HTML content']);
+    let code = r[0].status;
+    let html = r[1];
+    console.log(code, html);
+})();
+
+
+

@@ -1,0 +1,49 @@
+
+
+#import {
+  addEventListener,
+  removeEventListener,
+  fetch
+} from 'https://cdnjs.cloudflare.com/ajax/libs/pell/2.3.0/pell.min.js' import *
+from './js/common/form-validator.js'
+
+/* Important to prevent user from inputing html */
+function sanitizeInput(input) {
+  console.log(input)
+  return input.replace(/\<\/p\>/g, '<\!/p\>').replace(/\<p\>/g, '')
+}
+
+/* Send the form data */
+async function fetchData(form) {
+  /* Get form data through form attribute(data) */
+  let formData = new FormData(form)
+
+  fetch('api/message', {
+    method: 'POST',
+    body: formData
+  })
+   .then(response => response.json())
+   .then(response => {
+      let message = document.querySelector('.message')
+      message.classList.remove('hide')
+      message.style.opacity = '1'
+    })
+}
+/* Handle the form-data */
+let formDiv = document.getElementById('myform')
+
+/* Handle when the form is submitted */
+formDiv.addEventListener('submit', (e) => {
+  let message = document.querySelector('.validate-success-message')
+  message.classList.add('hide')
+  message.style.opacity = '0'
+  /* Sanitize input before sending */
+  e.currentTarget.elements.message.value = sanitizeInput(
+    e.currentTarget.elements.message.value
+  )
+  /* Validate form before submitting */
+  if (validateFormData(formDiv)) {
+    fetchData(formDiv)
+  }
+  e.preventDefault()
+})

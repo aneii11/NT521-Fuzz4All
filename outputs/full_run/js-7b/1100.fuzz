@@ -1,0 +1,118 @@
+
+
+ // const foo = new Array("foo", "bar", "baz"); console.log(foo.flat(3)) Output-0,
+ // const foo = new Array("foo", "bar", "baz"); console.log(foo.flatMap(x => [...x, x])) Output-0,
+ // const foo = Array.from({"foo", "bar", "baz"}); console.log(foo.flat()) Output-0,
+ // const foo = new Array("foo", "bar", "baz"); console.log(foo) Output-0,
+
+ // const foo = ["w", "x", "y", "z"]; console.log(foo.toReversed()) Output-[z, y, x, w],
+ 
+ // const newArray = ['A', 'B', 'C']
+ // console.log(newArray.toReversed())
+ // console.log(newArray)
+ 
+ // const foo = ["w", "x", "y", "z"]; console.log(foo.toSorted()) Output-[y, z, w, x],
+ // const newArray = new Array('A', 'B', "C",'d');
+ // const foo = ['d', {e:6, f:6},{e:5, f:1} ];
+ // const foo = ["w", "x", "y", "z"]; console.log(foo.toSpliced(3, 2, "X")) Output-[w, x,, X, z],
+
+// class Person {
+//     constructor(name, age) {
+//       this.name = name;
+//       this.age = age;
+//     }
+//     greeting() {
+//  return `Hello ${this.name}`;
+//     }
+//   }
+  
+// const person = new Person("John", 25)
+// console.log(person.greeting()) Output-"Hello John","Hello",
+
+// class Person {
+//     constructor(name, age) {
+//       this.name = name;
+//       this.age = age;
+//     }
+//     greeting() {
+//       return `Hello ${this.name}`;
+//     }
+//     get name() {
+//       return this._name;
+//     }
+//     set name(name) {
+//       this._name = name.substr(0, 1).toUpperCase() + name.slice(1);
+//     }
+//     get age() {
+//       return this._age;
+//     }
+//     set age(age) {
+//       this._age = age;
+//     }
+// }
+  
+// const person = new Person("john", 25)
+// console.log(person.name)
+// console.log(person.greeting());
+
+// const person = new Person("john", 25)
+// console.log(person.name)
+// console.log(person.greeting());
+
+// const person = new Person("john", 25)
+// console.log(person.name)
+// console.log(person.greeting());
+
+
+// const person = new Person("john", 25)
+// console.log(person.name)
+// console.log(person.greeting());
+// console.log(person.age == 12)
+
+
+// class Person {
+//   constructor(name) {
+//       this.name = name;
+//   }
+//   greet() {
+//     alert("Hello")
+//   }
+// }
+
+// const person = new Person("john")
+// console.log(person);
+// const logPersonInfo = ({name, greet})=>console.log(`${name} - ${greet}`)
+// logPersonInfo(person)
+
+// class Person {
+//     constructor(name) {
+//       this.name = name;
+//     }
+//   }
+
+// const person = new Person("john")
+// const {name, } = person 
+// console.log(name)
+
+/* async function fetchData() {
+    const res = await fetch("https://jsonplaceholder.typicode.com/todos");
+    const data = await res.json();
+    const firstTodo = data[0];
+    const text = await firstTodo.title;
+    console.log(text)
+  }
+  
+  
+  
+  fetchData()
+ */
+
+class Foo {
+  p1 = true
+  p2 = 101
+  p3 = 'hello'
+  constructor() {}
+}
+
+const foo = new Foo()
+console.log(foo.p1, foo.p2, foo.p3, foo)

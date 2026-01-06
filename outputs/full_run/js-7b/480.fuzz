@@ -1,0 +1,6 @@
+
+
+
+let name = "James"
+const [a,z,...b] = names
+if(name) console.log("It's Name")

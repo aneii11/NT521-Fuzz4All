@@ -1,0 +1,12 @@
+"use strict";
+x = true;
+console.log(x);
+console.log(Object.getOwnPropertyDescriptor(x, "name"));
+ 
+const s = eval("x");
+ 
+const s = "foo";
+console.log(s.trimLeft().trimRight());  
+console.log(+s.replace("o", "*"));  
+console.log(+s.replace("", ""));  
+console.log(parseInt(s.replace("z", "")));  

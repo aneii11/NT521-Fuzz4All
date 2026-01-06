@@ -1,0 +1,31 @@
+"use strict";
+console.log("World");
+console.log("Hello");
+console.x = new Array(5);
+console.log("Hello");
+console.x = new Array(5);
+console.log("Hello");
+console.x = new Array(5);
+console.log("World");
+console.x = new Array(5);
+console.x = new Array(5);
+console.x = new Array(5);
+console.x = new Array(5);
+console.x = new Array(5);
+ 
+"use strict";
+console.x = [];
+console.log("Hello");
+console.x = [];
+console.x = [];
+console.log("Hello");
+console.log("World");
+function test(data)
+{
+    do
+        data.unshift(5);
+    while (true);
+}
+test(console.x);
+test(new Array(5));
+GC();

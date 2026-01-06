@@ -1,0 +1,12 @@
+'use strict';
+var g;
+var m = [];
+(function (name) {
+    "use strict";
+    var obj = { [name]: { value: 0 */ }, value: 1 };
+    m[name] = obj;
+})(Symbol.iterator);
+if (m.next) {
+     
+    console.log(m.next(true));
+}

@@ -1,0 +1,11 @@
+"use strict";
+const mutated2 = [];
+const orig3 = mutated2.slice(0, 256);
+orig3[orig3] = orig3 + 10;
+console.log(orig3.toBase64());
+ 
+"use strict";
+function assertUint8ClampedArrayEquals(uint8ClampedArray, expectedHex) {
+    var b = Buffer.from(uint8ClampedArray);
+    if (expectedHex.length!== b.length)
+        throw new Error("array lengths don't match");

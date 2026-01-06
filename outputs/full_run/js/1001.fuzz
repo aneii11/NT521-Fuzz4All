@@ -1,0 +1,43 @@
+"use strict";
+console.log(0);
+/* **ECMAScript features** – **Pareto chart** – (in descending order of feature usage)
+| Feature | Usage | Occurrences |
+|---------|-------|-------------|
+| Classes / inheritance |  1 | 52 |
+| Async/await |  2 | 35 |
+| Generators | 57 | 30 |
+| Proxy | 42 | 29 |
+| TypedArrays/DataView | 43 | 28 |
+| BigInt |  7 | 27 |
+| Symbol | 27 | 25 |
+| Map | 23 | 24 |
+| WeakMap | 22 | 24 |
+| Map, Set | 23 | 24 |
+| WeakSet | 7 | 23 |
+| Intl | 2 | 22 |
+| Intl.NumberFormat | 2 | 22 |
+| Intl.DateTimeFormat | 1 | 22 |
+| Intl.Collator | 1 | 19 |
+| Intl.NumberFormat | 1 | 2 |
+| Intl.DateTimeFormat | 1 | 2 |
+| Intl.Collator | 1 | 2 |
+| Promise | 1 | 2 |
+| Set (without.size method) | 19 | 2 |
+| Spread operator | 1 | 2 |
+| Symbol.iterator / Symbol.asyncIterator support | 2 | 2 |
+| Map spread operators (< K) | 2 | 2 |
+| Set spread operators (< K) | 2 | 2 |
+| Set-related spread operator `...` | 1 | 2 |
+| BigInt.asNumber | 1 | 1 |
+| BigInt.isInteger() | 1 | 1 |
+| BigInt.isOdd() | 1 | 1 |
+| BigInt.isEven() | 1 | 1 |
+| BigInt.prototype.toString() | 1 | 1 |
+| BigInt.prototype.toFixed() | 1 | 1 |
+| BigInt.prototype.toLocaleString() | 1 | 1 |
+| BigInt.prototype.toPrecision() | 1 | 1 |
+| BigInt.prototype.toString() | 1 | 1 |
+| BigInt.prototype.toLocaleString() | 1 | 1 |
+| BigInt.prototype.toPrecision() | 1 | 1 |
+| Map / WeakMap / Map Iterator (IteratorResult) | 2 | 1 |
+| Set / Weak

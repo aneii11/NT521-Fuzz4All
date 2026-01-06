@@ -1,0 +1,9 @@
+"use strict";
+let myObject = {};
+(function(global) {
+	const result = Math.random();
+	global.myObject[result.a] = 0;
+	console.log(global.myObject[result.a]);
+}(myObject));
+
+ 

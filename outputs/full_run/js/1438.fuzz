@@ -1,0 +1,33 @@
+"use strict";
+console.log("World");
+console.x = [];
+console.x[0] = Object.create(null);
+console.x;
+console.x[0] = 1;
+console.x;
+console.x[0] = 69;
+console.x;
+console.x = 123456789;
+console.x;
+console.x = 67;
+console.x;
+console.x = "abc";
+console.x;
+console.x = [];
+console.x[0] = 1;
+console.x = [];
+console.x.push(...["a", "b", "c"]);
+console.x;
+ 
+ 
+ 
+ 
+ 
+"use strict";
+console.log("World");
+/**
+ * @typedef {Object} StringObject
+ * @property {string} [description=No description provided] This is the [description] property for the [named] object.
+ * @property {string|number|boolean|any} myProp This is a prop on the named object.
+ * @property {[string|number|boolean|any]} [otherProp] My [other] property value (it will be an empty array if omitted).
+ * @property {[string|number|boolean|any]} [someOtherProp] A [some

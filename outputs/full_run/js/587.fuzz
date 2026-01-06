@@ -1,0 +1,46 @@
+"use strict";
+const x = { name: "Test object" };
+let print = console.log;
+let str = "Hello, world!";
+let obj = {
+  name: "Object",
+  value: x,
+  print
+};
+let arr = [1, 2, 3];
+let bool = true;
+let nullBool = null;  
+let undefinedBool = undefined;  
+let strBool = 'Hello';  
+let numBool = 0.14;  
+let boolBool = true;  
+let binBool = 0b1010;  
+let octBool = 0o32767;  
+let hexBool = 0xC0FFEE;  
+let boolObj = bool;  
+let arrObj = arr;  
+let numObj = 45;  
+let strObj = str;  
+let objArr = [obj, arr];  
+let objStr = "" + str;  
+print(obj, objArr);
+print("String:", str, obj);
+print("", str, bool);
+print(bool + parseInt(binBool, 2), true);
+print("Hello, world!", 0);
+print(undefined);
+print(function() { return 7; });
+print(obj.value);
+print(x);
+print(Math.log(0)); 
+ 
+ 
+ 
+ 
+ 
+ 
+print(obj!== nullObj);
+print(obj === nullObj);
+print(obj || nullObj);
+print(obj && nullObj);
+print(void 

@@ -1,0 +1,7 @@
+#include <iostream>
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int sum(int n);
+void print_sum(int n);

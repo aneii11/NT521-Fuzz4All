@@ -1,0 +1,7 @@
+"use strict";
+let result5 = Math.random();
+if (0) {
+    console.log(result5);
+}
+result5 = result5 * result5;
+console.log(result5);

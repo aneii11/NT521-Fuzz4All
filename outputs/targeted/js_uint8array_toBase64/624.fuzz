@@ -1,0 +1,8 @@
+"use strict";
+data.length = 24;
+const b64 = data.toBase64();
+ 
+"use strict";
+const data = "abc".repeat(4097);
+const encoder = new TextEncoder("utf-16le");
+const b64 = encoder.encode(data);

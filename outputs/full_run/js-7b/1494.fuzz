@@ -1,0 +1,13 @@
+
+
+
+function sumOfEvens(...nums){
+    return nums.reduce((acc, item) => {
+        const checkEven = (item %2 === 0);
+        if(checkEven){
+            acc += item;
+        };
+        return acc;
+    }, 0);
+};
+const sum = sumOfEvens(12, 23, 34, 45, 56, 67);   // 448

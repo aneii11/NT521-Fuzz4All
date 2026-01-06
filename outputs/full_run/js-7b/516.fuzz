@@ -1,0 +1,9 @@
+
+const myVariable = 10; // Declaring & Initializing Variables
+newFunction(1, 2, 3); // Calling Functions
+const myObject = {};
+const someValue ='some value';
+someValue.slice(0, 4); // String methods
+'42'.padStart(5, '0'); // Other Examples
+export {};
+// Your code goes here!

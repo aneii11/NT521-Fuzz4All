@@ -1,0 +1,11 @@
+'use strict';
+function f() {
+  var arr2 = [];
+  var idx = arr2.length;
+  var o = arr2.splice;
+  o.call(arr2, idx);
+  return o;
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.splice');

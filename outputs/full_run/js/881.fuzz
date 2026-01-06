@@ -1,0 +1,4 @@
+"use strict";
+var a = 'test';
+var b = Symbol("test");
+console.log(b);  

@@ -1,0 +1,29 @@
+"use strict";
+try {
+  let bytes = Uint8Array.from("こんにちは世界!".split(""));
+  bytes[2] -= 9;                                 
+  console.log(bytes.toBase64({ alphabet: "base62" }));
+} catch (err) {
+  console.error("Error", err);
+}
+/* **ArrayBuffer Helpers**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `ArrayBuffer.prototype.toBase64(options?)` | Returns a base64 string representation of the array buffer. |
+| `ArrayBuffer.fromBase64(base64, options?)` | Creates an array buffer from a base64 string. |
+
+**Typical usage**
+
+ 
+const arrayBuffer = new ArrayBuffer(10);  
+const encoder = new TextEncoder();  
+encoder.encode("Foo").buffer.copyTo(arrayBuffer, 0);  
+const bytes = arrayBuffer.toBase64();                       
+
+ 
+const bytes2 = "Qml5".repeat(16);    
+const data = Uint8Array.from(bytes2).buffer;  
+const b64 = bytes.toBase64();       
+const text = decoder.decode(data.slice(0, 3).buffer);    
+const base64 = ArrayBuffer.from(b64).slice(0, 3).buffer; 

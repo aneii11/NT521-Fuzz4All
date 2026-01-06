@@ -1,0 +1,33 @@
+"use strict";
+```
+
+[More explanation here](../code/js-demo-2.md).
+
+## 3. Code Style
+
+There are some common rules to follow when writing semantic JavaScript code:
+
+- Use spaces rather than tabs for indenting, which gives each statement a unique scope. 
+- When working within multi‑line blocks, use the brace syntax or the semicolons to terminate logical statements. 
+- Use semicolons for statement termination (except in array-initializers) and for multi‑line blocks. 
+- Leave one trailing comma in functions; it's more natural, especially for large function declarations. 
+- Prefer spaces around binary operators (`foo + bar`), they’re more readable.
+- Prefer spaces around conditional `if` and `else` blocks.
+- Avoid curly braces in strings and strings interpolations (using single‑quotation (`'`)). 
+- Use the `const` keyword for primitive literals. 
+- Use the `let` keyword for `var`-like variables (not `const`-like, as that could collide with pre‑existing variables). 
+- Prefer `===` instead of `==`, for value equality, both avoid a performance penalty for unequal references. 
+- Prefer `!==` instead of `!==`, for value inequality. 
+- Prefer `>` in comparisons over `>=`, especially for numbers greater than numbers. 
+- Prefer `>=` for equality in `is` checks; `==` is preferable where applicable. 
+- Prefer `instanceof` over `typeof x`. If using `typeof`, ensure all check are safe. 
+- Be consistent in new variable names in JavaScript; don’t omit spaces, only to differentiate. 
+- Use `camelCase` to group words and `kebab-case` for individual words. 
+- Prefer function and class definitions in separate files to a single file. 
+- The last semicolon (`;`) **must** be left where the end of a statement is located. 
+- Use the `var` keyword to declare local variables; `let` and `const` require additional keywords. 
+- You can mix `const` and `let` for variables (`let v = 1 + 2; let v;`), but not both in one statement (you might still end up with a local variable with value 3 after `v = 1 + 2; v`).
+
+## 4. Semantics
+
+This is meant to be a “comprehensive” example (so it’s quite loosely based on existing semantics), but I also think the purpose of using the term “standard” is a bit misleading. It means that

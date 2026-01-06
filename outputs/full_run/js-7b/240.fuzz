@@ -1,0 +1,114 @@
+
+
+var iSum = 0;
+let iArray = [];
+let iLength = 10;
+for(let i = 0;i < iLength;i++){
+    iArray.push(i + 1);
+}
+//for loop
+for(let i = 0;i < iArray.length;i++) {
+    iSum += iArray[i];
+}
+console.log("Regular for loop:", iSum, "\n");
+
+//es6 for of loop
+iSum = 0;
+let iForOfArr = [...iArray];
+for(let i = 0; i < iForOfArr.length; i++){
+    iSum += iForOfArr[i];
+}
+console.log("ES6 for of loop:", iSum, "\n");
+
+//es6 map function
+function mapFun(i){
+    return i * 2;
+}
+let iMappedSum = 0;
+let iMappedArr = [];
+for(let i of iArray){
+    iMappedArr.push(i);
+}
+for(let i = 0;i < iMappedArr.length;i++){
+    iMappedSum += iMappedArr[i];
+}
+console.log("map function:", iMappedSum, "\n");
+
+//es6 reduce function
+console.log("reduce function:", iArray.reduce((acc, cur) => acc + cur, 0));
+
+//es6 reduceRight function
+console.log("reduceRight function:", iArray.reduceRight((acc, cur) => acc + cur, 0));
+
+//es6 filter function
+const iFilterArr = [];
+for(x of iArray){
+    if(x >= 5)
+        iFilterArr.push(x);
+}
+console.log("filter function:", iFilterArr);
+
+//es6 find function
+console.log("find function:", iArray.find(x => x % 2 === 1));
+
+//es6 findIndex function
+console.log("findIndex function:", iArray.findIndex(x => x % 2 === 1));
+
+//es6 includes function
+console.log("includes function:", iArray.includes(5));
+
+//es6 flat function
+console.log("flat function:", iArray.flat());
+
+//es6 flatMap function
+console.log("flatMap function:", iArray.flatMap(x => [x, 2 * x]));
+
+//es6 findLast function
+console.log("findLast function:", iArray.findLast(x => x % 2 === 1));
+
+//es6 findLastIndex function
+console.log("findLastIndex function:", iArray.findLastIndex(x => x % 2 === 1));
+
+//es6 splice function
+const iSpliceArr = [...iArray];
+console.log("splice function:", iSpliceArr.splice(0, 4, 0, 1, 2, 3, 4, 5));
+
+//es6 replaceAll function
+console.log("replaceAll function:", "I love S.O.S.".replaceAll("S.O.S", "Windows 10 SO"));
+
+//es6 isWellFormed function
+iLength = 500;
+iSum = 0;
+for(let i = 0;i < iLength;i++){
+    iSum += i;
+}
+console.log("isWellFormed function: ", iArray.isWellFormed((x) => {
+    return x > iSum;
+}), "\n");
+
+//es6 toString function
+console.log("toString function:", iArray.toString(2));
+
+//es6 toSpliced function
+console.log("toSpliced function:", iArray.toSpliced(1));
+
+//es6 toSorted function
+console.log("toSorted function:", iArray.toSorted((x, y) => {
+    if(x % 2!== 0 && y % 2 === 0){
+        return 1;
+    }
+     if(x % 2 === 0 && y % 2!== 0){
+        return -1;
+     }
+     return 0;
+}));
+
+//es6 toReversed function
+console.log("toReversed function:", iArray.toReversed());
+
+//es6 with function
+console.log("with function:", iArray.with({start: 0, end: 4, step: 2}));
+
+//es6 at function
+console.log("at Array.prototype.at method: ", iArray.at(2));
+Array.prototype.at =

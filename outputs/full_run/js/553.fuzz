@@ -1,0 +1,6 @@
+"use strict";
+let a = Symbol("b");
+if (a instanceof Symbol)
+  a = a.description;
+console.log(a);
+ 

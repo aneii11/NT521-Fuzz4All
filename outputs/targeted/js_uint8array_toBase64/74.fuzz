@@ -1,0 +1,16 @@
+"use strict";
+
+const { alphabet, pad, loose } = { alphabet: "base64", tight: true, pad: false, loose: false };
+const a = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+console.log(a.toBase64(alphabet));         
+console.log(a.toBase64({ alphabet }));    
+console.log(a.toBase64({ alphabet: "base64" }));
+console.log(a.toBase64({ alphabet: "base64url" }));
+
+"use strict";
+const { TextEncoder, TextDecoder } =  new WebAssembly.Module(Uint8Array.prototype.toBase64.buffer);
+const e = new TextEncoder();
+const d = new TextDecoder();
+const t = e.encode("hello, world");
+console.log(t.toBase64());   
+console.log(t.toBase64("utf-16"));   

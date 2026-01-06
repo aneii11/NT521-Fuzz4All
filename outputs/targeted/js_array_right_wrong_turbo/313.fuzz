@@ -1,0 +1,61 @@
+'use strict';
+function getUniq() {
+    function getUniq() {
+    }
+}
+Array.prototype.push.length;
+ 
+'use strict';
+function getUniq() {
+    return getUniq.$();
+}
+getUniq.$.foo();
+ 
+'use strict';
+var a = {
+    a: 1,
+    b: 2,
+    c: {
+        d: 3,
+        e: 4
+    }
+};
+var b = {
+    a: 1,
+    b: 2,
+    c: {
+        d: 3,
+        e: 4
+    }
+};
+a.b = [];
+b["a"] = 2;
+a.b[1] = 'bar';
+b["a"][1] = 'bar';
+console.log(a, b);
+ 
+'use strict';
+function getUniq() {
+    return getUniq();
+}
+ 
+'use strict';
+var x = '2';
+return function getUniq() {
+    var a = 10;
+    if (1) {
+        return ++a;
+    }
+    return a;
+};
+ 
+'use strict';
+var x = 1;
+var y = '2';
+return function getUniq() {
+    var a = 10;
+    if (y) {
+        return ++a;
+    }
+    return a;
+};

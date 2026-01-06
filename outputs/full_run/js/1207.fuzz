@@ -1,0 +1,53 @@
+"use strict";
+console.log("X");
+console.log("Hello");
+console.log("World");
+```
+
+<sub>Note: V8’s prompt subsystem is extremely flexible. It can use a regex to match certain strings, to highlight code, and even to manipulate the user’s prompt in such a way that all is displayed on your display screen.</sub>
+
+# [Challenge 3](#challenge3)
+- Write another program (`challenge3.js`) which invokes `console.log()` from an anonymous function (see sample below). Which would output the value `World`?
+```js
+setTimeout(() => console.log("World"), 2000);
+console.log("Hello");
+```
+
+<sub>Example: With `alert()`, `alert()` would have been shown.</sub>
+
+# [Challenge 4](#challenge4)
+- Write another program (`challenge4.js`) which invokes `console.log()` from an anonymous function which also invokes a `setTimeout()` function (see sample below). Output the value of `setTimeout()` at the end of the execution.
+```js
+function showText(text) {
+  setTimeout(() => console.log(`[${text}]`), 2000);
+}
+
+showText("World");
+showText("Hello");
+showText("World");
+```
+
+<sub>Example: Each invocation of `timerText()` is delayed, with `setTimeout()` yielding to its time. `showText()` would have had been shown with `World`/`Hello`.</sub>
+
+# [Challenge 5](#challenge5)
+- Write another program (`challenge5.js`) which invokes `console.log()` from an anonymous function, using an instance of `{`...`}`, to output some text (see sample below).
+```js
+const text = "Example #5";
+
+(function () {
+  const message = text + " is a new message!";
+  console.log(message);
+})();
+```
+
+<sub>Example: `text` is printed on one line, but the `console.log()` invocation of `message` produces two lines.</sub>
+
+# [Challenge 6](#challenge6)
+- **V8** evaluates the following string `x = [34, 6, 32, 4, 6]`. Output the result of `x`.
+```js
+let x = [34, 6, 32, 4, 6]
+```
+
+<sub>Output: `let x = [34, 6, 32, 4, 6]`</sub>
+
+# [Challenge 7

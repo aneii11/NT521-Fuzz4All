@@ -1,0 +1,4 @@
+
+var newArray = myArray.sort((first, second) => first.user.firstName.localeCompare(
+    second.user.firstName
+)).slice(0,3);

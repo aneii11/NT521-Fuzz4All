@@ -1,0 +1,18 @@
+"use strict";
+bytes[0] = 0x12 + (bytes[0] % 10);
+const b642 = bytes.toBase64();
+console.log(b64, b642);
+ 
+"use strict";
+for (let i = 0; i < bytes.length; i++) {
+  if (bytes[i] < 10) {
+    bytes[i] = 48 + (bytes[i] % 10);
+  }
+}
+const b642Loop = bytes.toBase64();
+console.log(b64, b642);
+ 
+const expected = "<KEY>
+const b642Err = bytes.toBase64({ alphabet: "base64url" });
+const b642Ref = "<KEY>;
+console.log(b642Err, b642, b642Ref);

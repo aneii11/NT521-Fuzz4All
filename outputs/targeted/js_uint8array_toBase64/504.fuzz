@@ -1,0 +1,13 @@
+"use strict";
+const b = new Uint8Array(6, c, d, e);
+for (let i = 0; i < b.length; i++) {
+  b[i] = c;
+}
+console.log(b);
+"use strict";
+const b = "a32d4c4d4e4f";
+const data = new Uint8Array(b.length, 0, b.length);  
+for (let i = 0; i < data.length; i++) {
+  data[i] = (b[i] << 2) | (b.charCodeAt(i) >> 4);
+}
+console.log(data);

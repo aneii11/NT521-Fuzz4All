@@ -1,0 +1,22 @@
+"use strict";
+try {
+  const decoder = new TextDecoder();
+  const data = encoder.encode("This …is … a …test");
+  const rest = decoder.decode(data, { stream: true });
+  console.log(data.every((x) => x === '='));    
+  console.log(rest.every((x) => x === '='));   
+} catch (err) {
+  console.error("Error: ", err);
+}
+try {
+  const encoder = new TextEncoder();
+  const data = encoder.encode("This …is … a …test");
+  const encoded = data.toBase64();  
+  const decoder = new TextDecoder();
+  const decoded = decoder.decode(encoded, { stream: true });   
+  console.log(data.every((x) => x === '='));    
+  console.log(encoded.every((x) => x === '='));   
+  console.log(decoded.every((x) => x === '='));   
+} catch (err) {
+  console.error("Error: ", err);
+}

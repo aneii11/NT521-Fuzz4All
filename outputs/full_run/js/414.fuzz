@@ -1,0 +1,26 @@
+"use strict";
+let i = 0;
+let x = 2;
+let f = addNumbers;
+let ff = addNumbers;
+let fff = timesTwo;
+console.log(x, f(x, timesTwo()), f(ff(x, timesTwo()), timesTwo()), f(fff(x, timesTwo()), timesTwo()), f(fff(fff(x, timesTwo()), timesTwo()), timesTwo()), f(fff(fff(fff(x, timesTwo()), timesTwo()), timesTwo()), timesTwo()));
+/* **V8‑friendly JavaScript Code**
+
+- Write no‑op JavaScript snippets; i.e., no JavaScript, no dynamic code generation or any such functionality.  
+- Follow standard JS code style but keep in mind the following:  
+    - Variables starting w/‑`g_` are global.  
+    - No dynamic code generation (unlike JS code compilation).  
+    - No dynamic data structures at all.  
+    - No local variable name pollution.  
+    - No‑ops before a return.  
+    - No‑ops before an `eval`.  
+    - The code above is equivalent to V8’s internal `g1`, `g2`, `g3`… code.  
+    - The code above is equivalent to V8’s internal `g0`, `g1`, `g2`, … code.  
+    - The code above is equivalent to V8’s internal function lookup code.  
+    - The code above is equivalent to V8’s internal `f00`… code.  
+    - The code above is equivalent to V8’s internal `p01`, `p02`, … code.  
+    - The code above is equivalent to V8’s internal `p00`, `p01`, … code.  
+    - The code above is equivalent to V8’s internal `p000`.  
+- Output a single value via `print()` or `console.log()` (if available).  
+- Ensure deterministic, finite execution (no infinite

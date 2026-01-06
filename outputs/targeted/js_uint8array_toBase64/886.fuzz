@@ -1,0 +1,15 @@
+"use strict";
+const data5 = new TextEncoder().encode("hello");
+console.log(data5);                      
+const base64text = data5.toString();      
+console.log(base64text);               
+"use strict";
+const data = new TextEncoder().encode("world");
+console.log(data);                      
+const base64url = data.toString();      
+console.log(base64url);               
+"use strict";
+const data2 = new Uint16Array([104, 121, 114, 108, 105, 99, 97]);
+console.log(data2.toBase64({ alphabet: "base64url" }));
+ 
+ 

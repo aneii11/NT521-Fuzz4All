@@ -1,0 +1,28 @@
+"use strict";
+const data2 = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97,
+    99
+]);
+data2[7] = 101;  
+const b64 = data2.toBase64();
+
+ 
+
+const arr = new Uint8Array([
+    22, 68, 117, 109, 101, 69, 114, 97
+]);
+arr[7] = 101;
+console.log(arr.toBase64({
+    pad: false
+}));
+ 
+ 
+arr.toBase64({
+    alphabet: "base64"
+});
+ 
+ 
+const b64 = arr.toBase64({
+    pad: false,
+    alphabet: "base64"
+});

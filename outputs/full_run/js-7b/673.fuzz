@@ -1,0 +1,24 @@
+
+
+/*const [a, b,...c]=['one', 'two', 'three', 'four'];
+
+const result=(1_000_000+2_000)/2_000_000;
+
+let n=5_000_000;
+while(n){
+    n--
+}
+
+const obj={
+    a, b, c
+}
+
+for(const key in obj){
+    console.log("For:",key)
+}
+
+for(let i=0; i<10; i++){
+const a=1_000_000 % 3 + 4_456_567_678
+console.log(a)
+}
+*/

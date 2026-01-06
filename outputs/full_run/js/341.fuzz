@@ -1,0 +1,14 @@
+"use strict";
+const greetDOM = function(myParam = "hello", myParam2 = "world") {
+   
+}
+const myPromise = new Promise((resolve, reject) => {
+  console.log(`Calling DOM API`);
+  document.createElement("div");
+  resolve("Hello World");
+});
+const myPromise2 = new Promise((resolve, reject) => {
+  console.log(`Calling V8`);
+  resolve(`My V8 Promise`);
+});
+Promise.race([myPromise, myPromise2]).then(r => console.log(`My Promise2 resolved with:\n${r}`));

@@ -1,0 +1,19 @@
+"use strict";
+let y = "";
+switch(typeof y) {
+case "undefined":
+case "boolean":
+case "number":
+case "string":
+  if(Number(x)!== x) {
+    throw new RangeError("Number can’t be coerced to a string");
+  }
+  x = new String(x);
+  y = x;
+  break;
+default:
+case "Symbol":
+  x = new Symbol();
+  y = Symbol.iterator in x? x[Symbol.iterator]() : x;
+}
+"use strict";

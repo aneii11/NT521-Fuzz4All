@@ -1,0 +1,76 @@
+
+/*
+	- I can access a object property/propertys using this.property or this[property] 
+	- I can declare any function property using const/let.
+	- I can access parent value of this using super
+	- I create a method using function method() {}
+	- I have class/constructor with private method using this.method = function () {...}
+	- I can use arrow functions if we dont need this binding
+	- I can use private methods/fields using the this keyword
+	- I can use async await for doing multiple async tasks
+	- I have async generator, generators and async iterators
+	- I can use const, let, var to set variables
+	- I can use the spread operator (...)
+	- I can use template literals (``)
+	- I can declare and initialise any object using const/let.
+	- I can declare and initialise any array using const/let.
+	- I can access element inside an array using [] or Object.values()
+	- I can declare and initialise functions using const/let
+	- I can execute methods on an array
+	- I can execute methods on an object
+	- I know how to create a class
+	- I know how to initialize and use getters and setters
+	- I can initialize a collection using const/let
+	- I can add elements to a collection
+	- I can check if a collection contains an element/elements and loop through elements
+	- I can check for any, all, none, some using collection methods
+	- I know how to iterate using for...of, and for..in, map(), forEach(), filter(), reduce().
+	- I know how to initialize and use regular expressions using const/let
+	- I can initialize a symbol
+	- I can initialize an integer
+	- I can initialize an bigint
+	- I can initialize Infinity and -Infinity
+	- I can initialize NaN
+	- I can initialize null and undefined
+	- I can check if a value is defined
+	- I can use &&, ||,??,??= to assign value to variable
+	- I can use?. dot notation to access object properties
+	- I can know about the difference between null and undefined values
+	- I can use the Object.values to obtain all values of an object as an array.
+	- I can replace all instances of specified string with another string using replaceAll()
+	- I can use replaceAll(), toWellFormes()
+	- I can check if a string is well-formed using isWellFormed()
+	- I can use padStart () and padEnd()
+	- I can use trimStart() and trimEnd()
+	- I can use JSON.stringify()
+	- I can use the == operator for equality
+	- I can use the === operator for deep equality
+	- I know about strict equality and strict inequality
+	- I can use the == operator with different operands
+	- I know about the === operator rules
+	- I know about operator precedence and associativity
+	- I know where and what type of error I can expect
+	- I can throw an error with throw
+	- I can use bind() to specify execution context
+	- I know how to create a Promise using new Promise().then() and reject
+	- I can create a simple HTTP Server using new HTTPServer()
+	- I can check if a value is undefined using the === null operator
+	- I can check if a collection is empty using isEmpty()
+	- I can check if a collection is array like using isArrayLike()
+	- I know that a variable does not exist with typeof name === 'undefined'
+	- I can declare a variable with let and check the type using typeof
+	- I can check if two variables are strictly equal using ===
+	- I can check if two variables are equal using ==
+	- I know that two variables are equal using typeof operator
+	- I know that two variables are not equal using typeof operator
+	- I know how to compare two numbers
+	- I can use % to check if a variable is even or odd
+	- I can use ** to calculate exponentiation
+	- I can use unary - to convert the sign of a numeric variable
+	- I can use unary + to convert a variable to a Number
+	- I can chain mathematical operators
+	- I can use ++ to increment the value of a variable
+	- I can use -- to decrement the value of a variable
+	- I can convert a string to upper or lower case with toUpperCase() and toLowerCase()
+	- I can convert strings to camelCase or kebabCase with toCamelCase() and toKebabCase()
+	- I can convert strings to snake_case with toSnakeCase

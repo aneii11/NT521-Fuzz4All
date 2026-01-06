@@ -1,0 +1,37 @@
+"use strict";
+let myObject = { a: 1 };
+myObject.__proto__.__proto__ = { b: 2 };
+let myArray = [ myArray.__proto__ = { c: 3 } ];
+let result = Math.random();
+myObject[result.a] = 0;
+console.log(myObject[result.a]);
+console.log(myArray.__proto__);
+ 
+"use strict";
+let myObject = { a: 1 };
+myObject.__proto__.__proto__ = { b: 2 };
+let myArray = [ myArray.__proto__ = { c: 3 } ];
+let result = Math.random();
+myObject.a += Number(result.a);
+console.log(myObject.a);
+console.log(myArray.__proto__);
+ 
+"use strict";
+let myObject = { a: 1 };
+myObject.__proto__.__proto__ = { b: 2 };
+myObject._a = myObject.a += Number(Math.random());
+console.log(myObject.a);
+console.log(myObject._a);
+console.log(myObject.__proto__);
+ 
+"use strict";
+let myArray = [];
+let accumulator = 0;
+for (let i = 0; i < 200; i++) {
+    myArray.push(i);
+    const sum = myArray.reduce((accumulator, current) => accumulator + current, 0);
+    for (let result of myArray) {
+        console.log("Sum:", sum);
+    }
+    myArray = [];
+}

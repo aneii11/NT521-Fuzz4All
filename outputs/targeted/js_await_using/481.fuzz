@@ -1,0 +1,21 @@
+"use strict";
+let d = 0;
+let gen_g_0 = 1;
+function* gen() {
+    while(!!d);
+    yield 0 + ++d + ++d + yield d + 1;
+    try
+    {
+        yield* gen_g(d++);
+        await using(let f = d++;); f++;
+        yield d;
+    }
+    finally
+    {
+        d++;
+    }
+}
+function* gen_g(h) {
+    for(let i = 1; i <= h; ++i)
+        yield i;
+}

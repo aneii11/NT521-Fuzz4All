@@ -1,0 +1,119 @@
+
+
+// 1. Variables & Operators
+console.log("variables & Operators");
+
+let x = 5;
+let y = 10;
+let sum = x + y;
+let diff = x - y;
+let product = x * y;
+let quotient = x / y;
+
+console.log(sum, diff, product, quotient);
+
+let age = 25;  // variable defined with number
+let name = "Bob"; //variable defined with string
+
+console.log(typeof age);
+console.log(typeof name);
+
+let age;
+console.log(typeof age);
+
+//2. Conditions
+console.log("conditions");
+if (age >= 16) {
+    console.log('Enjoy your new adventure, you can access all the features of the application.');
+} else {
+    console.log('Sorry, you are not allowed to access new features :(');
+}
+
+console.log(age >= 16? 'Enjoy your new adventure, you can access all the features of the application.' : 'Sorry, you are not allowed to access new features ;)');
+
+// 3. Functions & Classes
+// 3.1 Functions
+console.log('functions');
+
+function logInConsole(message) {
+    console.log(message);
+}
+
+logInConsole("log message");
+
+console.log(1, Math.PI);
+
+let x = 4;
+console.log(typeof (1 + 2), (1 + 2).toFixed());
+console.log(x);
+
+const getRandomNumber = () => Math.random() * 10; // function which do not use any variables from outside scope
+getRandomNumber();
+
+let add = (x, y) => x + y;
+add(1, 3);
+console.log(add(4, 5));
+
+const getSquareRoot = (x) => Math.sqrt(x); // function which accepts a parameter and returns a value
+getSquareRoot(2);
+
+// 3.2. Classes and Inheritance
+// Class
+
+class Animal {
+    constructor(name, food) {
+        this.name = name;
+        this.food = food;
+    }
+    walk(distance) {
+        console.log(`${this.name} can walk ${distance} miles.`);
+    }
+    eat(food) {
+        if (food === this.food) {
+            console.log(`${this.name} is eating.`);
+        } else {
+            console.log(`${this.name} is NOT eating.`);
+        }
+    }
+}
+
+class Cat extends Animal {
+    constructor(name) {
+        super(name, 'fish');
+    }
+    meow() {
+        console.log(`${this.name} says "Muu-Muu-Muu-Muu-Muu".`);
+    }
+}
+
+let fido = new Animal('Fido', 'fish');
+fido.eat('fish');
+fido.walk(1);
+
+let fluffy = new Cat('Fluffy');
+fluffy.eat('fish');
+console.log(fluffy.food); //undefined (cannot access protected food property)
+fluffy.meow();
+fluffy.walk(1); //TypeError: fluffy.walk is not a function
+fluffy.walk(2);
+
+// 3.3. Async Function
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)); // wrapper over setTimeout
+
+async function getFido() {
+    console.log('get fido');
+    await sleep(5000);
+}
+
+getFido();
+
+async function getFluffy() {
+    console.log('get fluffy');
+    await sleep(10);
+}
+
+const getFluffyAsync = sleep(10); // function which do not return anything
+
+getFluffyAsync;
+getFluffyAsync.then(() => console.log('Fluffy has been fetched')); // callback function should be passed

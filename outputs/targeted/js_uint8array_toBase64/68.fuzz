@@ -1,0 +1,11 @@
+"use strict";
+
+
+ 
+ 
+
+const bytes1 = new Uint8Array([213, 28, 238]);
+const text1 = new TextEncoder().encode(bytes1);
+console.log(text1);   
+
+ 

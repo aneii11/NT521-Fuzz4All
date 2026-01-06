@@ -1,0 +1,46 @@
+"use strict";
+let a = "1.0";
+let b = "2.0";
+let c = "4.0";
+let d = "1, 2, 3";
+let e = "4, 5, 6";
+var sum = (x) => c + x;
+var mult = (x) => "x * " + x;
+let result = sum(mult(e));
+var resultAsArray = [sum(mult(e))];
+console.log(result);
+console.log(resultAsArray);
+"use strict";
+ 
+const colors = ["red", "blue", "green"];
+let letters = ["letter A", "letter B", "letter C"];
+for (const k in letters) console.log(`letter ${ k }: "${ letters }[k] }" `);
+ 
+let undefinedVal = void 0;
+for (let value of undefinedVal)  
+  console.log(value);
+ 
+for (let value of null)
+  console.log(value);
+ 
+const Person = (function () {
+  function Person(name) {
+    this.name = name;
+  }
+  return Person;
+})();
+let person = new Person("John");
+for (let value of person)
+  console.log(value);
+ 
+const Carperson = {};
+Object.prototype.carname = "red car";
+Carperson.carprototype = {};
+for (let [key, value] of Object.entries(Carperson)){
+  Carperson.carprototype[key] = value;
+}
+Object.entries(Carperson)  
+for (let [key, value] of Object.entries(Carperson)) {
+  console.log(`CarName: "${ Carperson[key].carname }" and CarPrototype:`, value);
+}
+/* Use for-…-of with non-enumerable

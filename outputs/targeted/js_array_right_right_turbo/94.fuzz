@@ -1,0 +1,6 @@
+'use strict';
+function f() {
+  var arr = [];
+  arr.splice(0, 0, 3);
+  return arr;
+}

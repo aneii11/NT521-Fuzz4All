@@ -1,0 +1,15 @@
+
+    (a, b, c) => a * b + c;
+var x = {
+    a: 1
+};
+var foo = ({
+    a: b,
+    [y]: c
+})=>{
+    return [
+        b,
+        c
+    ];
+};
+foo(x).includes(1);

@@ -1,0 +1,11 @@
+
+
+    return (
+        <div>
+            {/* <p>Please open the console to see the results.</p> */}
+            <img src="http://127.0.0.1:3001/api" alt="alt text" />
+        </div>
+    )
+}
+
+export default Home

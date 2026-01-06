@@ -1,0 +1,8 @@
+
+
+const myList = [1, 2, 3]
+for (const val of myList) {
+    for (const elem of val){
+        console.log(elem);
+    }
+}

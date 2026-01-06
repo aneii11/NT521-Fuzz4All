@@ -1,0 +1,33 @@
+"use strict";
+function writeB64(buf) {
+    const b64 = btoa(String.fromCharCode(...buf));
+    console.dir(b64);
+}
+function readB64(s) {
+    const buf = atob(s);
+    console.dir(buf);
+}
+{
+    const data = Uint8Array.from([1, 3, 5, 7, 9, 254, 0, 10]);
+    writeB64(data);
+    readB64(btoa(String.fromCharCode(...data)));
+}
+{
+    const data = Uint16Array.from([1, 3, 5, 7, 9, 254, 0, 10]);
+    writeB64(data);
+    readB64(atob(String.fromCharCode(...new Uint8Array([...data]))));
+}
+{
+    const data = Uint32Array.from([1, 3, 5, 7, 9, 254, 0, 10]);
+    writeB64(data);
+    readB64(btoa(String.fromCharCode(...new Uint8Array([...data]))));
+}
+{
+    const data = Uint8Array.from([1, 3, 5, 7, 9]);
+    writeB64(data);
+    readB64(btoa("123"));
+}
+{
+    const data = new Uint8Array(123);
+    writeB64(data);
+    readB6

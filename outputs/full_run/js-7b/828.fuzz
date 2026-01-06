@@ -1,0 +1,14 @@
+}
+  // let myArray = [1,"hello", true, "world",[1,2,3]];
+  // let {value:[x],enumerable:y} = myArray[0];
+  // console.log(x);
+  // console.log(y);
+
+  /*
+  let myString = "Hello World";
+  let {length: wordLength} = myString;
+  console.log(wordLength);
+  let {toUpperCase} = myString;
+  console.log(toUpperCase());
+*/
+// console.log(obj);

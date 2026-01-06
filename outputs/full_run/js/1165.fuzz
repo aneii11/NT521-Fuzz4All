@@ -1,0 +1,27 @@
+"use strict";
+(new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })).format(123.456);
+ 
+ 
+("√" in { "√": Symbol.for("√") }? "√" : ("+" + "√"));
+ 
+(new Intl.NumberFormat("en-US", { style: "currency", currency: "Euro" })).format(123.456);
+ 
+console.log("Hello World");
+console.log("Hello World");
+console.log("Hello World");
+console.log("Hello World");
+ 
+"use strict";
+const object = {
+  x: 1,
+  foo(n) {
+    return this.x + n;
+  }
+};
+ 
+if (!Number.isInteger)
+  Number.isInteger = function (value) {
+    return Number.isFinite(value) && isFinite(toInt32(value)) && NativeMath.floor(value) === value;
+  }
+object.foo(5);
+ 

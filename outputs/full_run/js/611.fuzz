@@ -1,0 +1,28 @@
+"use strict";
+console.log(Number.MIN_SAFE_INTEGER);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+"use strict";
+let myarray = new Uint8Array(255);
+let i;
+let x;
+print(typeof myarray);
+for (i = 0; i < myarray.length; i++) {
+    print(myarray[i]);
+}
+for (myarray.fill('x'); myarray.length < 500; myarray.length++) {
+    x = Math.random() + myarray[298];
+    x = ((5 ^ bit31(x)) >>> 0) > x;
+    x = ((626

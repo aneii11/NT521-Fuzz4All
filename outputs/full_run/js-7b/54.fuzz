@@ -1,0 +1,20 @@
+
+
+console.log("hello");
+let a = 0;
+do {
+    console.log(a);
+    a++;
+    a++;
+    a++;
+}
+while (a <= 100)
+
+// for
+for (let i = 0; i < 10; i++) {
+    console.log(i, 0);
+};
+// for in
+for (const item in { a: 1, b: 2 }) console.log(item);
+// for of
+for (const item of [1, 2, 3]) console.log(item);

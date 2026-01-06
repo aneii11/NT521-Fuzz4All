@@ -1,0 +1,39 @@
+"use strict";
+
+
+function btoa(data) {
+  if (typeof data === "string") {
+    return String.fromCharCode.apply(String, data.split("").map(function (c) { return c.charCodeAt(0); }));
+  }
+  else {
+    const view = new DataView(data.buffer);
+    return view.getUint8(0).toString(16).padStart(2, "0");
+  }
+}
+let inputText = "hello";
+console.log(btoa(inputText).replace(/\ 
+console.log(decodeURIComponent(atob(inputText.replace(/\+/g, "/"))));
+console.log("Decoded string: " + (JSON.stringify(new Uint8Array(decodeURIComponent(atob(inputText))))));  
+console.log("Decoded string in string: `"+ inputText.replace(/\+/g, "/") +"`"); 
+/* **URL Base64**
+
+The [Wikipedia article](https: 
+
+You can use the URL encoding to encode a string as shown above in the following code:
+```
+console.log(atob("1234567890=!").replace(/=/g, '_').replace(/\+/g, '-').replace(/\ 
+```
+But you cannot decode the string using that code due to the following constraints:
+1. Each byte is represented exactly once.
+2. There is no padding.
+
+The `btoa()` and `atob()` methods are suitable for this task. You can use them simply to encode and decode strings.
+
+**Examples**
+```
+console.log(btoa("hi").replace(/=/g, 'A').substring(0, 25))
+ 
+
+ 
+const encoded = 'SSBzdXBwbHk6MjAw';
+console.log(btoa(atob

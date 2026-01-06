@@ -1,0 +1,24 @@
+"use strict";
+function roundTrip(a, b, c, d) {
+    const n = {
+        a: [a, b, c],
+        b: [-a, -b, -c],
+        c: [a, b, c],
+        d: [-a, -b, -c],
+    };
+    let e = 0;
+    for (let x of n.a) new Uint8Array([0, e++]).set([x]);
+    for (let x of n.b) new Uint8Array([0, e++]).set([-x]);
+    for (let x of n.c) new Uint8Array([0, e++]).set([x]);
+    for (let x of n.d) new Uint8Array([0, e++]).set([-x]);
+}
+"use strict";
+function slice(a) {
+    if (a.buffer && a.buffer instanceof ArrayBuffer)
+        return slice(Uint8Array.prototype.buffer.apply(a));
+    for (var b = []; a.readUInt8 > 0; ++b.push(String.fromCharCode(a.readUInt8)), a.readUInt8--) ;
+    return slice(b);
+}
+
+"use strict";
+ 

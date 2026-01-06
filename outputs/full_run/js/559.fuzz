@@ -1,0 +1,54 @@
+"use strict";
+let p = {};
+p.a = 3;
+p.b = 4;
+p.c = 5;
+p.d = 4;
+p.e = 6;
+const propNames = [];
+for (let prop in p)
+  propNames.push(prop);
+propNames.sort();
+print(propNames);
+print(Array.from(Object.values(p))); 
+print(a * 2);
+print("foo").toUpperCase();
+ 
+"use strict";
+let a = 4
+let b = 5
+let c = 6
+let d = 7
+"use strict";
+let e = []
+e[0] = 1;
+e[1] = 2.5;
+e[2] = "bar"
+e[3] = { a: 11, b: "foo" };
+"use strict";
+let f = []
+f[0] = 1;
+f[1] = "foo";
+f; 
+print(e.reduce(sum))
+print("foo");
+print(f);
+  {
+let a = { b: "foo" };
+let e = function(x) {
+  while (true)  
+    f(e(x));
+};
+let f = x => {
+  if (x > 0.5) {
+    a.foo = 23;
+  } else if (!a.foo) {
+    a.foo = "bar";
+  }
+};
+e(0.5);  
+}
+ 
+ 
+"use strict";
+let a = { foo: 23 };

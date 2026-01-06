@@ -1,0 +1,21 @@
+"use strict";
+const bytes8 = new Uint8Array([0xdb, 0xFF]);
+const bits = bytes8.map((b) => (b ^ 1) | 0);
+bits[2] |= 1;
+const modVal = bits >>> 1;
+console.log(0);
+console.log(modVal.toBase64("base64url", { pad: "++", loose: true }));
+ 
+"use strict";
+const bytes8 = new Uint8Array([0xdb, 0xFF]);
+const bits = bytes8.map((b) => (b ^ 1) | 0);
+bits[2] |= 1;
+const modVal = bits >>> 1;
+console.log(modVal.toBase64({ pad: false, loose: true }));
+ 
+"use strict";
+const bytes8 = new Uint8Array([0xdb, 0xFF]);
+const bits = bytes8.map((b) => (b ^ 1) | 0);
+bits[2] |= 1;
+const modVal = bits >>> 1;
+console.log(modVal.toBase64({ alphabet: "base64", pad: false }));

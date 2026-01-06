@@ -1,0 +1,54 @@
+"use strict";
+ 
+ 
+ 
+Number.isNaN( Infinity )  
+ 
+Number.isNaN( -Infinity )  
+console.log(Number.isNaN(0 / 0));  
+ 
+ 
+Number.isNaN( Number.POSITIVE_INFINITY )  
+
+Number.isNaN( '1' );  
+Number.isNaN( null );  
+
+
+Number.isNaN( undefined );  
+
+
+const s = 'a';
+s.split('' );  
+
+const f = 1.5;
+f.toFixed(2);   
+
+const bigNum = 9007199254740991;
+
+console.log(`${bigNum} >> ${bigNum}`);  
+
+console.log(Number.isFinite(Infinity));  
+
+
+function isFinite(num) {
+  return typeof num === 'number' &&!Number.isNaN(num) && isFinite(num + '');
+}
+
+Number.isFinite( Infinity );  
+Number.isFinite( -Infinity );  
+Number.isFinite( NaN );  
+Number.isFinite( 0 );  
+Number.isFinite( 1234 );  
+Number.isFinite( 9007199254740991 );  
+
+Number.isFinite( 1.0/0 );  
+Number.isFinite( 0 / -0 );  
+
+
+setTimeout( x => print(x), 100 );
+
+ 
+
+setImmediate( x => console.log("delayed log"); );
+
+process.stderr.write('I\'m an error message\n'+`This works fine - but it's ugly (shouldn't happen unless I forget

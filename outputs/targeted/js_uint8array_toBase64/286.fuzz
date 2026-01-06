@@ -1,0 +1,17 @@
+"use strict";
+ 
+ 
+"use strict";
+function encodeInto() {  
+    (new TextEncoder()).encode("Hello, world!");
+}
+"use strict";
+function encodeInto() {  
+    (new TextEncoder()).encodeInto("Hello, world!!!", new Uint8Array(5));  
+    console.log(TextDecoder().decode(new Uint8Array([4, 2, 201])));  
+}
+"use strict";
+"function"!== typeof TextEncoder? (TextEncoder = function (){  
+    throw new ReferenceError("TextDecoder is not implemented");  
+}): void 0;
+"function"!== typeof TextDecoder? (TextDecoder = function (){throw new ReferenceError("TextDecoder is not implemented")}: void 0);

@@ -1,0 +1,17 @@
+'use strict';
+function someLogic() {
+    var obj = {
+        prop: 14127.657352,
+        arr: 50140.1,
+        func: function() {
+        }
+    };
+    var a = '';
+    return {
+        a: a,
+        foo: function() {
+            return true;
+        }
+    };
+}
+someLogic();

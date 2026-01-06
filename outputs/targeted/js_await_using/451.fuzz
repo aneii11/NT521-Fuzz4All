@@ -1,0 +1,2 @@
+"use strict";
+"if (!!x) { await using ( var x = x++; d++) x++; d++; }";

@@ -1,0 +1,25 @@
+"use strict";
+
+
+ 
+ 
+ 
+var g = {};
+
+g.x = 0;
+g[Symbol.iterator] = function*() {
+  while (!this.x) {
+    yield;
+  }
+
+  this.x--;
+};
+
+ 
+ 
+ 
+
+const i = g[Symbol.iterator]();
+const [r, n, p] = [...i];
+
+return p;

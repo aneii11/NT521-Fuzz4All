@@ -1,0 +1,9 @@
+"use strict";
+
+const text = "Hello UTF‐8!".padStart(200, "Hello");
+console.log(text.padEnd(32));
+
+"use strict";
+
+const data4 = new Uint8Array([9, 2, 3, 1]);
+console.log(data4.toBase64({ alphabet: "base64", pad: false }));

@@ -1,0 +1,25 @@
+"use strict";
+let decoder = new TextDecoder("utf-8" );
+
+function toBase64() {  
+    const encoder = new TextEncoder();
+    const string = encoder.encode("Hello, world!!!");
+    const code = string.charCodeAt(3);
+    return `${code}${code}${code}${code}-${code}${code}`;
+}
+ 
+ 
+ 
+System.register(['globalThis'], function(exports_1) {
+    var globalThis_1;
+    return {
+        setters:[
+            function (globalThis_1_1) {
+                globalThis_1 = globalThis_1_1;
+            }],
+        execute: function() {
+            exports_1("default", typeof globalThis_1 === "undefined"? void 0 : globalThis_1);
+        }
+    }
+});
+ 

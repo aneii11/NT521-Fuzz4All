@@ -1,0 +1,10 @@
+"use strict";
+let addNumbers = (x) => (parseInt(a.toFixed() * Math.pow(10, 2)) + parseInt(b.toFixed() * Math.pow(10, 8))).toFixed();
+let answer = addNumbers(0);
+let number = parseInt(e);
+let num = prompt('What is the number you want to add?', "");
+return print(parseFloat(e).toFixed());
+
+```
+
+## Tips & Tricks

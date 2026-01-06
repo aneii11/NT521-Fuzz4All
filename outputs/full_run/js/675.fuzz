@@ -1,0 +1,49 @@
+"use strict";
+let x = 5;
+x += y;
+console.log(x);
+ 
+"use strict";
+let value = 2;
+if (y < 15) {
+  value++;
+  if (x++ > y) {
+    ++y;
+    value--;
+  }
+} else {
+  value++;
+  value--;
+}
+console.log(value);
+ 
+"use strict";
+let value = 0;
+while (x + 1 < 5 * 5) {
+  x *= 5;
+  if (x < 52) continue;
+  ++value;
+}
+console.log(value);
+/* **V8‑friendly JavaScript Prompts**
+
+- Write strict‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+- Aim for ≤ 30 lines that weave at least **three** of the modern ECMAScript features listed below.  
+- Output only a single value via `print()` or `console.log()` (if available).  
+- Ensure deterministic, finite execution (no infinite loops or unbounded recursion).
+
+| Feature | Typical Usage |
+|---------|---------------|
+| **Classes / inheritance** | Class hierarchies, private fields (`#x`), static blocks, getters/setters. |
+| **Async/await** | `async function`, `await`, `for await` with async generators. |
+| **Generators / iterators** | Custom `[Symbol.iterator]` or `[Symbol.asyncIterator]` implementations. |
+| **Proxies** | Trap object/array accesses via `Reflect`, adding dynamic behaviour. |
+| **TypedArrays / DataView** | Manipulate binary data; slicing, endianness, BigInt support. |
+| **Maps / WeakMaps** | Key–value stores, custom object hashing behaviour. |
+| **Symbols** | Well‑known symbols (`Symbol.iterator`, etc.) or custom symbols. |
+| **BigInt** | Arithmetic mixing `BigInts` with `Numbers`. |
+| **RegExp** | Named capture groups, Unicode (`u`) flag. |
+| **Intl** | Simple locale‑aware formatting or parsing. |
+
+**Goal**  
+Produce elegant, self‑contained snippets that showcase non�

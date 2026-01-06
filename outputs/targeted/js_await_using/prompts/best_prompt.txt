@@ -1,0 +1,2 @@
+/* Please create a very short JavaScript program that uses 'await using' with other JS features in a complex way (e.g., classes, async IIFEs, or modules) */
+"use strict";

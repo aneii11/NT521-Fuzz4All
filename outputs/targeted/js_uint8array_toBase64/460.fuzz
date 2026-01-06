@@ -1,0 +1,16 @@
+"use strict";
+const bytes = new Uint8Array("hello, world".split(""));
+bytes.set([0xde, 0xad, 0xbe, 0xef]);
+bytes[4] = 0;
+const encoded = bytes.toBase64();
+console.log("Encoded: \"" + encoded + "\"");
+console.log("Decoded: " + decodeURIComponent(encoded));
+ 
+"use strict";
+const base64 = "3q2+7w==";
+const restored = Uint8Array.fromBase64(base64);
+console.log(restored);
+const bytes = Uint8Array.of(0x3b, 0x76, 0x33, 0x7a, 0x3b, 0x20, 0x6d, 0x65, 0x74, 0x68, 0x6f);
+console.log(bytes.toBase64());
+console.log(Uint8Array.fromBase64(bytes.toBase64(), { alphabet: "base64", pad: false }));
+console.log(Uint8Array.fromBase64(base64, { alphabet: "base64", loose: true }));

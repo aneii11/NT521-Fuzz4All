@@ -1,0 +1,26 @@
+"use strict";
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+const base64pad = "==";
+let bytes = new Uint8Array("hello, world".split(""));
+const encodeBase64 = bytes.toBase64(
+    {
+        alphabet,
+        pad: base64pad,
+    }
+);
+console.log(encodeBase64);
+console.log(encodeBase64.charCodeAt(0));
+const encoded = encodeURIComponent(encodeBase64);
+console.log("Encoded: \"" + encoded + "\"");
+console.log("Decoded: " + decodeURIComponent(encoded));
+ 
+let int = 0x100 | 0x20;
+let bigInt = new BigInt64Array([2, 3, 4]);
+const ptr = new Uint32Array(new ArrayBuffer(2))[0];
+console.log(int);
+console.log(bigInt);
+const addressable = new ArrayBuffer(2);
+const ptrByte = new Uint8ClampedArray(addressable)[0];
+const ptrLong = new Int32Array(addressable)[0];
+let byteValue = ptrByte[0];
+let longValue =

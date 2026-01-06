@@ -1,0 +1,9 @@
+"use strict";
+let result7 = Math.random();
+result7 = 1234;
+console.log(result7);
+let result8 = Math.random();
+result8 = 1234;
+console.log(result8);
+let result9 = 2343;
+console.log(result9);

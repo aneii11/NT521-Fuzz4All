@@ -1,0 +1,28 @@
+"use strict";
+console.log.apply(console, console.y.slice(0));
+console.o = 9001;
+console.y = 1234;
+console.y;
+console.y[Symbol.iterator]()
+console.y.length; console.y.hasOwnProperty("length");
+console.a = 1;
+console.a; console.a; console.a += 4; console.a; console.a = 0;
+console.a; console.a; console.a += 4; console.a; console.a = 0;
+console.a; console.a + console.a;
+console.a += 4; console.a; console.a + console.a; console.a += 4; console.a + console.a; console.a;
+/* **V8‑friendly JavaScript Prompts**
+
+- Write strictly‑mode, host‑independent code for the V8 `d8` shell (no DOM or Node APIs).  
+- Aim for ≤ 30 lines that weave at least **three** of the modern ECMAScript features listed below.  
+- Output only a single value via `print()` or `console.log()` (if available).  
+- Ensure deterministic, finite execution (no infinite loops or unbounded recursion).
+
+| Feature | Typical Usage |
+|---------|---------------|
+| **Classes / inheritance** | Classhierarchies, private fields, static blocks. |
+| **Async/await** | `async function`, `await`, `for await` with async generators. |
+| **Generators / iterators** | Custom `[Symbol.iterator]` or `[Symbol.asyncIterator]` implementations. |
+| **Proxies** | Trap object/array accesses via `Reflect`, adding dynamic behaviour. |
+| **TypedArrays / DataView** | Manipulate binary data; slicing. |
+| **Maps / WeakMaps** | Key–value stores, custom object hashing behaviour. |
+| **Symbols** | Well‑known symbols (`Symbol.iterator`,

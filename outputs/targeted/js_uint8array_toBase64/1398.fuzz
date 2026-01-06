@@ -1,0 +1,31 @@
+"use strict";
+"use strict";
+ 
+ 
+class Base64 {
+  constructor() {}
+  decode(b64) {
+    throw new Error("Method not implemented.");
+  }
+  encode(binaryLike) {
+    throw new Error("Method not implemented.");
+  }
+}
+"use strict";
+ 
+ 
+"use strict";
+require=require||function(){function require()throw Error("Module not defined")return require.apply(module,arguments)}require.define=module.define}
+try {
+  const b64 = require("./base64");
+  b64.encode(255);
+  b64.encode("abcd");
+} catch (err) {
+  console.error("Error", err);
+}
+
+ 
+ 
+ 
+
+/* **

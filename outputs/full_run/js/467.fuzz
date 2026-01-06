@@ -1,0 +1,53 @@
+"use strict";
+if (a >= 0)
+  a++;
+console.log(a);
+ 
+ 
+"use strict";
+ 
+ 
+ 
+
+ 
+ 
+"use strict";
+ 
+ 
+ 
+ 
+const stepOne = () => {
+  ok = ok? false : true;
+  return ok? 'Yes' : 'No';
+};
+ 
+ 
+const stepTwo = (name) => {
+  ok = ok? false : true;
+  return ok? 'Greeting again.' : 'Bye.';
+};
+ 
+ 
+const stepThree = (name) => {
+  ok = ok? false : true;
+  return ok? 'Hello World!' : 'Hello'+ name + '!';
+};
+ 
+ 
+const stepFour = (name) => {
+  ok = ok? false : true;
+  return ok? 'Bye World!' : 'Bye'+ name + '!';
+};
+ 
+ 
+const stepFive = (name) => {
+  ok = ok? false : true;
+  return ok? 'Hello again.' : 'World!';
+};
+ 
+ 
+
+ 
+"use strict";
+if (true) {  
+ 

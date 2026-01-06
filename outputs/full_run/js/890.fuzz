@@ -1,0 +1,5 @@
+"use strict";
+var a = "abc";
+var b = {c: "123", c: "234"};
+b.c++;
+console.log(a.slice(0, 5));

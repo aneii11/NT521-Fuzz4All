@@ -1,0 +1,20 @@
+
+
+/*Array:
+ .flat().flatMap().filter(),
+ .flatmap(),
+ .findLast().findLastIndex().reduce(),
+ .reduceRight(),
+ .some().every().fill().reverse().sort().splice()   */
+
+/*Object: 
+  .values(),.entries().getOwnProerties(),.hasOwnProerty(),.fromEntries() */
+
+/*String:
+  .padStart().padEnd().trimStart().trimEnd()
+  .toReversed()
+  .replaceAll()
+  .match()
+  .matchAll()
+  .includes()
+ */

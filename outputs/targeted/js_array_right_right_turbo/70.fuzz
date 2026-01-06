@@ -1,0 +1,12 @@
+'use strict';
+function f() {
+  var arr2 = [];
+  arr2.push.apply(arr2, arguments);
+  return arr2;
+}
+f([], 2, [3]);
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.push.apply');
+
+ 
+ 

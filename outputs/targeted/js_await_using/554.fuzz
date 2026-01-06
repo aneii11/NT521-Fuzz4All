@@ -1,0 +1,2 @@
+"use strict";
+"let d = 0; function* gen1() { for (;;) yield d++; yield* g(d++); return yield* g(); }; function* gen2() { for (;;) yield d++; yield* g(); return yield* g(); }; function* gen3() { for (;;) yield d++; yield* generator(); return yield* generator(); }; function* g(h) { let* g = h % 2 == 0? 0 : *new Set([...g(h - 1)]); yield g; } function* generator() { yield* g(); }";

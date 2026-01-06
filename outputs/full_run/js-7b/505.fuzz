@@ -1,0 +1,23 @@
+
+
+// 1. Variables & Operators
+// 2. Functions & Classes
+// 3. Strings & Templates
+
+
+
+// 1. Variables & Operators
+/*The let keyword declares a block scoped local variable, optionally initializing it with a value. This variable scope can overlap multiple.js files.*/
+const myName="Gary";
+//if(myName="John"){
+//    console.log(myName);
+//}
+
+/*The const keyword is a block-scoped binding that can’t be reassigned; the value of const can’t be changed once assigned.
+
+const let const
+Let
+
+Block scope
+Local variable
+Var*/

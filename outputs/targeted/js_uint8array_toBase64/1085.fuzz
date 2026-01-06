@@ -1,0 +1,12 @@
+"use strict";
+const utf8 = new TextEncoder();
+const base64 = toBase64(utf8.encode("Hello, world!"));
+console.log(base64);    
+
+"use strict";
+const utf16 = new TextEncoder({ fatal: true });
+const b64 = toBase64(utf16.encode("Hello, world!"), {pad: false});
+console.log(b64);    
+
+"use strict";
+const unicode = new

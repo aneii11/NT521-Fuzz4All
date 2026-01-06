@@ -1,0 +1,28 @@
+"use strict";
+mutated = new Uint8Array([]);
+orig = mutated.slice(0, 256);
+orig[orig] = orig + 10;
+console.log(orig.toBase64());
+console.log(orig.toBase64({ pad: false }));
+console.log("done");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

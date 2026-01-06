@@ -1,0 +1,12 @@
+"use strict";
+
+
+function asyncFunction1() {
+    return await Promise.resolve("Value");
+}
+exports.asyncFunction1 = asyncFunction1;
+async function asyncFunction2() {
+    return await Promise.resolve("Value");
+}
+exports.asyncFunction2 = asyncFunction2;
+ 

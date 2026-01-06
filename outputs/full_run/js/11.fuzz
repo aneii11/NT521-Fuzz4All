@@ -1,0 +1,67 @@
+"use strict";
+  
+class MySuperCoolThing  { }
+
+var obj = new String();
+obj + 1;  
+obj.toUpperCase();  
+obj.toLocaleUpperCase();  
+
+obj.substring(1);
+obj.substr(1);
+obj.slice(1);
+obj.slice(1, 3); 
+
+++obj;
+var obj = new MySuperCoolThing();
+obj instanceof MySuperCoolThing;
+obj.toString();
+obj.toSource();
+obj.toUpperCase;
+obj.toLowerCase; 
+
+typeof obj;  
+(obj).hasOwnProperty("name");  
+obj.name;  
+Object.getPrototypeOf(obj).constructor.name;  
+Object.prototype;   
+
+obj.__proto__;   
+MySuperCoolThing.__proto__;   
+MySuperCoolThing.prototype.__proto__;   
+
+function superCoolMethod() { }
+
+var obj = new Function( "x", "return x * 2").bind(null, 3);   
+                                                                 
+                                                                 
+obj.toString();            
+obj.call(null, 6);         
+obj.apply(null, 6);        
+obj.bind(obj);            
+
+obj.__proto__;     
+Reflect.apply(obj, { x: 3 });   
+ 
+       
+(function() { })("Hello");
+(function() { })();  
+(function() { })(0);   
+
+var o = {
+  name: "John",
+  __proto__: {
+    a: 2
+    b: 3
+  }
+};
+(function(o) { console.log(o.name) })(o);
+(Object.getOwnPropertyDescriptor(o.constructor.prototype, "a")).writable;   
+(Object.getOwnPropertyDescriptor(o.constructor.prototype, "b")).writable;  
+   
+(function(o) { console.log(o.age) })(o);
+(Object.getOwnPropertyDescriptor(o.constructor.prototype, "age")).writable;   
+(Object.getOwnPropertyDescriptor(o.constructor.prototype, "age")).configurable;   
+
+ 
+Object.getOwnPropertyDescriptor("a", o

@@ -1,0 +1,8 @@
+"use strict";
+console.log("Hello");
+"X";
+"World";
+
+module.exports = {
+  test: "pass"
+};

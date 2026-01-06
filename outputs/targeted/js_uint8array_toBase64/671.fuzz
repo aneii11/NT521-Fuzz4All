@@ -1,0 +1,14 @@
+"use strict";
+const dec = new TextDecoder();
+const enc = new TextEncoder();
+const data = [3, 7, 9, 11, 13];
+console.log(enc.encode(String.fromCharCode.apply(String, [...dec.decode(data)])));
+ 
+ 
+"use strict";
+(new Array(1))
+	.join("hello")
+	.repeat(5);
+ 
+"use strict";
+const bi = BigInt(Math.random());  

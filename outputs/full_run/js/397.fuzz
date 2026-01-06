@@ -1,0 +1,39 @@
+"use strict";
+let myNumber = "2";
+const myString = "hello, world";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+let myArray = [];
+myArray = ['first item'];
+myArray.push('more items');
+console.log(myArray);
+console.log(myArray.pop());
+console.log(myArray);
+myArray[2] = 'new array item';
+console.log(Object.assign({}, myArray));
+let myObject = { foo: 1, bar: "Hello" };  
+console.log(Object.assign({}, myObject));
+console.log(Object.keys(myObject));
+console.log(Object.values(myObject));
+console.log(Object.getOwnPropertyDescriptor(myObject, "foo"));
+console.log(Object.getOwnPropertyDescriptor(myObject, "bar"));
+Object.defineProperty(myObject, "bar", { value: "Goodbye" });
+console.log(Object.assign({}, myObject));
+console.log(Object.assign({}, myArray));
+myArray[0] ='removed array item';
+console.log(Object.assign({}, myObject));
+myArray[0] = 'new removed array item';
+console.log

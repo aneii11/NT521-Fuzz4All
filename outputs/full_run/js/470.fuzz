@@ -1,0 +1,26 @@
+"use strict";
+let a = 2;
+const addNumbers = (a, b) => addNumbersOf(a, b, 0);
+const addNumbersOf = (a, b, i) => {
+  if (!a)
+    return b;
+  if (!b)
+    return a;
+  a++;
+  return a + addNumbersOf(b - 1, b - 1, i + 1);
+}
+console.log(a, addNumbers(a, a));
+console.log(a, addNumbers(a, a));
+ 
+"use strict";
+let a = 2.9, b = 3;
+let addNumbers = (a, b) => addNumbersOf(a, b, 0), addNumbersOf = (a, b, i) => {
+  if (!a)
+    return b;
+  if (!b)
+    return a;
+  a = 4.5;
+  return a - addNumbers(a, b);
+};
+console.log(a, addNumbers(a, a));
+console.log(a, addNumbers(a, b));

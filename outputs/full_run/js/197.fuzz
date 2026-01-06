@@ -1,0 +1,26 @@
+"use strict";
+if (0) {
+    let result8 = Math.random();
+    if (result8 > 0) {
+    }
+    else {
+        result8 = 0;
+    }
+    console.log(typeof result8);
+     
+}
+/* **References**
+
+- [Using async / await with JavaScript](https: 
+- [Writing elegant code with V8’s async/await runtime support and JavaScript](https: 
+- [JavaScript 101](https: 
+- [v8-polyfill-library](https: 
+- [Promise.finally(…)](https: 
+- [Promise constructor](https: 
+- [Async function support](https: 
+- [The right way to create modules in V8](https: 
+- [Async methods support in v8-polyfill-library](https: 
+- [Async method with custom error handling](https: 
+- [WeakMap and WeakSet with example code](https: 
+- [Async generator with `await` in JavaScript](https: 
+- [JavaScript, Class, ES2015, ES2016 and ES2017

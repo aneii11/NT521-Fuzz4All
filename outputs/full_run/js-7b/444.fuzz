@@ -1,0 +1,33 @@
+
+
+const myString = `Let's play with new JS features!
+
+Variables & Operators: let, const, optional chaining (?.), nullish coalescing (??), logical assignment (&&=, ||=, ??=), numeric separators (1_000_000).
+
+Functions & Classes: Arrow functions, classes with inheritance, private/public fields, static blocks, private methods/accessors, generators (function*), async/await, async generators, top-level await.
+
+Strings & Templates: Template literals, padStart, padEnd, trimStart, trimEnd, replaceAll, matchAll, isWellFormed, toWellFormed.
+
+Objects & Arrays: Destructuring, rest/spread, Object.values, Object.entries, Object.fromEntries, Object.hasOwn, Object.groupBy; array methods: includes, flat, flatMap, findLast, findLastIndex, toReversed, toSorted, toSpliced, with.
+
+Modules: import/export, dynamic import(), export * as namespace.
+
+Promises & Async: Promise.then/catch/finally, allSettled, any, withResolvers, for-await-of.
+
+Collections & Symbols: Map, Set, WeakMap, WeakSet, WeakRef, FinalizationRegistry, Symbol (including as WeakMap keys).
+
+Numbers: Exponentiation (**), BigInt.
+
+RegEx: Lookbehind, named groups, dotAll (s), match indices (d), Unicode escapes, v flag.
+
+Error Handling: Optional catch binding, Error.cause.
+
+Memory & Concurrency: SharedArrayBuffer, Atomics, Atomics.waitAsync, resizable/growable ArrayBuffer, transfer, transferToFixedLength.
+
+Iteration: for...of, iterators, iteration protocol.
+
+Misc: globalThis, hashbang (#!)
+Please create a short program which uses new JS features in a complex way
+`;
+
+console.log({myString});

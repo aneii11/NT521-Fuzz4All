@@ -1,0 +1,9 @@
+"use strict";
+const mutated = new Uint8Array(10);
+const orig = mutated.slice(0, 256);
+const orig2 = orig.slice(0, 10);
+orig2[orig2] = orig2 + 10;
+console.log(orig);
+console.log(orig.toBase64({ pad: true }));
+console.log("done");
+ 

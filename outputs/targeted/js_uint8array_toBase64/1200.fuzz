@@ -1,0 +1,21 @@
+"use strict";
+b64 = bytes.toBase64();
+back = Uint8Array.fromBase64(b64, { alphabet: "base64", pad: false });
+let s = "";
+b64.forEach(function (byte) {
+  s += String.fromCharCode(byte);
+});
+console.log(s);  
+back[0] = 0xff;     
+b64 = bytes.toBase64({ pad: false, alphabet: "base64", loose: true });
+console.log(b64);  
+back = Uint8Array.fromBase64(b64, { alphabet: "base64", pad: false });
+console.log(back[0]);  
+/* **Data View Basics**
+
+| Method | Signature |
+|--------|-----------|
+| `DataView.prototype.getUint16(byteOffset, byteCount?)` | Gets a `Uint16Array` of a specified number of bytes. |
+| `DataView.prototype.getUint32(byteOffset, byteCount?)` | Gets a `Uint32Array` of a specified number of bytes. |
+| `DataView.prototype.getUint8(byteOffset)` | Gets a `Uint8Array` of a specified number of bytes. |
+| `DataView.prototype.getBigUint

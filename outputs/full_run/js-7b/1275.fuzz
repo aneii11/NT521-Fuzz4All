@@ -1,0 +1,10 @@
+
+
+let obj = {a: 1, c: 2, b: {value: 4, text: 'text'}};
+let copyObject;
+copyObject = {...obj};   // es6+ way
+
+//console.log(copyObject.a, copyObject.b.value);
+console.log(obj === copyObject);
+console.log(obj.b === copyObject.b);
+console.log(obj.b.text === copyObject.b.text);

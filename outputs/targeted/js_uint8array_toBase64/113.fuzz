@@ -1,0 +1,12 @@
+"use strict";
+
+const encoder = new TextEncoder;
+const decoder = new TextDecoder;
+
+const text = "foo";
+const encoded = encoder.encode(text);
+const decoded = decoder.decode(encoded);
+
+ 
+ 
+

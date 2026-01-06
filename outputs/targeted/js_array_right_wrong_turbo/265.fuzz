@@ -1,0 +1,6 @@
+'use strict';
+(function () {
+    var a = {};
+    console.log(Object.getOwnPropertyOrder(a));
+})();
+console.log([].every.length + "");

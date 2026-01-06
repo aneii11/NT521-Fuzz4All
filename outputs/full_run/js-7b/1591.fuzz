@@ -1,0 +1,36 @@
+
+const obj = {
+    name: 'test',
+    counter: 0,
+}
+const testFunction = () => obj.counter + 1;
+obj.increment = () => {
+    obj.counter++
+}
+obj.decrement = () => {
+    obj.counter--
+}
+
+/*ES6+ : Promises*/
+
+// ES6+ : Promises
+test('test.promiseTest', async () => {
+    const promise = new Promise(async (resolve) => {
+        obj.increment();
+        await new Promise(async (resolve) => {
+            obj.decrement();
+            await new Promise(async (resolve) => {
+                obj.decrement();
+                resolve();
+            });
+        });
+        resolve();
+    });
+
+    test('promises test', async () => {
+        // await will make that "promise" function only wait until the promise resolves
+        await promise;
+        assert.equal(testFunction(), 0);
+    });
+
+});

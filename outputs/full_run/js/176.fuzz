@@ -1,0 +1,10 @@
+"use strict";
+let result5 = Math.random();
+result5 = 1223;
+if (0) {
+    console.log(0);
+}
+let result5 = Math.random();
+result5 = 1223;
+
+return true;

@@ -1,0 +1,50 @@
+"use strict";
+
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+exports.__esModule = true;
+const fs = require("fs");
+const path = require("path");
+class MyClass {
+    constructor() {
+        this.name = "MyClass";
+        this.age = 12;
+        this.data = {};
+    }
+    printSomething() {
+        return this.name + ";" + this.age + ";" + JSON.stringify(this.data);
+    }
+}
+const instance = new MyClass();
+const filePath = "C:/Users/Jason/Documents/temp.txt";
+console.log("filePath: " + JSON.stringify(filePath) + "; instance: " + (instance.printSomething()));
+ 
+async function testUsing() {
+    const stream = fs.createReadStream("C:/tmp.txt");
+    console.log("stream: " + JSON.stringify(stream) + "; await: ");
+    try {
+        for await (const line of stream) {
+            console.log("line: " + line);
+        }
+    }
+    catch (error) {
+        console.log("error: " + JSON.stringify(error));
+    }
+}
+async function taskUsing() {
+    const stream = fs.createReadStream("C:/tmp.txt");
+    for await (const line of stream) {
+        console.log("line: " + line);
+    }
+}
+(async () => {
+    await testUsing();
+    taskUsing();
+})();

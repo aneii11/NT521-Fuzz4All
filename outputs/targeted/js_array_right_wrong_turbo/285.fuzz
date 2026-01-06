@@ -1,0 +1,11 @@
+'use strict';
+function createPrimitiveValue(constructor, value) {
+}
+function foo(x) {
+}
+ 
+function f(x) {
+    while (x < 10) {
+        f();
+    }
+}

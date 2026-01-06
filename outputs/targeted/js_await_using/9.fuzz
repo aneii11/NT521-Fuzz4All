@@ -1,0 +1,6 @@
+"use strict";
+
+class MyClass { }
+function my() {
+    await using(MyClass);
+}

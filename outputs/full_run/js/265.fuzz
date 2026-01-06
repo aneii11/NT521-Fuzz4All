@@ -1,0 +1,18 @@
+"use strict";
+console.log(1, Math.random());
+for (let i = 0; i < 10; i++) {
+  let result = Math.random();
+  if (result > 50) result = 0;
+   
+}
+ 
+"use strict";
+console.log(1, Math.random());
+for (let i = 0; i < 10; i++) {
+  console.log(i, Math.random());  
+}
+ 
+"use strict";
+for (const num of [null, void 0, NaN, Infinity, -Infinity, -55, 1, -1, +55, new Number("\uD83D\uDCD3"), 55]) {
+  console.log(i, Number.isNaN(num));
+}

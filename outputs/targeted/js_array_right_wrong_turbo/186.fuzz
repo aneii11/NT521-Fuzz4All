@@ -1,0 +1,4 @@
+'use strict';
+((function (arr) {
+    arr.push.call(arr, 'foo');
+})(Array.prototype));

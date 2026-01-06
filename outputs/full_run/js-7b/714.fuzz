@@ -1,0 +1,25 @@
+
+
+// (function () {
+//     "use strict";
+//
+//     let squareArea = (side) => side * side;
+//     console.log("Square of 2:", squareArea(2));
+//     console.log("Square of 3:", squareArea(3));
+//
+//     class Rectangle {
+//         static getSquareArea(side) {
+//             return (new Rectangle(side)).getSquareArea();
+//         }
+//         constructor(side) {
+//             this.width = side;
+//             this.height = side;
+//         }
+//         getSquareArea() {
+//             return this.width * this.height;
+//         }
+//     }
+//
+//     console.log("Square of 2:", Rectangle.getSquareArea(2));
+//     console.log("Square of 6:", Rectangle.getSquareArea(6));
+// })();

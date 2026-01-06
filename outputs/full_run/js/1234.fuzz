@@ -1,0 +1,11 @@
+"use strict";
+console.log("Hello");
+console.log("World");
+console["x"] = null;
+console.log("");
+console.log("World");
+ 
+"use strict";
+console.log("Hello");
+console.log("");
+console.log("World");

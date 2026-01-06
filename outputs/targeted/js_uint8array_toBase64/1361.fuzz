@@ -1,0 +1,23 @@
+"use strict";
+try {
+
+  const bytes = Uint8Array.from("こんにちは世界!".split("")); 
+  console.log(`Converted to base64: ${bytes.toBase64()}`);
+  
+  const urlB64 = bytes.toBase64({ alphabet: "base62", pad: false });
+  const back = Uint8Array.fromBase64(urlB64, { alphabet: "base62", loose: true });
+  
+  console.log(`Converted back to unpadded base64: ${back.toBase64()}`);
+  
+  const encoded = Uint8Array.fromBase64(back);
+  console.log(`Reverted to identical input: ${encoded.toString()}`);
+
+  const data = Uint8Array.from("こんにちは世界!".split(""));
+  const dataView = new DataView(data.buffer);
+  console.log('Number of bytes: ', dataView.byteLength);
+  console.log('Expected: 197');
+  console.log(`Expected: ${String.fromCharCode.apply(null, data.subarray(0,197))}`);
+  console.log(`Input:      ${String.fromCharCode.apply(null, data)}`);
+} catch (err) {
+  console.log("Error", err);
+}

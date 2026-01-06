@@ -1,0 +1,2 @@
+"use strict";
+"let e; function* gen() { for (;;) yield e++; yield* g(); try { yield d++; } catch *e; }; function g(h) { return *new Set([...h, 2 * h - 3, 3 * h + 4, g(h - 1)]); }";

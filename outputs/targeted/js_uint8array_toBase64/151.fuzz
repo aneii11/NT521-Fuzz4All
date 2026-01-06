@@ -1,0 +1,19 @@
+"use strict";
+
+const b64 = "SGVsbG8gV29ybGQh";
+const atobRes = atob(b64);
+const atobRes2 = atob(b64, { useUntrusted: true });
+ 
+
+ 
+const enc = new TextEncoder();
+const data = 'Hello, world!';
+const encoded = enc.encode(data);
+
+console.log(encoded.toString());  
+
+ 
+const dec = new TextDecoder();
+ 
+const decoded = Uint8Array.fromBase64(encoded, 'UTF-8');
+console.log(dec.decode(decoded));  

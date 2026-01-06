@@ -1,0 +1,26 @@
+
+
+var x = function(foo) {
+  const bar = foo.length;
+
+  if (foo.length > 1) {
+    const first = foo.charAt(0);
+    const second = foo.charAt(1);
+
+    return first.toUpperCase() + second.toLowerCase();
+  } else {
+    return first.toLowerCase();
+  }
+};
+
+console.assert(x("") === "", "fail");
+console.assert(x(" ") === " ", "fail");
+console.assert(x("a") === "A", "fail");
+console.assert(x("aa") === "Aa", "fail");
+console.assert(x("ba") === "Ba", "fail");
+console.assert(x("zz") === "Zz", "fail");
+console.assert(x("Hello") === "HeLLo", "fail");
+console.assert(x("h3110") === "h3110", "fail");
+console.assert(x("H3110") === "H3110", "fail");
+
+console.log("All tests passed");

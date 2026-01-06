@@ -1,0 +1,8 @@
+"use strict";
+<fim_middle>while true {
+    y = 9;
+    for (let k of [true, false, null, 15]) {
+         
+    }
+    Console.Log(y);
+}

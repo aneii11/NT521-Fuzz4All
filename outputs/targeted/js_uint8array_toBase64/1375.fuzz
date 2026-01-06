@@ -1,0 +1,28 @@
+"use strict";
+try {
+   
+  const text = "こんにちは世界!";
+   
+  const bytes = new Uint8Array(text.length);
+  for (let i = 0; i < text.length; i++) {
+    bytes[i] = text.charCodeAt(i);
+  }
+   
+  const reversed = reversedBase62Decode(bytes);
+   
+  while (text.charCodeAt(0)!== bytes.toBase62({ alphabet: "base62", pad: false })[0]) {
+    bytes.set(reversed, 0);
+  }
+   
+  console.log(bytes);
+} catch (err) {
+  console.log("Error", err);
+}
+/* **TypedArrays**
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `Uint8Array.prototype.toBase64([options?])` | Returns a Base64 string representation of the byte array. |
+| `Uint8Array.prototype.toBase64String([options?])` | Returns a Base64 string representation of the byte array. |
+| `Uint8Array.fromBase64([base64], [options?])` | Creates a `Uint8Array` from a Base64 string. |
+| `Uint8Array.fromBase64String

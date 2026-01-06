@@ -1,0 +1,2 @@
+"use strict";
+"let g,h = 0; function gen() { h = yield new Promise(function (a) { function b(e,f) { e(f); a(f); } } return a(b); }); } g = gen(); while (true) { await g; h = yield h; }";

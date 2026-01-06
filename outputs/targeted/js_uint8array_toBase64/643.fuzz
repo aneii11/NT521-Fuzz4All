@@ -1,0 +1,7 @@
+"use strict";
+const data = new Uint8Array([3, 7, 9, 11, 13]);
+const b64 = data.toBase64({ pad: "pad", alphabet: "unicode" });
+console.log(b64);
+
+console.log(b64.split("").join(".").split("=").join("") === "3q2+7w=");
+ 

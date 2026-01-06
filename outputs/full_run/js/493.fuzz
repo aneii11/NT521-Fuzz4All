@@ -1,0 +1,14 @@
+"use strict";
+let arr1 = [1, 2, 3, 4]
+log(1, arr1[1], arr1[1] + arr1[1]);  
+/* **JavaScript Prompts**
+Write a function named `prompt` which accepts an input prompt text and
+displays the text typed via `console.log` and allows the user to enter a text
+value. The returned value, if it is a valid and complete value, is the user’s input. 
+- A prompt message should not include whitespace. 
+- A prompt message should not contain line breaks.
+
+| Prompt Message | Input |
+|---------|-------|
+| My string | hello world |
+| Some number |

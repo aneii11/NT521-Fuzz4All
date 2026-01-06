@@ -1,0 +1,8 @@
+'use strict';
+
+var x = 'foo';
+var a = 2;
+x[0] = x[0].length;
+a[b] = a.toFixed(10);
+ 
+'use strict';

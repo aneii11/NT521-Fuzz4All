@@ -1,0 +1,10 @@
+
+    var numOne = 10;
+    let numTwo = 20;
+    
+    console.log(numOne);
+    console.log(numTwo);
+
+} else {
+    // TODO: Handle error
+}

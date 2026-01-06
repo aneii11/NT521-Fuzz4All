@@ -1,0 +1,21 @@
+"use strict";
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const original = encoder.encode("hello, world");  
+console.log(encoder.encodeToByteCount(original));              
+console.log(encoder.getEncodedLength(original));               
+
+ 
+ 
+const shortInteger = BigInt(0xFFFFFFFE).toString(2);
+
+ 
+const shortAsBytes = BigInt.asU32(shortInteger).toString(2).padStart(8, "0");
+const base64 = Uint8Array.from(shortAsBytes).toBase64();
+console.log(new Uint8Array(atob(base64)).buffer.byteLength);  
+
+ 
+const shortFromB64 = Uint8Array.fromBase64(base64);
+if (shortAsBytes, base64, shortFromB64, shortAsBytes.toLocaleString()) {
+  /* The "asU32()" above ensures that the base6

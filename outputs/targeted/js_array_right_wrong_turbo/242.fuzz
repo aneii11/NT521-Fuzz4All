@@ -1,0 +1,8 @@
+'use strict';
+ 
+var array = [];
+ 
+function sortArray(func) {
+}
+sortArray.length = 4;
+console.log(sortArray.length);

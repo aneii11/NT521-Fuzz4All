@@ -1,0 +1,11 @@
+"use strict";
+
+function createTextData(bytes) {
+	const buffer = new SharedArrayBuffer(bytes.length);
+	const data = new Uint8Array(buffer);
+	for (let i = 0; i < bytes.length; i++) {
+		data[i] = bytes.charCodeAt(i);
+	}
+	return { buffer, data };
+}
+function createText(data)

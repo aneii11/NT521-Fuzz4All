@@ -1,0 +1,26 @@
+"use strict";
+const b64 = data.toBase64("");  
+const b64 = data.toBase64();  
+/* **DataView helpers**  
+
+| Method | Signature | Purpose |
+|--------|-----------|---------|
+| `DataView.prototype.toArrayBuffer()` | Returns a reference to a raw array buffer. |
+
+These simple helpers allow binary I/O and manipulation within node.js via the `DataView` object, which is similar in concept to the `ArrayBuffer` wrapper.
+
+**Typical usage**
+
+ 
+const arrayBuffer = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+const arrayBufferHex = arrayBuffer.buffer.toString("hex");   
+
+ 
+const arrayBufferHex = new Uint8Array([
+    0x32, 0x33, 0x61, 0x62,
+    0x34, 0x63, 0x64, 0x65,
+    0x35, 0x66
+]);
+const arrayBuffer = new Uint8Array(arrayBufferHex.buffer);   
+
+ 

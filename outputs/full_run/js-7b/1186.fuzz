@@ -1,0 +1,12 @@
+
+{
+
+    {
+            let value;
+            if (value) {
+                    console.log(value); //OK
+                    let value;
+            }
+    }
+    console.log(value); //KO
+}

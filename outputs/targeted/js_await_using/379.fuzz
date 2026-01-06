@@ -1,0 +1,3 @@
+"use strict";
+("use strict");
+"async function* foo() { with (0); }";

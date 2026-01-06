@@ -1,0 +1,89 @@
+
+
+
+// Write a simple JavaScript program to demonstrate the basic usage of Destructuring
+// In JavaScript, objects and arrays are data structures which can act a bit like containers. Data structures act upon data and manage them. With destructuring feature you can unpack data inside of an object or an array, without having to write a separate function for doing so. With destructuring feature you can assign names to the individual values being unpacked from the object or array so you could work with it more easily. It is also called binding or destructuring assignment.
+
+/* In this example we will be destructuring an object and assigning it to two different variables. */
+
+const person = {
+  firstname: 'John',
+  lastname: 'Doe',
+  age: 23,
+  address: {
+    street: 'Main St',
+    number: '31',
+    zipcode: '123'
+  }
+};
+
+
+//Destructuring Assignment
+// Using default values
+// First create the variables and then you destructure the object.
+
+/*
+const { firstname, lastname, age } = person;
+console.log(firstname, lastname, age);
+*/
+
+
+// Note that the 'address' object (which is nested inside of the 'person') object was not assigned to any of these variables, because it was not destructured from the 'person' object.
+// When using multiple objects with destructuring assignment, the order you specify in your object destructures the variables does not actually matter.
+/*
+const person = {
+    firstname: 'John',
+    lastname: 'Doe',
+    age: 23,
+    address: {
+        street: 'Main St',
+        number: '31',
+        zipcode: '123'
+    },
+    email: '<EMAIL>',
+    password: '<PASSWORD>'
+};
+
+const { firstname, lastname, address } = person;
+console.log(firstname, lastname);
+console.log(address.street);
+*/
+
+
+// When using default values for destructured objects properties, make sure to place them after everything you want to assign a default value for. Otherwise you may be assigning a default value to a non-existent property on the object, since it will be initialized with 'undefined' and the property you are trying to destructure then does not exist.
+
+
+// If you would like to get the second name from the object, without having to specify the full path, you can provide a default value for the entire object, and then just use the nested object you need to destructure.
+
+// In the following example, an array is destructured from the variable'myArray'. Just like a destructuring object you may provide a default value, which is used when accessing undefined values inside of the array. The default value will be assigned to'myArray[0]'.
+const myArray = [undefined, 2];
+
+
+// Using rest
+// JavaScript allows you destructure an array in the middle of the destructuring of a normal object or array, creating variables containing the remaining elements.
+
+
+const person = {
+    firstname: 'John',
+    lastname: 'Doe',
+    age: 23,
+    email: '<EMAIL>',
+    password: '<PASSWORD>'
+};
+
+const { firstname, lastname,...all } = person;
+console.log(firstname, lastname);
+console.log(all);
+
+
+// When using rest destructured elements, make sure rest destructured elements are the last values in your destructuring expression. They do not have to be named. Also make sure that only one single'rest' element can be used per assignment.
+{
+    // Syntax Error: rest must be last in object destructuring pattern.
+    const { firstname, lastname,...all1,...rest1 } = person;
+
+    // Syntax Error: multiple rest elements are not allowed.
+    const { firstname, lastname,...all2,...all3,...rest2 } = person;
+}
+
+
+// When using the rest operator, your values are assigned to an object, with one property for each extra element in the array.

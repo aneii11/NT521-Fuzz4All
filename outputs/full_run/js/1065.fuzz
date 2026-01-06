@@ -1,0 +1,14 @@
+"use strict";
+
+function foo(a, b, c) {
+   
+  return foo2(a, b, c).then(foo3);
+}
+function foo2(a, b, c) {
+   
+  console.log(a.toFixed(2));
+  return foo3(b, c);
+}
+function foo3(b, c) {
+  return b + c;
+}

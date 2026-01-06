@@ -1,0 +1,11 @@
+"use strict";
+if (result < 0.80) {
+  console.log(result + 1);
+  result += 0.01;
+} else if (result < 0.99) {
+  console.log(result + 5);
+  result += 0.005;
+}
+ 
+"use strict";
+console.log(result);

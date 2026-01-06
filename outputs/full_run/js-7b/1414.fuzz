@@ -1,0 +1,115 @@
+
+
+// let and const - declarations
+let name; // let creates a variable (block), not global
+name = 'Tom'; // variable declaration with assignment
+console.log(name); // variable name in use
+// name = 1; // ERROR
+
+const PI = 3.14; // PI variable created and value set in declaration
+// PI = 3; // throws an error - const variables
+console.log(PI);
+console.log(person);
+
+// Object literal declarations with shorthand
+const person = {
+  name: 'Tom',
+  age: 34,
+  job: 'teacher',
+};
+console.log(person);
+// Accessing object members
+console.log(person.name);
+// console.log(person['name']); // access object members also w/brackets - but is not recommended for clarity
+
+// The Optional Chaining Operator: if key does not exist, gracefully fall back to a different value
+console.log(person.name.length);
+console.log(person?.name?.length);
+console.log(person?.job?.salary?? 'no pay'); // person?.job?.salary returns undefined if job prop doesn't exist!
+// console.log(person?.name.length); // throws an error because person prop does not exist
+
+// Object initializer syntax
+const person = {
+  name: 'Tom',
+  // Shorthand initializers look like assignment: key = value
+  age: 34, // can now be used for initializations
+  job: 'teacher',
+};
+console.log();
+
+// Object shorthand initializers
+const tom = { name: 'Tom', age: 34 }; // Object initializer with key/value pairs
+// Object shorthand shorthand initializers: properties names are now values
+const jack = { name, age, job }; // no need to declare name, age and job
+console.log(jack);
+// const jill = { name1: name, age, job }; // ERROR
+
+// Destructuring - object members assignments
+const person = {
+  name: 'Tom',
+  age: 34,
+  job: 'teacher',
+  company: 'Taco Food',
+  friends: ['Jill', 'James'],
+};
+console.log();
+const { name, age, company, friends, job } = person; // Destructuring variables created
+console.log(name);
+console.log(age);
+console.log(job); // job is last in list, so can be omitted in assignments and destructuring
+const { name: name2 } = person; // name can be assigned to another name when destructuring
+console.log(name2);
+console.log(friends[1]);
+// const { job } = person; // ERROR
+// const { name, job, salary } = person; // ERROR
+console.log(person);
+
+// Object destructuring with default values
+const DEFAULT_FNAME = 'Unknown'; // constant object
+const person = {
+  name: 'Tom',
+  age: 34,
+};
+const { fname = DEFAULT_FNAME, lname } = person; // Default values for assignments - used for lname which does not exist
+console.log(fname);
+console.log(lname);
+console.log(person);
+
+// Rest/Spread - get values from an object or array and pass them as individual arguments
+function personInfo(name, company, age) {
+  console.log(name);
+  console.log(company);
+  console.log(age);
+}
+const person = {
+  name: 'Tom',
+  company: 'Taco Food',
+  age: 34,
+  fname: 'Tommy',
+  lname: 'Jerry',
+};
+// Spread syntax
+personInfo({...person, age: 34, addr: '394 7th Dr' });
+// Rest syntax - variables created from arguments
+function personDetails(...names) {
+  names.forEach((name) => console.log(name));
+}
+personDetails(...person.friends);
+
+// Use of for...in and for...of loops
+const person = {
+  name: 'Tom',
+  age: 34,
+  job: 'teacher',
+  company: 'Taco Food',
+  friends: ['Jill', 'James'],
+};
+// Loop through the names of the person object: for / in / string
+
+// for (let i = 0; i < friends.length; i++) {
+//   console.log(friends[i]);
+// }
+for (const friend in friend) {
+  console.log(friend);
+}
+// console.log(friends); // TypeError: friends

@@ -1,0 +1,27 @@
+"use strict";
+
+
+ 
+
+function fib(n) {
+    if(n===1) return 0;
+    return fib(n-1) + fib(n-2);
+}
+
+"Hello world!\n".split("\n").forEach(line => eval(line))
+
+let x = 0;
+x<3 && (x += fib(x) || Infinity);
+console.log(x===3? "Yay!!" : "Sorry..."); 
+
+ 
+
+for(let x=1;x<3;x++) fib(x);
+
+let y=1;
+y<3 && (y += fib(y) || 0);
+console.log(y===3? "Yay!!" : "Sorry...");
+
+ 
+
+eval_strict("print(\"pi =\" + PI)");

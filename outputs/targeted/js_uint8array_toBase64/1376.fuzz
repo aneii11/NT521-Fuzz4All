@@ -1,0 +1,24 @@
+"use strict";
+try {
+  const bytes = new Uint8Array('some text!');
+  bytes[0] ^= 1;
+  bytes[5] ^= 1;
+  bytes.toBase64();
+} catch (err) {
+  console.log("Error", err);
+}
+ 
+ 
+"use strict";
+try {
+  const str1 = "𡀀";
+  const str2 = str1.charCodeAt(0).toString(64);
+  console.log(str2 + str1);
+} catch (err) {
+  console.log("Error", err);
+}
+/* In JavaScript, 99.9 % of characters can be represented as one code unit, and that's why this feature is very useful to developers. For now, however, this feature has only been implemented on JavaScript, which is part of the language, so to be fully supported on every JavaScript engine, we need someone from the community to create it. **How JavaScript strings are used on the web**  
+Unicode is a system that is not only used on the web, but it has become a standard for all kinds of characters, but in different ways:
+
+- All ASCII characters are represented by 4 bytes.
+- The ASCII character `\u00

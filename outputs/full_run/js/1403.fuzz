@@ -1,0 +1,21 @@
+"use strict";
+console.x = console.x || {};
+console.x = () => console.x;
+console.x = undefined;
+console.x;
+console.x;
+console.x = 2;
+console.x;
+console.log("world");
+console.log("world");
+console.log("world");
+console.log("world");
+ 
+"use strict";
+console.log("world");
+ 
+"use strict";
+console.log("world");
+ 
+"use strict";
+console.log("world");

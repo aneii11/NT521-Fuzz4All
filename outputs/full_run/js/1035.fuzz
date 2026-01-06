@@ -1,0 +1,21 @@
+"use strict";
+"a";
+console.log(0);
+`a;
+console.log(0);
+```
+
+V8 has a full `d8` shell and will use the above as the starting point for evaluating such snippets. However, in both cases the full context of the JavaScript files (including `use strict`) must be available for parsing.
+
+```
+(async () => {
+    try {
+        const { context } = (await import('d8')).shell;
+        context.eval("var a;", "a is equivalent to `a` in strict mode");
+    } catch (e) {
+        console.error(e);
+    }
+})().catch(console.error);
+```
+
+---

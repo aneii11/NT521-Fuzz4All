@@ -1,0 +1,15 @@
+"use strict";
+const bytes8 = new Uint8Array([0xDE, 0xAD, 0xBE, 0xEF]);
+while (bytes8.length < 4) {
+  bytes8.push(0);
+}
+bytes8[3] = bytes8[2];
+console.log(bytes8.toBase64());     
+console.log(bytes8.toBase64({ pad: false }));  
+console.log(bytes8.toBase64({ pad: true }));   
+console.log(bytes8.toString());  
+bytes8.toString();  
+ 
+
+ 
+/* Please create a very short JavaScript program that uses Uint8Array.prototype.toBase64url(), and a simple loop

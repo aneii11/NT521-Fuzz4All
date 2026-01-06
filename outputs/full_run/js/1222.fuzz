@@ -1,0 +1,8 @@
+"use strict";
+console.log(console["x"]);
+console["x"].map(function (x) {
+  x++;
+});
+console.log(console["x"]);
+ 
+ 

@@ -1,0 +1,14 @@
+"use strict";
+var a = 20;
+a = 5;
+console.log(a);
+ 
+"use strict";
+var a = [1, 2, 3];
+var b = [2, 3, 4];
+a.push(b);
+console.log(a);
+console.log(a[0]);
+console.log(a[0][0]);
+console.log(a.last);
+console.log(a.last[0]);

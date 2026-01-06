@@ -1,0 +1,12 @@
+"use strict";
+"use strict";
+function main() {
+	const a = new Uint8Array([3, 2, 1]);
+	 
+	a.set([2, 1]);
+	console.log(`${a.length} ${a.byteLength} ${a.constructor.name}`);  
+	console.log(a.toString());                            
+	 
+	return a;
+}
+main();

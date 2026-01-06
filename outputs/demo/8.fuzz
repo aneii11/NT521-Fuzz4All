@@ -1,0 +1,44 @@
+#include <iostream>
+
+#include <typeinfo>
+#include <string>
+using namespace std;
+
+namespace rcvr_test
+{
+void myFunc()
+{
+    cout << typeid(const char*).name() << endl;
+    cout << typeid(int).name() << endl;
+    cout << typeid(float).name() << endl;
+}
+}
+void main()
+{
+     
+    const char* rcvr_1;
+     
+    char* rcvr_2 = new[] char[100];     
+    delete[] rcvr_2;
+
+
+     
+     
+
+
+     
+    char* rcvr_3 = new[] char[100+2];
+    char* rcvr_4 = new[] char[100+2];
+    char* rcvr_5 = rcvr_4;
+    delete rcvr_4;
+
+     
+    const char* rcvr_6 = new char[100];
+    cout << new [] char[100] << endl;
+    cout << new [] char[100]  << endl;
+    cout << sizeof(char) << endl;
+    cout << sizeof(char [5]) << endl;
+    return 0;
+}
+
+

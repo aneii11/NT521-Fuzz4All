@@ -1,0 +1,13 @@
+'use strict';
+var expected = [1, 2, 1, 2];
+function f() {
+}
+f();
+if (typeof reportCompare === 'function')
+  reportCompare(expected, f());  
+ 
+'use strict';
+Array.prototype.filter.call(undefined);
+var actual = Array.prototype.filter.call([5, undefined], function() { return false; });
+if (typeof reportCompare === 'function')
+  reportCompare(expected, actual, 'Array.prototype.filter supports non-numeric elements and/or non-indexes');

@@ -1,0 +1,8 @@
+'use strict';
+console.log(Array.isArray.length);
+function mutatedArrayIsArray() {
+    return Array.isArray.length;
+}
+console.log({
+    'length': mutatedArrayIsArray()
+});

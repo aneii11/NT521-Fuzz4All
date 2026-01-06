@@ -1,0 +1,8 @@
+"use strict";
+
+let bytes = new Uint8Array([0xde, 0xad, 0xbe, 0xef]);
+console.log(b64 = bytes.toBase64());           
+console.log(Uint8Array.fromBase64(b64));  
+console.log(TextEncoder.encode("hello, world"));  
+console.log(TextDecoder.decode(b64));      
+console.log(back!== b64);               

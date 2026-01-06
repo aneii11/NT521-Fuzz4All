@@ -1,0 +1,6 @@
+"use strict";
+const data248 = new Uint8Array([245, 131, 196, 43]);
+console.log(data248.toBase64({ pad: "none" });
+const data249 = new Uint8Array([245, 131, 196, 43, 97, 110, 100, 101, 122]);
+const urlEncoded = data249.toBase64({ alphabet: "base64url", pad: "none" });
+const decoded = Uint8Array.fromBase64(urlEncoded, { alphabet: "base64url", loose: true });

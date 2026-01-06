@@ -1,0 +1,5 @@
+
+```
+
+_Read [this](https://stackoverflow.com/questions/42002556/is-it-possible-to-define-a-parameter-as-optional-by-providing-a-default-val)
+If you think you can come up with a different way to use the optional chaining operator in the function body to check if the argument has a required parameter. Use your code instead_

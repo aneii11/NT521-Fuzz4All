@@ -1,0 +1,17 @@
+
+
+/*Task one*/
+
+const string = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM"
+const str = `123456`
+
+const obj = {
+
+firstName: `John`,
+lastName: `Wick`
+
+}
+
+console.log(obj.firstName)
+console.log(obj?.lastName)
+console.log(obj.lastName? obj.lastName: "This object does not have last name")

@@ -1,0 +1,12 @@
+"use strict";
+
+
+let x = 'value';
+try {
+    await using(10, async x => {
+        return await x / 0;
+    });
+}
+catch (e) {
+    console.log('Caught', e);
+}

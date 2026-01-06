@@ -1,0 +1,28 @@
+"use strict";
+ 
+function setFloat64(v, byteOffset) {
+  const vLength = 8;
+  const vView = new DataView(v, byteOffset, vLength);  
+  vView.setFloat64(byteOffset, v);
+  return v;
+}
+const orig = new Uint8Array([1, 2]);
+const v = orig.setFloat64(10, 0);
+const val = new Float64Array(8);  
+for (let i = 0; i < 8; i++) {
+   
+  val[i] = 10;
+}
+const vResult = orig.setFloat64(val, 0);
+console.log(isFloat64(vResult));
+console.log(val.slice());
+console.log(v === orig);
+console.log(vResult + " and " + (orig + val[0]));
+ 
+"use strict";
+const array = new Uint8Array([1, 0, 3]);
+array[1] = 2;
+ 
+function setUint8(v, byteOffset) {
+  const vLength = 1;
+  const vView =

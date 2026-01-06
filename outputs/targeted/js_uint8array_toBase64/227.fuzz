@@ -1,0 +1,7 @@
+"use strict";
+console.log(base64ToString("Hello, world!".codePointAt(0)));         
+String.fromCodePoint.apply(null, Array.from(Array(5), function (z) { return z += i; }));  
+new TextEncoder()
+   .encode("\u{1FFFD}")                                      
+   .toString()                                            
+

@@ -1,0 +1,17 @@
+'use strict';
+function f() {
+  return Array.prototype.foo.apply(this, arguments);
+}
+var o = function () {
+  var arr = [];
+  Array.prototype.push.apply(arr, arguments);
+  return f.apply(-5);
+}
+"use strict";
+var c = false;
+try {
+   
+  f.apply(-5);
+} catch (e) {
+  c = (e instanceof RangeError);
+}

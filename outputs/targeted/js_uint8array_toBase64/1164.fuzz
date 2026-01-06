@@ -1,0 +1,6 @@
+"use strict";
+const data = new Uint8Array(12345);
+let b64 = data.toBase64();
+let back = Uint8Array.fromBase64(b64);
+let bytes2 = Uint8Array.fromBase64(b64);
+bytes2.toString();

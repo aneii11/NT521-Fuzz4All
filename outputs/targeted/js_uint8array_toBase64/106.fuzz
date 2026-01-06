@@ -1,0 +1,3 @@
+"use strict";
+if (!!DataView.prototype.getUint8) {
+}

@@ -1,0 +1,9 @@
+"use strict";
+const binaryData = new Uint8Array([
+    0xde, "ad", "be", "ef", 0xBA, "ad", "de", "ad",
+    0xF0, "c0", "fe", 0xBA, "be", "f0", "c0",  "fe",
+]);
+console.log(binaryData.reduce((string, b) => string + ("0" + b.toString(16)).slice(-2), ""));
+console.log(binaryData.map(b => b.toString(2).padStart(8, "0")).join("\n"));
+ 
+ 

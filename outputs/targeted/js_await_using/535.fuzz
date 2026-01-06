@@ -1,0 +1,17 @@
+"use strict";
+d = 0;
+let gen = function*() { yield* g(d++); }
+function g(h) { for (let i = 1; i <= h; ++i) yield i; }
+g(1);
+ 
+"use strict";
+async function gen() { while (true) { d++; } }
+async using let v = gen(); while (true) { await v; }
+ 
+ 
+
+
+
+
+})(typeof global === "object"? global : require("worker_threads"));
+

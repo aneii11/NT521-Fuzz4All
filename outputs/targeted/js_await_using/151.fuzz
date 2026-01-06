@@ -1,0 +1,2 @@
+"use strict";
+"const a = 1234, b = " + JSON.stringify(Object.freeze({ prop1: '1', prop2: '2', prop3: '3' }));

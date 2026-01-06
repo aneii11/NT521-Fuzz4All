@@ -1,0 +1,68 @@
+"use strict";
+
+
+var a = 10;
+print((
+    async function*(){
+        var a = 10;
+        yield* a;
+    }()));
+ 
+
+print(a  );
+print(undefined  );
+print(() => {});
+print(a? a : undefined);  
+print(a? a : 'default');
+
+print([].forEach(x => x));  
+print(console.log);
+print(console);
+print(window);
+print(location);  
+print(console.log.bind(console));  
+
+print(new Map().get(0));  
+print(Symbol.iterator.toString());  
+print(String.prototype);  
+
+print(Object.prototype.toString);  
+
+print(new Promise(()=>{}));  
+
+print([].every(x => {}));
+print([].some(x => {}));
+print([].reduce(x => x, {}));
+print([].reduceRight(x => x, {}));
+print([].findIndex(x => {}));
+print([].find(x => x === {}));
+print([].filter(x => {}));
+print([].flatMap(x => []));
+print([].chunk(x => []));
+print([].map(x => {}));
+print([].reduceWith(x => x, x => {}));
+print([].reduceRightWith(x => x, x => {}));
+print([].includes(x => x));
+print([].join(x => x));
+print([].keys(x => {}));
+print([].values(x => {}));
+
+print([].from(x =>));
+print([].isFinite(x => {}));
+print([].isNaN(x => {}));
+print([].parseInt(x => {}));
+print([].parseFloat(x => {}));
+print([].toString(x => {}));
+
+print([].includes.toString());
+print([].includes.name);
+print([].toString.name);
+print([].join.toString);
+print([].join.name);
+print([].prototype.toString.toString);
+print([].prototype.toString.name);
+print([].constructor.toString.name);
+print([].constructor.toString.name.toString);
+print([].constructor.toString.toString.name);
+print([].constructor.toString.toString.name.toString);
+print([].isFinite

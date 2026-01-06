@@ -1,0 +1,5 @@
+;
+
+for (let {a = 10 /* = b */, b = 20 /* = a */) of values) {
+  console.log(a + b)
+}

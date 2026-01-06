@@ -1,0 +1,16 @@
+"use strict";
+try {
+  new Uint8Array([0xde, 0xad, 0xbe, 0xef]).toBase64();
+} catch (err) {
+  console.error("Error: ", err);
+}
+try {
+  new Uint8Array([0xde, 0xad, 0xbe, 0xef]).toBase64({ outsize: byteLength * 2 });
+} catch (err) {
+  console.error("Error: ", err);
+}
+ 
+ 
+ 
+ 
+ 

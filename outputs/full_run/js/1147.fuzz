@@ -1,0 +1,21 @@
+"use strict";
+console.log("World");
+
+ 
+console.log("I have to write V8-enhanced code!");
+console.log("I'm sure you don't notice!");
+
+ 
+"use strict";
+
+const object = {"a": {"b": "Hello"}; "c": {"d": "World"}};
+
+for (const key of Object.keys(object)) {
+    console.log(key);
+    if (key === "d") {
+        for (const value of object[key]) {
+            console.log(value);
+        }
+        break;
+    }
+}

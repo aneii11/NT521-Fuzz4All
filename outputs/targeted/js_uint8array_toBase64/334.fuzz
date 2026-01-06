@@ -1,0 +1,9 @@
+"use strict";
+function fromBase64() {  
+  var encoder = new TextEncoder();
+  var bufferView = encoder.encode("R0lGODlhCg==");  
+  var byteString   = Uint8Array.from(bufferView);  
+  var startOffset  =  0;
+  var endOffset    =  3;  
+  var base64String = "";               
+  for (var i=startOffset ; i< endOffset; i++) {

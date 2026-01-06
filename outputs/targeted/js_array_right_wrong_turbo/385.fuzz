@@ -1,0 +1,25 @@
+'use strict';
+ 
+function foo() {
+}
+function bar() {
+}
+function baz() {
+}
+var o = foo;
+ 
+'use strict';
+function createSomething() {
+}
+var f = function() {
+};
+ 
+'use strict';
+function createSomething() {
+}
+var g = new Function('x', 'y', 'z', 'var t = x; t = z; t = y;');
+ 
+'use strict';
+function createSomething() {
+}
+var f;

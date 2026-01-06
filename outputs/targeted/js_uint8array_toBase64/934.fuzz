@@ -1,0 +1,21 @@
+"use strict";
+const data2 = new Uint8Array([245, 131, 196, 43]);
+data2.setAt(1, 77);
+console.log(data2);
+data2.setAt(0, 47);
+console.log(data2);
+data2.setAt(7, 77);
+console.log(data2);
+ 
+"use strict";
+const data2 = new Uint8Array([245, 131, 196, 43]);
+data2.setIn([1, 77]);
+console.log(data2);
+data2.setIn([0, 47], { overwrite: true });
+console.log(data2[6]);
+console.log(data2[0]);
+console.log(data2[7]);
+ 
+"use strict";
+const data2 = new Uint8Array([245, 131, 196, 43]);
+data2.setIn([6, 7

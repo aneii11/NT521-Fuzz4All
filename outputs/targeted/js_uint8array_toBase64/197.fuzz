@@ -1,0 +1,7 @@
+"use strict";
+ 
+const b64 = toBase64(new Uint8Array([10, 9, 8, 7]));
+let b64;
+b64 = b64 + "2" + b64;
+return b64 + "3" + b64 + b64 + "4";
+}

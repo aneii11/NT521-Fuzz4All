@@ -1,0 +1,10 @@
+"use strict";
+function* gen() {
+    let d = 1;
+    let x = d++;
+    while (true) {
+        x++;
+        yield d--;
+    }
+}
+ 

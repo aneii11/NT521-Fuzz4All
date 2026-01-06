@@ -1,0 +1,13 @@
+"use strict";
+"var i2 = (function() {
+    function* asyncStuff() {
+        while (true) {
+        }
+        yield;
+        if (true)
+            throw 1234;
+        while (true) {
+        }
+    }
+    return asyncStuff;
+})();";

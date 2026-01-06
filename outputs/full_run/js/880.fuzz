@@ -1,0 +1,81 @@
+"use strict";
+a = null;
+a++;
+var x = 1;
+console.log(x);
+print(x + " " + 2);
+
+console.log(function() {
+	var x = 1;
+	x++;
+});
+console.log(a, b, c);
+
+print(function() {
+	[void 0, 1, "string", {}, a, b, c].forEach(function(value) {
+		print(value, typeof(value));
+	});
+});
+
+"use strict";
+function* range(num) {
+	yield 3;
+	yield 4;
+	yield 5;
+	yield 6;
+	yield 7;
+	yield 8;
+	yield 9;
+	yield 10;
+	yield 11;
+	yield 12;
+	yield 13;
+	yield 14;
+	yield 15;
+	yield 16;
+	yield 17;
+	yield 18;
+	yield 19;
+	yield 20;
+	yield 21;
+	yield 22;
+	yield 23;
+	yield 24;
+	yield 25;
+	yield 26;
+	yield 27;
+	yield 28;
+	yield 29;
+	yield 30;
+}
+var r = new range(30);
+print(r);
+print(r[11]);
+print(range(10).next());
+print(range(5).next());
+print(range(0).next());
+print(range(4));
+
+"use strict";
+[1, 2].forEach(print);
+[7, 8, 9].reduce(add);
+function* range(num) {
+	yield 1;
+	yield 2;
+}
+for (var v of range(3)) {
+	print(v);
+}
+
+print(reduce(print, range(27), add));
+
+"use strict";
+let add = (x, y) => x + y;
+
+let x = range(10).next();
+while (!x.done) {
+	print(x.value, x);
+	x = x.value >= 4? x.value : range(3).next();
+}
+
+"use strict";

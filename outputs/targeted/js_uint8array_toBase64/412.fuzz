@@ -1,0 +1,4 @@
+"use strict";
+const toBase64 = (input, options) => {
+  let alphabet = options.alphabet || "base64url";
+  let padding

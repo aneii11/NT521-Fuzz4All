@@ -1,0 +1,18 @@
+"use strict";
+console.print("Hello");
+console.x = [];
+console.console.get = function (a) {
+    return a;
+};
+console.set = function (a) {
+    return a;
+};
+console.log("World");
+console.x = [];
+console.print("Hello");
+console.x = [];
+console.console.value = 13;
+console.set = function (a) {
+    console.console.value = a;
+};
+console.

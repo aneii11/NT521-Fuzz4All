@@ -1,0 +1,58 @@
+'use strict';
+ 
+function add(x, y) {
+    if (x > y) {
+        x = x + y;
+    }
+    return x;
+}
+ 
+(function () {
+     
+     
+     
+     
+     
+     
+     
+})();
+ 
+let add = function(x, y) {
+    if (x > y) {
+        x = x + y;
+    }
+     
+};
+ 
+var add = function(x, y) {
+    if (x > y) {
+        x = x + y;
+    }
+    return x;
+};
+ 
+var a;
+a  
+newWorld();
+ 
+let a = 0;
+a + 1  
+a  
+a = 1;
+a + 1  
+a  
+a.toString  
+a.toString = 3;  
+ 
+'use strict';
+function add(x, y) {
+    if (x > y) {
+        x = x + y;
+    }
+     
+     
+    return x;
+}
+ 
+add = 5;
+ 

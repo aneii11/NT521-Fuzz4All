@@ -1,0 +1,151 @@
+
+
+let result = null;
+
+// Variables & Operators: let, const, nullish coalescing (??), logical assignment (&&=, ||=, ??=), numeric separators (1_000_000).
+
+result = [];
+
+{
+    const x = 0;
+    result.push(x);
+    let x = 10;
+    result.push(x);
+}
+result.push(x);
+
+const x = 2;
+result.push(x);
+
+result.push(2);
+
+let x = 3;
+result.push(x);
+x = 4;
+result.push(x);
+
+result.push(3);
+result.push(3 == 3);
+result.push(3 === 3);
+result.push(3 > 2);
+result.push(3 < 5);
+result.push(3 >= 3);
+result.push(3 <= 3);
+result.push(3!= 3);
+result.push(3!= 4);
+result.push(null?? 4);
+result.push(new Error(''));
+
+// Functions & Classes: Arrow functions, classes with inheritance, private/public fields, static blocks, private methods/accessors, generators (function*), async/await, async generators, top-level await.
+
+const a = () => {};
+result.push(a);
+const a = () {};
+result.push(a);
+const a = function () {};
+result.push(a);
+
+function a() {}
+result.push(a);
+class a {}
+result.push(a);
+class a extends Array {
+    #a;
+    a() {
+        return this.#a;
+    }
+}
+result.push(new a);
+
+const a = () => 1;
+result.push(a);
+const a = () => { return 1; };
+result.push(a);
+const a = (x) => x + 1;
+result.push(a);
+
+const a = () => { };
+result.push(a);
+
+class a {
+    constructor(x) {
+        this.#x = x;
+    }
+    #x;
+
+    a() {
+        return this;
+    }
+}
+result.push(new a(1));
+
+class a {
+    constructor(a) {
+        this.#a = a;
+    }
+    #a;
+    get a() {
+        return this.#a;
+    }
+    set a(x) {
+        this.#a += 1;
+    }
+    a(x) {
+        return this.#a;
+    }
+}
+result.push(new a(1).a);
+result.push(new a(1).a = 2);
+result.push(new a(1).a(2));
+
+function* a() {
+    yield 1;
+}
+const it = a();
+result.push(it.next().value);
+
+class a {
+    constructor() {
+        this.b = () => this;
+    }
+
+    b() {
+        return this;
+    }
+};
+const it = new a;
+result.push(it.b === it.b());
+
+// Strings & Templates: Template literals, padStart, padEnd, trimStart, trimEnd, replaceAll, matchAll, isWellFormed, toWellFormed.
+
+class a {
+    constructor() {
+        this.y = `${1}${2}${3}${4}\
+${5}${6}${7}${8}\
+${9}${10}${11}${12}
+`;
+    }
+};
+const it = new a;
+result.push(it.y);
+
+// Objects & Arrays: Destructuring, rest/spread, Object.values, Object.entries, Object.fromEntries, Object.hasOwn, Object.groupBy; array methods: includes, flat, flatMap, findLast, findLastIndex, toReversed, toSorted, toSpliced, with.
+
+result.push({});
+result.push(a);
+result.push({[0]: 1});
+result.push(...a);
+
+// Modules: import/export, dynamic import(), export * as namespace.
+
+result.push(new Error(''));
+result.push(require);
+
+const a = async function () {
+   return await 1;
+}
+
+// Promises & Async: Promise.then/catch/finally, allSettled, any, withResolvers, for-await-of.
+
+result.push(Promise[Symbol.toStringTag]);
+result.push(Promise.prototype[Symbol.toStringTag]);

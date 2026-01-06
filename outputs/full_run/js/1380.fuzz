@@ -1,0 +1,61 @@
+"use strict";
+console.log("World");
+console.log("Hello");
+console.foo = 1;
+console.x = [];
+console.x = [];
+console.x = [];
+console.log("Hello");
+console.tippy = 2;
+ 
+"use strict";
+console.log("World");
+console.log("Hello");
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+console.x = [];
+ 
+"use strict";
+console.x = Object.create({}, {
+  a: {
+    value: true,
+    enumerable: true
+  },
+  b: {
+    value: 12345
+  },
+  c: {
+    value: function c() {
+      return this.b;
+    }
+  }
+});
+console.log(console.x.a);
+console.x.b = 67890;
+console.x.c();
+console.log(console.x.a);
+console.log(console.x.b);
+console.x.a = false;
+console.log(console.x.a);
+console.x.a = 'Hello';
+console.log(console.x.a);
+window.x = new ArrayBuffer(2);
+window.x.slice(0, 2);
+console.x.slice(0, 2);
+console.x.slice();
+console.log((new Uint8Array(window.x)).slice(0, 2));  
+console.warn = function () {};
+console.x = [];
+console.warn(123);
+console.log(warn);
+window.warn = function () {};
+console.warn('Hello');
+console.log(warn);
+console.x.slice(4);
+console.x.slice
